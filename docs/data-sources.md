@@ -7,6 +7,73 @@ and the per-source backlog in [BACKLOG.md](../BACKLOG.md). To actually run a ref
 
 ---
 
+## Reusable California discovery — September 24, 2026
+
+`python3 -m pipeline.discover_ca` covers three **specific CPUC sources**: the UAB energy
+index, the Public Advocates Office quarterly electric-rate report index, and the SCE GRC index.
+This batch added **15 documents**: nine 2026 audits/AUP reviews, three SCE rate-case documents
+(2022–2023), and three recurring electric-rate reports. It is not a complete CA docket refresh.
+
+Run in a clean worktree: the main checkout still contains pre-existing unapproved processed files.
+Discovery never writes seeds or published reports. URLs come from actual index anchors; no guessed
+PDF paths. Existing seed URLs are deduplicated; same docket/different document remains valid.
+
+```bash
+python3 -m pipeline.discover_ca discover --kind audit --year 2026 --limit 12 --output data/raw/ca-audit-candidates.json
+python3 -m pipeline.discover_ca discover --kind reference --limit 3 --output data/raw/ca-reference-candidates.json
+python3 -m pipeline.discover_ca discover --kind rate-case --match 'Application A.23|Track 3|Track 4' --limit 3 --output data/raw/ca-rate-candidates.json
+```
+
+Each receipt saves source/index URLs and hashes, resolved PDF URL, download timestamp, byte/page
+counts and pages 1–3 as text. Review those captions before creating a standard `SourceSeed` file;
+confirm utility, document role, issue/adoption/publication date differences and docket. Leave
+`parse:false`. Never treat an application as an approved rate, or a recurring report as an audit.
+
+```bash
+python3 -m pipeline.discover_ca ingest --seed data/seeds/<reviewed-file>.json --receipt data/raw/<candidate-file>.json
+python3 -m pipeline.build
+python3 -m pipeline.patterns
+python3 -m pipeline.csv_export
+python3 -m pytest -q
+```
+
+Ingest checks the reviewed PDF hash, source-page identity, collection and page count; refuses to
+overwrite a changed existing report; scans pages individually with PyMuPDF for image-only pages;
+and writes metadata only. The 233-page, three-document rate-case batch took 34.6 seconds and
+92.6 MB peak RSS on this Mac (not a general large-PDF benchmark). It avoids the generic ingest path's full pdfplumber extraction. PDFs are
+streamed with a 45 MB cap, per-request timeout, overall download deadline and atomic cache writes.
+Every redirect must remain on a CPUC HTTPS host. Failures checkpoint to `data/ingest_log.jsonl` and
+return a nonzero exit status. Candidate receipts checkpoint after every document.
+
+**Limits:** one index page per run, no reference pagination, SCE only for rate cases. The nine new
+2026 UAB records plus four already-held URLs cover the 13 energy PDFs currently listed for 2026.
+This is index coverage, not proof that all CA audits are listed. Download cache is reused after
+hash validation; `downloaded_at` stays the original date. Held PDFs are not re-verified by discovery;
+use a separate live verification run for that purpose. Captions with insufficient text stop for
+manual/OCR review. Metadata labels still require review. No new findings parser was introduced.
+
+Receipts: [audits](../data/sources/ca-audits-20260924.json),
+[reference reports](../data/sources/ca-reference-20260924.json),
+[rate cases](../data/sources/ca-rate-cases-20260924.json).
+
+## Latest checked refresh — September 24, 2026
+
+Three FERC audits added: FA25-3 (Niagara Mohawk), FA25-4 (Atlantic City Electric), PA24-7
+(Houston Pipe Line). The real-browser `/audits` 2026 index listed the latter two; Niagara was
+found through eLibrary. Fourteen FA20–26/PA20–26 Issuance-prefix searches returned at most ten
+hits each; this is not exhaustive pagination. Preserve this limit when describing freshness.
+
+One CPUC document added: SCE quarterly procurement AUP, issued March 20, 2026, covering Q3
+2025, advice letter AL 5660-E. Metadata-only pending a validated UAB format parser. Existing
+PA PPL and NY NYSEG/RG&E source PDFs also passed fresh caption/docket/page-count checks.
+
+[Discovery receipts](../data/sources/refresh-discovery-20260924.json) and
+[verification receipts](../data/sources/refresh-verification-20260924.json) retain URLs, PDF
+hashes, source counts and quote page ranges. [Stocktake](stocktake-2026-09-24.md) reviews every
+scraper path. Legacy broad crawlers are discovery-only candidates; do not publish their output.
+No 50-state live sweep was performed. Earlier claims of exhausted seams below are dated findings,
+not guarantees about documents published since those checks.
+
 ## General principles (apply to every source)
 
 These are non-negotiable and enforced in code where possible:
@@ -510,3 +577,119 @@ Normal `pipeline.extract` and `pipeline.structure` refreshes preserve existing a
 ## Virginia and South Carolina depth — 2026-11-28
 
 The [state-depth note](state-depth-2026-11-28.md) records 16 verified additions (VA 10 / SC 6), the public VA DocketSearchAPI case/document-list recipe, direct SC docket/order attachments, caption distinctions, substantive issue comparisons and review questions. Reviewed paragraphs are reproducible inputs in `data/topic_evidence_curated.json`. Non-audit patterns are page-cited topic evidence, not machine-created findings or adoption claims.
+## Management/operations audit expansion — 2026-07-10 (state_audit +21 across 5 states)
+
+A finder-agent batch (6 states) targeting genuine utility *audit reports* for the `state_audit`
+collection. Landed **21 verified metadata-only records** (FL 6, IL 4, CA 4, DC 3, WA 4) — 3 new
+states (FL, DC, WA), CA 2→6, IL 1→5. All page-1-verified by download; `pipeline.verify_sources` PROVEN.
+New reusable source recipes:
+
+- **FL — Florida PSC Office of Auditing and Performance Analysis** · static `.gov` PDFs. The staff
+  management/operations audit program ("Review of … BY AUTHORITY OF The Florida Public Service
+  Commission, Office of Auditing and Performance Analysis") publishes every report under one flat dir:
+  `https://www.psc.state.fl.us/pscfiles/website-files/PDF/Publications/Reports/General/Electricgas/{Name}.pdf`
+  (identical mirror on `www.floridapsc.com`, but **use `psc.state.fl.us`** — the `.com` fails the
+  gov-guard). Index page: `https://www.psc.state.fl.us/reports`. No docket on these staff reports.
+- **DC — DC PSC eDocket API** (`edocket.dcpsc.org`, allowlisted `.org`). The SPA has two undocumented
+  GET endpoints that need no browser: `apis/api/Filing/GetFilings?caseNumber=FC1154&recordsToShow=800&isAdmin=false&orderByColumn=receivedDate&sortBy=asc&caseTypeId=0`
+  → rows with `filingId`/`filingType` (filter `filingType=="Report - Audit"`); then
+  `apis/api/Filing/GetAttachmentsByFilingId?filingId={id}` → `{attachmentId, guidFilename, pageCount}`.
+  Stable download URL: `apis/api/Filing/download?attachId={attachmentId}&guidFileName={guidFilename}`
+  (guidFilename already ends `.pdf`). **Always take the `isConfidential:false` / "Public" attachment**
+  (each audit has a confidential twin). DC PSC statutorily orders periodic management audits of Pepco
+  (FC 1176) & Washington Gas (FC 1154 PROJECTpipes 2, FC 1115 PROJECTpipes).
+- **WA — UTC Pipeline Safety inspection reports** · static `.gov` PDFs, a *different* host path from
+  the existing WA `apiproxy.utc.wa.gov/cases/GetDocument` case-API. UTC inspectors audit each gas/LNG
+  operator against a published protocol set (`WA.GD.2024.02`, `LNG.2024.01`, `GD.2025.01`), producing
+  scope + findings + satisfactory/unsatisfactory ratings. URL:
+  `https://www.utc.wa.gov/sites/default/files/{YYYY-MM}/{report#}%20Inspection%20Report.pdf`; the
+  report# and upload-month folder are harvested from the per-operator index page
+  (`.../pipeline-operators-inspected-pipeline-safety-program/{operator}-inspection-reports`), whose
+  **year sections are JS accordions** (collapsed on load → need a browser to reveal the links). No
+  docket (program inspections). NOTE: classic WA UTC *docketed* consultant management audits (PA/NY
+  genre) do **not** exist — WA uses prudence reviews / GRCs / penalty investigations (already seeded).
+- **CA — CPUC Utility Audits Branch** · the energy audit-reports index lists **381 reports** across 6
+  categories; `.../reports/energy/{YYYY}/energy_{YYYY-MM-DD}_{util}_{ba|atr}.pdf` on `cpuc.ca.gov`.
+  Added Balancing-Accounts + a new-to-corpus **Affiliate Transaction Rules** audit type. Deep room to
+  scale (PacifiCorp, Bear Valley, Liberty Utilities BA; more ATR).
+- **IL — ICC** · Liberty Consulting Group audits on `icc.illinois.gov` (static `/downloads/public/…`
+  and `api/web-management/documents/downloads/public/…`; URL-encode spaces). Genuine management /
+  baseline-grid-assessment (§16-105.10 CEJA, dockets 21-0736/21-0737) / storm-restoration audits.
+
+**VA — dead seam (intentional exclusion).** The VA SCC does **not** publish standalone management/
+operations audit *reports*; its "audit" work product is **Commission Staff prefiled testimony**
+(Division of Utility Accounting & Finance earnings-test exhibits) inside biennial/triennial reviews —
+adjudicative filings that belong in `state_rate_case`, not `state_audit`. Held out to preserve the
+audit collection's meaning. Useful byproduct: the SCC DocketSearch SPA has a scriptable Breeze OData
+API — `scc.virginia.gov/DocketSearchAPI/breeze/CASES_ESTABDATE/GetCasesEstDate?$filter=Case_Number eq 'PUR-2024-00024'&$select=MATTER_NO,…`
+then `…/breeze/CaseDetails/GetDocuments?$filter=MATTER_NO eq {n}&$select=Document_Name,DocID,FileName`,
+whose `FileName` plugs into `www.scc.virginia.gov/docketsearch/DOCS/{FileName}` (percent-encode `#`).
+
+### More-states dead seams — 2026-07-10 batch 2 (MN, WI)
+
+Two states swept for standalone utility *audit reports* for `state_audit`; both are
+**structural** dead seams (the state's regulatory model doesn't produce discrete audit reports),
+not effort limits — recorded so a future session doesn't re-spend a finder agent:
+
+- **Minnesota** — MN publishes no independent management/operations/service-quality *audit* report
+  of its utilities as a static `.gov` PDF. OAH-hosted PDFs (`mn.gov/oah/...`) are **ALJ rate-case
+  reports** (adjudicative, excluded, already in `mn_puc.json`); the MN PUC Reliability & Service
+  Standards page hosts **utility-self-filed** SRSQ reports (compliance filings, not audits); the MN
+  Office of the Legislative Auditor audits state *agencies*, never the utilities; and MN eDockets
+  (where a consultant/management audit would live) is WAF-walled ("Security check") to scripts.
+- **Wisconsin** — WI PSC handles prudence/construction oversight *inside* CE-/UR-/FR- dockets via
+  Staff/intervenor testimony, utility compliance filings, and Commission Final Decisions — not
+  discrete consultant "management/construction audit" reports. The ERF search + docket-detail pages
+  (`apps.psc.wi.gov/ERF/ERFsearch`, `.../APPS/dockets/.../detail.aspx`) are **Cloudflare-403** to
+  scripts; only `viewdoc.aspx?docid={N}` downloads (pipeline UA), but that needs an already-known
+  docid and search surfaces docids only for testimony/CPCN/intervenor letters. The Oak Creek CT
+  cost-overrun generic investigation (docket 6630-CE-317) was only *opened* May 2025 — no report
+  exists yet. Breaking this seam needs browser-capture (Chrome MCP) once a report lands.
+
+## Seven-state refresh — 2026-09-24
+
+[Evidence, counts and comparison limits](state-expansion-2026-09-24.md). These are bounded
+source-specific recipes, not exhaustive state crawlers. Write new candidates into `data/raw`;
+never overwrite a committed review receipt during discovery.
+
+```bash
+# VA: observed Breeze case/document API; exact docket, then caption review.
+python3 -m pipeline.discover_eastern_states VA --docket PUR-2024-00137 --match 'Final Order' --limit 2 --output data/raw/va-candidates.json
+# TX: official filing index → item page → single PDF. Match includes table row metadata.
+python3 -m pipeline.discover_eastern_states TX --docket 56211 --match 'ORDER' --limit 3 --output data/raw/tx-candidates.json
+# PA: static links on an official release or Bureau of Audits page.
+python3 -m pipeline.discover_eastern_states PA --index-url https://www.puc.pa.gov/press-release/2026/puc-releases-management-efficiency-investigation-report-on-peco-energy-company-03122026 --match 'MEI Report|Management Efficiency Investigation Report' --limit 1 --output data/raw/pa-candidates.json
+# NY: official document search; may return sibling cases. Inspect every caption.
+python3 -m pipeline.discover_eastern_states NY --docket 24-E-0322 --match 'Order Adopting' --limit 2 --output data/raw/ny-candidates.json
+# GA: public docket.v2.js exposes service-facts-docket; first 50 server-filtered rows.
+python3 -m pipeline.discover_state_portals discover --state GA --target 44280 --search-text Order --match '^ORDER GRANTING JOINT|^ORDER ADOPTING STIPULATION' --limit 3 --output data/raw/ga-candidates.json
+# OR: actual docket links → orders.asp → server-redirected PDF, no guessed file paths.
+python3 -m pipeline.discover_state_portals discover --state OR --target 'https://apps.puc.state.or.us/edockets/docket.asp?DocketID=24006' --match '24-447|25-136' --limit 2 --output data/raw/or-candidates.json
+# OH: Auditor of State's actual report links; legacy auditor.state.oh.us certificate is invalid.
+python3 -m pipeline.discover_state_portals discover --state OH --target https://ohioauditor.gov/performance/PUCO-2026.html --match Performance --limit 1 --output data/raw/oh-candidates.json
+```
+
+After reading captions and date-bearing pages, prepare `SourceSeed` records and copy their
+normalized `SourceSeed.model_dump(mode='json')` into each candidate's `reviewed_metadata`.
+Review is explicit: this ingestion command rejects a different seed, source page, PDF hash
+or page count. It accepts several receipts for one state. Do not enable `parse:true`.
+
+```bash
+python3 -m pipeline.discover_state_portals ingest --seed data/seeds/pa_expansion_20260924.json --receipt data/sources/eastern-pa-ppl-rate.json data/sources/eastern-pa-peco-billing.json data/sources/eastern-pa-peco-mei.json
+python3 -m pipeline.build
+python3 -m pipeline.csv_export
+```
+
+Cache must exist at the receipt's `cache_path`; discovery supplies it. On a fresh clone, download
+the exact seed URLs to that path and verify the committed SHA-256 before ingesting. Do not edit
+an approved hash to accept changed bytes; review a new source revision. Standard `pipeline.sources`
+can also rebuild metadata-only records, but performs heavier text extraction.
+
+Access lessons: GA filing-list API is scriptable, superseding the old SPA-only note above;
+GA orders are often scans and need visual review. OR HTML is Windows-1252 in some dockets.
+TX 56211 item 496 has four attachments: the script refuses to choose one implicitly; final
+order item 518 is held. PA scanned PPL motion 1933620 is not the final rate order and remains
+unseeded. NY search is capped/relevance-ranked and not a complete docket export. The live 24-E-0322
+query returned no matching final order in its first 50 rows; that is unknown coverage, not
+evidence that no order exists. The seeded final order was separately located by its official PDF URL. OH's separate
+PUCO DIS utility-case wall remains unresolved; this pass used the Auditor of State's report.

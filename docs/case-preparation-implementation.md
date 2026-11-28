@@ -1,6 +1,6 @@
 # VA / SC case-preparation brief
 
-Implementation decision, November 28, 2026. User-authorized continuation of specification 1 in `case-review-tools.md`.
+Implementation decision, November 28, 2026. User-authorized continuation of specification 1 in `case-review-tools.md`. Implemented in PR #19; see the [validation record](case-preparation-validation-2026-11-28.md).
 
 ## Chosen approach
 
@@ -12,7 +12,7 @@ A dedicated `case-preparation.html` page uses the existing palette, system typog
 
 The controlled annotation vocabulary is local to this tool: statement roles distinguish requests, recommendations, agreements, determinations, procedural directions and mixed/reported positions. Outcome labels apply only to explicit commission passages, never to a staff recommendation or proposed order. These are the position/outcome annotations explicitly requested by the user, not new corpus themes or collections.
 
-The committed document ledger records the source-verification snapshot: PDF hash, page count, readable/scanned page counts and extractor version. Missing local sources are recorded as unavailable rather than inferred clean. Builds validate report identity, dates, source and annotation structure; `python -m pipeline.caseprep --verify` additionally verifies all available receipt hashes and every cited quotation/attribution against its actual PDF page. Fresh checkouts can build from committed validated inputs without pretending to have re-fetched PDFs.
+The committed document ledger records the source-verification snapshot: PDF hash, page count, readable/low-text page counts and extractor version. Low-text flags may include blank pages and are not certified scan diagnoses. Missing local sources are recorded as unavailable rather than inferred clean. Builds validate report identity, dates, source and annotation structure; `python -m pipeline.caseprep --verify` additionally verifies all available receipt hashes and every cited quotation/attribution against its actual PDF page. Fresh checkouts can build from committed validated inputs without pretending to have re-fetched PDFs.
 
 ## Retrieval and outputs
 

@@ -1,120 +1,120 @@
-<project title="FERC Audit Explorer" summary="427 structured records (127 FERC audits, 31 prudence reviews, 49 state PUC audits); 839 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
+<project title="FERC Audit Explorer" summary="490 structured records (127 FERC audits, 31 prudence reviews, 93 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
 Machine-readable context generated from the FERC Audit Explorer corpus (2026-11-28). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
 <docs>
 <doc title="Idaho Power Company" collection="FERC Audits" docket="PA25-5-000" issued="2026-09-24" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&amp;optimized=false">
 Listed for reference (not machine-parsed into findings).
 Discovered through the official FERC eLibrary AdvancedSearch API on 2026-11-28; source PDF pages 1–3 verified against utility, docket, and issue date before adding. FERC-origin only.
 </doc>
-<doc title="Niagara Mohawk Power Corporation" collection="FERC Audits" docket="FA25-3-000" issued="2026-09-18" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260918-3038&amp;optimized=false">
+<doc title="Niagara Mohawk Power Corporation" collection="FERC Audits" docket="FA25-3-000" issued="2026-09-18" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260918-3038">
 Finding 1: Zero Emission Credits and Renewable Energy Certificates
 Niagara Mohawk improperly recorded monthly payments for zero emission credits (ZECs) and renewable energy certificates (RECs) that were not applicable to future accounting periods in Account 165, Prepayments. As a result, Niagara Mohawk overstated its rate base by approximately $40 million on average for each year from 2017 through 2025, resulting in overstating its Transmission Service Charge (TSC) by approximately $8 million.
-1. Revise and implement policies and procedures to ensure that REC and ZEC costs are recorded and reported in accordance with the Commission’s accounting regulations.
-2. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 1, and repeat such training as needed.
-3. Perform an analysis to identify all REC and ZEC prepayments recorded in Account 165 and included in FERC Form No. 1 reports from 2017 through the date of the issuance of this audit report and submit the results of the analysis to DAA for review within 60 days of the issuance of this audit report.
-4. Submit a refund analysis, within 90 days of the date of issuance of this audit report, to DAA for review that explains and details the following: (1) calculation of refunds that include the amount of REC and ZEC payments included in customer charges under Niagara Mohawk’s transmission formula rate since January 1, 2017, plus interest computed in accordance with section 35.19a of the Commission’s regulations; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) period(s) refunds will be made.
-5. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation.
-6. Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.
+1. Revise and implement policies and procedures to ensure that REC and ZEC costs are recorded and reported in accordance with the Commission’s accounting regulations. (source p. 3)
+2. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 1, and repeat such training as needed. (source p. 3)
+3. Perform an analysis to identify all REC and ZEC prepayments recorded in Account 165 and included in FERC Form No. 1 reports from 2017 through the date of the issuance of this audit report and submit the results of the analysis to DAA for review within 60 days of the issuance of this audit report. (source p. 3)
+4. Submit a refund analysis, within 90 days of the date of issuance of this audit report, to DAA for review that explains and details the following: (1) calculation of refunds that include the amount of REC and ZEC payments included in customer charges under Niagara Mohawk’s transmission formula rate since January 1, 2017, plus interest computed in accordance with section 35.19a of the Commission’s regulations; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) period(s) refunds will be made. (source p. 3)
+5. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation. (source p. 4)
+6. Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. (source p. 4)
 Finding 2: Accounting for Operating and Maintenance Expenses (O&amp;M)
 Niagara Mohawk recorded various O&amp;M expenses in a manner contrary to the Commission’s accounting regulations. This improper accounting resulted in Niagara Mohawk overstating its TSC and overbilling its wholesale transmission customers.
-7. Revise and implement policies and procedures to ensure that Niagara Mohawk properly accounts for operating and maintenance expenses consistent with the Commission’s accounting regulations.
-8. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 7, and repeat such training as needed.
-9. Perform an analysis of A&amp;G expense accounts for the types of costs discussed above from 2022 through the date of issuance of this audit report to identify costs that were improperly accounted for and included in Niagara Mohawk’s TSC and customer billings. Provide the results of the analysis to audit staff within 60 days of the date of issuance of this audit report.
-10. Submit a refund analysis to DAA for review, within 90 days of the date of issuance of this audit report, that explains and details the following: (1) calculation of refunds resulting from inappropriate recoveries due to the improper accounting for the types of expenses discussed above and recorded in A&amp;G accounts from 2022 to the present, plus interest; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) the period(s) for which refunds will be made.
-11. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation.
-12. Refund the amounts disclosed in the refund report to transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.
+7. Revise and implement policies and procedures to ensure that Niagara Mohawk properly accounts for operating and maintenance expenses consistent with the Commission’s accounting regulations. (source p. 4)
+8. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 7, and repeat such training as needed. (source p. 4)
+9. Perform an analysis of A&amp;G expense accounts for the types of costs discussed above from 2022 through the date of issuance of this audit report to identify costs that were improperly accounted for and included in Niagara Mohawk’s TSC and customer billings. Provide the results of the analysis to audit staff within 60 days of the date of issuance of this audit report. (source p. 4)
+10. Submit a refund analysis to DAA for review, within 90 days of the date of issuance of this audit report, that explains and details the following: (1) calculation of refunds resulting from inappropriate recoveries due to the improper accounting for the types of expenses discussed above and recorded in A&amp;G accounts from 2022 to the present, plus interest; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) the period(s) for which refunds will be made. (source p. 4)
+11. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation. (source p. 4)
+12. Refund the amounts disclosed in the refund report to transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations. (source p. 4)
 Finding 3: Accounting for Administrative and General Expenses (A&amp;G)
 Niagara Mohawk recorded various A&amp;G expenses in a manner contrary to the Commission’s accounting regulations. This improper accounting resulted in Niagara Mohawk overstating its TSC and overbilling its wholesale transmission customers.
-13. Revise and implement policies and procedures to ensure that Niagara Mohawk properly accounts for A&amp;G expenses consistent with the Commission’s accounting regulations.
-14. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 13, and repeat such training as needed.
-15. Perform an analysis of A&amp;G expense accounts for the types of costs discussed above from 2022 through the date of issuance of this audit report to identify costs that were improperly accounted for and included in Niagara Mohawk’s TSC and customer billings. Provide the results of the analysis to audit staff within 60 days of the date of issuance of this audit report.
-16. Submit a refund analysis to DAA for review, within 90 days of the date of issuance of this audit report, that explains and details the following: (1) calculation of refunds resulting from inappropriate recoveries due to the improper accounting for the types of costs discussed above and recorded in A&amp;G accounts from 2022 to the present, plus interest; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) the period(s) for which refunds will be made.
-17. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation.
-18. Refund the amounts disclosed in the refund report to transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.
+13. Revise and implement policies and procedures to ensure that Niagara Mohawk properly accounts for A&amp;G expenses consistent with the Commission’s accounting regulations. (source p. 5)
+14. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 13, and repeat such training as needed. (source p. 5)
+15. Perform an analysis of A&amp;G expense accounts for the types of costs discussed above from 2022 through the date of issuance of this audit report to identify costs that were improperly accounted for and included in Niagara Mohawk’s TSC and customer billings. Provide the results of the analysis to audit staff within 60 days of the date of issuance of this audit report. (source p. 5)
+16. Submit a refund analysis to DAA for review, within 90 days of the date of issuance of this audit report, that explains and details the following: (1) calculation of refunds resulting from inappropriate recoveries due to the improper accounting for the types of costs discussed above and recorded in A&amp;G accounts from 2022 to the present, plus interest; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) the period(s) for which refunds will be made. (source p. 5)
+17. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation. (source p. 5)
+18. Refund the amounts disclosed in the refund report to transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations. (source p. 5)
 Finding 4: Accounting for Transmission Assets
 Niagara Mohawk improperly recorded general plant assets in transmission plant accounts. As a result, Niagara Mohawk overstated its TSC, which led to overbillings to wholesale transmission customers.
-19. Revise and implement policies and procedures to ensure transmission and general plant assets are recorded in accordance with the Commission’s accounting requirements.
-20. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 19 above, and repeat such training as needed.
-21. Perform a comprehensive analysis of plant transfers to identify all transfers that corrected one or more errors in initial functional classification for the audit period. Provide the results of the analysis to audit staff within 60 days of the date of issuance of this audit report.
-22. Submit a refund analysis, within 90 days of the date of issuance of the audit report, to DAA that explains and details the following: (1) the calculation of refunds that resulted from correcting the misclassification of plant assets, plus interest for the audit period; (2) the determinative components of the refund; (3) the refund method; (4) customers to receive refunds; and (5) the period(s) in which refunds will be made.
-23. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation.
-24. Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.
+19. Revise and implement policies and procedures to ensure transmission and general plant assets are recorded in accordance with the Commission’s accounting requirements. (source p. 5)
+20. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 19 above, and repeat such training as needed. (source p. 5)
+21. Perform a comprehensive analysis of plant transfers to identify all transfers that corrected one or more errors in initial functional classification for the audit period. Provide the results of the analysis to audit staff within 60 days of the date of issuance of this audit report. (source p. 5)
+22. Submit a refund analysis, within 90 days of the date of issuance of the audit report, to DAA that explains and details the following: (1) the calculation of refunds that resulted from correcting the misclassification of plant assets, plus interest for the audit period; (2) the determinative components of the refund; (3) the refund method; (4) customers to receive refunds; and (5) the period(s) in which refunds will be made. (source p. 6)
+23. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation. (source p. 6)
+24. Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. (source p. 6)
 Finding 5: Transmission Revenue Credits
 In 2024, Niagara Mohawk improperly excluded certain transmission rental revenues from the revenue credit amounts used for the purposes of computing its TSC. As a result, Niagara Mohawk understated the transmission rental revenue credit, overstated its 2024 TSC revenue requirement, and overbilled wholesale transmission customers.
-25. Revise and implement procedures and policies to ensure transmission revenue credits are included in the TSC revenue requirement computation consistent with the Niagara Mohawk transmission formula rate on file with the Commission.
-26. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 25, and repeat such training as needed.
-27. Perform an analysis of rental income accounts to identify revenues that were not properly credited to wholesale transmission customers through Niagara Mohawk’s transmission formula rates from 2022 through the date of issuance of this audit report and submit the results of the analysis to DAA within 60 days of the issuance of this audit report.
-28. Submit a refund analysis, within 90 days of the date of issuance of this audit report, to DAA that explains and details the following: (1) calculation of refunds that include the amount of inappropriate recoveries during the audit period that resulted from the exclusion of transmission revenue credits, plus interest computed in accordance with section 35.19a of the Commission’s regulations; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) period(s) refunds will be made.
-29. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation.
-30. Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.
+25. Revise and implement procedures and policies to ensure transmission revenue credits are included in the TSC revenue requirement computation consistent with the Niagara Mohawk transmission formula rate on file with the Commission. (source p. 6)
+26. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 25, and repeat such training as needed. (source p. 6)
+27. Perform an analysis of rental income accounts to identify revenues that were not properly credited to wholesale transmission customers through Niagara Mohawk’s transmission formula rates from 2022 through the date of issuance of this audit report and submit the results of the analysis to DAA within 60 days of the issuance of this audit report. (source p. 6)
+28. Submit a refund analysis, within 90 days of the date of issuance of this audit report, to DAA that explains and details the following: (1) calculation of refunds that include the amount of inappropriate recoveries during the audit period that resulted from the exclusion of transmission revenue credits, plus interest computed in accordance with section 35.19a of the Commission’s regulations; (2) determinative components of the refund; (3) refund method(s); (4) customers to receive refunds; and (5) period(s) refunds will be made. (source p. 6)
+29. File a refund report with the Commission that accords with DAA’s assessment of the refund analysis described in the previous recommendation. (source p. 6)
+30. Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. (source p. 7)
 Finding 6: Allowance for Funds Used During Construction (AFUDC)
 Niagara Mohawk’s AFUDC rate derivation and accounting were inconsistent with the Commission’s accounting regulations. Specifically, Niagara Mohawk incorrectly (1) calculated its long-term debt cost rate; (2) included balances of Account 226, Unamortized Discount on Long-Term Debt, in the long-term debt balance for the purposes of computing long-term debt cost rate; and (3) used incorrect equity balances. As a result, Niagara Mohawk incorrectly calculated its debt and equity AFUDC rates used to accrue AFUDC.
-31. Revise policies and procedures to ensure that AFUDC is calculated consistent with Electric Plant Instruction No. 3(A)(17) and other applicable Commission requirements.
-32. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 31, and repeat such training as needed.
+31. Revise policies and procedures to ensure that AFUDC is calculated consistent with Electric Plant Instruction No. 3(A)(17) and other applicable Commission requirements. (source p. 7)
+32. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 31, and repeat such training as needed. (source p. 7)
 Finding 7: Excess and Deficient Accumulated Deferred Income Tax (ADIT)
 Niagara Mohawk improperly netted the excess and deficient ADIT related to the corporate tax rate change and associated adjustments required due to enactment of the Tax Cuts and Jobs Act of 2017 (TCJA) and recorded the amount that resulted from this improper netting in Account 254, Other Regulatory Liabilities. This action affected the transparency and accuracy of the excess and deficient ADIT amounts reported in Niagara Mohawk’s FERC Form No. 1 filings.
-33. Revise and implement policies and procedures to ensure that Niagara Mohawk properly accounts for and reports the effect of changes in tax laws or tax rates consistent with the Commission’s accounting regulations.
-34. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 33, and repeat such training as needed.
-35. Submit correcting journal entries to DAA, within 60 days of issuance of this audit report, with proposed accounting entries and supporting documentation that reflect corrections to recorded excess and deficient ADIT in the appropriate accounts.
+33. Revise and implement policies and procedures to ensure that Niagara Mohawk properly accounts for and reports the effect of changes in tax laws or tax rates consistent with the Commission’s accounting regulations. (source p. 7)
+34. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 33, and repeat such training as needed. (source p. 7)
+35. Submit correcting journal entries to DAA, within 60 days of issuance of this audit report, with proposed accounting entries and supporting documentation that reflect corrections to recorded excess and deficient ADIT in the appropriate accounts. (source p. 7)
 </doc>
-<doc title="Atlantic City Electric Company" collection="FERC Audits" docket="FA25-4-000" issued="2026-08-06" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260806-3006&amp;optimized=false">
+<doc title="Atlantic City Electric Company" collection="FERC Audits" docket="FA25-4-000" issued="2026-08-06" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260806-3006">
 Finding 1: Accounting for Compromise Settlements
 ACE improperly recorded compromise settlement payments made to settle claims of alleged employment discrimination in various operation and maintenance (O&amp;M) and administrative and general (A&amp;G) accounts, instead of in Account 426.5, Other Deductions. As a result, ACE overstated its annual transmission revenue requirement (ATRR) and overbilled its transmission customers.
-1. Revise accounting policies and procedures to ensure that ACE properly records compromise settlement payments and expenses resulting from employment discrimination claims in Account 426.5, consistent with the Commission’s accounting regulations and Accounting Release No. 12.
-2. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 1, and repeat such training as needed.
-3. Perform an analysis to identify all compromise settlement payments and expenses that were improperly included in accounts that had balances used as inputs to ACE’s wholesale transmission formula rates and the determination of customer billings from 2021 to the present. Provide the results of the analysis to audit staff within 60 days of the date of issuance of the audit report.
-4. Submit a refund analysis, within 90 days of issuance of this audit report, to DAA for review that explains and details the following: (1) calculation of refunds that result from correcting the improper accounting for compromise settlement payments and expenses from 2021 to the present, plus interest; (2) determinative components of the refund; (3) refund method; (4) customers to receive refunds; and (5) period(s) in which refunds will be made.
-5. File a refund report with the Commission that accords with DAA’s assessment of the accounting and refund analysis described in the preceding two recommendations.
-6. Refund amounts disclosed in the refund report to transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.
+1. Revise accounting policies and procedures to ensure that ACE properly records compromise settlement payments and expenses resulting from employment discrimination claims in Account 426.5, consistent with the Commission’s accounting regulations and Accounting Release No. 12. (source p. 3)
+2. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 1, and repeat such training as needed. (source p. 3)
+3. Perform an analysis to identify all compromise settlement payments and expenses that were improperly included in accounts that had balances used as inputs to ACE’s wholesale transmission formula rates and the determination of customer billings from 2021 to the present. Provide the results of the analysis to audit staff within 60 days of the date of issuance of the audit report. (source p. 3)
+4. Submit a refund analysis, within 90 days of issuance of this audit report, to DAA for review that explains and details the following: (1) calculation of refunds that result from correcting the improper accounting for compromise settlement payments and expenses from 2021 to the present, plus interest; (2) determinative components of the refund; (3) refund method; (4) customers to receive refunds; and (5) period(s) in which refunds will be made. (source p. 3)
+5. File a refund report with the Commission that accords with DAA’s assessment of the accounting and refund analysis described in the preceding two recommendations. (source p. 3)
+6. Refund amounts disclosed in the refund report to transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. (source p. 3)
 Finding 2: Accounting for Materials and Supplies
 ACE did not record the cost of materials and supplies inventory write-offs to the appropriate O&amp;M accounts based on the intended use of the materials and supplies. As a result, ACE may have overstated its ATRR and overbilled wholesale transmission customers.
-7. Revise and implement policies and procedures to ensure that materials and supplies inventory write-off costs are recorded in the proper functional accounts in accordance with the Commission’s accounting regulations.
-8. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 7, and repeat such training as needed.
-9. Perform an analysis of materials and supplies write-offs from 2021 to the present to identify all materials and supplies write-offs that were improperly accounted for and included in ACE’s wholesale transmission formula rate calculations and the related customer billings. Provide the results of the analysis to audit staff within 60 days of the date of issuance of the audit report.
-10. Submit a refund analysis, within 90 days of issuance of this audit report, to DAA for review that explains and details the following: (1) calculation of refunds that include the amount of inappropriate recoveries that resulted from the improper accounting for materials and supplies write offs from 2021 to the present, plus interest; (2) determinative components of the refund; (3) refund method; (4) customers to receive refunds; and (5) period(s) for which refunds will be made.
-11. File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.
-12. Refund the amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.
+7. Revise and implement policies and procedures to ensure that materials and supplies inventory write-off costs are recorded in the proper functional accounts in accordance with the Commission’s accounting regulations. (source p. 3)
+8. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 7, and repeat such training as needed. (source p. 3)
+9. Perform an analysis of materials and supplies write-offs from 2021 to the present to identify all materials and supplies write-offs that were improperly accounted for and included in ACE’s wholesale transmission formula rate calculations and the related customer billings. Provide the results of the analysis to audit staff within 60 days of the date of issuance of the audit report. (source p. 4)
+10. Submit a refund analysis, within 90 days of issuance of this audit report, to DAA for review that explains and details the following: (1) calculation of refunds that include the amount of inappropriate recoveries that resulted from the improper accounting for materials and supplies write offs from 2021 to the present, plus interest; (2) determinative components of the refund; (3) refund method; (4) customers to receive refunds; and (5) period(s) for which refunds will be made. (source p. 4)
+11. File a refund report with the Commission after receiving DAA’s assessment of the refund analysis. (source p. 4)
+12. Refund the amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. (source p. 4)
 Finding 3: Accounting for Bank Fees
 ACE improperly accounted for various bank fees using incorrect A&amp;G accounts contrary to the Commission’s accounting regulations. The improper accounting affected the accuracy of the information reported in ACE’s FERC Form No. 1 filings.
-13. Revise accounting policies and procedures to ensure that ACE properly accounts for fees associated with short-term debt consistent with the Commission’s accounting requirements.
-14. Provide training to relevant staff on the revised accounting policies and procedures implemented in response to Recommendation 13, and repeat such training as needed.
+13. Revise accounting policies and procedures to ensure that ACE properly accounts for fees associated with short-term debt consistent with the Commission’s accounting requirements. (source p. 4)
+14. Provide training to relevant staff on the revised accounting policies and procedures implemented in response to Recommendation 13, and repeat such training as needed. (source p. 4)
 Finding 4: Excess Accumulated Deferred Income Tax
 ACE improperly netted the excess and deficient accumulated deferred income tax (ADIT) related to the corporate tax rate change and associated adjustments required due to the Tax Cuts and Jobs Act of 2017 (TCJA) and recorded the amount that resulted from this improper netting in Account 254, Other Regulatory Liabilities. This action affected the transparency and accuracy of the excess and deficient ADIT amounts reported in ACE’s FERC Form No. 1 filings.
-15. Revise and implement policies and procedures to ensure that ACE properly accounts for and reports the effect of changes in tax laws or tax rates consistent with the Commission’s accounting regulations.
-16. Provide training to relevant staff on the policies and procedures implemented in response to Recommendation 15, and repeat such training as needed.
-17. Submit proposed accounting entries and supporting documentation to DAA that reflect the correction of recorded excess and deficient ADIT, within 60 days of issuance of this audit report.
-18. Revise the improper accounting of excess and deficient ADIT amounts in accordance with DAA’s assessment of the proposed accounting entries per Recommendation 17.
+15. Revise and implement policies and procedures to ensure that ACE properly accounts for and reports the effect of changes in tax laws or tax rates consistent with the Commission’s accounting regulations. (source p. 4)
+16. Provide training to relevant staff on the policies and procedures implemented in response to Recommendation 15, and repeat such training as needed. (source p. 4)
+17. Submit proposed accounting entries and supporting documentation to DAA that reflect the correction of recorded excess and deficient ADIT, within 60 days of issuance of this audit report. (source p. 5)
+18. Revise the improper accounting of excess and deficient ADIT amounts in accordance with DAA’s assessment of the proposed accounting entries per Recommendation 17. (source p. 5)
 Finding 5: Accounting for Equity AFUDC ADIT
 ACE improperly recorded amounts related to equity allowance for funds used during construction (AFUDC) ADIT in Account 254, Other Regulatory Liabilities, and Account 190, Accumulated Deferred Income Taxes, instead of in Accounts 182.3, Other Regulatory Assets; 282, Accumulated Deferred Income Taxes – Other Property; and 283, Accumulated Deferred Income Taxes – Other. This action affected the transparency and accuracy of ADIT amounts reported in ACE’s FERC Form No. 1 filings.
-19. Revise and implement policies and procedures to ensure that ACE properly records and reports equity AFUDC ADIT and the associated equity AFUDC ADIT gross-up amounts consistent with the Commission’s accounting guidance in Accounting Interpretation 93-5.
-20. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 19, and repeat such training as needed.
-21. Submit proposed accounting entries and supporting documentation to DAA that reflect the correction of equity AFUDC ADIT and equity ADIT gross-up amounts from Accounts 190 and 254, within 60 days of issuance of this audit report.
-22. Revise the improper accounting of equity AFUDC ADIT and equity AFUDC ADIT gross up amounts after receiving DAA’s assessment of the proposed accounting entries per Recommendation 21.
+19. Revise and implement policies and procedures to ensure that ACE properly records and reports equity AFUDC ADIT and the associated equity AFUDC ADIT gross-up amounts consistent with the Commission’s accounting guidance in Accounting Interpretation 93-5. (source p. 5)
+20. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 19, and repeat such training as needed. (source p. 5)
+21. Submit proposed accounting entries and supporting documentation to DAA that reflect the correction of equity AFUDC ADIT and equity ADIT gross-up amounts from Accounts 190 and 254, within 60 days of issuance of this audit report. (source p. 5)
+22. Revise the improper accounting of equity AFUDC ADIT and equity AFUDC ADIT gross up amounts after receiving DAA’s assessment of the proposed accounting entries per Recommendation 21. (source p. 5)
 </doc>
-<doc title="Houston Pipe Line Company LP" collection="FERC Audits" docket="PA24-7-000" issued="2026-07-21" industry="gas" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260721-3030&amp;optimized=false">
+<doc title="Houston Pipe Line Company LP" collection="FERC Audits" docket="PA24-7-000" issued="2026-07-21" industry="gas" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260721-3030">
 Finding 1: Transportation Fuel Retention Percentage
 HPL did not uniformly charge shippers the 1.3% fixed fuel retention percentage specified in its SOC for the transportation of gas on its pipeline system. HPL provided some shippers a discounted fuel retention percentage with some discounts as low as 0.00%. HPL also executed a transportation service agreement with a shipper that contained a fixed fuel retention percentage of 1.5%. HPL’s SOC provides no flexibility in the terms and conditions for assessing a fuel retention percentage other than 1.3%. It is important for HPL to only charge the prescribed fuel retention percentage to ensure similarly situated shippers are treated comparably and not in an unduly discriminatory manner, and to ensure the company adheres to the statement of rates in its SOC.
-1. Revise and implement policies and procedures to ensure that all HPL’s transportation service agreements align with the fuel retention percentage specified in HPL’s SOC’s Statement of Rates.
-2. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 1, and repeat such trainings as needed.
-3. If HPL chooses to continue charging fuel retention percentages that are different from the fixed 1.3% retention percentage in the SOC, file revisions to the SOC with the Commission within 60 days from the issuance of this audit report. Revisions made to the SOC’s Statement of Rates and terms and conditions of service must clearly state HPL’s fuel retention practice and fuel retention percentage charged to shippers. Additionally, revise transportation service agreements, as necessary, to ensure the fuel retention percentage(s) are in line with the SOC’s Statement of Rates. Provide a copy of the revised transportation service agreements to audit staff for review within 60 days of the issuance of the audit report.
-4. If HPL chooses not to amend its SOC, revise those transportation service agreements to align with the fuel retention percentage of 1.3% in the SOC’s Statement of Rates, as necessary. Provide a copy of the revised transportation service agreements to audit staff for review within 60 days of the issuance of the audit report.
+1. Revise and implement policies and procedures to ensure that all HPL’s transportation service agreements align with the fuel retention percentage specified in HPL’s SOC’s Statement of Rates. (source p. 3)
+2. Provide training to relevant staff on policies and procedures implemented in response to Recommendation 1, and repeat such trainings as needed. (source p. 3)
+3. If HPL chooses to continue charging fuel retention percentages that are different from the fixed 1.3% retention percentage in the SOC, file revisions to the SOC with the Commission within 60 days from the issuance of this audit report. Revisions made to the SOC’s Statement of Rates and terms and conditions of service must clearly state HPL’s fuel retention practice and fuel retention percentage charged to shippers. Additionally, revise transportation service agreements, as necessary, to ensure the fuel retention percentage(s) are in line with the SOC’s Statement of Rates. Provide a copy of the revised transportation service agreements to audit staff for review within 60 days of the issuance of the audit report. (source p. 3)
+4. If HPL chooses not to amend its SOC, revise those transportation service agreements to align with the fuel retention percentage of 1.3% in the SOC’s Statement of Rates, as necessary. Provide a copy of the revised transportation service agreements to audit staff for review within 60 days of the issuance of the audit report. (source p. 4)
 Finding 2: FERC Form No. 549D Reporting
 HPL did not report complete and accurate information in its FERC Form No. 549D filings. HPL also did not timely submit its FERC Form No. 549Ds for some quarters. These deficiencies reduced the completeness, accuracy, and usefulness of the information reported in HPL’s FERC Form No. 549D filings.
-5. Revise and implement policies and procedures to ensure complete and accurate information is reported in the FERC Form No. 549D in accordance with the instructions of the form and filed in a timely manner.
-6. Provide training to relevant staff on the policies and procedures implemented in response to Recommendation 5, and repeat such training as necessary.
-7. Submit corrected FERC Form No. 549Ds for the audit period to audit staff for review within 60 days of the issuance of this report.
-8. Refile HPL’s FERC Form No. 549Ds for the audit period with accurate and complete information in accordance with audit staff’s review referenced in the preceding recommendation. Include in the resubmission on Field 3a an explanation for the resubmission in accordance with the FERC Form No. 549D instructions.
+5. Revise and implement policies and procedures to ensure complete and accurate information is reported in the FERC Form No. 549D in accordance with the instructions of the form and filed in a timely manner. (source p. 4)
+6. Provide training to relevant staff on the policies and procedures implemented in response to Recommendation 5, and repeat such training as necessary. (source p. 4)
+7. Submit corrected FERC Form No. 549Ds for the audit period to audit staff for review within 60 days of the issuance of this report. (source p. 4)
+8. Refile HPL’s FERC Form No. 549Ds for the audit period with accurate and complete information in accordance with audit staff’s review referenced in the preceding recommendation. Include in the resubmission on Field 3a an explanation for the resubmission in accordance with the FERC Form No. 549D instructions. (source p. 4)
 Finding 3: Section 311 Construction Reporting
 HPL did not file an annual report detailing information about the construction of facilities used for section 311 transportation as required by the Commission’s regulations. This inhibited the Commission’s ability to evaluate HPL’s construction activities associated with these facilities.
-9. Revise and implement policies and procedures to ensure that HPL reports on or before May 1 of each year, all section 311 facilities constructed and placed into service or facilities abandoned and removed from service in accordance with the Commission’s requirements in 18 C.F.R. § 284.11.
-10. Provide training to relevant staff on the policies and procedures implemented in response to Recommendation 9, and repeat such trainings as needed.
-11. File the construction report for calendar year 2022 as required by Commission requirements in 18 C.F.R. § 284.11.
+9. Revise and implement policies and procedures to ensure that HPL reports on or before May 1 of each year, all section 311 facilities constructed and placed into service or facilities abandoned and removed from service in accordance with the Commission’s requirements in 18 C.F.R. § 284.11. (source p. 4)
+10. Provide training to relevant staff on the policies and procedures implemented in response to Recommendation 9, and repeat such trainings as needed. (source p. 4)
+11. File the construction report for calendar year 2022 as required by Commission requirements in 18 C.F.R. § 284.11. (source p. 5)
 Other matter: In-Kind Transportation Fees
 HPL’s transportation SOC provides shippers with the option to pay a portion of the transportation fees with in-kind gas by converting such gas into a transportation rate using a published price index. However, HPL’s SOC does not include the specific price index location, nor the index price to be used to value the gas. HPL’s SOC also does not contain a provision that allows for refunds to shippers if the price of the in-kind gas exceeds the maximum rate for transportation. Including such information in HPL’s SOC will provide greater transparency on HPL’s transportation rate and better align its in-kind gas practice with the Commission’s Price Index Policy.
-12. Implementing policies and procedures to continuously monitor the in-kind transportation fees charged by HPL to ensure its rates for transportation service do not exceed the maximum allowable rate specified in HPL’s transportation SOC.
-13. Providing training to relevant staff on policies and procedures implemented in response to Recommendation 12, and repeating such trainings as needed.
-14. Revising Section 8.1 of the SOC to state that in no event shall the total of the cash received and the in-kind transportation fee go above the maximum rate in the SOC.
-15. Revising the SOC to include the specific index location (e.g., Houston Ship Channel) and price (e.g., daily, weekly, monthly, first-of-the-month) that HPL uses to value the in-kind gas received from shippers.
-16. Adding language to Exhibit D, Statement of Rates, that states that the transporter may charge an in-kind transportation fee as detailed in Section 8.1.
+12. Implementing policies and procedures to continuously monitor the in-kind transportation fees charged by HPL to ensure its rates for transportation service do not exceed the maximum allowable rate specified in HPL’s transportation SOC. (source p. 5)
+13. Providing training to relevant staff on policies and procedures implemented in response to Recommendation 12, and repeating such trainings as needed. (source p. 5)
+14. Revising Section 8.1 of the SOC to state that in no event shall the total of the cash received and the in-kind transportation fee go above the maximum rate in the SOC. (source p. 5)
+15. Revising the SOC to include the specific index location (e.g., Houston Ship Channel) and price (e.g., daily, weekly, monthly, first-of-the-month) that HPL uses to value the in-kind gas received from shippers. (source p. 5)
+16. Adding language to Exhibit D, Statement of Rates, that states that the transporter may charge an in-kind transportation fee as detailed in Section 8.1. (source p. 5)
 </doc>
 <doc title="Southern Electric Generating Company" collection="FERC Audits" docket="FA24-3-000" issued="2026-05-07" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260507-3001&amp;optimized=false">
 Finding 1: Accounting for Replacement of Minor Items of Property
@@ -3466,8 +3466,80 @@ such collections are remitted to the fuel securitization affiliates’ accounts?
 in detail.
 </doc>
 <doc title="Pacific Gas and Electric Company" collection="Prudence Reviews" docket="A.24-02-012" issued="2025-06-12" industry="electric" source="https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M569/K665/569665704.PDF">
-Listed for reference (not machine-parsed into findings).
-CPUC Decision 25-06-007 (decided June 12, 2025; date of issuance June 16, 2025), Application 24-02-012 — Decision Approving Pacific Gas and Electric Company's 2023 Energy Resource Recovery Account (ERRA) Entries and Related Matters: the annual ERRA compliance/reasonableness (prudence) review of PG&amp;E's utility-owned generation operations, ERRA entries, contract administration, economic dispatch and fuel procurement for record year January 1 – December 31, 2023 (35 pp, born-digital PDF). Unlike the older CA ERRA decisions (HTML-only, fetch=false), this decision is a fetchable PDF on docs.cpuc.ca.gov/PublishedDocs. Page-1 verified 2026-06-10.
+Finding 1: The 2023 Record Year extended from January 1, 2023 through December 31, 2023.
+The 2023 Record Year extended from January 1, 2023 through December 31, 2023.
+Finding 2: PG&amp;E operates the following UOG types: 1) hydroelectric, 2) fossil fuel, 3) b…
+PG&amp;E operates the following UOG types: 1) hydroelectric, 2) fossil fuel, 3) battery energy storage, 4) solar, and 5) nuclear.
+Finding 3: PG&amp;E’s utility-owned hydroelectric portfolio consists of 61 powerhouses with …
+PG&amp;E’s utility-owned hydroelectric portfolio consists of 61 powerhouses with 99 generating units with ancillary support facilities that include reservoirs, diversions, dams and water conveyance apparatus.
+Finding 4: During the Record Year, PG&amp;E owned, operated and maintained three fossil fuel…
+During the Record Year, PG&amp;E owned, operated and maintained three fossil fuel generating stations, one battery storage energy project, and 10 ground- mounted PV solar stations.
+Finding 5: PG&amp;E’s Gateway Generation Station, which is a fossil fuel generating facility…
+PG&amp;E’s Gateway Generation Station, which is a fossil fuel generating facility, experienced one forced outage during the Record Year.
+Finding 6: PG&amp;E’s Humbolt Bay Generating Station, a fossil fuel generating facility, exp…
+PG&amp;E’s Humbolt Bay Generating Station, a fossil fuel generating facility, experienced 12 forced outages during the Record Year.
+Finding 7: During August 2023, Humbolt Bay Generating Station unit 6 was forced out of s…
+During August 2023, Humbolt Bay Generating Station unit 6 was forced out of service because the engine water pump bearings failed.
+Finding 8: PG&amp;E owns the Elkhorn Battery Storage facility located in Monterey County.
+PG&amp;E owns the Elkhorn Battery Storage facility located in Monterey County.
+Finding 9: On February 6, 2023, the Elkhorn Battery Storage facility was forced out of s…
+On February 6, 2023, the Elkhorn Battery Storage facility was forced out of service for 45 hours while Tesla performed an emergency critical control system update for the site controller and tested the facility following the changes to the control system.
+Finding 10: PG&amp;E’s PV generating facilities were operated at only 70.7 percent of expecte…
+PG&amp;E’s PV generating facilities were operated at only 70.7 percent of expected output because CAISO requested that PG&amp;E curtail output for economic dispatch purposes. Otherwise, PG&amp;E’s PV output would have achieved 81.9 percent of expected output.
+Finding 11: PG&amp;E owns and operates the Diablo Canyon Nuclear Power Plant.
+PG&amp;E owns and operates the Diablo Canyon Nuclear Power Plant.
+Finding 12: There were no forced outages at the Diablo Canyon Nuclear Power Plant during …
+There were no forced outages at the Diablo Canyon Nuclear Power Plant during the Record Year.
+Finding 13: PG&amp;E’s testimony demonstrates that it operated Diablo Canyon Nuclear Power Pl…
+PG&amp;E’s testimony demonstrates that it operated Diablo Canyon Nuclear Power Plant in a reasonable manner during the Record Year.
+Finding 14: PG&amp;E is in the process of conducting cause evaluations on the outages at the …
+PG&amp;E is in the process of conducting cause evaluations on the outages at the Belden and Caribou 1 Powerhouse outages and two maintenance outages at Diablo Canyon Nuclear Power Plant during the Record Year.
+Finding 15: During the Record Year, PG&amp;E managed 482 and settled 485 energy contracts. Ne…
+During the Record Year, PG&amp;E managed 482 and settled 485 energy contracts. Net energy and RA payments totaled roughly $2.5 billion. PG&amp;E also managed 112 contracts for projects that began delivery or achieved commercial operation, entered into 50 contract amendments, and settled disputes resulting in the collection of roughly $11.4 million in damages.
+Finding 16: The evidentiary record supports a finding that PG&amp;E reasonably and prudently …
+The evidentiary record supports a finding that PG&amp;E reasonably and prudently administered its QF and non-QF contracts reasonably and in conformance with SOC4 and its BPP.
+Finding 17: PG&amp;E's testimony demonstrates that it achieved least cost dispatch of its ene…
+PG&amp;E's testimony demonstrates that it achieved least cost dispatch of its energy resources and economically triggered demand response programs pursuant to SOC 4 in the Record Year.
+Finding 18: PG&amp;E’s testimony demonstrates that it complied with all Commission decisions …
+PG&amp;E’s testimony demonstrates that it complied with all Commission decisions in recording entries into the ERRA BA appropriately and accurately during the Record Year.
+Finding 19: In 2023, the Commission did not approve any PG&amp;E PCIA-eligible UOG facilities…
+In 2023, the Commission did not approve any PG&amp;E PCIA-eligible UOG facilities and no construction commenced during the Record Year.
+Finding 20: PG&amp;E’s testimony demonstrates that it complied with all Commission decisions …
+PG&amp;E’s testimony demonstrates that it complied with all Commission decisions in recording entries in the PABA appropriately and accurately.
+Finding 21: PG&amp;E has not provided independent evaluator reports in its quarterly complian…
+PG&amp;E has not provided independent evaluator reports in its quarterly compliance reports in cases where it has not sought approval for executed RA transactions.
+Finding 22: The extensive record in this proceeding provides a sufficient showing that PG…
+The extensive record in this proceeding provides a sufficient showing that PG&amp;E’s procurement of Greenhouse Gas Compliance Instruments is in compliance with its BPP, Commission directives and applicable tariffs.
+Finding 23: The evidentiary record in this proceeding supports a finding that PG&amp;E satisf…
+The evidentiary record in this proceeding supports a finding that PG&amp;E satisfied the Commission’s requirements for the purchase and sale of RA capacity consistent with PG&amp;E’s BPP.
+Finding 24: PG&amp;E offers two Green Tariff Shared Renewables Programs, namely “PG&amp;E’s Solar…
+PG&amp;E offers two Green Tariff Shared Renewables Programs, namely “PG&amp;E’s Solar Choice,” for customers and the “Regional Renewable Choice” program for developers.
+Finding 25: In 2023, no customers took service under the Regional Renewable Choice progra…
+In 2023, no customers took service under the Regional Renewable Choice program tariff.
+Finding 26: PG&amp;E’s testimony demonstrated that its entries recorded in the Community Sola…
+PG&amp;E’s testimony demonstrated that its entries recorded in the Community Solar Green Tariff Shared Renewables Memorandum Account during the Record Year are reasonable and in compliance with applicable tariffs and Commission directives.
+Finding 27: PG&amp;E’s testimony demonstrated that its entries recorded in the Green Tariff S…
+PG&amp;E’s testimony demonstrated that its entries recorded in the Green Tariff Shared Renewables BA during the Record Year are reasonable and in compliance with applicable tariffs and Commission directives.
+Finding 28: The Disadvantaged Communities – Single Family Solar Affordable Homes BA recor…
+The Disadvantaged Communities – Single Family Solar Affordable Homes BA records the costs of the Disadvantaged Communities – Single Family Solar Affordable Solar Housing program.
+Finding 29: PG&amp;E’s testimony demonstrated that its entries into the Disadvantaged Communi…
+PG&amp;E’s testimony demonstrated that its entries into the Disadvantaged Communities-Single Family Solar Affordable Homes BA are reasonable and in compliance with applicable tariffs and Commission directives.
+Finding 30: PG&amp;E’s testimony demonstrated that its entries recorded in the Disadvantaged …
+PG&amp;E’s testimony demonstrated that its entries recorded in the Disadvantaged Communities Green Tariff Balancing Account during the Record Year are reasonable and in compliance with applicable tariffs and Commission directives.
+Finding 31: The Community Solar Green Tariff program engages communities in developing so…
+The Community Solar Green Tariff program engages communities in developing solar projects within five miles of the participating customer’s community, or within 40 miles in the San Joaquin Valley pilot community.
+Finding 32: The Community Solar Green Tariff program had no customers during the Record Y…
+The Community Solar Green Tariff program had no customers during the Record Year because customers will not be enrolled until the first Community Solar Green Tariff program comes online in 2024.
+Finding 33: PG&amp;E’s testimony demonstrated that its entries recorded in the Community Sola…
+PG&amp;E’s testimony demonstrated that its entries recorded in the Community Solar Green Tariff BA during the Record Year are reasonable and in compliance with applicable tariffs and Commission directives.
+Finding 34: PG&amp;E recorded the procurement and administrative costs it incurred as a centr…
+PG&amp;E recorded the procurement and administrative costs it incurred as a central procurement entity for local RA in the Centralized Local Procurement Sub-Account of the New System Balancing Account.
+Finding 35: In 2023, PG&amp;E procured local RA in its capacity as the central procurement en…
+In 2023, PG&amp;E procured local RA in its capacity as the central procurement entity for load serving entities under the Commission’s jurisdiction within the PG&amp;E distribution services area.
+Finding 36: PG&amp;E’s testimony demonstrated that its recorded costs in the Centralized Loca…
+PG&amp;E’s testimony demonstrated that its recorded costs in the Centralized Local Procurement Sub-Account of the New System Generation BA during the Record Year to be reasonable and in compliance with Commission decisions.
+Finding 37: No safety considerations were raised in the Application.
+No safety considerations were raised in the Application.
 </doc>
 <doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="Prudence Reviews" docket="PUR-2025-00059" issued="2025-05-12" industry="electric" source="https://www.scc.virginia.gov/docketsearch">
 Listed for reference (not machine-parsed into findings).
@@ -4021,9 +4093,77 @@ Georgia PSC direct testimony of Staff/Independent Construction Monitor (Steven D
 Listed for reference (not machine-parsed into findings).
 CPUC Decision D.10-07-049, Application A.09-04-002 — SCE Energy Resource Recovery Account (ERRA) compliance and reasonableness review. Published HTML decision (docs.cpuc.ca.gov); fetch=false (HTML, like the other CA ERRA decisions). The HTML body does not carry an explicit issuance day -&gt; issued_date null. Content verified: 'D1007049 SoCal Edison Co. Energy Resource Recovery Account Compliance and Reasonableness Review.'
 </doc>
+<doc title="San Diego Gas &amp; Electric Company" collection="State PUC Audits" docket="AL 4840-E" issued="2026-09-18" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 13 pages. Advice letter identifier, not a formal application docket. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="Pacific Gas and Electric Company" collection="State PUC Audits" docket="AL 7900-E" issued="2026-08-28" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 13 pages. Advice letter identifier, not a formal application docket. Transmittal on PDF page 2 explicitly states no reportable findings; record remains metadata-only because the format is not machine-structured. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="San Diego Gas &amp; Electric Company" collection="State PUC Audits" docket="A.22-05-016" issued="2026-07-27" industry="n/a" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 32 pages. Final performance audit with utility response and UAB evaluation; requires corrective action plan. Report concerns a program within the named rate-case application, not the final rate-case decision. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="Southern California Gas Company" collection="State PUC Audits" docket="A.22-05-015" issued="2026-06-29" industry="gas" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 39 pages. Final performance audit with utility response and UAB evaluation; requires corrective action plan. Report concerns a program within the named rate-case application, not the final rate-case decision. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="Southern California Edison Company" collection="State PUC Audits" docket="AL 5739-E" issued="2026-06-25" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 14 pages. Advice letter identifier, not a formal application docket. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="San Diego Gas &amp; Electric Company" collection="State PUC Audits" docket="AL 4797-E" issued="2026-06-25" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 15 pages. Advice letter identifier, not a formal application docket. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="Pacific Gas and Electric Company" collection="State PUC Audits" docket="n/a" issued="2026-06-05" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Pacific Gas and Electric Company, dated 2026-06-05 (30 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Pacific Gas and Electric Company" collection="State PUC Audits" docket="AL 7824-E" issued="2026-05-22" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 13 pages. Advice letter identifier, not a formal application docket. Transmittal on PDF page 2 explicitly states no reportable findings; record remains metadata-only because the format is not machine-structured. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="San Diego Gas &amp; Electric Company" collection="State PUC Audits" docket="AL 4745-E" issued="2026-03-27" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 16 pages. Advice letter identifier, not a formal application docket. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="Southern California Edison Company" collection="State PUC Audits" docket="AL 5660-E" issued="2026-03-20" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Final agreed-upon procedures report for Southern California Edison quarterly energy procurement compliance, July 1–September 30, 2025. Advice Letter 5660-E (an advice-letter identifier, not a formal application docket). Verified by direct official PDF download and pages 1–3 on 2026-09-24: transmittal dated March 20, 2026, company and period confirmed, 17 PDF pages. The letter requires amended Attachments A, B and D by April 3, 2026; implementation was not verified. Metadata-only: this review format has no validated findings parser. PDF SHA-256 recorded in data/sources/refresh-verification-20260924.json.
+</doc>
+<doc title="Pacific Gas and Electric Company" collection="State PUC Audits" docket="AL 7746-E" issued="2026-02-24" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+Discovered on CPUC UAB energy index; downloaded with pipeline User-Agent and read PDF pages 1–3 on 2026-09-24. 14 pages. Advice letter identifier, not a formal application docket. Transmittal on PDF page 2 explicitly states no reportable findings; record remains metadata-only because the format is not machine-structured. No implementation/compliance outcome inferred. PDF hash and caption-page text: data/sources/ca-audits-20260924.json. No findings parsed.
+</doc>
+<doc title="Southwest Gas Corporation" collection="State PUC Audits" docket="n/a" issued="2026-02-12" industry="gas" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Southwest Gas Corporation, dated 2026-02-12 (21 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Liberty Utilities (CalPeco Electric) LLC" collection="State PUC Audits" docket="n/a" issued="2026-02-12" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Liberty Utilities (CalPeco Electric) LLC, dated 2026-02-12 (17 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Cascade Natural Gas Corporation" collection="State PUC Audits" docket="n/a" issued="2026-01-05" industry="gas" source="https://www.utc.wa.gov/public-safety/pipeline-safety/pipeline-operators-inspected-pipeline-safety-program/cascade-natural-gas-inspection-reports">
+Listed for reference (not machine-parsed into findings).
+Washington UTC Pipeline Safety Program technical/compliance inspection report #8997 (bundled 8898/8999/9000) — Standard Gas Distribution Inspection of Cascade Natural Gas's Bellingham, Yakima, Sunnyside and Bellingham-South systems, protocol set WA.GD.2024.02 (field activity Apr–Aug 2025; approved Jan 5, 2026; 146 pp). Static .gov PDF on utc.wa.gov; no docket (program inspection). Page 1 verified 2026-07-10. Listed for reference (metadata-only).
+</doc>
+<doc title="Potomac Electric Power Company (Pepco)" collection="State PUC Audits" docket="FC 1176" issued="2025-12-31" industry="electric" source="https://edocket.dcpsc.org/public/search/casenumber/FC1176">
+Listed for reference (not machine-parsed into findings).
+DC PSC Formal Case No. 1176 — Independent Management Audit of Potomac Electric Power Company (Pepco), prepared for the Commission by Atrium Economics, LLC (submitted December 31, 2025, 242 pp; public version). An independent assessment of Pepco's governance, budgeting, and capital planning ordered by the DC PSC. Host edocket.dcpsc.org is the DC PSC's official e-Docket (allowlisted). Page 1 is the eDocket filing receipt ('FC1176 - 2025 - E - 542 RECEIVED 2025 DEC 31'); the Atrium management-audit report follows. Downloaded + verified 2026-07-10. Listed for reference (metadata-only).
+</doc>
+<doc title="San Diego Gas &amp; Electric Company" collection="State PUC Audits" docket="n/a" issued="2025-12-30" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Affiliate Transaction Rules Performance Audit of San Diego Gas &amp; Electric Company, dated 2025-12-30 (27 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
 <doc title="The Narragansett Electric Company d/b/a Rhode Island Energy" collection="State PUC Audits" docket="25-08-GE" issued="2025-11-14" industry="electric" source="https://ripuc.ri.gov/Docket-25-08-GE">
 Listed for reference (not machine-parsed into findings).
 Rhode Island Energy Billing System Evaluation (Redacted), Final Report for RIPUC Docket No. 25-08-GE, 109 pp, prepared by Guidehouse Inc. and Van Reen Accounting LLC for the Rhode Island PUC, issued November 14, 2025. Docket 25-08-GE opened March 2025 after billing discrepancies (delayed net-metering credit application causing customer overpayments); the Commission ordered an independent evaluation of RIE's electric and gas billing and related systems, operational status, accuracy, and effectiveness. Listed for reference (metadata-only). Source: Rhode Island PUC (ripuc.ri.gov/sites/g/files/xkgbur841/files/2025-11/RIE-BillingEval_Report_2025-11-14-REDACTED.pdf).
+</doc>
+<doc title="Avista Corporation" collection="State PUC Audits" docket="n/a" issued="2025-09-30" industry="gas" source="https://www.utc.wa.gov/public-safety/pipeline-safety/pipeline-operators-inspected-pipeline-safety-program/avista-corporation-inspection-reports">
+Listed for reference (not machine-parsed into findings).
+Washington UTC Pipeline Safety Program technical/compliance inspection report #8985 — Standard Gas Distribution Inspection of Avista's Ritzville system, protocol set WA.GD.2024.02 (field activity Aug 2025; approved Sept 30, 2025; 38 pp). Static .gov PDF on utc.wa.gov; no docket (program inspection). Page 1 verified 2026-07-10. Listed for reference (metadata-only).
 </doc>
 <doc title="FirstEnergy Pennsylvania Electric Company" collection="State PUC Audits" docket="n/a" issued="2025-09-25" industry="electric" source="https://www.puc.pa.gov/press-release/2025/puc-issues-management-efficiency-investigation-report-for-firstenergy-pennsylvania-electric-company-09252025">
 Listed for reference (not machine-parsed into findings).
@@ -4164,6 +4304,18 @@ Exhibit VIII-6 displays FE PA’s field operations staffing levels throughout th
 period. Overall, field operations staffing levels have decreased by 246 positions (10.6%)
 from 2020 – 2024.
 </doc>
+<doc title="Pacific Gas and Electric Company" collection="State PUC Audits" docket="n/a" issued="2025-09-16" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Affiliate Transaction Rules Performance Audit of Pacific Gas and Electric Company (review period Jan 1, 2022 – Dec 31, 2023), dated September 16, 2025 (20 pp). PG&amp;E is a combined electric+gas utility; tagged electric (primary Form-1 filer). Page 1 verified 2026-07-10: 'AFFILIATE TRANSACTION RULES PERFORMANCE AUDIT Pacific Gas &amp; Electric Company January 1, 2022, through December 31, 2023 ... Utility Audits Branch September 16, 2025'. Listed for reference (metadata-only).
+</doc>
+<doc title="Southern California Edison Company" collection="State PUC Audits" docket="n/a" issued="2025-08-27" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Affiliate Transaction Rules Performance Audit of Southern California Edison Company, dated 2025-08-27 (34 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Southern California Gas Company" collection="State PUC Audits" docket="n/a" issued="2025-07-18" industry="gas" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Affiliate Transaction Rules Performance Audit of Southern California Gas Company (review period Jan 1, 2022 – Dec 31, 2023), dated July 18, 2025 (42 pp). Page 1 verified 2026-07-10: 'AFFILIATE TRANSACTION RULES PERFORMANCE AUDIT Southern California Gas Company January 1, 2022, through December 31, 2023 ... Utility Audits Branch July 18, 2025'. Listed for reference (metadata-only).
+</doc>
 <doc title="Atmos Energy Corporation" collection="State PUC Audits" docket="25-00044" issued="2025-07-18" industry="gas" source="https://www.tn.gov/tpuc.html">
 Listed for reference (not machine-parsed into findings).
 Notice of Filing by the Utilities Division of the Tennessee Public Utility Commission of the Weather Normalization Adjustment (WNA) Audit re Atmos Energy Corporation, Docket No. 25-00044, July 18, 2025 — the Division's audit of Atmos's WNA gas-cost mechanism (20 pp). Listed for reference (metadata-only). Source: TPUC dockets archive (tpucdockets.tn.gov/archive/filings/2025/2500044a.pdf).
@@ -4256,9 +4408,17 @@ Finding 10: Customer Service (continued)
 Listed for reference (not machine-parsed into findings).
 Mississippi Public Utilities Staff (MPUS) Annual Report for the year ending June 30, 2025, 27 pp. Documents the Staff's ongoing audits of the major investor-owned utilities' fuel-adjustment clauses (Entergy Mississippi ECR, Mississippi Power FCR) and its rate/prudence review activity before the Mississippi Public Service Commission. Listed for reference (metadata-only). Source: Mississippi Public Service Commission (psc.ms.gov/sites/default/files/Documents/MPUS-2025-Annual-Report.pdf).
 </doc>
+<doc title="Northwest Natural Gas Company" collection="State PUC Audits" docket="n/a" issued="2025-06-26" industry="gas" source="https://www.utc.wa.gov/public-safety/pipeline-safety/pipeline-operators-inspected-pipeline-safety-program/northwest-natural-gas-inspection-reports">
+Listed for reference (not machine-parsed into findings).
+Washington UTC Pipeline Safety Program technical/compliance inspection report #9027 — Operations &amp; Maintenance (O&amp;M) program review of Northwest Natural Gas Company's Washington gas distribution (plan approved Jan 14, 2025; report generated June 26, 2025; 27 pp). Static .gov PDF on utc.wa.gov; no docket (program inspection). Page 1 verified 2026-07-10. Listed for reference (metadata-only).
+</doc>
 <doc title="New York State Electric &amp; Gas Corporation and Rochester Gas and Electric Corporation" collection="State PUC Audits" docket="23-M-0103" issued="2025-06-18" industry="electric" source="https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=23-M-0103">
 Listed for reference (not machine-parsed into findings).
 NYSEG and RG&amp;E Implementation Plans (June 18, 2025), Case 23-M-0103 (716 pp) — the utilities' filed plans describing the corrective actions they will take in response to the 128 recommendations in NorthStar's comprehensive management and operations audit (PSL §66(19)). Page 1 verified: 'Case 23-M-0103: In the Matter of a Comprehensive Management Audit of New York State Electric &amp; Gas, and Rochester Gas and Electric Implementation Plans June 18, 2025 New York State Electric &amp; Gas Corporation Rochester Gas and Electric Corporation'. Harvested from the NY DPS DMM. Listed for reference (metadata-only). Source: NY DPS DMM (documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId={40F38397-0000-C120-9A8C-C2B1D73E3053}).
+</doc>
+<doc title="San Diego Gas &amp; Electric Company" collection="State PUC Audits" docket="n/a" issued="2025-06-13" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of San Diego Gas &amp; Electric Company (review period Jan 1 – Dec 31, 2023), dated June 13, 2025 (26 pp). SDG&amp;E is a combined electric+gas utility; tagged electric (primary Form-1 filer). Page 1 verified 2026-07-10: 'BALANCING ACCOUNTS PERFORMANCE AUDIT San Diego Gas &amp; Electric Company January 1, 2023, through December 31, 2023 ... Utility Audits Branch June 13, 2025'. Listed for reference (metadata-only).
 </doc>
 <doc title="New York State Electric &amp; Gas Corporation and Rochester Gas and Electric Corporation" collection="State PUC Audits" docket="23-M-0103" issued="2025-05-15" industry="electric" source="https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=23-M-0103">
 Listed for reference (not machine-parsed into findings).
@@ -4269,10 +4429,8 @@ Listed for reference (not machine-parsed into findings).
 MD PSC Order No. 91643, Case No. 9791 (issued May 8, 2025) — initiates an investigation into BGE gas-system inspection issues, documenting the PSC Engineering Division (PSCED) Investigation Report findings/recommendations (falsified-records pattern, QA/compliance-oversight gaps). 9 pp. Page 1 verified.
 </doc>
 <doc title="Southern California Gas Company" collection="State PUC Audits" docket="n/a" issued="2025-02-19" industry="gas" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
-Finding 1: the balancing account. Additionally, unless approved otherwise, a balancing acco
-1. the balancing account. Additionally, unless approved otherwise, a balancing account is required to accumulate monthly interest at a rate equal to one-twelfth of the most recent month’s interest rate on three-month Commercial Paper published by the Federal Reserve. Actual revenues collected by a utility in rates can be more or less than what CPUC had authorized to
-Finding 2: This audit report is intended solely for the information and use of SoCalGas and
-2. This audit report is intended solely for the information and use of SoCalGas and CPUC; it is not intended to be and should not be used by anyone other than these specified parties. This restriction is not intended to limit distribution of this final audit report, which is a matter of public record and will be available on CPUC website at Audit Reports by Industry (ca.gov).
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of SoCalGas (review period CY2023), dated Feb 19, 2025. 15 pp. Page 1 verified: 'BALANCING ACCOUNTS PERFORMANCE AUDIT Southern California Gas Company'.
 </doc>
 <doc title="Eversource Energy&#x27;s Connecticut Companies (Connecticut Light and Power Company, Yankee Gas Services Company, Aquarion Water Company)" collection="State PUC Audits" docket="RFP #2022-01" issued="2025-02-11" industry="electric" source="https://portal.ct.gov/PURA/Docket/Management-Audit-Reports">
 Listed for reference (not machine-parsed into findings).
@@ -4475,11 +4633,13 @@ Final Report — Utility Distribution Audit of Consumers Energy, Part Two, by Th
 Listed for reference (not machine-parsed into findings).
 Final Report — Utility Distribution Audit of Consumers Energy, Part One, by The Liberty Consulting Group for the Michigan PSC (Case U-21305); results released 2024-09-23. (Metadata-only: Liberty Consulting audit uses narrative-based findings format, not consolidated findings list. See docs/MI_PARSER_REFINEMENT_PHASED_PLAN.md Phase 1 analysis.)
 </doc>
+<doc title="Puget Sound Energy" collection="State PUC Audits" docket="n/a" issued="2024-09-10" industry="gas" source="https://www.utc.wa.gov/public-safety/pipeline-safety/pipeline-operators-inspected-pipeline-safety-program/puget-sound-energy-inspection-reports">
+Listed for reference (not machine-parsed into findings).
+Washington UTC Pipeline Safety Program technical/compliance inspection report #8807 — LNG Standard Inspection of Puget Sound Energy's Gig Harbor LNG satellite plant, protocol set LNG.2024.01 (approved Sept 10, 2024, 18 pp). UTC inspectors audit the operator's program against a published protocol set, recording scope, findings and satisfactory/unsatisfactory ratings ('No violations or concerns from this inspection'). These program inspections carry no docket number; the report id + protocol set is the stable key. Static .gov PDF on utc.wa.gov. Page 1 verified 2026-07-10. Listed for reference (metadata-only).
+</doc>
 <doc title="Southern California Edison Company" collection="State PUC Audits" docket="n/a" issued="2024-07-23" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
-Finding 1: the balancing account. Additionally, unless approved otherwise, a balancing acco
-1. the balancing account. Additionally, unless approved otherwise, a balancing account is required to accumulate monthly interest at a rate equal to one-twelfth of the most recent month’s interest rate on three-month Commercial Paper published by the Federal Reserve. Actual revenues collected by a utility in rates can be more or less than what CPUC had authorized to
-Finding 2: This audit report is intended solely for the information and use of SCE and the
-2. This audit report is intended solely for the information and use of SCE and the CPUC; it is not intended to be and should not be used by anyone other than these specified parties. This restriction is not intended to limit distribution of this audit report, which is a matter of public record and will be available on the CPUC website at Audit Reports by Industry (ca.gov).
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of SCE (review period CY2022), dated July 23, 2024. 16 pp. Page 1 verified: 'BALANCING ACCOUNTS PERFORMANCE AUDIT Southern California Edison Company'.
 </doc>
 <doc title="PPL Electric Utilities Corporation" collection="State PUC Audits" docket="D-2023-3039488" issued="2024-07-11" industry="electric" source="https://www.puc.pa.gov/press-release/2024/puc-issues-management-and-operations-audit-for-ppl-electric-utilities-corporation">
 Finding 1: Executive Management and Organizational Structure
@@ -4569,6 +4729,14 @@ weather events (the “Storm Reserve”).
 2012-UN-429 Mississippi Power Company, Small Business Redevelopment Rider (SBR)
 Approval of a one-year extension of the Small Business Redevelopment Rider (SBR) for qualified
 customers.
+</doc>
+<doc title="PacifiCorp" collection="State PUC Audits" docket="n/a" issued="2024-05-01" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of PacifiCorp, dated 2024-05-01 (15 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Pacific Gas and Electric Company" collection="State PUC Audits" docket="n/a" issued="2024-04-10" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Pacific Gas and Electric Company, dated April 10, 2024 (44 pp). PG&amp;E is a combined electric+gas utility; tagged electric (primary Form-1 filer). Page 1 (title page) verified 2026-07-10: 'Pacific Gas &amp; Electric Company Balancing Accounts ... California Public Utilities Commission, Utility Audits, Risk and Compliance Division, Sacramento, CA'. Listed for reference (metadata-only).
 </doc>
 <doc title="Long Island Power Authority and PSEG Long Island, LLC" collection="State PUC Audits" docket="21-00618" issued="2024-03-22" industry="electric" source="https://dps.ny.gov/audit-lipa-and-pseg-long-island">
 Finding 1: Governance
@@ -4664,6 +4832,30 @@ Finding 13: Performance Management
 78. Identify key operational performance metrics based on strategic goals and objectives and cascade down through the organization and in the OSA. Eliminate metrics that do not actively support these goals and objectives for contract year 2025.
 79. Align a majority of PSEG LI executive management (Grades LX and 31-33) incentive compensation with achievement of OSA metrics. XVII-1 Record and status accepted management audit recommendations in their original text without revisions, reclassification into other management topic areas or combination with other recommendations that diffuse their intent and timetable for implementation. NORTHSTAR This chapter provides background information on the Long Island Power Authority (LIPA or the Authority) and the status of the implementation of recommendations resulting from the prior management audit as the recommendations pertain to LIPA and its primary outside service provider – PSEG Long Island, LLC (PSEG LI or the Service Provider).1 LIPA provides electric delivery service to approximately 1.2 million customers in Nassau and Suffolk Counties and a portion of Queens County known as the Rockaways (Service Area). The population of the Service Area is approximately 2.9 million. Exhibit II-1 provides an overview of the service territory. Exhibit II-1 During 2022, approximately 53 percent of the Authority’s annual retail revenues were received from residential customers, 44 percent from com
 </doc>
+<doc title="Liberty Utilities (CalPeco Electric) LLC" collection="State PUC Audits" docket="n/a" issued="2024-03-15" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Liberty Utilities (CalPeco Electric) LLC, dated 2024-03-15 (20 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Southwest Gas Corporation" collection="State PUC Audits" docket="n/a" issued="2024-03-01" industry="gas" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Southwest Gas Corporation, dated 2024-03-01 (20 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Bear Valley Electric Service" collection="State PUC Audits" docket="n/a" issued="2024-02-15" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Bear Valley Electric Service, dated 2024-02-15 (21 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
+<doc title="Tampa Electric Company" collection="State PUC Audits" docket="n/a" issued="2024-02-01" industry="electric" source="https://www.psc.state.fl.us/reports">
+Listed for reference (not machine-parsed into findings).
+Florida PSC Office of Auditing and Performance Analysis — 'Review of Tampa Electric Company's Storm Protection Plan Program Internal Controls' (February 2024, 49 pp). Staff performance audit of TECO's Storm Protection Plan (SPP) program controls. issued_date set to the month (2024-02-01). Page 1 verified 2026-07-10: 'Review of Tampa Electric Company's Storm Protection Plan Program Internal Controls February 2024 ... Office of Auditing and Performance Analysis'. Listed for reference (metadata-only).
+</doc>
+<doc title="Florida Power &amp; Light Company" collection="State PUC Audits" docket="n/a" issued="2024-01-01" industry="electric" source="https://www.psc.state.fl.us/reports">
+Listed for reference (not machine-parsed into findings).
+Florida PSC Office of Auditing and Performance Analysis — 'Review of Nuclear Operations, Florida Power &amp; Light Company' (January 2024, 45 pp). A staff management/operations audit authored 'BY AUTHORITY OF The Florida Public Service Commission, Office of Auditing and Performance Analysis'. issued_date set to the month (2024-01-01) as the report carries month/year, not a day. Page 1 verified 2026-07-10: 'Review of Nuclear Operations Florida Power &amp; Light Company January 2024 ... BY AUTHORITY OF The Florida Public Service Commission, Office of Auditing and Performance Analysis'. Served identically on www.psc.state.fl.us (used here) and www.floridapsc.com. Listed for reference (metadata-only).
+</doc>
+<doc title="Washington Gas Light Company" collection="State PUC Audits" docket="FC 1154" issued="2023-12-12" industry="gas" source="https://edocket.dcpsc.org/public/search/casenumber/FC1154">
+Listed for reference (not machine-parsed into findings).
+DC PSC Formal Case No. 1154 — Independent Management Audit of Washington Gas Light Company's PROJECTpipes 2 accelerated pipe-replacement program, prepared for the Commission by Continuum Capital (December 12, 2023, 138 pp; public version, confidential material redacted). Host edocket.dcpsc.org is the DC PSC's official e-Docket (allowlisted). Page 1 verified 2026-07-10 (Continuum Capital cover letter to the DC PSC Office of Infrastructure and System Planning). Listed for reference (metadata-only).
+</doc>
 <doc title="Rocky Mountain Power (PacifiCorp)" collection="State PUC Audits" docket="23-035-01" issued="2023-11-07" industry="electric" source="https://psc.utah.gov/electric/orders-notices/electric-2023/">
 Listed for reference (not machine-parsed into findings).
 Energy Balancing Account (EBA) Audit for Rocky Mountain Power for Calendar Year 2022 by Daymark Energy Advisors — Public Executive Summary (filed Nov 7, 2023 as a Utah Division of Public Utilities exhibit), Docket No. 23-035-01 — the independent audit of the prudence/recovery of RMP's net power (fuel &amp; purchased-power) costs trued up through the EBA for CY2022: RMP requested recovery of ~$175 million in deferred EBA costs; Daymark found outages at 4 units 'demonstrated sufficient imprudence that we recommend reducing EBA' (8 pp). Predecessor-year companion to the seeded CY2023 EBA audit (24-035-01). Listed for reference (metadata-only). Source: Utah PSC document repository (pscdocs.utah.gov/electric/23docs/2303501/). Page-1 verified 2026-06-10.
@@ -4671,6 +4863,10 @@ Energy Balancing Account (EBA) Audit for Rocky Mountain Power for Calendar Year 
 <doc title="Duquesne Light Company" collection="State PUC Audits" docket="D-2023-3037425" issued="2023-09-21" industry="electric" source="https://www.puc.pa.gov/press-release/2023/puc-issues-management-efficiency-investigation-report-for-duquesne-light">
 Listed for reference (not machine-parsed into findings).
 Management Efficiency Investigation of Duquesne Light Company, PA PUC Bureau of Audits; PUC publication 2023-09-21, Docket No. D-2023-3037425. Follow-up review; recommendations in Exhibit II-1. PDF: puc.pa.gov/pcdocs/1799646.pdf. Listed for reference (metadata-only; MEI Exhibit II-1 format not yet parsed).
+</doc>
+<doc title="Commonwealth Edison Company" collection="State PUC Audits" docket="n/a" issued="2023-07-17" industry="electric" source="https://www.icc.illinois.gov/programs/ComEd-Management-Audit-of-Ethics-and-Compliance">
+Listed for reference (not machine-parsed into findings).
+Illinois Commerce Commission — 'Management Audit of Commonwealth Edison Company Ethics and Compliance, Final Report', prepared for the ICC by The Liberty Consulting Group (July 17, 2023, 159 pp). Independent management audit of ComEd's ethics and compliance program, commissioned by the ICC. No ICC docket number surfaced on the landing page; left null rather than guessed. Page 1 verified 2026-07-10: 'Management Audit of Commonwealth Edison Company Ethics and Compliance Final Report ... Presented by: The Liberty Consulting Group. July 17, 2023'. Listed for reference (metadata-only).
 </doc>
 <doc title="New York State Electric &amp; Gas Corporation and Rochester Gas and Electric Corporation" collection="State PUC Audits" docket="23-M-0103" issued="2023-05-18" industry="electric" source="https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=23-M-0103">
 Listed for reference (not machine-parsed into findings).
@@ -4728,6 +4924,10 @@ Finding 11: Human Resources and Diversity
 <doc title="Jersey Central Power &amp; Light Company (JCP&amp;L)" collection="State PUC Audits" docket="EA20110733" issued="2023-02-07" industry="electric" source="https://www.nj.gov/bpu/about/divisions/audits/auditreports.html">
 Listed for reference (not machine-parsed into findings).
 NJ BPU audit (Liberty Consulting Group): Phase Two of an Audit of the Affiliated Transactions and a Management Audit of JCP&amp;L. Docket EA20110733, dated Feb 7, 2023. 601 pp. Page 1 verified.
+</doc>
+<doc title="Florida Power &amp; Light Company" collection="State PUC Audits" docket="n/a" issued="2023-02-01" industry="electric" source="https://www.psc.state.fl.us/reports">
+Listed for reference (not machine-parsed into findings).
+Florida PSC Office of Auditing and Performance Analysis — 'Review of Cyber and Physical Security Protections, Florida Power &amp; Light Company' (February 2023, 38 pp). Staff operations audit of FPL's cyber and physical security protections. issued_date set to the month (2023-02-01). Page 1 verified 2026-07-10: 'Review of Cyber and Physical Security Protections Florida Power &amp; Light Company February 2023 ... Office of Auditing and Performance Analysis'. Listed for reference (metadata-only).
 </doc>
 <doc title="PECO Energy Company" collection="State PUC Audits" docket="D-2021-3023906" issued="2022-08-25" industry="electric" source="https://www.puc.pa.gov/press-release/2022/puc-issues-management-and-operations-audit-and-implementation-plan-for-peco-energy-company">
 Finding 1: Affiliated Interests and Cost Allocations
@@ -4799,9 +4999,21 @@ Finding 11: Human Resources and Diversity
 25. Enter into an agreement with the EEI to allow generalized composite benchmark data to be provided for regulatory review during future audits or participate in other safety benchmarking activities which allow for adequate review and verification. (source p. 162)
 26. Continue to identify exposures and to develop and implement adequate training on the appropriate procedures to proactively mitigate the risks associated with the identified exposures to ultimately improve safety performance. (source p. 162)
 </doc>
+<doc title="Commonwealth Edison Company" collection="State PUC Audits" docket="21-0737" issued="2022-04-12" industry="electric" source="https://www.icc.illinois.gov/programs/climate-and-equitable-jobs-act-implementation">
+Listed for reference (not machine-parsed into findings).
+Illinois Commerce Commission — 'Baseline Distribution Grid Assessment of Commonwealth Edison Company, Pursuant to Section 16-105.10 of the Illinois Public Utilities Act, Final Report', prepared for the ICC by The Liberty Consulting Group (April 12, 2022, 131 pp), ICC Docket 21-0737 under the Climate and Equitable Jobs Act (CEJA). Page 1 verified 2026-07-10: 'Final Report Baseline Distribution Grid Assessment of Commonwealth Edison Company, Pursuant to Section 16-105.10 ... Presented by: The Liberty Consulting Group. April 12, 2022'. Listed for reference (metadata-only).
+</doc>
+<doc title="Ameren Illinois Company" collection="State PUC Audits" docket="21-0736" issued="2022-04-12" industry="electric" source="https://www.icc.illinois.gov/programs/climate-and-equitable-jobs-act-implementation">
+Listed for reference (not machine-parsed into findings).
+Illinois Commerce Commission — 'Baseline Distribution Grid Assessment of Ameren Illinois, Pursuant to Section 16-105.10 of the Illinois Public Utilities Act, Final Report (Revised)', prepared for the ICC by The Liberty Consulting Group (April 12, 2022, 106 pp), ICC Docket 21-0736 under the Climate and Equitable Jobs Act (CEJA). Page 1 verified 2026-07-10: 'Final Report Baseline Distribution Grid Assessment of Ameren IL, Pursuant to Section 16-105.10 ... Presented by: The Liberty Consulting Group. April 12, 2022'. Listed for reference (metadata-only).
+</doc>
 <doc title="FirstEnergy &#x27;Ohio Companies&#x27; (Ohio Edison, Cleveland Electric Illuminating, Toledo Edison)" collection="State PUC Audits" docket="17-2474-EL-RDR" issued="2022-01-14" industry="electric" source="https://puco.ohio.gov/utilities/electricity/resources/hb-6-related-investigations">
 Listed for reference (not machine-parsed into findings).
 PUCO third-party audit (Daymark Energy Advisors), Case 17-2474-EL-RDR — Audit of the FirstEnergy Ohio Companies' Rider DMR. 137 pp. Live host F5-WAF-blocked to scripts (fetch=false); content verified via the Internet Archive snapshot in archived_via. Page 1 verified: 'DAYMARK ENERGY ADVISORS ... AN AUDIT REPORT OF THE OHIO COMPANIES' RIDER DMR JANUARY 14, 2022'.
+</doc>
+<doc title="San Diego Gas &amp; Electric Company" collection="State PUC Audits" docket="n/a" issued="2021-12-20" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of San Diego Gas &amp; Electric Company, dated 2021-12-20 (12 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
 </doc>
 <doc title="FirstEnergy Corp. (Ohio electric distribution utilities)" collection="State PUC Audits" docket="20-1629-EL-RDR" issued="2021-11-19" industry="electric" source="https://puco.ohio.gov/utilities/electricity/resources/hb-6-related-investigations">
 Listed for reference (not machine-parsed into findings).
@@ -4869,6 +5081,10 @@ Finding 13: Human Resources and Diversity
 46. Expedite the succession planning process, alongside with Essential Utilities, to ensure the Peoples Companies develop and recruit key positions. (source p. 176)
 47. Update all job descriptions for the Peoples Companies. (source p. 176)
 </doc>
+<doc title="Southern California Gas Company" collection="State PUC Audits" docket="n/a" issued="2021-04-27" industry="gas" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
+Listed for reference (not machine-parsed into findings).
+CPUC Utility Audits Branch Balancing Accounts Performance Audit of Southern California Gas Company, dated 2021-04-27 (18 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+</doc>
 <doc title="Columbia Gas of Pennsylvania, Inc." collection="State PUC Audits" docket="D-2019-3011582" issued="2020-07-16" industry="gas" source="https://www.puc.pa.gov/press-release/2020/puc-releases-columbia-gas-audit-report-and-implementation-plan/">
 Finding 1: Executive Management and Organizational Structure
 1. Perform and retain documentation of span of control analysis upon completion of the reorganization at year-end 2020. (source p. 16)
@@ -4912,6 +5128,10 @@ Finding 3: Emergency Preparedness
 Finding 4: Human Resources
 5. Establish minority employee and MWDBE vendor utilization goals and submit annual diversity reports to the PUC for Wellsboro Electric Company. (source p. 52)
 </doc>
+<doc title="Washington Gas Light Company" collection="State PUC Audits" docket="FC 1115" issued="2019-04-19" industry="gas" source="https://edocket.dcpsc.org/public/search/casenumber/FC1115">
+Listed for reference (not machine-parsed into findings).
+DC PSC Formal Case No. 1115 — Final Report, Management Audit of Washington Gas Light Company's PROJECTpipes accelerated pipe-replacement program, prepared for the Commission by The Liberty Consulting Group (April 19, 2019, 140 pp; public version, confidential material redacted). Host edocket.dcpsc.org is the DC PSC's official e-Docket (allowlisted). Page 1 verified 2026-07-10: 'Final Report Management Audit of PROJECTpipes Public Version ... Presented to: District of Columbia Public Service Commission ... The Liberty Consulting Group. April 19, 2019'. Listed for reference (metadata-only).
+</doc>
 <doc title="New York State Electric &amp; Gas Corporation and Rochester Gas and Electric Corporation" collection="State PUC Audits" docket="16-M-0610" issued="2019-02-07" industry="electric" source="https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=16-M-0610">
 Listed for reference (not machine-parsed into findings).
 NY PSC Order Releasing Audit Report, Case 16-M-0610 — Comprehensive Management and Operations Audits of NYSEG and RG&amp;E (PSL 66(19)). Issued &amp; effective Feb 7, 2019. Page 1 verified.
@@ -4923,6 +5143,26 @@ Illinois Commerce Commission Final Order (215 pp) in the §8-501/10-101 investig
 <doc title="Central Hudson Gas &amp; Electric Corporation" collection="State PUC Audits" docket="16-M-0001" issued="2017-10-24" industry="electric" source="https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=16-M-0001">
 Listed for reference (not machine-parsed into findings).
 NY PSC Order Releasing Audit Report, Case 16-M-0001 — Comprehensive Management and Operations Audit of Central Hudson (PSL 66(19)). Issued &amp; effective Oct 24, 2017. Page 1 verified.
+</doc>
+<doc title="Peoples Gas System" collection="State PUC Audits" docket="n/a" issued="2015-11-01" industry="gas" source="https://www.psc.state.fl.us/reports">
+Listed for reference (not machine-parsed into findings).
+Florida PSC Office of Auditing and Performance Analysis — 'Peoples Gas System — Distribution Facility Inspections Follow-up Audit' (November 2015, 37 pp). Staff operations follow-up audit of Peoples Gas System's distribution facility inspections. issued_date set to the month (2015-11-01). Page 1 verified 2026-07-10: 'Peoples Gas System Distribution Facility Inspections Follow-up Audit NOVEMBER 2015 BY AUTHORITY OF The Florida Public Service Commission, Office of Auditing and Performance Analysis'. Listed for reference (metadata-only).
+</doc>
+<doc title="Gulf Power Company" collection="State PUC Audits" docket="n/a" issued="2014-04-01" industry="electric" source="https://www.psc.state.fl.us/reports">
+Listed for reference (not machine-parsed into findings).
+Florida PSC Office of Auditing and Performance Analysis — 'Review of Gulf Power Company's Internal Audit Function' (April 2014, 16 pp). Staff operations audit of Gulf Power's internal audit function. issued_date set to the month (2014-04-01). Page 1 verified 2026-07-10 (some OCR glyph noise in the born-image cover): 'Review of Gulf Power Company's Internal Audit Function April 2014 BY AUTHORITY OF The Florida Public Service Commission...'. Listed for reference (metadata-only).
+</doc>
+<doc title="Progress Energy Florida, Inc." collection="State PUC Audits" docket="n/a" issued="2013-03-01" industry="electric" source="https://www.psc.state.fl.us/reports">
+Listed for reference (not machine-parsed into findings).
+Florida PSC Office of Auditing and Performance Analysis — 'Review of Progress Energy Florida, Inc.'s Quality Assurance Process for Distribution Construction' (March 2013, 41 pp). Staff operations audit of PEF's distribution-construction QA process. issued_date set to the month (2013-03-01). Page 1 verified 2026-07-10: 'Review of Progress Energy Florida, Inc.'s Quality Assurance Process for Distribution Const... Office of Auditing and Performance Analysis'. Listed for reference (metadata-only).
+</doc>
+<doc title="Ameren Illinois" collection="State PUC Audits" docket="n/a" issued="2012-11-29" industry="electric" source="https://icc.illinois.gov/industry-reports/electric-reliability-archive">
+Listed for reference (not machine-parsed into findings).
+Illinois Commerce Commission — 'Verification/Monitoring Investigation of Wind and Ice Storm Preparedness and Restoration of Ameren Illinois, Final Report', prepared for the ICC by The Liberty Consulting Group (November 29, 2012, 418 pp). Independent performance audit of Ameren Illinois's storm preparedness and restoration. No ICC docket surfaced on the reliability-archive landing page; left null rather than guessed. Predates the FERC 2014+ window, but that constraint is FERC-specific; the state_audit collection already carries older reports. Page 1 verified 2026-07-10: 'Final Report Verification/Monitoring Investigation of Wind and Ice Storm Preparedness and Restoration of Ameren Illinois ... By: The Liberty Consulting Group ... November 29, 2012'. Listed for reference (metadata-only).
+</doc>
+<doc title="Arizona Public Service Company" collection="State PUC Audits" docket="E-01345A-08-0172" issued="2011-02-28" industry="electric" source="https://www.azcc.gov/utilities/industry-types/electric">
+Listed for reference (not machine-parsed into findings).
+Arizona Corporation Commission — 'Benchmarking Study of Arizona Public Service Company's Operations, Cost, and Financial Performance' (Final Report Supporting Analysis), prepared for the ACC Utilities Division by The Liberty Consulting Group (February 28, 2011, 260 pp; born-digital), Docket E-01345A-08-0172. A standalone independent consultant performance/management audit benchmarking APS against peer utilities (arose alongside the 2008 APS rate case but is a discrete audit report). Hosted on the valid-cert www.azcc.gov host (direct GET, application/pdf). The companion narrative 'Final Report' is filed only inside the docket (not separately hosted) — see docs/data-sources.md AZ dead-seam note. Page 1 verified 2026-07-11: 'Benchmarking Study of Arizona Public Service Company's Operations, Cost, and Financial Performance ... Presented to: Arizona Corporation Commission Utilities Division. Presented by: The Liberty Consulting Group. February 28, 2011.'. Listed for reference (metadata-only).
 </doc>
 <doc title="Union Electric Company d/b/a Ameren Missouri" collection="State PUC Audits" docket="ER-2011-0028" issued="n/a" industry="electric" source="https://efis.psc.mo.gov/Document/Display/99523">
 Listed for reference (not machine-parsed into findings).
@@ -5117,6 +5357,10 @@ filed in Docket No. 17-10-46 provides distribution unit rates for Rate 27 and Ra
 customer classes combined, which are calculated based on the assumed revenue
 requirements and billing determinants inputs.  Tr. 3/19/21, pp. 75-81.
 </doc>
+<doc title="PECO Energy Company" collection="State PUC Audits" docket="D-2025-3053971" issued="n/a" industry="electric" source="https://www.puc.pa.gov/press-release/2026/puc-releases-management-efficiency-investigation-report-on-peco-energy-company-03122026">
+Listed for reference (not machine-parsed into findings).
+Cover visually verified: issued February 2026; no exact issue day stated. Public release March 12, 2026. Cover docket D-2025-3053971 and PECO identity verified; PDF pages 2–3 contents and page 5 introduction reviewed. Covers electric and gas operations, billing, overtime and implementation of earlier audit recommendations. MEI format is not supported by the M&amp;O parser, so metadata-only. PDF hash and caption evidence: data/sources/eastern-pa-peco-mei.json.
+</doc>
 <doc title="Otter Tail Power Company" collection="State PUC Audits" docket="n/a" issued="n/a" industry="electric" source="https://www.apsc.arkansas.gov/filings/">
 Listed for reference (not machine-parsed into findings).
 Otter documents from APSC. Requires manual docket/order lookup.
@@ -5308,6 +5552,10 @@ Source topic excerpts — ORDER FOR NOTICE AND COMMENT; topics do not imply adop
 Cost of service &amp; rates | keyword: collateral | PDF p. 3 | https://www.scc.virginia.gov/docketsearch/DOCS/8fy601%21.PDF
 Lastly, the Company states that it would reduce a customer’s required CLOA Collateral by the same percentage as the actual amount paid of the estimated capital cost to develop, permit. and construct the Direct Connect Transmission Facilities.’^
 </doc>
+<doc title="Georgia Power Company" collection="State Rate Cases (Reference)" docket="44280" issued="2026-08-04" industry="electric" source="https://psc.ga.gov/search/facts-document/?documentId=227446">
+Listed for reference (not machine-parsed into findings).
+Pages 1–3 visually inspected from the image-only PDF. Page 1 filing stamp August 4, 2026; docket and utility caption verified. Storm recovery application and procedural history on pages 2–3; company cost assertions remain assertions, not extracted audit findings. 18 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/ga-expansion-20260924.json. Metadata-only.
+</doc>
 <doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00056" issued="2026-07-31" industry="electric" source="https://www.scc.virginia.gov/docketsearch#caseDocs/146917">
 Listed for reference (not machine-parsed into findings).
 Virginia Electric and Power Company - Final Order - 07/31/2026. Case/Docket PUR-2026-00056. Source caption and date verified against PDF pages 1–3 on 2026-11-28; 17 PDF pages; fetched HTTP 200 with the pipeline User-Agent. Listed for reference; legal orders and testimony are not parsed into audit findings.
@@ -5394,6 +5642,10 @@ The collateral requirements, as set forth in the Partial Stipulation and its Att
 <doc title="Northern States Power Company d/b/a Xcel Energy" collection="State Rate Cases (Reference)" docket="CAH 28-2500-40515 / MPUC E-002/GR-24-320" issued="2026-04-29" industry="electric" source="https://mn.gov/oah/lawyers-and-litigants/administrative-law/opinion-archive.jsp">
 Listed for reference (not machine-parsed into findings).
 Minnesota Court of Administrative Hearings (the renamed OAH) ALJ report — Findings of Fact, Conclusions of Law, and Recommendation — in the application of Xcel Energy (Northern States Power) for authority to increase rates for electric service in Minnesota, MPUC E-002/GR-24-320 and E-002/GS-24-321 (CAH 28-2500-40515), dated April 29, 2026 (213 pp). PDF: mn.gov/oah/assets/2500-37994-xcel-energy-puc-rate-increase-report. Page-1 + 'Dated' page verified 2026-06-10.
+</doc>
+<doc title="PPL Electric Utilities Corporation" collection="State Rate Cases (Reference)" docket="R-2025-3057164" issued="2026-04-17" industry="electric" source="https://www.puc.pa.gov/press-release/2026/puc-issues-decision-in-ppl-electric-rate-proceeding-06042026">
+Listed for reference (not machine-parsed into findings).
+ALJ recommended decision in PPL Electric base rate proceeding, 306 pages. It recommends approving a non-unanimous settlement; this is not the Commission final order. PUC June 4, 2026 release says the Commission adopted recommendations with modification. Listed for reference; no findings parsed. Signed decision date April 17, 2026 verified at PDF page 288. PDF hash and caption evidence: data/sources/eastern-pa-ppl-rate.json.
 </doc>
 <doc title="Duke Energy Indiana, LLC" collection="State Rate Cases (Reference)" docket="38707 FAC 147" issued="2026-04-08" industry="electric" source="https://iurc.portal.in.gov/searchlegalcase/">
 Listed for reference (not machine-parsed into findings).
@@ -5753,6 +6005,10 @@ Company’s 2024 reconciliation revenue requirement.  IIEC-CUB Ex. 2.0 at 6.
 <doc title="Entergy Arkansas, LLC" collection="State Rate Cases (Reference)" docket="16-036-FR" issued="2025-12-12" industry="electric" source="https://apps.apsc.arkansas.gov/olsv2/Docket_Search_Documents.asp?Docket=16-036-FR&amp;DocNumVal=1122">
 Listed for reference (not machine-parsed into findings).
 Order No. 74 of the Arkansas Public Service Commission in the Formula Rate Plan filings of Entergy Arkansas, LLC, Docket No. 16-036-FR — the Commission's disposition of Entergy Arkansas's 2025 Rider FRP rate adjustment (approved December 12, 2025; 11 pp). Listed for reference (metadata-only). Source: APSC Online Services, document 16-036-FR_1122 (apps.apsc.arkansas.gov/pdf/16/16-036-FR_1122_1.pdf).
+</doc>
+<doc title="CenterPoint Energy Houston Electric, LLC" collection="State Rate Cases (Reference)" docket="58185" issued="2025-12-12" industry="electric" source="https://interchange.puc.texas.gov/search/documents/?controlNumber=58185&amp;itemNumber=46">
+Listed for reference (not machine-parsed into findings).
+PUCT order adjusting CenterPoint Houston energy efficiency cost recovery factor for program year 2026, Item 46. Printed page 1 (PDF page 2) states approximately $95,837,175 in annual recovery. Listed for reference; no findings parsed. Signature date visually verified on the last PDF page. PDF hash and caption evidence: data/sources/eastern-tx-58185.json.
 </doc>
 <doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2025-00058" issued="2025-11-25" industry="electric" source="https://www.scc.virginia.gov/docketsearch">
 Listed for reference (not machine-parsed into findings).
@@ -6179,6 +6435,10 @@ Other proposals relevant to ratepayers: The rate plan includes an enhanced low-i
 targeted performance mechanisms to ensure safety, reliability, and satisfactory customer service; and reporting
 related to impacts to disadvantaged communities in the service territory.
 </doc>
+<doc title="Niagara Mohawk Power Corporation d/b/a National Grid" collection="State Rate Cases (Reference)" docket="24-E-0322" issued="2025-08-14" industry="electric" source="https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B2087A998-0000-C22F-BBDD-FA9090F43FAC%7D">
+Listed for reference (not machine-parsed into findings).
+PSC order adopting terms of a joint proposal and setting National Grid electric and gas rate plans, Cases 24-E-0322 and 24-G-0323. Seeded under the electric case; the same PDF covers gas. Listed for reference; no findings parsed. PDF hash and caption evidence: data/sources/eastern-ny-24-e-0322.json.
+</doc>
 <doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2025-00076" issued="2025-08-01" industry="electric" source="https://www.scc.virginia.gov/docketsearch">
 Listed for reference (not machine-parsed into findings).
 Final Order on Virginia Electric and Power Company's (Dominion Energy Virginia) revised transmission rate adjustment clause Rider T1 under Va. Code § 56-585.1 A 4 (deeming prudent RTO transmission and FERC-approved demand-response costs), Case No. PUR-2025-00076, Virginia State Corporation Commission, entered August 1, 2025. Listed for reference (metadata-only). Source: SCC DocketSearch, document www.scc.virginia.gov/docketsearch/DOCS/873b01!.PDF.
@@ -6187,6 +6447,10 @@ Cost of service &amp; rates | keyword: cost allocation | PDF p. 2 | https://www.
 2. The Company’s proposed cost allocation methodology, including the use
 of the 12-CP allocation method, is reasonable and is consistent with the
 methodology approved by the Commission in prior Rider T1 cases;
+</doc>
+<doc title="Georgia Power Company" collection="State Rate Cases (Reference)" docket="44280" issued="2025-07-31" industry="electric" source="https://psc.ga.gov/search/facts-document/?documentId=223495">
+Listed for reference (not machine-parsed into findings).
+Pages 1–3 visually inspected from the image-only PDF. Page 1 distinguishes decision July 1, 2025 from filing July 31, 2025; issued_date uses the filed order date. Caption identifies the 2022 Rate Case and extension of the Alternate Rate Plan. 15 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/ga-expansion-20260924.json. Metadata-only.
 </doc>
 <doc title="Duke Energy Progress, LLC" collection="State Rate Cases (Reference)" docket="2025-1-E" issued="2025-07-30" industry="electric" source="https://dms.psc.sc.gov/Web/Dockets/Detail/118834">
 Listed for reference (not machine-parsed into findings).
@@ -6485,6 +6749,10 @@ Direct Testimony and Exhibits of Jamie Barber, Nick Cooper, and Richard F. Spell
 Listed for reference (not machine-parsed into findings).
 Direct Testimony of Maria Roumpani, PhD on behalf of Georgia Conservation Voters in Georgia Power Company's 2025 Integrated Resource Plan (Docket No. 56002) and 2025 Application for the Certification, Decertification, and Amended Demand-Side Management Plan (Docket No. 56003), filed May 2, 2025 (68 pp). Listed for reference (metadata-only). Source: Georgia PSC FACTS document system, document 222501 (services.psc.ga.gov DownloadFile/222501/103611; landing: psc.ga.gov/search/facts-document/?documentId=222501).
 </doc>
+<doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2024-00137" issued="2025-05-01" industry="electric" source="https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?$filter=MATTER_NO%20eq%20145411&amp;$select=Document_Name,DocID,FileName">
+Listed for reference (not machine-parsed into findings).
+Final order on Dominion petition for Rider DIST and consolidation of Riders GT and U. Page 1 confirms company, case, and May 1, 2025. Listed for reference; no findings parsed. PDF hash and caption evidence: data/sources/eastern-va-pur-2024-00137.json.
+</doc>
 <doc title="Dominion Energy South Carolina, Inc." collection="State Rate Cases (Reference)" docket="2025-2-E" issued="2025-04-30" industry="electric" source="https://dms.psc.sc.gov/Web/Dockets/Detail/118835">
 Listed for reference (not machine-parsed into findings).
 2025-242 Order Order Approving Settlement Agreement and Adopting Adjustment in Fuel Costs Recovery Factors - 4/30/2025 4/14/2025 Case/Docket 2025-2-E. Source caption and date verified against PDF pages 1–3 on 2026-11-28; 71 PDF pages; fetched HTTP 200 with the pipeline User-Agent. Listed for reference; legal orders and testimony are not parsed into audit findings.
@@ -6578,6 +6846,10 @@ Gas safety &amp; pipeline integrity | keyword: pipeline integrity | PDF p. 56 | 
 the “Pipeline Integrity-IMP-PL-E18-ILI Enable Launch and Putnam Road to Vley Road” and “Pipeline
 Integrity-IMP-PL-E18 Pipeline ILI Enable (Mohawk River and I890 HDD)” projects are included in
 the revenue requirement as they are not related to the PHMSA MAOP determination.
+</doc>
+<doc title="PacifiCorp" collection="State Rate Cases (Reference)" docket="UE 433" issued="2025-04-11" industry="electric" source="https://apps.puc.state.or.us/edockets/docket.asp?DocketID=24006">
+Listed for reference (not machine-parsed into findings).
+Pages 1–3 visually inspected because the PDF lacks a text layer. Entered April 11, 2025. Reconsideration of Order 24-447 denied; page 2 discusses wildfire investment prudence and Gateway South. Caption also lists UM 2116, UM 2220 and UM 2161. 13 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/or-pacificorp-20260924.json. Metadata-only.
 </doc>
 <doc title="El Paso Electric Company" collection="State Rate Cases (Reference)" docket="57149" issued="2025-04-01" industry="electric" source="https://interchange.puc.texas.gov/search/documents/?controlNumber=57149&amp;itemNumber=118">
 Listed for reference (not machine-parsed into findings).
@@ -6687,6 +6959,10 @@ Final order in the electronic examination of the Fuel Adjustment Clause (FAC) of
 <doc title="Kentucky Power Company" collection="State Rate Cases (Reference)" docket="2024-00136" issued="2025-03-19" industry="electric" source="https://psc.ky.gov/Case/ViewCaseFilings/2024-00136">
 Listed for reference (not machine-parsed into findings).
 Order in the electronic examination of the Fuel Adjustment Clause (FAC) of Kentucky Power Company (AEP) for November 1, 2022 through April 30, 2023, Kentucky PSC Case No. 2024-00136, issued March 19, 2025. Listed for reference (metadata-only). PDF at the deterministic KY PSC path psc.ky.gov/pscscf/2024 Cases/2024-00136/; case folder psc.ky.gov/Case/ViewCaseFilings/2024-00136.
+</doc>
+<doc title="CenterPoint Energy Houston Electric, LLC" collection="State Rate Cases (Reference)" docket="56211" issued="2025-03-13" industry="electric" source="https://interchange.puc.texas.gov/search/documents/?controlNumber=56211&amp;itemNumber=518">
+Listed for reference (not machine-parsed into findings).
+PUCT final order in CenterPoint Houston base rate case, Item 518. Printed page 1 (PDF page 2) says commission approves an unopposed agreement and a $46,577,524.40 total revenue reduction. Listed for reference; no findings parsed. Signature date visually verified on the last PDF page. PDF hash and caption evidence: data/sources/eastern-tx-56211.json.
 </doc>
 <doc title="Northern Indiana Public Service Company LLC" collection="State Rate Cases (Reference)" docket="38706 FAC 145" issued="2025-01-29" industry="electric" source="https://iurc.portal.in.gov/searchlegalcase/">
 Listed for reference (not machine-parsed into findings).
@@ -6843,6 +7119,14 @@ TARIFFS – ADVANCED METER FUNCTIONALITY
 AND AUTOMATED METER READING OPT-OUT
 
 :
+</doc>
+<doc title="Portland General Electric Company" collection="State Rate Cases (Reference)" docket="UE 435" issued="2024-12-20" industry="electric" source="https://apps.puc.state.or.us/edockets/docket.asp?DocketID=24011">
+Listed for reference (not machine-parsed into findings).
+PDF pages 1–3 text verified. Entered December 20, 2024. Covers expense growth, capital investment, return on equity and customer affordability. Rate-case order, not a standalone audit. 126 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/or-pge-20260924.json. Metadata-only.
+</doc>
+<doc title="PacifiCorp" collection="State Rate Cases (Reference)" docket="UE 433" issued="2024-12-19" industry="electric" source="https://apps.puc.state.or.us/edockets/docket.asp?DocketID=24006">
+Listed for reference (not machine-parsed into findings).
+PDF pages 1–3 text verified. Entered December 19, 2024. Covers general rate revision, wildfire restoration costs, financial risk and large-load cost allocation. Caption also lists UM 2116, UM 2220 and UM 2161. 129 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/or-pacificorp-20260924.json. Metadata-only.
 </doc>
 <doc title="Potomac Electric Power Company (Pepco)" collection="State Rate Cases (Reference)" docket="FC 1176" issued="2024-11-26" industry="electric" source="https://dcpsc.org/Newsroom/HotTopics/Rate-Case-Applications/FC1176.aspx">
 Listed for reference (not machine-parsed into findings).
@@ -7708,6 +7992,10 @@ Minnesota OAH ALJ report re parties settlement in CenterPoint Energy Minnesota G
 Listed for reference (not machine-parsed into findings).
 Verified Petition of Commonwealth Edison Company (ComEd) for reconciliation of revenues billed under Rider CFRA (Carbon-Free Resource Adjustment) against actual costs associated with carbon-mitigation-credit expenditures, Illinois Commerce Commission Docket 24-0087, filed February 2, 2024. Listed for reference (metadata-only). Source: ICC e-Docket, document 346818 / file 605464 (landing: www.icc.illinois.gov/docket/P2024-0087/documents/346818).
 </doc>
+<doc title="PECO Energy Company" collection="State Rate Cases (Reference)" docket="R-2023-3043673" issued="2024-02-01" industry="electric" source="https://www.puc.pa.gov/pcdocs/1814749.pdf">
+Listed for reference (not machine-parsed into findings).
+PUC order on PECO electric tariff changes tied to its Customer Care and Billing system, public meeting February 1, 2024. This addresses tariff implementation, not an audit of billing performance. Listed for reference; no findings parsed. PDF hash and caption evidence: data/sources/eastern-pa-peco-billing.json.
+</doc>
 <doc title="NorthWestern Corporation d/b/a NorthWestern Energy" collection="State Rate Cases (Reference)" docket="EL23-016" issued="2024-01-17" industry="electric" source="https://puc.sd.gov/Dockets/Electric/2023/EL23-016.aspx">
 Listed for reference (not machine-parsed into findings).
 Amended Order Granting Joint Motion for Approval of Settlement Stipulation in NorthWestern Energy's electric rate increase, SD PUC Docket EL23-016. PDF: puc.sd.gov/commission/dockets/electric/2023/el23-016/EL23-016settlementAmended.pdf. Listed for reference (metadata-only).
@@ -7832,6 +8120,10 @@ grounds for such an adjustment then.
 <doc title="Public Service Company of New Mexico (PNM)" collection="State Rate Cases (Reference)" docket="22-00270-UT" issued="2023-12-08" industry="electric" source="https://www.prc.nm.gov/nmprc-legal-notices/">
 Listed for reference (not machine-parsed into findings).
 Hearing Examiners' Recommended Decision in PNM's retail electric rate revision, NM PRC Case No. 22-00270-UT; 384 pp. Examines PNM's costs and revenue requirement. PDF: prc.nm.gov/wp-content/uploads/2023/12/prs10051295doc.pdf. Listed for reference (metadata-only).
+</doc>
+<doc title="Southern California Edison Company" collection="State Rate Cases (Reference)" docket="A.19-08-013" issued="2023-12-05" industry="electric" source="https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates/general-rate-case/southern-california-edison-grc-proceedings">
+Listed for reference (not machine-parsed into findings).
+Enumerated from official SCE GRC index; downloaded and verified PDF pages 1–3; 15 pages. Decision adopted November 30, 2023; issued December 5, 2023 (page 1). Adopts settlement covering 2024 revenue requirement. A separate document in the same docket as Track 3, not a duplicate. PDF hash and caption-page text: data/sources/ca-rate-cases-20260924.json. Metadata-only; no legal findings extraction attempted.
 </doc>
 <doc title="Florida investor-owned electric utilities (storm protection plan cost recovery)" collection="State Rate Cases (Reference)" docket="20230010-EI" issued="2023-11-29" industry="electric" source="https://www.psc.state.fl.us/document-detail?orderNum=PSC-2023-0364-FOF-EI">
 Listed for reference (not machine-parsed into findings).
@@ -8007,6 +8299,10 @@ securities. Enabling legislation is necessary to create an irrevocable property 
 customer charge approved by the Commission that would fund repayment of a debt
 issuance in the context of a securitization transaction.
 </doc>
+<doc title="Southern California Edison Company" collection="State Rate Cases (Reference)" docket="A.23-05-010" issued="2023-05-12" industry="electric" source="https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates/general-rate-case/southern-california-edison-grc-proceedings">
+Listed for reference (not machine-parsed into findings).
+Enumerated from official SCE GRC index; downloaded and verified PDF pages 1–3; 104 pages. Application filed May 12, 2023; PDF filing stamp confirms A2305010 while the typeset caption reads A.23-05-XXX. Utility request, not an approved outcome. PDF hash and caption-page text: data/sources/ca-rate-cases-20260924.json. Metadata-only; no legal findings extraction attempted.
+</doc>
 <doc title="Puget Sound Energy" collection="State Rate Cases (Reference)" docket="UE-220066/UG-220067" issued="2022-12-22" industry="electric" source="https://www.utc.wa.gov/casedocket/2022/220066/docsets">
 Listed for reference (not machine-parsed into findings).
 WA UTC Final Order 24 in the consolidated PSE general rate case, Dockets UE-220066/UG-220067, service date Dec 22, 2022. 144 pp. Page 1 verified.
@@ -8075,6 +8371,10 @@ approval of tariff revisions, including but not limited to, a proposed Earnings 
 and deferrals and associated baselines as applicable, amortization of deferred costs, and to re-set
 the baseline for the Revenue Decoupling Adjustment, as discussed in more detail in the direct
 testimony supporting this advice letter.
+</doc>
+<doc title="Southern California Edison Company" collection="State Rate Cases (Reference)" docket="A.19-08-013" issued="2022-06-30" industry="electric" source="https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates/general-rate-case/southern-california-edison-grc-proceedings">
+Listed for reference (not machine-parsed into findings).
+Enumerated from official SCE GRC index; downloaded and verified PDF pages 1–3; 114 pages. Decision adopted June 23, 2022; issued June 30, 2022 (page 1). Addresses wildfire mitigation memorandum and balancing account cost recovery. PDF hash and caption-page text: data/sources/ca-rate-cases-20260924.json. Metadata-only; no legal findings extraction attempted.
 </doc>
 <doc title="Idaho Power Company" collection="State Rate Cases (Reference)" docket="UE-398" issued="2022-05-31" industry="electric" source="https://apps.puc.state.or.us/edockets/orders.asp?OrderNumber=22-191">
 Listed for reference (not machine-parsed into findings).
@@ -8986,6 +9286,26 @@ CPUC Decision D.06-01-007 — the Energy Resource Recovery Account (ERRA) reason
 <doc title="San Diego Gas &amp; Electric Company" collection="State Rate Cases (Reference)" docket="A.02-12-028" issued="n/a" industry="electric" source="https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/what-is-an-energy-resource-recovery-account-proceeding">
 Listed for reference (not machine-parsed into findings).
 CPUC Decision D.03-12-063, Application A.02-12-028 — the Energy Resource Recovery Account (ERRA) reasonableness review for San Diego Gas &amp; Electric Company's fuel and purchased-power costs. ERRA is California's annual fuel &amp; purchased-power prudence determination. Adopted December 2003 (the CPUC decision number D.YY-MM-NNN encodes the adoption year+month); `issued_date` is left null because the exact adoption day is not carried in the CPUC HTML decision and is not inferred. Listed for reference (metadata-only; published as HTML on the CPUC document portal). Source: CPUC (docs.cpuc.ca.gov/published/Final_decision/32806-01.htm).
+</doc>
+<doc title="Public Utilities Commission of Ohio" collection="State Reference Docs" docket="n/a" issued="2026-09-15" industry="other" source="https://ohioauditor.gov/performance/PUCO-2026.html">
+Listed for reference (not machine-parsed into findings).
+PDF pages 1–3 verified; cover gives September 2026 and transmittal at PDF page 4 gives September 15, 2026. Summary at PDF pages 6–7 reviewed. Audit of the regulator itself, including rate-case processing and the Ohio Power Siting Board; not an audit of a regulated utility, so state_reference. 104 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/oh-expansion-20260924.json. Metadata-only.
+</doc>
+<doc title="Pacific Gas and Electric Company; San Diego Gas &amp; Electric Company; Southern California Edison Company" collection="State Reference Docs" docket="n/a" issued="2026-07-27" industry="electric" source="https://www.publicadvocates.cpuc.ca.gov/press-room/reports-and-analyses/2026-q2-electric-rates-report">
+Listed for reference (not machine-parsed into findings).
+Official Public Advocates Office report index publication date 2026-07-27; PDF cover gives only July 2026. Pages 1–3 verified; 24 pages. Describes residential electric rates through June 2026. Informational advocacy-office analysis, not an audit finding or Commission rate-case order. No docket stated on the caption. PDF hash and caption-page text: data/sources/ca-reference-20260924.json. Metadata-only.
+</doc>
+<doc title="Pacific Gas and Electric Company; San Diego Gas &amp; Electric Company; Southern California Edison Company" collection="State Reference Docs" docket="n/a" issued="2026-04-30" industry="electric" source="https://www.publicadvocates.cpuc.ca.gov/press-room/reports-and-analyses/2026-q1-electric-rates-report">
+Listed for reference (not machine-parsed into findings).
+Official Public Advocates Office report index publication date 2026-04-30; PDF cover gives only March 2026. Pages 1–3 verified; 24 pages. Describes residential electric rates through March 2026. Informational advocacy-office analysis, not an audit finding or Commission rate-case order. No docket stated on the caption. PDF hash and caption-page text: data/sources/ca-reference-20260924.json. Metadata-only.
+</doc>
+<doc title="Pacific Gas and Electric Company; San Diego Gas &amp; Electric Company; Southern California Edison Company" collection="State Reference Docs" docket="n/a" issued="2026-02-11" industry="electric" source="https://www.publicadvocates.cpuc.ca.gov/press-room/reports-and-analyses/2025-q4-electric-rates-report">
+Listed for reference (not machine-parsed into findings).
+Official Public Advocates Office report index publication date 2026-02-11; PDF cover gives only February 2026. Pages 1–3 verified; 24 pages. Describes residential electric rates through January 1, 2026. Informational advocacy-office analysis, not an audit finding or Commission rate-case order. No docket stated on the caption. PDF hash and caption-page text: data/sources/ca-reference-20260924.json. Metadata-only.
+</doc>
+<doc title="Georgia Power Company" collection="State Reference Docs" docket="44280" issued="2025-12-24" industry="electric" source="https://psc.ga.gov/search/facts-document/?documentId=224945">
+Listed for reference (not machine-parsed into findings).
+All three scanned pages visually inspected. Filing stamp and signatures dated December 24, 2025; Commission action December 16. Recurring earnings-surveillance disposition with staff review recommendations, not a standalone utility audit. Kept as reference; no findings extracted. 3 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/ga-expansion-20260924.json. Metadata-only.
 </doc>
 <doc title="2025 Management Summary Report" collection="State Reference Docs" docket="n/a" issued="n/a" industry="n/a" source="https://www.psc.state.wv.us">
 Listed for reference (not machine-parsed into findings).

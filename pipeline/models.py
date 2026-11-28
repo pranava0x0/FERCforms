@@ -199,8 +199,14 @@ class ThemeStat(BaseModel):
     finding_count: int            # findings matching this theme
     report_count: int             # distinct reports with >=1 matching finding
     example_titles: list[str]     # up to a few real finding titles that matched
-    evidence_count: int = 0       # source excerpts; never audit findings
+    evidence_count: int = 0
     evidence_report_count: int = 0
+    # Drill-down aggregates for the site's theme panel (spec A5) — the
+    # systemic-vs-one-off answer. Both are counted ONCE PER REPORT, not per
+    # finding, so they sum to report_count and can't be inflated by one report
+    # that happens to restate a theme across several findings.
+    by_year: dict[str, int] = {}   # issued-year -> reports carrying this theme
+    top_companies: list[dict] = [] # [{"company": str, "report_count": int}], top 5
 
 
 class TopicExcerpt(BaseModel):
@@ -228,6 +234,21 @@ class DocumentEvidence(BaseModel):
     excerpts: list[TopicExcerpt] = Field(default_factory=list)
 
 
+class JurisdictionStat(BaseModel):
+    """Per-jurisdiction coverage — how many reports vs. how many actually carry
+    parsed findings (BACKLOG item 14, 2026-08-09). Most state legal prose is
+    intentionally metadata-only (see CLAUDE.md "quote verbatim or not at all"),
+    so `finding_count == 0` here is usually by design, not a gap — the site
+    surfaces the split so a reader can tell absence-of-findings from
+    absence-of-parsing at a glance instead of opening every card."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    jurisdiction: str
+    report_count: int
+    finding_count: int
+
+
 class PatternsSummary(BaseModel):
     """Cross-report aggregates (data/processed/patterns.json)."""
 
@@ -240,6 +261,7 @@ class PatternsSummary(BaseModel):
     by_industry: dict[str, int]
     by_year: dict[str, int]
     by_function: dict[str, int]   # reports touching each function (gen/trans/distribution)
+    by_jurisdiction: list[JurisdictionStat] = []  # sorted by finding_count desc
     themes: list[ThemeStat]       # sorted by report_count desc
     top_titles: list[dict]        # [{"title": str, "count": int}], most common first
     generated_at: date

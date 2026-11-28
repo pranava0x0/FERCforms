@@ -4,9 +4,13 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
-## Active 2026-11-28 — VA / SC case-preparation brief
+## Done 2026-11-28 — VA / SC case-preparation brief and PR #19 integration
 
-User requested implementation in the same PR, starting with source-linked position/outcome annotations and end-to-end tests. Scope and additive schema: [implementation plan](docs/case-preparation-implementation.md). Deliver the static brief, date cutoff, case-aware grouping, honest coverage and source-faithful Markdown/CSV exports. The private preflight and amount workbook remain separate future slices.
+Implemented the static brief with 32 source-checked position/outcome annotations across 13 cases, a review-date cutoff, case-aware grouping, explicit coverage gaps and Markdown/CSV exports. The pilot holds 31 documents (VA 18, SC 13), with annotations in 21. [Implementation and validation](docs/case-preparation-validation-2026-11-28.md).
+
+PR #19 retains its original source expansion and explorer work. The combined corpus has 490 documents, 872 noncompliance findings, 11 Other Matter records and 2,158 recommendations. Validation: 377 unit tests passed, 10 optional-cache skips; 113 browser checks passed. All 32 annotation/attribution pairs, 326 topic excerpts and 133 amount citations passed source checks. GitHub issue #20 is addressed by updated Playwright and explicitly sandboxed maintained Chrome; [security review](docs/security-review-2026-11-28.md).
+
+**Next:** measure retrieval quality and reviewer time in a human pilot, then extend reviewed source passages and combined-docket support. Private filing preflight and the amount comparison workbook remain specified future slices.
 
 ## Done 2026-11-28 — cited amounts, reliable refreshes, and state evidence
 
@@ -18,13 +22,52 @@ User-authorized sequence: display and expand cited dollar amounts; make extracti
 - ✅ Four new FERC audits, with paginated official discovery and source verification: **127 FERC audits / 427 documents** overall; **839 noncompliance findings + 11 Other Matter records**, and 2,162 recommendations.
 - ✅ Non-audit topic evidence: **326 page-cited excerpts across 104 documents**, separate from audit findings. Jurisdiction filtering, literal document roles, provenance hashes and canonical reviewed paragraphs preserve context across builds and exports.
 - ✅ VA expanded to **17 documents**, SC to **13**; 16 new PDFs independently re-fetched, caption-verified and deduplicated. See [state-depth analysis](docs/state-depth-2026-11-28.md).
-- ✅ Three proposed case-review tools specified in parallel, including acceptance gates and implementation phases: [case-review-tools.md](docs/case-review-tools.md). Specifications delivered; tools are not implemented.
+- ✅ Three proposed case-review tools specified in parallel, including acceptance gates and implementation phases: [case-review-tools.md](docs/case-review-tools.md). Specifications delivered; the bounded VA/SC brief is now implemented above. Private preflight and the comparison workbook remain specifications.
 
-**Next:** begin the as-of-date case-preparation brief from those specs, first adding explicit speaker/position/adoption and chronology annotations to the reviewed VA/SC evidence. This is the smallest useful tool; typed amount comparisons and private filing preflight follow after those evidence gates. Validation and retained limitations: [validation record](docs/validation-2026-11-28.md).
+This earlier 427-document checkpoint precedes integration with PR #19. The brief is now implemented above; typed amount comparisons and private filing preflight remain future work. Earlier validation: [validation record](docs/validation-2026-11-28.md).
 
 ## ⭐ Prioritized queue (reprioritized 2026-06-22)
+## Current priorities — 2026-09-24
 
-Single source of priority truth — the ranked order to pull work from. Anchor: the north-star
+This queue supersedes the historical ordering below. [Stocktake](docs/stocktake-2026-09-24.md)
+contains evidence, acceptance criteria and alternatives. Current corpus after the seven-state expansion: **473 documents**;
+only **14/93 state audits** and **1/29 prudence reviews** contain extracted findings;
+**0/136 rate-case documents** do. Breadth is not docket completeness.
+
+Seven-state refresh added 14 official PDFs (VA1, TX2, PA3, NY1, OH1, GA3, OR3),
+including the 2026 PECO MEI. Reusable discovery and review receipts shipped;
+[coverage and remaining seams](docs/state-expansion-2026-09-24.md).
+
+1. **P0: publication and rerun safety.** Approved-record inventory gate; discovery candidates
+   cannot publish; unify `sources`/`structure` dispatch; reject changed source identity rather
+   than preserving stale findings. Keep original untracked records outside builds meanwhile.
+2. **P1: extraction and provenance.** Snapshot-tested boundaries, `DAA’s` recommendation intros,
+   correct Form 549D/scope classification; PDF hashes, parser versions and quote page ranges;
+   distinct partial/unreadable/not-attempted states; generated CSV/JSON parity gate. Preserve
+   the three curated September-refresh records until generic reruns reproduce their receipts.
+3. **P1: insight semantics (approval required).** Separate descriptor tags from finding evidence,
+   facts from violations, and customer-cost direction from topic. PacifiCorp underbilling must
+   not imply overcharge. Page-cited dollar mentions are not additive customer impact.
+4. **P2: CA or NY docket depth.** Connect utility, proceeding, document role, audit, response,
+   implementation and final order. Pilot a bounded CA UAB parser; keep unsupported formats
+   metadata-only. No legacy broad-crawler refresh before P0.
+5. **P2: supported comparisons.** Forms 1/2/6 accounting commonalities; FERC/state affiliate,
+   controls and plant-record comparisons with denominators and source passages. Rate-case
+   comparisons remain descriptor-only until structured evidence exists.
+6. **P3: broader discovery/OCR/impact briefing/audit-my-document**, after evidence gates.
+
+Completed this stocktake: three FERC audits and one SCE report verified/added; CSV regenerated;
+finding-permalink race fixed; all five collections UAT checked. **341 tests passed, 15 skipped**
+for unavailable cached source fixtures. See source receipts for discovery limits; no 50-state sweep.
+
+Completed CA expansion (same date): reusable `pipeline.discover_ca`, nine audits/reviews,
+three rate-case documents and three recurring reference reports; metadata-only, source receipts
+retained. Next depth work: source-specific UAB parsing and final-decision/implementation links.
+This user-requested breadth pass does not close the P0/P1 integrity work above.
+
+## Historical prioritized queue (2026-06-22; superseded above)
+
+Historical rationale and completion log. Anchor: the north-star
 ("audit-my-document") needs **parsed findings**, and "data is the product" — so **depth + integrity beat
 thin metadata-only breadth** (the corpus is broad but shallow: real findings sit in ~60 of ~342 state
 records — after the 2026-06-22 WA+IN junk purge, down from 518). New items from the 2026-06-22 session
@@ -50,12 +93,52 @@ are marked ⊕; full descriptions in the sections below.
 9. **[high] New collection: FERC Office of Enforcement actions** — mission-aligned new document type. → *The bigger vision*
 10. **[high — large] Second module: forward-looking FERC dockets** + **[med] Form 1 financials via PUDL** / the Form 1 ETL — separate big-scope builds, not refresh increments. → *The bigger vision / FERC Form 1 Analysis*
 
+**P2.5 — user-facing (site) track, parallel to the data track:**
+10b. ⊕ **[high — Phases 1–3 SHIPPED (`bc169d8`, 2026-07-16); Phase 4 open] Analyst-grade UX + visual-identity refresh** — placeholder for the full phased spec in [docs/analyst-ux-identity-spec.md](docs/analyst-ux-identity-spec.md) (written 2026-07-16 from a FERC-analyst + general-energy-reader evaluation, emp.lbl.gov data-product research, and a 10-product comparative study — Violation Tracker/ECHO/EDGAR/ProPublica/CourtListener/LegiScan/OpenSecrets/PUDL/DOL/eLibrary — yielding an 11-job JTBD map, 6 core flows, and a per-surface CTA system with hero search + trust line + feeds). 4 phases: **(1) ✅ card info-scent + sort + incremental render + payload split + hero/entry layer**; **(2) ✅ periwinkle "public record" identity** (color-theory palette, stamp pills, ledger surfaces, contrast-guard tests); **(3) ✅ URL state/permalinks + Ledger view + company/theme lenses**; (4) open — dollar lens + annual "Edition" briefing (gated on amounts scale-out, P1 #4), A8 glossary/start-here, A9 coverage table. **UAT'd live 2026-08-09 (see Done section below): Phases 1–3 verified working via Playwright e2e (83 tests) + spot checks — no regressions found.** → *Design / UI*
+14. ✅ **[DONE 2026-08-09] Per-jurisdiction coverage transparency — extends A9.** Shipped as a collapsed-by-default "Coverage by jurisdiction" table (below the trends band, matching the "How to use this explorer" treatment) on every tab with >1 jurisdiction: state/report/finding counts sorted by finding_count desc, so thin (0-finding, metadata-only-by-design) states visually recede while PA/NY/NJ stand out. Pipeline: new `JurisdictionStat` model + `PatternsSummary.by_jurisdiction`, computed in `pipeline.patterns.summarize()`, baked per-collection into `patterns_by_collection.json`. Auto-hides on ferc_audit (single jurisdiction = nothing to show). Verified live with Playwright (desktop + mobile screenshots, both themes); see the Done section below for the mobile-overflow bug this UAT pass also caught and fixed. → *Design / UI*
+15. ✅ **[DONE 2026-08-09] Real CA ERRA-decision parser.** Turned out more feasible than scoped: every CPUC decision carries a formally-headed, sequentially-numbered "Findings of Fact" section — a genuine anchor, not prose to pattern-match. New `parse_ca_findings_of_fact` (anchored, bounded, numbering-validated, fail-closed) replaced the old marker-based parser entirely. **+37 findings** from the one currently-fetchable ERRA seed (2025 PG&E decision, D.25-06-007); the corpus's other 4 ERRA seeds are 2003-2010 HTML-only captures (`fetch: false`) — untested against this parser, likely need HTML extraction support first (separate, smaller follow-up if more ERRA decisions get seeded). See ISSUES.md 2026-08-09 for the full design writeup (including the "take every Finding of Fact, don't curate which ones read as newsworthy" call). → *Pipeline & data*
+
 **P4 — supporting / DX / lower (pull when adjacent):**
-11. ⊕ **[low] Reusable `verify-by-download` helper** — wrap the proven stream-GET + ~45 MB cap + `%PDF-` magic + `fitz` page-1 caption + page_count into `scripts/verify_pdf_url.py` (or a `pipeline.sources --check-url` flag) so source verification is one repeatable command, not a throwaway script that block-buffers and hangs (the 2026-06-22 "Download + verify page 1" exit-144 was a `pkill` of exactly that). Pattern already in the skill + data-sources.md. → *Quality & testing*
+11. ✅ **[DONE 2026-07-10] Reusable `verify-by-download` helper** — landed as `pipeline.verify_sources --live` + the reusable primitives `fetch_pdf_bytes` (stream-GET + 45 MB cap + browser-UA fallback), `company_tokens`, `content_match_fails`. Re-fetches every fetchable PDF and re-confirms it is STILL the claimed document (page-count == committed report + a company token present in the text), closing the gap where the offline sweep marks a `fetch=true` record PROVEN on the `page_count>0` shortcut without re-checking content. Caught the image-only CA UAB scans (0 extractable text) that would otherwise have shipped blind. Full corpus: 279 verified, 0 mismatches. → *Quality & testing*
 12. [med] partial-date support · full-text search · company-response capture · interconnection facet · filtered CSV export · doc-type facet · listing↔PDF integrity check.
 13. [low] absolute llms.txt URLs · per-report markdown pages · MBR-seller relabel of the 3 `unknown` FERC audits · theme A/B variants · accessibility/Lighthouse pass.
 
 ---
+
+## ▶ Done 2026-08-09 — CA parser garbage bug (found via thin-insight survey) + UAT of Phase 1–3 UX ship
+
+- **Fixed a 4th recurrence of the loose-marker-parser anti-pattern.** Surveying per-state finding
+  density to find where to "dig in more" (per-jurisdiction query against `docs/data/reports.json`)
+  surfaced CA at only 4 findings across 22 records — both from a `balancing accounts performance
+  audit (Utility Audits Branch)` doc_type, not the ERRA decisions `structure_ca_audit` was built for.
+  The 2 "findings" were boilerplate (interest-rate methodology paragraph, standard distribution
+  notice), not audit content. Root cause: `pipeline/sources.py` dispatched CA to
+  `structure_ca_audit`/`parse_ca_erra_findings` (generic markers: "is not", "required to", "is
+  reasonable") on `jurisdiction == "CA"` alone, with 2 non-ERRA seeds left `parse: true` by
+  copy-paste. **Fixed:** gated the CA dispatch on doc_type containing "erra"; flipped the 2 seeds to
+  `parse: false`; hand-corrected the 2 committed `report.json` to metadata-only; new regression guard
+  `test_ca_findings_only_from_erra_decisions`. Corpus findings 813→**809**. Full detail: ISSUES.md
+  2026-08-09. **Also confirmed (not a bug):** both genuine CA ERRA seeds still show 0 findings —
+  `parse_ca_erra_findings` doesn't reliably work even on its intended target. A real ERRA-decision
+  parser is a candidate P2 item below, not attempted this session.
+- **UAT of the Phase 1–3 UX ship** (payload split, permalinks, lenses, ledger — merged `bc169d8`,
+  never live-UAT'd before this). Verified via the project's own Playwright e2e suite (`tests/e2e/`,
+  83 tests) + spot checks: sticky mobile bottom bar genuinely pins to the viewport (375×812), URL
+  permalinks round-trip, sort + Ledger view work, theme drill-down panel renders correctly, F2's
+  "0 recs" fix is live. **Tooling gotcha hit and resolved:** the Claude Browser MCP pane's "mobile"
+  resize preset sets `visualViewport.width=375` for painting but leaves `window.innerWidth≈888` for
+  layout — CSS `position:fixed` containing-block math (and any `getBoundingClientRect` read) is
+  computed off the latter, so the pane made a *working* sticky bar look broken (`top:1860`, way
+  outside the visible viewport). Cross-checked with real Playwright (`page_factory(width=375,
+  height=812)`) which showed the correct `top:751, width:375` — confirms this is a pane rendering
+  quirk, not a site bug (extends the existing "hidden-tab" MCP-pane caveat in AGENTS.md/memory to
+  fixed-position layout measurement, not just rAF/IntersectionObserver). **251+83 tests pass.**
+- **No new website bugs found** — Phase 1–3 is solid. One genuine gap identified for Phase 4/backlog
+  (not yet built): A9 "coverage & freshness transparency" is scoped at the *collection* level only;
+  there's no *per-jurisdiction* view, so a user can't see at a glance that (e.g.) CA/MI/most states
+  are metadata-only while PA/NY/NJ carry the real findings — the exact question this session's own
+  survey had to answer by hand-querying `reports.json`. Candidate: a per-state facet or a compact
+  jurisdiction table (docs/state-coverage.md already has the content, just stale and off-site).
 
 ## ▶ Done 2026-06-23 (cont. 2) — hardened loose parsers + corpus-wide garbage-finding guard
 
@@ -543,6 +626,12 @@ Current state: ~35 state PUC/audit docs across 12 jurisdictions (mostly 2-5 docs
 
 ## Design / UI — theme variants to A/B (user wants to test which sticks)
 
+- **[✅ PHASE 1 DONE 2026-07-16 — `c498b53`] Analyst-grade UX spec, Phase 1: analyst quick wins + perf floor + entry layer.** Shipped: **B2** payload split — `reports_index.json` (card/filter fields + `rec_count`/`amount_max` rollups) + lazy per-collection `findings_<collection>.json`; first-paint data **1.96 MB → 295 KB raw** (index 241 KB / 25 KB gz), losslessly reversible (`split_reports`/`merge_split` + a corpus round-trip parity test); stale 3.4 MB `reports_pre_cost_extraction.json` deleted. **B1** 20-card IntersectionObserver paging + threads built on first expand only. **A2** card scent (mechanical subject, 3 theme chips +N, report $ pill, amber harm tick) and the **F2** "0 recs" fix. **E1** hero search + mechanically-derived corpus trust line (`meta.jurisdictions_covered` added to the bake), year presets anchored on the corpus's newest year, "See an issue? Report it". **A3** sort, **A11** 150 ms debounce, **B3** phone bottom bar + tablet left panel + wrap/date fixes, **B4** pill sizing + retry states. 188 tests pass. **Still open from the spec:** Phase 2 (identity), Phase 3 (permalinks/ledger/lenses/data page/feeds), Phase 4 (dollar lens/Edition briefing). Deferred decision: `cross_links.json` (363 KB, still baked, still consumed by nothing) — surface it in the A4 company lens or stop shipping it.
+- **[high — SPEC READY 2026-07-16; Phase 1 shipped, Phases 2–4 open] Analyst-grade UX, interaction model & visual identity refresh.** Full spec: [docs/analyst-ux-identity-spec.md](docs/analyst-ux-identity-spec.md). Evaluated the live site at 375/768/1280px from two personas (FERC/regulatory analyst; general energy-sector reader), mined LBNL EMP (emp.lbl.gov) data-product conventions, and ran a comparative CTA/flow/JTBD study of ten enforcement & civic-data explorers (Violation Tracker, EPA ECHO, SEC EDGAR FTS, OSHA/DOL, FERC eLibrary as the pain baseline, ProPublica Nonprofit Explorer, CourtListener/RECAP, LegiScan, OpenSecrets, PUDL) — distilled into an 11-job JTBD map (§1.1), six core flows with acceptance tests (Part E2: orient, research-a-pattern, background-a-company, cite-&-share, take-the-data, monitor), and a per-surface CTA system (Part E1: hero search + corpus trust line, question-card router, source-triplet thread CTAs, "Get the data"/"About the data"/"What's new" nav, RSS follow CTAs; hard rules: no login walls, no export gates, no multi-field entry forms). 15 current-state findings (F1–F15), the load-bearing ones: collapsed cards carry no information scent (no subject/themes/$); the "0 recs" pill misreads as "no recommendations"; no shareable URL state/permalinks; whole-corpus DOM render janks scrolling; reports.json (1.9 MB raw) is the first-paint payload; stale 3.4 MB `reports_pre_cost_extraction.json` + unconsumed `cross_links.json` ship in docs/data; no sort, no compact ledger view, no company lens; identity reads generic-AI-pastel and rec-blue collides with brand periwinkle. Spec keeps periwinkle as anchor and derives the full palette by hue relationships (finding=near-complement amber, rec=split-complement teal, categorical wheel for charts), system-stack typography with mono dockets + serif finding titles, "stamp" pills, ledger surfaces. 4 phases with acceptance criteria; Phase 4 (dollar lens, annual Edition briefing) gated on the amounts scale-out (P1 #4). Absorbs/updates existing items: filtered CSV export + stable cite URLs, doc-type facet insight, per-report pages, accessibility/Lighthouse pass, "editorial + periwinkle" variant (this spec IS that variant, applied as default).
+- **[high — NEXT] Analyst-UX spec Phase 3, remainder: A7 · A10 · E1 CTA build-out.** Shipped so far: A1 permalinks (`34d42ff`), A5 theme panel + A4 company lens (`69afe96`), A3 ledger (`f2bbb0f`). **Left:** **A7** a `data.html` access-mode matrix (bulk JSON / CSV / llms.txt / per-record), a data dictionary covering every `findings.csv` column, suggested citation, and a changelog; plus a **filtered** CSV export in the toolbar (export what you're looking at, not the whole corpus — the Violation Tracker pattern). **A10** `feed.xml` (global + per-collection + per-company) from `build.py`, with **stable GUIDs** (the report id, never a hash of mutable fields) — the no-account monitoring path. **E1** slim header nav (Get the data · About the data · What's new — provenance-as-navigation), and the OpenSecrets-style question-card router ("Has my utility been audited?" → Search by company). Acceptance for each is in the spec's Phase 3 block; flows F-B…F-F have interaction budgets to meet.
+- **[high — needs Pranava, blocks nothing] Phase 2 identity: the "doesn't feel like Claude" sign-off.** The palette/type/surface work is built, verified and committed (`e17f01a`); the one acceptance criterion left is a human aesthetic read, which the spec explicitly reserves. Before/after screenshots at 375/768/1280 × light/dark were produced. If the answer is "still too soft", the two levers are (a) C2's deferred self-hosted serif (~35 KB Source Serif subset, behind a measured before/after — the decision gate is written and untriggered), and (b) pushing the surface further toward ledger.
+- **[✅ PHASE 2 BUILT 2026-07-16 — needs the user's visual sign-off] Analyst-UX spec Phase 2: "public record, periwinkle" identity.** C1 palette derived by hue relationship from the periwinkle anchor (finding = near-complement ochre, rec = split-complement **teal** — retires the 212° steel blue that read as brand at dot size (F15); new `--rule`, `--cat-1…5`, `--on-accent`, `--on-status` tokens). C2: serif finding titles, mono dockets/$ figures, uppercase eyebrows. C3: hairlines over boxes, radius 12→8, no resting shadow, **stamps** replacing pastel pills (outline default; only the two semantic states fill), square monogram replacing the circle avatar, categorical chart bars. **`tests/test_palette.py` is the new durable guard** (+42 tests → 230): WCAG ≥4.5:1 on every text/bg pair in both themes, no hardcoded hex outside `:root`, ≥45° semantic-vs-brand hue distance. It immediately caught a **pre-existing dark-mode bug** (white on light-periwinkle `.pill.solid`/skip-link = 2.73:1) and that the spec's own `#A8690A` amber missed AA at 4.48:1. **Open:** the user's "doesn't feel like Claude" check — before/after screenshots at 375/768/1280 × light/dark. C2's self-hosted-serif gate remains deferred (not triggered).
+- **[med] Filter-chip touch targets miss the 44px floor (fold into the spec's Phase-2 B4 a11y pass).** CLAUDE.md calls ≥44px "non-negotiable on touch devices", but `.filter-chip` is ~28px and `.preset-chip` ~32px, and both live inside the mobile bottom-sheet / tablet slide-in — finger-only surfaces. Pre-existing for `.filter-chip` (Phase 1 only added `.preset-chip` alongside it at the same scale, and raised `.sort-select` to 44px across the whole ≤1023px touch band). Fixing chips in isolation would leave them visually inconsistent with the pill scale, so do it with B4's pill-size/contrast pass, not before. Caught by code review of the Phase-1 diff (2026-07-16).
 - **[med] Wave-style threaded theme.** Google Wave inspiration: findings as threaded/conversational items with an inbox-like reading flow. Swappable.
 - **[med] Editorial + periwinkle theme.** Restrained FT/ProPublica public-record look, periwinkle accents. Swappable.
 - **[low] Runtime theme switcher.** Toggle Plus-stream / Wave-threaded / Editorial to decide which the user prefers (chosen v1 = Plus-stream).

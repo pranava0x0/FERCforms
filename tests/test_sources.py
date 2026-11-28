@@ -315,6 +315,46 @@ def test_state_rate_case_reports_are_metadata_only():
     assert not offenders, f"state_rate_case reports must be metadata-only: {offenders}"
 
 
+def test_ca_findings_only_from_erra_decisions():
+    """structure_ca_audit / parse_ca_erra_findings is a marker-based parser built for
+    ERRA reasonableness-decision prose ("We find that...", "is ordered", "is
+    reasonable"). Its markers are generic enough to match ordinary sentences in any
+    CA legal document, so pointing it at a non-ERRA doc_type garbles: 2 CPUC Utility
+    Audits Branch "balancing accounts performance audit" records (parse=True left on
+    by copy-paste from the ERRA seeds) were "structured" into 2 findings each that
+    were actually the interest-rate-methodology boilerplate paragraph and the
+    standard "this report is intended solely for..." distribution notice — not
+    audit findings. Fixed by gating the CA dispatch in pipeline/sources.py on
+    doc_type; this guards against a future seed reintroducing parse=True on a
+    non-ERRA CA record. See ISSUES.md 2026-08-09."""
+    offenders = []
+    for p in sorted(config.PROCESSED_DIR.glob("*/report.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d.get("jurisdiction") != "CA" or not d.get("findings"):
+            continue
+        if "erra" not in (d.get("doc_type") or "").lower():
+            offenders.append(f"{p.parent.name}: doc_type={d.get('doc_type')!r}")
+    assert not offenders, f"non-ERRA CA reports carrying findings: {offenders}"
+
+
+def test_ca_erra_parser_still_produces_findings():
+    """Companion to the negative check above (2026-08-10 code review): that test
+    passes vacuously if the ERRA parser silently regresses to 0 findings on
+    every CA record — nothing else in the suite would catch it, since
+    tests/test_state_structure.py's real-report regression test reads a
+    gitignored text.json and only runs locally, skipping in CI. This operates
+    on the COMMITTED report.json corpus, so a regression that wipes the
+    already-parsed findings fails here regardless of what's cached locally."""
+    erra_with_findings = [
+        p.parent.name
+        for p in sorted(config.PROCESSED_DIR.glob("*/report.json"))
+        for d in [json.loads(p.read_text(encoding="utf-8"))]
+        if d.get("jurisdiction") == "CA" and "erra" in (d.get("doc_type") or "").lower()
+        and d.get("finding_count", 0) > 0
+    ]
+    assert erra_with_findings, "no committed CA ERRA report carries findings — parser may have regressed to 0"
+
+
 def test_check_offline_rejects_quote_spanning_summary_and_recommendation():
     """Regression (2026-07-06 code review): check_offline used to join summary +
     every recommendation's text with a single space before the substring check, so
@@ -431,6 +471,41 @@ def test_verify_sources_load_seeds_skips_non_list_files():
     seeds = verify_sources._load_seeds()  # must not raise
     assert seeds, "expected seeds to load"
     assert all(isinstance(rec, dict) and "id" in rec for rec in seeds.values())
+
+
+def test_verify_sources_company_token_matching():
+    """`verify_sources` --live content-match: distinctive company tokens are found
+    in real document text (no false MISMATCH), and a genuinely wrong document — one
+    that never names the claimed company — is flagged. Guards the offline core of
+    the deep re-fetch check so a future tweak can't silently gut it (the WGL
+    PROJECTpipes false-positive that first-6-pages scanning produced, 2026-07-10)."""
+    from pipeline import verify_sources as vs
+
+    # Corporate suffixes / industry words are dropped; the brand/geographic
+    # remainder is what proves identity.
+    assert vs.company_tokens("Pacific Gas and Electric Company") == ["pacific"]
+    assert "pepco" in vs.company_tokens("Potomac Electric Power Company (Pepco)")
+    assert vs.company_tokens("Avista Corporation") == ["avista"]
+    # ≥3-char fallback keeps short distinctive brands but still drops stopwords.
+    assert vs.company_tokens("DTE Electric Company") == ["dte"]
+    # An all-generic name yields NO tokens, so the caller can't (and must not)
+    # trivially match every utility doc on "power"/"company" (defeating the check).
+    assert vs.company_tokens("Power Company") == []
+    assert vs.content_match_fails("Power Company", "totally unrelated text") == []
+
+    # A real audit that names the utility only deep inside still matches on the
+    # full-doc fallback text.
+    body = "Management Audit of PROJECTpipes ... the Washington Gas Light Company system"
+    assert vs.content_match_fails("Washington Gas Light Company", body) == []
+
+    # Matching is on whitespace-normalized text, NOT a despaced concatenation:
+    # a wrong doc whose adjacent words happen to concatenate into the token must
+    # still be flagged (no "the pep company" -> "pepco" false match).
+    assert vs.content_match_fails("Potomac Electric Power Company (Pepco)", "the pep company operates here")
+
+    # A wrong document — never mentions the claimed company — is flagged.
+    wrong = "This is the annual report of Some Other Utility, Inc. for fiscal year 2024."
+    assert vs.content_match_fails("Pacific Gas and Electric Company", wrong)
 
 
 def test_seed_inventory_covers_every_committed_seed():

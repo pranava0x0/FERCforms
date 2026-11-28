@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 from pipeline import config
-from pipeline.models import AuditReport, DocumentEvidence, PatternsSummary, ThemeStat
+from pipeline.models import AuditReport, DocumentEvidence, JurisdictionStat, PatternsSummary, ThemeStat
 
 logger = logging.getLogger(__name__)
 
@@ -209,10 +209,15 @@ def summarize(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] 
     by_industry: Counter[str] = Counter()
     by_year: Counter[str] = Counter()
     by_function: Counter[str] = Counter()
+    juris_reports: Counter[str] = Counter()
+    juris_findings: Counter[str] = Counter()
     title_counts: Counter[str] = Counter()
     theme_findings: Counter[str] = Counter()
     theme_reports: dict[str, set[str]] = {theme: set() for theme, _ in THEME_RULES}
     theme_examples: dict[str, list[str]] = {theme: [] for theme, _ in THEME_RULES}
+    # A5 drill-down: per-theme year + company tallies, counted once per REPORT.
+    theme_years: dict[str, Counter[str]] = {theme: Counter() for theme, _ in THEME_RULES}
+    theme_companies: dict[str, Counter[str]] = {theme: Counter() for theme, _ in THEME_RULES}
     theme_evidence: Counter[str] = Counter()
     evidence_reports: dict[str, set[str]] = {theme: set() for theme, _ in THEME_RULES}
     keyword_lookup = {theme: kws for theme, kws in THEME_RULES}
@@ -224,6 +229,11 @@ def summarize(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] 
             by_year[str(r.issued_date.year)] += 1
         for fn in r.functions:
             by_function[fn] += 1
+        juris_reports[r.jurisdiction] += 1
+        juris_findings[r.jurisdiction] += sum(1 for f in r.findings if not f.is_other_matter)
+        # Themes this REPORT carries — collected first, then tallied once, so a
+        # report restating one theme across several findings counts once.
+        report_themes: set[str] = set()
         for f in r.findings:
             rec_count += len(f.recommendations)
             if f.is_other_matter:
@@ -232,19 +242,23 @@ def summarize(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] 
                 finding_count += 1
                 title_counts[f.title] += 1
             for theme in _themes_for(finding_theme_text(f, include_recs=r.collection != "ferc_audit")):
-                theme_findings[theme] += 1
-                theme_reports[theme].add(r.id)
+                theme_findings[theme] += 1   # per-finding, unlike the tallies below
+                report_themes.add(theme)
                 if f.title not in theme_examples[theme] and len(theme_examples[theme]) < 4:
                     theme_examples[theme].append(f.title)
         # Reference records (structured=False) also count toward a theme's report
         # tally via their displayed descriptors — finding_count stays finding-only.
-        for theme in descriptor_themes(r):
-            theme_reports[theme].add(r.id)
+        report_themes.update(descriptor_themes(r))
         sidecar = (evidence or {}).get(r.id)
         for excerpt in (sidecar.excerpts if sidecar else []):
             theme_evidence[excerpt.theme] += 1
-            theme_reports[excerpt.theme].add(r.id)
             evidence_reports[excerpt.theme].add(r.id)
+            report_themes.add(excerpt.theme)
+        for theme in report_themes:
+            theme_reports[theme].add(r.id)
+            if r.issued_date:
+                theme_years[theme][str(r.issued_date.year)] += 1
+            theme_companies[theme][r.company] += 1
 
     themes = [
         ThemeStat(
@@ -256,6 +270,10 @@ def summarize(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] 
             example_titles=theme_examples[theme],
             evidence_count=theme_evidence[theme],
             evidence_report_count=len(evidence_reports[theme]),
+            by_year=dict(sorted(theme_years[theme].items())),
+            top_companies=[
+                {"company": c, "report_count": n} for c, n in theme_companies[theme].most_common(5)
+            ],
         )
         for theme, _ in THEME_RULES
         if theme_findings[theme] > 0 or theme_reports[theme]
@@ -263,6 +281,16 @@ def summarize(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] 
     themes.sort(key=lambda t: (t.report_count, t.finding_count), reverse=True)
 
     top_titles = [{"title": t, "count": c} for t, c in title_counts.most_common(25)]
+
+    by_jurisdiction = [
+        JurisdictionStat(
+            jurisdiction=j,
+            report_count=juris_reports[j],
+            finding_count=juris_findings[j],
+        )
+        for j in juris_reports
+    ]
+    by_jurisdiction.sort(key=lambda j: (j.finding_count, j.report_count), reverse=True)
 
     return PatternsSummary(
         report_count=len(reports),
@@ -272,6 +300,7 @@ def summarize(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] 
         by_industry=dict(by_industry.most_common()),
         by_year=dict(sorted(by_year.items())),
         by_function=dict(by_function.most_common()),
+        by_jurisdiction=by_jurisdiction,
         themes=themes,
         top_titles=top_titles,
         generated_at=date.today(),
