@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VA &amp; SC Case Preparation — FERC Audit Explorer</title>
+  <meta name="description" content="Prepare a source-linked reading brief from selected Virginia and South Carolina utility case passages, with positions, outcomes, date cutoffs and transparent coverage." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/case-preparation.css" />
+  <script>
+    try { const t=localStorage.getItem("ferc-theme"); if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"; } catch(e) {}
+  </script>
+  <script type="module" src="js/case-preparation.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#brief-results">Skip to brief</a>
+  <header class="site-header">
+    <a href="index.html" class="brief-home">FERC Audit Explorer</a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main class="brief-shell">
+    <h1>Prepare for a utility case</h1>
+    <p>Build a reading brief from Virginia and South Carolina public records. Check who said what, which outcomes are explicitly captured, and the original PDF pages.</p>
+    <p class="citation-note">This pilot searches selected source-checked passages, not every page or complete dockets. A topic match is a reading lead. A position does not establish adoption, and no match does not establish compliance.</p>
+    <form id="brief-form" class="brief-controls">
+      <div><label for="brief-state">Jurisdiction</label><select id="brief-state" disabled><option value="VA">Virginia</option><option value="SC">South Carolina</option></select></div>
+      <div><label for="brief-company">Utility to prioritize</label><select id="brief-company" disabled><option value="">All held utilities</option></select></div>
+      <div><label for="brief-docket">Target docket to prioritize (optional)</label><input id="brief-docket" type="text" maxlength="100" placeholder="PUR-2026-00056 or 2025-3-E" disabled /></div>
+      <div><label for="brief-date">Review as of (required)</label><input id="brief-date" type="date" required disabled /></div>
+      <div><label for="brief-theme">Topic</label><select id="brief-theme" disabled><option value="">All pilot topics</option></select></div>
+      <div><label for="brief-phrase">Literal phrase in a passage (optional)</label><input id="brief-phrase" type="search" maxlength="250" placeholder="e.g. collateral or fuel factor" disabled /></div>
+      <label class="brief-check"><input id="brief-analogies" type="checkbox" disabled /> Include the other pilot state’s analogies</label>
+      <button class="btn-secondary primary" type="submit" disabled>Generate brief</button>
+    </form>
+    <p class="citation-note">Utility and docket prioritize results; other held utilities in the selected state remain examples. The cutoff uses document issuance dates. It excludes later documents, including later outcomes, but does not assert that this library held every source on that date. Combined filings use their listed primary docket.</p>
+    <p id="brief-status" role="status">Loading source-checked passages…</p>
+    <p id="brief-error" role="alert" hidden></p>
+    <section id="brief-summary" aria-label="Brief scope and results"></section>
+    <div class="brief-actions"><button id="export-markdown" class="btn-secondary" disabled>Export Markdown</button><button id="export-csv" class="btn-secondary" disabled>Export evidence CSV</button></div>
+    <details class="brief-coverage">
+      <summary>Coverage and held-document chronology</summary>
+      <p>Counts describe the selected states and cutoff. “Searched” means a document’s selected annotated passages were searched. Readable documents without annotations remain in this source list. Source availability and low-text page flags reflect the verification snapshot; a page with fewer than 50 extracted characters may be blank or scanned.</p>
+      <div id="brief-coverage-counts"></div>
+      <ol id="brief-ledger"></ol>
+    </details>
+    <section id="brief-results" aria-label="Source-linked passages"></section>
+    <noscript>This brief requires JavaScript. The source annotations and document receipts are available in <a href="data/case_preparation.json">the pilot data download</a>.</noscript>
+    <footer><a href="index.html">Return to the explorer</a> · <a href="data/case_preparation.json">Download pilot evidence JSON</a></footer>
+  </main>
+</body>
+</html>

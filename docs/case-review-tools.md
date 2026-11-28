@@ -1,6 +1,6 @@
 # Tools for reviewing utility filings before a case
 
-**Status: proposed product and engineering specifications; these tools are not implemented.**
+**Status:** the bounded VA/SC case-preparation brief is implemented, with 32 source-checked annotations across 13 cases. [Implementation and validation](case-preparation-validation-2026-11-28.md). Private filing preflight and the amount/position workbook remain specifications.
 Prepared 2026-11-28. The corpus measurements below were taken before this session's refresh and
 expansion; they are a baseline, not the final size of the refreshed library. No user research or
 regulatory-outcome prediction has been performed. The personas and usability targets are product
