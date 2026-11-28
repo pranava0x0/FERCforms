@@ -12,8 +12,8 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-_FORM_RE = re.compile(r"FERC Form No\.?\s*(\d+(?:-[A-Z])?)")
-FORM_TO_INDUSTRY: dict[str, str] = {"1": "electric", "2": "gas", "6": "oil"}
+_FORM_RE = re.compile(r"FERC Form No\.?\s*(\d+(?:-?[A-Z])?)\b")
+FORM_TO_INDUSTRY: dict[str, str] = {"1": "electric", "2": "gas", "6": "oil", "549D": "gas"}
 # FERC's own terms (ferc.gov/audits): 'FA' = Financial Audit, 'PA' = Non-Financial
 # Audit (e.g. compliance or operational audits) — not "performance audit".
 _AUDIT_TYPE = {"FA": "financial", "PA": "non-financial"}
@@ -31,6 +31,7 @@ _SIGNALS: dict[str, list[tuple[str, int]]] = {
     ],
     "gas": [
         (r"ferc form no\.?\s*2\b", 5), (r"natural gas act", 2), (r"\bnga\b", 1),
+        (r"ferc form no\.?\s*549d\b", 5),
         (r"part\s*201\b", 4), (r"natural gas companies", 3), (r"ferc gas tariff", 3),
         (r"interstate (natural )?gas pipeline", 1),
     ],

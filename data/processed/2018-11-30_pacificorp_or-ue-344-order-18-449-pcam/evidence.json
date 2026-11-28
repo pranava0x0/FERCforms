@@ -1,0 +1,28 @@
+{
+  "id": "2018-11-30_pacificorp_or-ue-344-order-18-449-pcam",
+  "source_url": "https://apps.puc.state.or.us/orders/2018ords/18-449.pdf",
+  "pdf_sha256": "9ed494a0a95d665d85396f1cca687419665b82abfdebe3c574a2502f185113c8",
+  "page_count": 12,
+  "captured_at": "2026-11-28",
+  "document_label": "Document excerpt",
+  "excerpts": [
+    {
+      "theme": "Tariff administration & oversight",
+      "keyword": "tariff",
+      "quote": "PacifiCorp's PCAM contains a deadband, sharing mechanism, earnings test, and \namortization cap.3 The asymmetric deadband requires the company to absorb some \nnormal variation of power costs, and is set at a negative annual power cost variance of \n$15 million and a positive annual power cost variance of $30 million. Any amount above \nor below the deadband is subject to the sharing mechanism and earnings test. PacifiCorp \ncalculates its PCAM, and any resulting adjustment is reflected in its tariff Schedule 206.",
+      "pdf_page": 2
+    },
+    {
+      "theme": "Cost of service & rates",
+      "keyword": "return on equity",
+      "quote": "The sharing mechanism provides PacifiCorp the incentive to manage costs effectively by \nallocating 10 percent of the remaining variance to PacifiCorp and the balance to \ncustomers. The earnings test, which helps guard against over- and under-earning, \neliminates any power cost adjustment if the company earns within plus or minus \n100 basis points of its allowed return on equity (ROE). Finally, an amortization cap \nlimits amortization of deferred amounts under the PCAM in any year to 6 percent of \nPacifiCorp's revenues for the preceding calendar year.",
+      "pdf_page": 2
+    },
+    {
+      "theme": "Fuel & purchased-power cost recovery",
+      "keyword": "power cost adjustment",
+      "quote": "1 See In the Matter of PacifiCorp, dba Pacific Power, Request for a General Rate Revision, \nDocket No. UE 246, Order No. 12-493 at 14-15 (Dec 20, 2012) (establishing features of PacifiCorp's \nPCAM). \n2 See In the Matter of PacifiCorp, dba Pacific Power, 2013 Power Cost Adjustment Mechanism, \nDoc;,!<et No. UE 290, Order No. 14-357 (Oct 16, 2014); 2014 Power Cost Adjustment Mechanism, \nDoct(\\No. UE 298, Order No. 15-380 (Nov 25, 2015); 2015 Power Cost Adjustment Mechanism, \nDocketNo. UE 309, Order No. 16-459 (Nov 30, 2016); 2016 Power Cost Adjustment Mechanism, \nDocket No. UE 327, Order No, 17-524 (Dec 27, 2017) (all orders adopting stipulations, 2013 and 2014 \nPCAM filings resulted in no rate change due to the earnings test, and 2015 and 2016 PCAM filing resulted \nin no rate change due to the deadband).",
+      "pdf_page": 1
+    }
+  ]
+}

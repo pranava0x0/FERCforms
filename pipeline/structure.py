@@ -54,7 +54,7 @@ def _section(full: str, start: str, ends: list[str]) -> Optional[str]:
         rest = full[m.end() :]
         positions = [rest.find(e) for e in ends if rest.find(e) != -1]
         end = m.end() + min(positions) if positions else len(full)
-        return full[m.end() : end]
+        return re.sub(r"\n\s*[A-Z]\.\s*(?:Summary of\s*)?\Z", "", full[m.end() : end])
     return None
 
 
@@ -75,15 +75,15 @@ def _recommendations_section(full: str) -> Optional[str]:
     intro ("Audit staff('s) recommendations ...") and exclude the later
     "...Implementation of Recommendations" heading and TOC lines.
     """
-    for m in re.finditer(r"(?<!Implementation of )Recommendations\s*\n", full):
-        lookahead = full[m.end() : m.end() + 60]
-        if "Audit staff" not in lookahead:
+    for m in re.finditer(r"(?<!Implementation of )Recommendations(?: and Corrective Actions Taken)?\s*\n", full):
+        lookahead = full[m.end() : m.end() + 100]
+        if not re.search(r"(?:Audit staff|DAA)['’]?s?\s+recommendations\b", lookahead, re.I):
             continue
         rest = full[m.end() :]
         ends = ["Compliance and Implementation", "II. Background", "II.Background"]
         positions = [rest.find(e) for e in ends if rest.find(e) != -1]
         end = m.end() + min(positions) if positions else len(full)
-        return full[m.end() : end]
+        return re.sub(r"\n\s*[A-Z]\.\s*\Z", "", full[m.end() : end])
     return None
 
 
@@ -112,12 +112,35 @@ def _parse_recommendations(
     recs: list[dict] = []
     group: Optional[str] = None
     current: Optional[dict] = None
+    headings = {title: title for title in finding_titles}
+    for title in finding_titles:
+        # Summary headings sometimes add an acronym absent from the matching
+        # recommendations heading (e.g. AFUDC / ADIT / O&M in FA25-3).
+        without_acronym = re.sub(r"\s+\([^()]+\)$", "", title)
+        headings.setdefault(without_acronym, title)
+    # FA25-3 names its first finding "Zero Emission Credits and Renewable Energy
+    # Certificates", but its own recommendation index calls that topic
+    # "Accounting for Prepayments". Preserve both source wordings and link this
+    # documented alias only when the exact finding exists; an exact title wins.
+    credit_title = "Zero Emission Credits and Renewable Energy Certificates"
+    if credit_title in finding_titles:
+        headings.setdefault("Accounting for Prepayments", credit_title)
+    # Cleco FA18-3 shortens "Other Accounting Misclassifications" in its
+    # recommendation index; the boundary must not bleed into the prior topic.
+    if "Other Accounting Misclassifications" in finding_titles:
+        headings.setdefault("Accounting Misclassifications", "Other Accounting Misclassifications")
     for raw in section.splitlines():
         line = raw.strip()
         if not line:
             continue
+        if line in ("Other Matter", "Other Matters"):
+            if current:
+                recs.append(current)
+                current = None
+            group = None
+            continue
         is_numbered = re.match(r"^\d+\.\s", line)
-        title_match = next((t for t in finding_titles if line.startswith(t)), None)
+        title_match = next((title for heading, title in headings.items() if line.startswith(heading)), None)
         if title_match and not is_numbered:
             if current:
                 recs.append(current)
@@ -290,8 +313,11 @@ def _parse_listed_specs(block: Optional[str]) -> list[tuple[str, Optional[str], 
     """Parse a numbered OR bulleted 'Title – summary' Exec-Summary list -> specs."""
     if not block:
         return []
-    raw: list[str] = [m.group(2) for m in re.finditer(r"(?ms)^\s*(\d+)\.\s+(.+?)(?=^\s*\d+\.\s|\Z)", block)]
-    if not raw:  # fall back to bulleted lists (• ▪ ●)
+    numbered = list(re.finditer(r"(?ms)^\s*(\d+)\.\s+(.+?)(?=^\s*\d+\.\s|\Z)", block))
+    raw: list[str] = []
+    if numbered and [int(m.group(1)) for m in numbered] == list(range(1, len(numbered) + 1)):
+        raw = [m.group(2) for m in numbered]
+    if not raw:  # an incidental wrapped year must not suppress the real bullets
         raw = [m.group(1) for m in re.finditer(r"(?ms)^\s*[•▪●]\s+(.+?)(?=^\s*[•▪●]\s|\Z)", block)]
     specs: list[tuple[str, Optional[str], bool]] = []
     for body in raw:
@@ -486,6 +512,53 @@ def structure_regulatory_order(entry: ListingEntry, text: ReportText, existing_r
     )
 
 
+def _summary_text(entry: ListingEntry, text: ReportText) -> str:
+    """Keep ruled footnotes out of FERC executive-summary prose.
+
+    Some reports continue a finding onto the next page. A short left-aligned
+    footnote separator marks intervening footnotes (including carried footnotes
+    from a previous page). Use that explicit page geometry for the summary
+    reading view while retaining every character in the stored full extraction.
+    """
+    import fitz
+    import pdfplumber
+
+    pdf_path = next((
+        config.RAW_DIR / name
+        for name in (f"{entry.id}.pdf", f"{entry.accession_number}.pdf")
+        if (config.RAW_DIR / name).exists()
+    ), None)
+    originals = [page.text for page in text.pages]
+    if pdf_path is None:
+        return "\n".join(originals)
+    try:
+        with fitz.open(pdf_path) as pdf:
+            cutoffs = {}
+            for i, page in enumerate(pdf):
+                separators = [
+                    drawing["rect"].y0 for drawing in page.get_drawings()
+                    if 130 <= drawing["rect"].width <= 160
+                    and drawing["rect"].height <= 2
+                    and 60 <= drawing["rect"].x0 <= 85
+                    and drawing["rect"].y0 > page.rect.height * 0.45
+                ]
+                if separators:
+                    cutoffs[i] = min(separators)
+        if cutoffs:
+            with pdfplumber.open(pdf_path) as pdf:
+                for i, cutoff in cutoffs.items():
+                    if i >= len(originals):
+                        continue
+                    page = pdf.pages[i]
+                    originals[i] = page.crop((0, 0, page.width, cutoff)).extract_text(
+                        layout=False, x_tolerance=3, y_tolerance=3,
+                    ) or ""
+    except Exception as exc:  # noqa: BLE001 — a missing reading view cannot abort metadata extraction
+        logger.warning("footnote geometry unavailable for %s: %s", entry.id, exc)
+        return "\n".join(page.text for page in text.pages)
+    return "\n".join(originals)
+
+
 def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
     # Read existing report to get collection/doc_type (set by sources.py)
     existing_report_path = config.PROCESSED_DIR / entry.id / "report.json"
@@ -538,7 +611,7 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
     page1 = text.pages[0].text if text.pages else ""
     full_raw = "\n".join(p.text for p in text.pages)
     meta = _metadata(page1, full_raw)
-    full = _clean(full_raw, meta["docket_full"])
+    full = _clean(_summary_text(entry, text), meta["docket_full"])
 
     # Findings: prefer the exec-summary "Summary of [Noncompliance] Findings" list
     # (title + inline verbatim summary). Most reports lack it, so fall back to the
@@ -553,9 +626,9 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
     # That recovery is ADDITIVE: it runs ONLY when this primary path finds 0 real
     # findings, so the validated reports never enter it and cannot regress. Don't
     # globally swap the extractor or loosen the headers here: a naive change regressed
-    # the validated path before (Cleco, MISO). PDF re-extraction is itself
-    # nondeterministic (see ISSUES.md 2026-06-23) — re-structure targeted ids, never
-    # the whole corpus, and keep the snapshot test green.
+    # the validated path before (Cleco, MISO). A year at the end of a wrapped line
+    # ("2018.") can look like a numbered finding. Validate the sequence and stated
+    # count before allowing an executive-summary parse to override the TOC.
     es_block = _section_any(
         full,
         [
@@ -567,6 +640,19 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
         ["Summary of Other Matter", "Recommendations", "II. Background"],
     )
     es_items = _parse_numbered_findings(es_block)
+    stated_count = _stated_finding_count(full_raw)
+    if es_items and (
+        [number for number, _title, _summary in es_items] != list(range(1, len(es_items) + 1))
+        or (stated_count is not None and len(es_items) != stated_count)
+    ):
+        logger.warning(
+            "%s: rejected incomplete executive-summary list (%d parsed, %s stated); trying count-gated bullets, then TOC",
+            entry.id, len(es_items), stated_count,
+        )
+        bulleted = _parse_listed_specs(es_block)
+        es_items = [
+            (i, title, summary) for i, (title, summary, _other) in enumerate(bulleted, 1)
+        ] if stated_count is not None and len(bulleted) == stated_count else []
     if es_items:
         specs = [(t, s, False) for _n, t, s in es_items]
         om_block = _section(full, "Summary of Other Matter", ["Recommendations", "II. Background"])
@@ -831,12 +917,19 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Structure extracted report text into findings")
     ap.add_argument("--listing", type=Path, default=config.LISTING_PATH)
     ap.add_argument("--limit", type=int, default=None, help="only the N most-recent reports")
+    ap.add_argument("--ids", nargs="+", help="restrict processing to these report ids")
+    ap.add_argument(
+        "--overwrite", action="store_true",
+        help="replace existing reports for explicitly selected --ids only",
+    )
     ap.add_argument(
         "--electric-only",
         action="store_true",
         help="restrict to Form 1 / electric reports (uses classification.json)",
     )
     args = ap.parse_args()
+    if args.overwrite and not args.ids:
+        ap.error("--overwrite requires --ids so validated reports cannot be replaced in bulk")
 
     listing = load_listing(args.listing)
     listing_ids = set(listing.keys())
@@ -850,6 +943,11 @@ def main() -> None:
             all_ids.add(rid)
 
     ids = sorted(all_ids, reverse=True)  # Sort for consistent processing
+    if args.ids:
+        unknown = sorted(set(args.ids) - all_ids)
+        if unknown:
+            ap.error(f"unknown report ids: {', '.join(unknown)}")
+        ids = [rid for rid in ids if rid in set(args.ids)]
 
     if args.electric_only:
         classification_path = config.PROCESSED_DIR / "classification.json"
@@ -860,6 +958,14 @@ def main() -> None:
         electric = {rid for rid, c in classification.items() if c.get("industry") == "electric"}
         ids = [rid for rid in ids if rid in electric]
 
+    # A normal pipeline refresh is append-only. Reprocessing an existing report
+    # can erase reviewed findings and cited amounts even when its source is the
+    # same PDF; it must be a deliberately targeted operation.
+    ids = [
+        rid for rid in ids
+        if (config.PROCESSED_DIR / rid / "text.json").exists()
+        and (args.overwrite or not (config.PROCESSED_DIR / rid / "report.json").exists())
+    ]
     if args.limit is not None:
         ids = ids[: args.limit]
 

@@ -5,10 +5,30 @@ description: Refresh or extend the FERC Audit Explorer dataset for THIS project 
 
 # Refreshing the FERC Audit Explorer dataset
 
+## Current safe refresh workflow — 2026-11-28
+
+- Run commands in the project's `.venv` when the system interpreter lacks declared dependencies.
+- Normal extraction and structuring preserve existing output. Replace deliberately with `--ids <id> --overwrite`; never bulk-overwrite reviewed reports. The historical Cleco issue reproduced as a wrapped year parsed as item 2018, not unstable PDF bytes; sequence/count gates now protect executive-summary selection.
+- Discover fresh FERC reports with `python -m pipeline.discover --since YYYY-MM-DD --until YYYY-MM-DD --out data/sources/ferc-discovery-YYYYMMDD.json`. The actual eLibrary fields are `resultsPerPage`, `curPage`, and `dateSearches`; ten relevance hits or the old `page` parameter are not a complete refresh. Read all reported hits and cross-check `/audits`. Completion descriptions can say **approving**, not only issuing. Verify each source PDF before appending the listing.
+- `pipeline.fetch` uses the public native single-PDF route when the file-list API reports exactly one public PDF; multiple attachments retain combined-PDF handling. No guessed file IDs or restricted documents.
+- Expand cited dollar mentions with `python -m pipeline.amounts_enrich --all --missing`; then `python -m pipeline.verify_amounts --live`. Source-page verification independently reads cached PDFs; add `--fresh` to force network downloads. Neither command rewrites `text.json` or findings.
+- Build reference-topic evidence with `python -m pipeline.evidence`; verify with `python -m pipeline.evidence --verify`. These are source excerpts, never legal findings/adoption claims. Reviewed paragraphs in `data/topic_evidence_curated.json` survive regeneration and are bound to source hashes. Missing/scanned PDFs retain reference coverage limits. Commit sidecars with seeds/reports/baked output.
+- Before any full rebuild, inspect ignored untracked `report.json` files as well as `git status`: glob-based stages can pick up old local phantom records. Do not ingest the preserved `.local-quarantine/2026-11-28/` artifacts without independent source verification.
+- Updated VA public API and SC direct-docket recipes: `docs/state-depth-2026-11-28.md`. Case-review product proposals: `docs/case-review-tools.md`.
+
 Pipeline lives in `pipeline/`; it produces baked JSON in `docs/data/` + `docs/llms*.txt` that the
 static site reads. Full per-source access mechanics: [docs/data-sources.md](../../../docs/data-sources.md).
 Commit discipline (load-bearing): **keep a seed and its baked output (`docs/data/*.json`,
 `docs/llms*.txt`) in the SAME commit.** Run `python3 -m pytest` before every commit.
+
+## California shortcut — use before web research
+
+`python3 -m pipeline.discover_ca discover --kind audit|reference|rate-case --output <receipt.json>`
+reads the known official CPUC indexes, skips held URLs, and caches capped PDFs with pages 1–3
+and hashes. Review candidates, then `ingest --seed <reviewed-seed.json> --receipt <receipt.json>`.
+It accepts metadata-only CA records and refuses changed existing reports. See
+[the reusable CA workflow](../../../docs/data-sources.md#reusable-california-discovery--september-24-2026)
+for selectors, year/match/limit flags and limits. Discovery is not an automatic publisher.
 
 ## 1. Rebuild only (data already ingested)
 
