@@ -4,6 +4,10 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Active 2026-11-28 — VA / SC case-preparation brief
+
+User requested implementation in the same PR, starting with source-linked position/outcome annotations and end-to-end tests. Scope and additive schema: [implementation plan](docs/case-preparation-implementation.md). Deliver the static brief, date cutoff, case-aware grouping, honest coverage and source-faithful Markdown/CSV exports. The private preflight and amount workbook remain separate future slices.
+
 ## Done 2026-11-28 — cited amounts, reliable refreshes, and state evidence
 
 User-authorized sequence: display and expand cited dollar amounts; make extraction/structuring repeatable and safe; refresh FERC audit issuances; deepen page-cited topic patterns for non-audit records, especially Virginia and South Carolina; specify pre-case review tools in parallel. Existing themes and verbatim-source rules apply.
