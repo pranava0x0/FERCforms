@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 from pipeline import config
-from pipeline.models import AuditReport, PatternsSummary, ThemeStat
+from pipeline.models import AuditReport, DocumentEvidence, PatternsSummary, ThemeStat
 
 logger = logging.getLogger(__name__)
 
@@ -205,7 +205,7 @@ def load_reports(processed_dir: Path) -> list[AuditReport]:
     return reports
 
 
-def summarize(reports: list[AuditReport]) -> PatternsSummary:
+def summarize(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] | None = None) -> PatternsSummary:
     by_industry: Counter[str] = Counter()
     by_year: Counter[str] = Counter()
     by_function: Counter[str] = Counter()
@@ -213,6 +213,8 @@ def summarize(reports: list[AuditReport]) -> PatternsSummary:
     theme_findings: Counter[str] = Counter()
     theme_reports: dict[str, set[str]] = {theme: set() for theme, _ in THEME_RULES}
     theme_examples: dict[str, list[str]] = {theme: [] for theme, _ in THEME_RULES}
+    theme_evidence: Counter[str] = Counter()
+    evidence_reports: dict[str, set[str]] = {theme: set() for theme, _ in THEME_RULES}
     keyword_lookup = {theme: kws for theme, kws in THEME_RULES}
 
     finding_count = other_count = rec_count = 0
@@ -238,6 +240,11 @@ def summarize(reports: list[AuditReport]) -> PatternsSummary:
         # tally via their displayed descriptors — finding_count stays finding-only.
         for theme in descriptor_themes(r):
             theme_reports[theme].add(r.id)
+        sidecar = (evidence or {}).get(r.id)
+        for excerpt in (sidecar.excerpts if sidecar else []):
+            theme_evidence[excerpt.theme] += 1
+            theme_reports[excerpt.theme].add(r.id)
+            evidence_reports[excerpt.theme].add(r.id)
 
     themes = [
         ThemeStat(
@@ -247,6 +254,8 @@ def summarize(reports: list[AuditReport]) -> PatternsSummary:
             finding_count=theme_findings[theme],
             report_count=len(theme_reports[theme]),
             example_titles=theme_examples[theme],
+            evidence_count=theme_evidence[theme],
+            evidence_report_count=len(evidence_reports[theme]),
         )
         for theme, _ in THEME_RULES
         if theme_findings[theme] > 0 or theme_reports[theme]
@@ -279,7 +288,8 @@ def main() -> None:
     if not reports:
         logger.warning("no structured reports found in %s (run structure first)", config.PROCESSED_DIR)
         return
-    summary = summarize(reports)
+    from pipeline.evidence import load_evidence
+    summary = summarize(reports, load_evidence(config.PROCESSED_DIR, reports))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(summary.model_dump_json(indent=2), encoding="utf-8")
     logger.info(
