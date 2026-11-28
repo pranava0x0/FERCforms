@@ -4,6 +4,9 @@ Living audit trail. Each bug: date · area · description · root cause (**code 
 
 ## Resolved (this session)
 
+- **2026-11-28 · extraction/structure · reproduced parser-selection bug, not extraction nondeterminism.** Two fresh CLI processes extracted Cleco’s 72 pages identically. A wrapped year `2018.` was treated as item 2018 and suppressed a complete 12-finding TOC. Executive-summary numbering now must start at 1, remain sequential, and match the document-stated count when present. A temporary parse produced all 12; existing curated records were preserved. Kern’s five findings plus one Other Matter are correctly distinct. Extract/structure now accept `--ids` and targeted `--overwrite`; ordinary runs preserve existing output and apply limits after pending filtering. 35 focused tests passed. Historical nondeterminism remains unproven beyond the tested inputs.
+
+
 - **2026-11-28 · local data integrity · pre-existing ignored records contaminated rebuild inputs.** Baseline tests found 68 untracked `data/processed/*/report.json` and five untracked placeholder seed files, all absent from the published 407-document corpus. A rebuild would silently include them. Moved these 73 local files, without deleting them, to `.local-quarantine/2026-11-28/`; its manifest records every original path. Quarantine is locally excluded from Git. Baseline tests pass after isolation; existing committed sources and baked records are untouched. Do not restore these to ingestion paths without source verification.
 
 

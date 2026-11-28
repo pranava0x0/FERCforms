@@ -73,7 +73,10 @@ def extract_pages(pdf_path: Path) -> list[PageText]:
         for i, page in enumerate(pdf.pages):
             text, extractor = "", "none"
             try:
-                text = page.extract_text() or ""
+                # Pin the layout choices used by the original corpus instead of
+                # inheriting changing library defaults. Requirements pins the
+                # extractor version; these parameters pin its reading policy.
+                text = page.extract_text(layout=False, x_tolerance=3, y_tolerance=3) or ""
                 extractor = "pdfplumber"
             except Exception as exc:  # noqa: BLE001 — never let one page abort
                 logger.warning("pdfplumber failed on %s p%d: %s", pdf_path.name, i + 1, exc)
@@ -202,12 +205,19 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Extract per-page text from report PDFs")
     ap.add_argument("--listing", type=Path, default=config.LISTING_PATH)
     ap.add_argument("--limit", type=int, default=None, help="only the N most-recent reports")
+    ap.add_argument("--ids", nargs="+", help="restrict processing to these report ids")
+    ap.add_argument(
+        "--overwrite", action="store_true",
+        help="replace existing text for explicitly selected --ids only",
+    )
     ap.add_argument(
         "--electric-only",
         action="store_true",
         help="restrict to Form 1 / electric reports (uses classification.json)",
     )
     args = ap.parse_args()
+    if args.overwrite and not args.ids:
+        ap.error("--overwrite requires --ids so cached text cannot be replaced in bulk")
 
     # Load from reports.json to include seed documents (state audits, rate cases)
     # Falls back to listing.json if reports.json doesn't exist
@@ -216,7 +226,7 @@ def main() -> None:
 
     # Also include seed documents from processed directory (added by sources.py)
     # These have report.json but aren't in listing.json
-    for report_path in config.PROCESSED_DIR.glob("*/report.json"):
+    for report_path in sorted(config.PROCESSED_DIR.glob("*/report.json")):
         rid = report_path.parent.name
         if rid not in entry_by_id:
             # Create minimal entry for seed documents
@@ -232,7 +242,13 @@ def main() -> None:
                 source_note=report_data.get("source_note", ""),
             )
 
-    entries = list(entry_by_id.values())
+    entries = sorted(entry_by_id.values(), key=lambda entry: entry.id, reverse=True)
+    if args.ids:
+        unknown = sorted(set(args.ids) - set(entry_by_id))
+        if unknown:
+            ap.error(f"unknown report ids: {', '.join(unknown)}")
+        selected_ids = set(args.ids)
+        entries = [entry for entry in entries if entry.id in selected_ids]
 
     if args.electric_only:
         classification_path = config.PROCESSED_DIR / "classification.json"
@@ -257,7 +273,7 @@ def main() -> None:
             logger.debug("skipping %s: no PDF in raw/", entry.id)
             continue
 
-        if text_path.exists():
+        if text_path.exists() and not args.overwrite:
             logger.debug("skipping %s: text.json already exists", entry.id)
             continue
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from pathlib import Path
 
 import pytest
 
@@ -179,6 +180,96 @@ def test_structure_report_toc_fallback():
     assert [f.title for f in report.findings] == ["Accounting for Lobbying Costs", "Depreciation Rates"]
     assert report.findings[0].summary.startswith("The company improperly recorded lobbying costs")
     assert report.audit_type == "financial"
+
+
+@pytest.mark.parametrize(
+    "numbered_text",
+    [
+        "The preceding bullet ends with a year:\n2018.\n• Revenue Credits – incorrectly recorded revenue.\n",
+        "1. Partial Topic – only one of two findings survived extraction.\n",
+        "2. Wrong Start – a fragment.\n3. Wrong Continuation – another fragment.\n",
+    ],
+)
+def test_incomplete_exec_summary_cannot_override_complete_toc(numbered_text: str) -> None:
+    """A wrapped year or partial list must not collapse the complete TOC parse.
+
+    Cleco FA18-3's bulleted summary contains a line-ending ``2018.`` which the
+    generic numbered-list regex treated as item 2018, overriding its 12-item TOC.
+    This fixture also covers a sequence-shaped but incomplete executive summary.
+    """
+    body = (
+        "C. Summary of Noncompliance Findings\n"
+        "Audit staff identified two areas of noncompliance.\n"
+        + numbered_text
+        + "D. Recommendations\nAudit staff recommends corrective action.\n"
+        + _TOC_BODY
+    )
+    text = _report_text().model_copy(update={
+        "pages": [
+            PageText(page=1, char_count=len(_COVER), is_image_only=False, extractor="pdfplumber", text=_COVER),
+            PageText(page=2, char_count=len(body), is_image_only=False, extractor="pdfplumber", text=body),
+        ],
+    })
+    report = structure.structure_report(_entry(), text)
+    assert report.finding_count == 2
+    assert [finding.title for finding in report.findings] == [
+        "Accounting for Lobbying Costs", "Depreciation Rates",
+    ]
+
+
+def test_structure_cli_preserves_existing_reports_and_limits_only_pending(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An append-only refresh keeps reviewed bytes, even with old text present."""
+    existing = _entry().model_copy(update={"id": "z-existing"})
+    pending = _entry().model_copy(update={"id": "a-pending"})
+    reviewed = b'{"reviewed": "preserve findings and amount citations exactly"}\n'
+    for entry in (existing, pending):
+        folder = tmp_path / entry.id
+        folder.mkdir()
+        (folder / "text.json").write_text(
+            _report_text().model_copy(update={"id": entry.id}).model_dump_json(), encoding="utf-8",
+        )
+    (tmp_path / existing.id / "report.json").write_bytes(reviewed)
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path)
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {e.id: e for e in (existing, pending)})
+    monkeypatch.setattr("sys.argv", ["structure", "--limit", "1"])
+
+    structure.main()
+
+    assert (tmp_path / existing.id / "report.json").read_bytes() == reviewed
+    generated = json.loads((tmp_path / pending.id / "report.json").read_text())
+    assert generated["finding_count"] == 2
+
+
+def test_structure_cli_overwrite_requires_target_ids(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.argv", ["structure", "--overwrite"])
+    with pytest.raises(SystemExit) as error:
+        structure.main()
+    assert error.value.code == 2
+
+
+def test_structure_cli_overwrites_only_selected_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    selected = _entry().model_copy(update={"id": "selected"})
+    other = _entry().model_copy(update={"id": "other"})
+    reviewed = b'{"collection": "ferc_audit"}\n'
+    for entry in (selected, other):
+        folder = tmp_path / entry.id
+        folder.mkdir()
+        (folder / "report.json").write_bytes(reviewed)
+        (folder / "text.json").write_text(
+            _report_text().model_copy(update={"id": entry.id}).model_dump_json(), encoding="utf-8",
+        )
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path)
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {e.id: e for e in (selected, other)})
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", selected.id, "--overwrite"])
+
+    structure.main()
+
+    assert json.loads((tmp_path / selected.id / "report.json").read_text())["finding_count"] == 2
+    assert (tmp_path / other.id / "report.json").read_bytes() == reviewed
 
 
 @pytest.mark.parametrize(
