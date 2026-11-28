@@ -548,6 +548,10 @@ a:hover { color: var(--accent-hover); }
 .finding-title { font-weight: 600; font-size: 14.5px; }
 .finding-flag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
 .finding-summary { margin: 6px 0 0; font-size: 13.5px; color: var(--text); }
+.amount-citation { margin-top: 10px; padding: 0 12px 10px; border: 1px solid var(--accent-line); border-radius: var(--radius); background: var(--accent-weak); }
+.amount-citation > summary { min-height: 44px; display: list-item; align-content: center; padding: 10px 0; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.amount-citation blockquote { margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--accent-line); font-size: 13px; overflow-wrap: anywhere; }
+.citation-note { font-size: 12px; color: var(--text-muted); }
 
 /* Per-finding taxonomy tags + the ratepayer-harm ("cost to customers") badge. */
 .finding-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }

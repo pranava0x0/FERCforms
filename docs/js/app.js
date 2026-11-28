@@ -416,7 +416,13 @@ function kv(label, value, muted) {
   ];
 }
 
-function findingNode(f) {
+function sourcePageUrl(report, page) {
+  const url = /\.pdf(?:[?#]|$)/i.test(report.pdf_download_url || "")
+    ? report.pdf_download_url : report.source_page_url;
+  return url ? `${url.split("#")[0]}#page=${page}` : null;
+}
+
+function findingNode(f, report) {
   const head = el("div", { class: "finding-head" }, [
     el("span", { class: "dot " + (f.is_other_matter ? "other-dot" : "finding-dot"), "aria-hidden": "true" }),
     el("span", { class: "finding-title", text: f.title }),
@@ -424,6 +430,20 @@ function findingNode(f) {
   ]);
   const parts = [head];
   if (f.summary) parts.push(el("p", { class: "finding-summary", text: f.summary }));
+  if (typeof f.amount_usd === "number" && Number.isFinite(f.amount_usd)
+      && f.amount_usd >= 0 && Number.isInteger(f.amount_usd_page) && f.amount_usd_page > 0
+      && typeof f.amount_usd_quote === "string" && f.amount_usd_quote.trim()) {
+    const amount = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", maximumFractionDigits: 2,
+    }).format(f.amount_usd);
+    parts.push(el("details", { class: "amount-citation" }, [
+      el("summary", { text: `Amount cited: ${amount} · PDF p. ${f.amount_usd_page}` }),
+      el("blockquote", { text: f.amount_usd_quote }),
+      el("p", { class: "citation-note", text: "A figure mentioned in this finding. Read the quote for its context and period." }),
+      el("a", { class: "btn-secondary", href: sourcePageUrl(report, f.amount_usd_page),
+        target: "_blank", rel: "noopener", text: `Read source · PDF p. ${f.amount_usd_page} ↗` }),
+    ]));
+  }
   if (f.cost_to_customers || (f.themes && f.themes.length)) {
     const tags = [];
     if (f.cost_to_customers) tags.push(el("span", { class: "finding-tag cost-tag", title: COST_TIP, text: "Cost to customers" }));
@@ -508,7 +528,7 @@ function cardNode(r) {
   const root = el("div", { class: "thread-root" }, [el("dl", {}, rows)]);
 
   const findings = r.finding_count > 0
-    ? el("div", {}, r.findings.map(findingNode))
+    ? el("div", {}, r.findings.map((f) => findingNode(f, r)))
     : el("div", { class: "no-findings" }, [
         r.structured === false
           ? el("p", {}, [
