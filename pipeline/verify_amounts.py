@@ -15,15 +15,15 @@ guards against). Two tiers:
        amount_usd_quote must reproduce amount_usd exactly — proves the number
        wasn't hand-edited independently of its quote.
 
-  LIVE (--live, hits the network) — additionally re-fetches/re-extracts the
-    source PDF (via the FERC eLibrary listing) and confirms amount_usd_page's
-    page text actually contains the quote (or its bare dollar figure) — proves
-    the citation holds up against a fresh, independent read of the source, not
-    just internal self-consistency.
+  SOURCE-PAGE (--live) — independently opens/re-extracts the source PDF and
+    checks the cited page. Cached PDF bytes are reused where present; missing
+    PDFs are downloaded. Add --fresh to force a new download for each report.
+    Neither mode overwrites text.json or re-runs the findings parser.
 
 Usage:
     python -m pipeline.verify_amounts                  # offline, full corpus
     python -m pipeline.verify_amounts --live            # + live page recheck
+    python -m pipeline.verify_amounts --live --fresh    # force source downloads
     python -m pipeline.verify_amounts --ids <id> ...    # restrict to some ids
 
 Exit code is non-zero if any finding fails a check.
@@ -33,9 +33,11 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
 
 from pipeline import amounts, config, fetch
 from pipeline.amounts import _normalize
+from pipeline.models import ReportText
 
 logger = logging.getLogger(__name__)
 
@@ -59,6 +61,14 @@ def check_offline(report_id: str, finding: dict) -> list[str]:
     if quote is None or amount is None or page is None:
         fails.append(f"{report_id} finding {idx}: amount_usd/_quote/_page must all be set together (partial fields)")
         return fails
+    if not isinstance(quote, str) or not quote.strip():
+        fails.append(f"{report_id} finding {idx}: citation quote must be nonempty text")
+    if not isinstance(page, int) or isinstance(page, bool) or page < 1:
+        fails.append(f"{report_id} finding {idx}: citation page must be a positive PDF page number")
+    if not isinstance(amount, (int, float)) or isinstance(amount, bool) or not math.isfinite(amount):
+        fails.append(f"{report_id} finding {idx}: amount_usd must be finite numeric dollars")
+    if fails:
+        return fails
 
     quote_norm = _normalize(quote)
     if not any(quote_norm in _normalize(field) for field in _finding_own_fields(finding)):
@@ -79,7 +89,7 @@ def check_offline(report_id: str, finding: dict) -> list[str]:
     return fails
 
 
-def check_live_finding(report_id: str, finding: dict, text) -> list[str]:
+def check_live_finding(report_id: str, finding: dict, text: ReportText) -> list[str]:
     """The per-finding page-text recheck, given an already-fetched/extracted
     ReportText (see fetch_and_extract) — no network/IO per call."""
     idx = finding.get("index")
@@ -88,14 +98,8 @@ def check_live_finding(report_id: str, finding: dict, text) -> list[str]:
     if page is None:
         return [f"{report_id} finding {idx}: cited page {page_num} does not exist in the re-extracted PDF ({text.page_count} pages)"]
 
-    page_norm = _normalize(page.text)
-    quote_norm = _normalize(finding["amount_usd_quote"])
-    if quote_norm in page_norm:
-        return []
-    # Fall back to the SAME figure amount_usd was derived from (range-aware — see
-    # check_offline), not just any dollar-looking substring in the quote.
     hit = amounts.find_dollar_mention(finding["amount_usd_quote"])
-    if hit and _normalize(hit.raw) in page_norm:
+    if hit and amounts.locate_page(hit, [page]) == page_num:
         return []
     return [f"{report_id} finding {idx}: neither the quote nor its dollar figure was found on the cited page {page_num} in a fresh re-extraction"]
 
@@ -103,9 +107,21 @@ def check_live_finding(report_id: str, finding: dict, text) -> list[str]:
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     ap = argparse.ArgumentParser(description="Verify every committed amount_usd citation")
-    ap.add_argument("--live", action="store_true", help="also re-fetch/re-extract sources and recheck citations")
-    ap.add_argument("--ids", nargs="*", default=None, help="restrict to these report ids")
+    ap.add_argument("--live", action="store_true", help="re-extract source PDFs (cached where available) and recheck cited pages")
+    ap.add_argument("--fresh", action="store_true", help="with --live, force new source-PDF downloads instead of using cached bytes")
+    ap.add_argument("--ids", nargs="+", default=None, help="restrict to these report ids")
     args = ap.parse_args()
+    if args.fresh and not args.live:
+        ap.error("--fresh requires --live")
+    if args.ids:
+        missing = [report_id for report_id in args.ids if not (config.PROCESSED_DIR / report_id / "report.json").exists()]
+        if missing:
+            ap.error(f"no processed report for requested ids: {missing}")
+    if args.live:
+        logger.info(
+            "source-page verification: %s; independent PyMuPDF extraction, no text.json writes",
+            "forced fresh downloads" if args.fresh else "cached PDFs reused; missing PDFs downloaded",
+        )
 
     listing_by_id = {}
     session = None
@@ -120,7 +136,10 @@ def main() -> int:
         if args.ids and report_id not in args.ids:
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
-        cited = [f for f in data.get("findings", []) if f.get("amount_usd") is not None]
+        cited = [
+            finding for finding in data.get("findings", [])
+            if any(finding.get(key) is not None for key in ("amount_usd", "amount_usd_quote", "amount_usd_page"))
+        ]
         if not cited:
             continue
 
@@ -135,7 +154,7 @@ def main() -> int:
                 report_fail = [f"{report_id}: not a FERC audit (no listing.json entry) — cannot live-recheck"]
             else:
                 try:
-                    text = amounts.fetch_and_extract(listing_by_id[report_id], session)
+                    text = amounts.fetch_and_extract(listing_by_id[report_id], session, fresh=args.fresh)
                 except Exception as exc:  # noqa: BLE001 — a fetch/extract failure is a check failure, not a crash
                     report_fail = [f"{report_id}: could not fetch/extract source PDF to recheck: {exc}"]
 

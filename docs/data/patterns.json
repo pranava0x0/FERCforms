@@ -1,12 +1,12 @@
 {
-  "report_count": 407,
-  "finding_count": 813,
-  "other_matter_count": 10,
-  "recommendation_count": 2030,
+  "report_count": 427,
+  "finding_count": 839,
+  "other_matter_count": 11,
+  "recommendation_count": 2162,
   "by_industry": {
-    "electric": 259,
+    "electric": 278,
     "unknown": 91,
-    "gas": 39,
+    "gas": 40,
     "oil": 18
   },
   "by_year": {
@@ -24,49 +24,53 @@
     "2022": 21,
     "2023": 26,
     "2024": 46,
-    "2025": 68,
-    "2026": 8
+    "2025": 78,
+    "2026": 18
   },
   "by_function": {
-    "transmission": 69,
-    "generation": 65,
+    "transmission": 72,
+    "generation": 67,
     "distribution": 2
   },
   "themes": [
     {
-      "theme": "Accounting misclassification",
-      "description": "Costs or revenues booked to the wrong FERC account.",
+      "theme": "Cost of service & rates",
+      "description": "Errors in rate-base or return inputs to cost-of-service rates.",
       "keywords": [
-        "misclassif",
-        "incorrectly recorded",
-        "improperly recorded",
-        "improperly included",
-        "incorrectly included"
+        "cost of service",
+        "cost-of-service",
+        "rate base",
+        "rate of return",
+        "return on equity",
+        "rate design"
       ],
-      "finding_count": 200,
-      "report_count": 76,
+      "finding_count": 56,
+      "report_count": 93,
       "example_titles": [
-        "Prepayments",
-        "Accounting Misclassifications",
-        "Allowance for Funds Used During Construction",
-        "Annual Membership Dues"
-      ]
+        "Zero Emission Credits and Renewable Energy Certificates",
+        "Annual Membership Dues",
+        "Annual Cost of Service Based Analysis Schedule",
+        "Nonoperating and Operating Expenses"
+      ],
+      "evidence_count": 64,
+      "evidence_report_count": 64
     },
     {
-      "theme": "Form reporting (Form No. 1/2/6, Page 700)",
-      "description": "Errors or omissions in the annual FERC forms utilities file.",
+      "theme": "Tariff administration & oversight",
+      "description": "Not following the utility's own FERC-approved tariff.",
       "keywords": [
-        "form no.",
-        "page 700"
+        "tariff"
       ],
-      "finding_count": 162,
-      "report_count": 62,
+      "finding_count": 41,
+      "report_count": 91,
       "example_titles": [
-        "Prepayments",
-        "Excess and Deficient Accumulated Deferred Income Tax",
-        "FERC Form No. 1 Reporting",
-        "Annual Cost of Service Based Analysis Schedule"
-      ]
+        "Renewable Natural Gas Quality Specifications",
+        "Tariff Administration and Oversight",
+        "Creditworthiness Standards",
+        "Customer Service (continued)"
+      ],
+      "evidence_count": 59,
+      "evidence_report_count": 59
     },
     {
       "theme": "Fuel & purchased-power cost recovery",
@@ -102,14 +106,91 @@
         "gas cost adjustment",
         "energy cost recovery"
       ],
-      "finding_count": 12,
-      "report_count": 55,
+      "finding_count": 13,
+      "report_count": 82,
       "example_titles": [
+        "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
         "Accounting for Fuel Storage and Handling",
-        "Auxiliary Fuel Costs in Nuclear Power Generation",
-        "Amortization of Retail Regulatory Assets"
-      ]
+        "Auxiliary Fuel Costs in Nuclear Power Generation"
+      ],
+      "evidence_count": 47,
+      "evidence_report_count": 46
+    },
+    {
+      "theme": "Accounting misclassification",
+      "description": "Costs or revenues booked to the wrong FERC account.",
+      "keywords": [
+        "misclassif",
+        "incorrectly recorded",
+        "improperly recorded",
+        "improperly included",
+        "incorrectly included"
+      ],
+      "finding_count": 212,
+      "report_count": 80,
+      "example_titles": [
+        "Zero Emission Credits and Renewable Energy Certificates",
+        "Accounting for Transmission Assets",
+        "Accounting for Compromise Settlements",
+        "Accounting for Equity AFUDC ADIT"
+      ],
+      "evidence_count": 2,
+      "evidence_report_count": 2
+    },
+    {
+      "theme": "Form reporting (Form No. 1/2/6, Page 700)",
+      "description": "Errors or omissions in the annual FERC forms utilities file.",
+      "keywords": [
+        "form no.",
+        "page 700"
+      ],
+      "finding_count": 167,
+      "report_count": 69,
+      "example_titles": [
+        "Excess and Deficient Accumulated Deferred Income Tax (ADIT)",
+        "Accounting for Bank Fees",
+        "Excess Accumulated Deferred Income Tax",
+        "Accounting for Equity AFUDC ADIT"
+      ],
+      "evidence_count": 4,
+      "evidence_report_count": 4
+    },
+    {
+      "theme": "Depreciation",
+      "description": "Unapproved or incorrect depreciation rates applied to plant.",
+      "keywords": [
+        "depreciation"
+      ],
+      "finding_count": 63,
+      "report_count": 65,
+      "example_titles": [
+        "Computation of Depreciation Rates",
+        "Allowance for Funds Used During Construction",
+        "Depreciation Rates and Study",
+        "Allocation of Overhead Costs to CWIP"
+      ],
+      "evidence_count": 19,
+      "evidence_report_count": 19
+    },
+    {
+      "theme": "Affiliate / intercompany transactions",
+      "description": "Transactions with affiliated companies mis-priced or mis-reported.",
+      "keywords": [
+        "affiliate",
+        "intercompany",
+        "inter-company"
+      ],
+      "finding_count": 55,
+      "report_count": 61,
+      "example_titles": [
+        "Accounting for Distribution and Meter-Related Costs",
+        "Cost Allocations and Affiliated Interests",
+        "Budget And Finance",
+        "Affiliated Interests and Cost Allocations"
+      ],
+      "evidence_count": 19,
+      "evidence_report_count": 19
     },
     {
       "theme": "Below-the-line costs (lobbying, charitable, etc.)",
@@ -122,28 +203,15 @@
         "non-operating"
       ],
       "finding_count": 56,
-      "report_count": 47,
+      "report_count": 53,
       "example_titles": [
         "Annual Membership Dues",
         "Nonoperating and Operating Expenses",
         "Accounting for Lobbying Expenses",
         "Accounting for Edison Electric Institute Membership Dues"
-      ]
-    },
-    {
-      "theme": "Depreciation",
-      "description": "Unapproved or incorrect depreciation rates applied to plant.",
-      "keywords": [
-        "depreciation"
       ],
-      "finding_count": 63,
-      "report_count": 46,
-      "example_titles": [
-        "Computation of Depreciation Rates",
-        "Allowance for Funds Used During Construction",
-        "Depreciation Rates and Study",
-        "Allocation of Overhead Costs to CWIP"
-      ]
+      "evidence_count": 7,
+      "evidence_report_count": 7
     },
     {
       "theme": "Property & plant records",
@@ -155,14 +223,16 @@
         "plant in service",
         "property record"
       ],
-      "finding_count": 75,
-      "report_count": 44,
+      "finding_count": 76,
+      "report_count": 50,
       "example_titles": [
         "Allowance for Funds Used During Construction",
         "Prepaid Pension AFUDC",
         "Noncarrier Property Revenue, Expenses, and Net Income",
         "Property Unit Listing"
-      ]
+      ],
+      "evidence_count": 5,
+      "evidence_report_count": 5
     },
     {
       "theme": "AFUDC / cost of capital",
@@ -171,66 +241,16 @@
         "allowance for funds used during construction",
         "afudc"
       ],
-      "finding_count": 55,
-      "report_count": 42,
+      "finding_count": 58,
+      "report_count": 49,
       "example_titles": [
+        "Allowance for Funds Used During Construction (AFUDC)",
+        "Accounting for Equity AFUDC ADIT",
         "Allowance for Funds Used During Construction",
-        "Capitalization of Vegetation Management Costs",
-        "Prepaid Pension AFUDC",
-        "Information Systems"
-      ]
-    },
-    {
-      "theme": "Affiliate / intercompany transactions",
-      "description": "Transactions with affiliated companies mis-priced or mis-reported.",
-      "keywords": [
-        "affiliate",
-        "intercompany",
-        "inter-company"
+        "Capitalization of Vegetation Management Costs"
       ],
-      "finding_count": 55,
-      "report_count": 42,
-      "example_titles": [
-        "Accounting for Distribution and Meter-Related Costs",
-        "Cost Allocations and Affiliated Interests",
-        "Budget And Finance",
-        "Affiliated Interests and Cost Allocations"
-      ]
-    },
-    {
-      "theme": "Cost of service & rates",
-      "description": "Errors in rate-base or return inputs to cost-of-service rates.",
-      "keywords": [
-        "cost of service",
-        "cost-of-service",
-        "rate base",
-        "rate of return",
-        "return on equity",
-        "rate design"
-      ],
-      "finding_count": 54,
-      "report_count": 35,
-      "example_titles": [
-        "Annual Membership Dues",
-        "Annual Cost of Service Based Analysis Schedule",
-        "Nonoperating and Operating Expenses",
-        "Recognition of Intrastate Transportation Movements"
-      ]
-    },
-    {
-      "theme": "Tariff administration & oversight",
-      "description": "Not following the utility's own FERC-approved tariff.",
-      "keywords": [
-        "tariff"
-      ],
-      "finding_count": 41,
-      "report_count": 35,
-      "example_titles": [
-        "Renewable Natural Gas Quality Specifications",
-        "Tariff Administration and Oversight",
-        "Creditworthiness Standards",
-        "Customer Service (continued)"
-      ]
+      "evidence_count": 4,
+      "evidence_report_count": 4
     },
     {
       "theme": "Internal audit & internal controls",
@@ -243,13 +263,15 @@
         "compliance program"
       ],
       "finding_count": 29,
-      "report_count": 35,
+      "report_count": 39,
       "example_titles": [
         "Corporate Governance",
         "Cost Allocations and Affiliated Interests",
         "Governance And Management",
         "Rg&E."
-      ]
+      ],
+      "evidence_count": 4,
+      "evidence_report_count": 4
     },
     {
       "theme": "Capitalization vs. expense",
@@ -258,161 +280,15 @@
         "capitaliz"
       ],
       "finding_count": 23,
-      "report_count": 22,
+      "report_count": 34,
       "example_titles": [
         "Accounting for Replacement of Minor Items of Property",
         "Capitalization of Vegetation Management Costs",
         "Property Unit Listing",
         "Allocation of Overhead Costs to CWIP"
-      ]
-    },
-    {
-      "theme": "Customer service & billing",
-      "description": "Customer-service performance, billing accuracy, or call-center issues.",
-      "keywords": [
-        "customer service",
-        "billing and collections",
-        "metering and billing",
-        "billing process",
-        "billing adjustment",
-        "billing accuracy",
-        "billing lag",
-        "call center",
-        "meter reading",
-        "customer experience"
       ],
-      "finding_count": 17,
-      "report_count": 14,
-      "example_titles": [
-        "Customer Service",
-        "Customer Service (continued)",
-        "Customer Operations",
-        "Financial Management"
-      ]
-    },
-    {
-      "theme": "Workforce, training & succession planning",
-      "description": "Staffing, training, span-of-control, or leadership-succession shortcomings.",
-      "keywords": [
-        "succession",
-        "span of control",
-        "spans of control",
-        "training",
-        "workforce plan",
-        "learning management"
-      ],
-      "finding_count": 27,
-      "report_count": 13,
-      "example_titles": [
-        "Executive Management, Organizational Structure, and Safety",
-        "Customer Operations",
-        "Performance Management",
-        "Human Resources and Diversity (continued)"
-      ]
-    },
-    {
-      "theme": "Inventory, materials & fleet",
-      "description": "Inventory accuracy, materials management, or fleet/vehicle management gaps.",
-      "keywords": [
-        "inventory accuracy",
-        "inventory turnover",
-        "inventory tracking",
-        "inventory balance",
-        "physical inventory",
-        "inventory optimization",
-        "inventory accounting",
-        "inventory count",
-        "supplies inventory",
-        "materials management",
-        "fleet management",
-        "vehicle replacement"
-      ],
-      "finding_count": 16,
-      "report_count": 12,
-      "example_titles": [
-        "Auxiliary Fuel Costs in Nuclear Power Generation",
-        "Purchasing and Materials Management",
-        "Outside Services",
-        "Accounting for Materials and Supplies"
-      ]
-    },
-    {
-      "theme": "Membership dues & industry associations",
-      "description": "Trade-association dues (e.g., EEI) improperly charged to ratepayers.",
-      "keywords": [
-        "membership dues",
-        "industry association"
-      ],
-      "finding_count": 12,
-      "report_count": 12,
-      "example_titles": [
-        "Annual Membership Dues",
-        "Accounting for Edison Electric Institute Membership Dues",
-        "Industry Trade Association Dues",
-        "Accounting for EEI Annual Membership Dues"
-      ]
-    },
-    {
-      "theme": "Storm cost recovery & securitization",
-      "description": "Storm restoration costs, storm riders/reserves, or securitization.",
-      "keywords": [
-        "storm cost",
-        "storm protection plan",
-        "storm restoration",
-        "storm damage",
-        "storm rider",
-        "storm expense",
-        "storm recovery",
-        "storm deferral",
-        "storm revenue",
-        "storm reserve",
-        "securitization"
-      ],
-      "finding_count": 9,
-      "report_count": 11,
-      "example_titles": [
-        "Electric Operations",
-        "Wholesale Storm Damage Revenues",
-        "Other Special Funds Related To Storm Damages",
-        "Regulatory Assets"
-      ]
-    },
-    {
-      "theme": "Informational postings",
-      "description": "Required public postings (e.g., OASIS) missing, late, or incomplete.",
-      "keywords": [
-        "informational posting",
-        "posting of",
-        "outage postings",
-        "postings for monthly"
-      ],
-      "finding_count": 16,
-      "report_count": 10,
-      "example_titles": [
-        "Renewable Natural Gas Quality Specifications",
-        "Informational Postings",
-        "Public Access to Monthly and Yearly Capability Information",
-        "Posting of Short Circuit Information"
-      ]
-    },
-    {
-      "theme": "Emergency preparedness & business continuity",
-      "description": "Weak emergency response, storm readiness, or business-continuity planning.",
-      "keywords": [
-        "emergency prepared",
-        "business continu",
-        "emergency response",
-        "emergency management",
-        "mutual assist"
-      ],
-      "finding_count": 11,
-      "report_count": 10,
-      "example_titles": [
-        "Emergency Preparedness",
-        "Gas Operations",
-        "Rg&E.",
-        "Emergency Preparedness (continued)"
-      ]
+      "evidence_count": 12,
+      "evidence_report_count": 12
     },
     {
       "theme": "Service reliability & vegetation management",
@@ -434,13 +310,90 @@
         "outage response"
       ],
       "finding_count": 10,
-      "report_count": 10,
+      "report_count": 28,
       "example_titles": [
         "Capitalization of Vegetation Management Costs",
         "Electric Operations",
         "Accounting for Vegetation Management Costs",
         "Accounting for Amortization of Regulatory Assets"
-      ]
+      ],
+      "evidence_count": 18,
+      "evidence_report_count": 18
+    },
+    {
+      "theme": "Customer service & billing",
+      "description": "Customer-service performance, billing accuracy, or call-center issues.",
+      "keywords": [
+        "customer service",
+        "billing and collections",
+        "metering and billing",
+        "billing process",
+        "billing adjustment",
+        "billing accuracy",
+        "billing lag",
+        "call center",
+        "meter reading",
+        "customer experience"
+      ],
+      "finding_count": 17,
+      "report_count": 26,
+      "example_titles": [
+        "Customer Service",
+        "Customer Service (continued)",
+        "Customer Operations",
+        "Financial Management"
+      ],
+      "evidence_count": 12,
+      "evidence_report_count": 12
+    },
+    {
+      "theme": "Storm cost recovery & securitization",
+      "description": "Storm restoration costs, storm riders/reserves, or securitization.",
+      "keywords": [
+        "storm cost",
+        "storm protection plan",
+        "storm restoration",
+        "storm damage",
+        "storm rider",
+        "storm expense",
+        "storm recovery",
+        "storm deferral",
+        "storm revenue",
+        "storm reserve",
+        "securitization"
+      ],
+      "finding_count": 9,
+      "report_count": 26,
+      "example_titles": [
+        "Electric Operations",
+        "Wholesale Storm Damage Revenues",
+        "Other Special Funds Related To Storm Damages",
+        "Regulatory Assets"
+      ],
+      "evidence_count": 19,
+      "evidence_report_count": 18
+    },
+    {
+      "theme": "Workforce, training & succession planning",
+      "description": "Staffing, training, span-of-control, or leadership-succession shortcomings.",
+      "keywords": [
+        "succession",
+        "span of control",
+        "spans of control",
+        "training",
+        "workforce plan",
+        "learning management"
+      ],
+      "finding_count": 27,
+      "report_count": 23,
+      "example_titles": [
+        "Executive Management, Organizational Structure, and Safety",
+        "Customer Operations",
+        "Performance Management",
+        "Human Resources and Diversity (continued)"
+      ],
+      "evidence_count": 10,
+      "evidence_report_count": 10
     },
     {
       "theme": "Cybersecurity & physical security",
@@ -450,13 +403,61 @@
         "physical security"
       ],
       "finding_count": 13,
-      "report_count": 9,
+      "report_count": 16,
       "example_titles": [
         "Emergency Preparedness",
         "Customer Operations",
         "Rg&E.",
         "Governance"
-      ]
+      ],
+      "evidence_count": 7,
+      "evidence_report_count": 7
+    },
+    {
+      "theme": "Inventory, materials & fleet",
+      "description": "Inventory accuracy, materials management, or fleet/vehicle management gaps.",
+      "keywords": [
+        "inventory accuracy",
+        "inventory turnover",
+        "inventory tracking",
+        "inventory balance",
+        "physical inventory",
+        "inventory optimization",
+        "inventory accounting",
+        "inventory count",
+        "supplies inventory",
+        "materials management",
+        "fleet management",
+        "vehicle replacement"
+      ],
+      "finding_count": 17,
+      "report_count": 14,
+      "example_titles": [
+        "Accounting for Materials and Supplies",
+        "Auxiliary Fuel Costs in Nuclear Power Generation",
+        "Purchasing and Materials Management",
+        "Outside Services"
+      ],
+      "evidence_count": 1,
+      "evidence_report_count": 1
+    },
+    {
+      "theme": "Membership dues & industry associations",
+      "description": "Trade-association dues (e.g., EEI) improperly charged to ratepayers.",
+      "keywords": [
+        "membership dues",
+        "industry association"
+      ],
+      "finding_count": 12,
+      "report_count": 13,
+      "example_titles": [
+        "Annual Membership Dues",
+        "Accounting for Edison Electric Institute Membership Dues",
+        "Industry Trade Association Dues",
+        "Accounting for EEI Annual Membership Dues"
+      ],
+      "evidence_count": 1,
+      "evidence_report_count": 1
     },
     {
       "theme": "Information technology & systems",
@@ -470,13 +471,56 @@
         "it governance"
       ],
       "finding_count": 10,
-      "report_count": 9,
+      "report_count": 13,
       "example_titles": [
         "Information Systems",
         "Information Technology",
         "Information Technology And Cyber Security",
         "Customer Service"
-      ]
+      ],
+      "evidence_count": 4,
+      "evidence_report_count": 4
+    },
+    {
+      "theme": "Emergency preparedness & business continuity",
+      "description": "Weak emergency response, storm readiness, or business-continuity planning.",
+      "keywords": [
+        "emergency prepared",
+        "business continu",
+        "emergency response",
+        "emergency management",
+        "mutual assist"
+      ],
+      "finding_count": 11,
+      "report_count": 12,
+      "example_titles": [
+        "Emergency Preparedness",
+        "Gas Operations",
+        "Rg&E.",
+        "Emergency Preparedness (continued)"
+      ],
+      "evidence_count": 3,
+      "evidence_report_count": 3
+    },
+    {
+      "theme": "Informational postings",
+      "description": "Required public postings (e.g., OASIS) missing, late, or incomplete.",
+      "keywords": [
+        "informational posting",
+        "posting of",
+        "outage postings",
+        "postings for monthly"
+      ],
+      "finding_count": 16,
+      "report_count": 11,
+      "example_titles": [
+        "Renewable Natural Gas Quality Specifications",
+        "Informational Postings",
+        "Public Access to Monthly and Yearly Capability Information",
+        "Posting of Short Circuit Information"
+      ],
+      "evidence_count": 1,
+      "evidence_report_count": 1
     },
     {
       "theme": "Gas safety & pipeline integrity",
@@ -491,12 +535,14 @@
         "leak management"
       ],
       "finding_count": 5,
-      "report_count": 5,
+      "report_count": 7,
       "example_titles": [
         "Electric Operations",
         "Gas Operations",
         "Contractor Performance"
-      ]
+      ],
+      "evidence_count": 2,
+      "evidence_report_count": 2
     },
     {
       "theme": "Dividend policy & capital management",
@@ -507,10 +553,12 @@
         "dividend payout"
       ],
       "finding_count": 5,
-      "report_count": 5,
+      "report_count": 6,
       "example_titles": [
         "Financial Management"
-      ]
+      ],
+      "evidence_count": 1,
+      "evidence_report_count": 1
     },
     {
       "theme": "Creditworthiness",
@@ -519,28 +567,30 @@
         "creditworthiness"
       ],
       "finding_count": 1,
-      "report_count": 1,
+      "report_count": 2,
       "example_titles": [
         "Creditworthiness Standards"
-      ]
+      ],
+      "evidence_count": 1,
+      "evidence_report_count": 1
     }
   ],
   "top_titles": [
     {
       "title": "FERC Form No. 1 Reporting",
-      "count": 18
+      "count": 19
     },
     {
       "title": "Allowance for Funds Used During Construction",
-      "count": 16
+      "count": 17
+    },
+    {
+      "title": "Allowance for Funds Used During Construction (AFUDC)",
+      "count": 11
     },
     {
       "title": "Customer Service",
       "count": 11
-    },
-    {
-      "title": "Allowance for Funds Used During Construction (AFUDC)",
-      "count": 10
     },
     {
       "title": "Financial Management",
@@ -549,6 +599,10 @@
     {
       "title": "Asset Retirement Obligations",
       "count": 9
+    },
+    {
+      "title": "Accounting for Compromise Settlements",
+      "count": 8
     },
     {
       "title": "Corporate Governance",
@@ -564,10 +618,6 @@
     },
     {
       "title": "Accounting Misclassifications",
-      "count": 7
-    },
-    {
-      "title": "Accounting for Compromise Settlements",
       "count": 7
     },
     {
@@ -589,6 +639,14 @@
     {
       "title": "Income Tax Receivables",
       "count": 6
+    },
+    {
+      "title": "Transmission Revenue Credits",
+      "count": 5
+    },
+    {
+      "title": "Excess Accumulated Deferred Income Tax",
+      "count": 5
     },
     {
       "title": "Allocation of Overhead Costs to CWIP",
@@ -617,15 +675,7 @@
     {
       "title": "FERC Form No. 6 Reporting",
       "count": 4
-    },
-    {
-      "title": "Accounting for Administrative and General Expenses",
-      "count": 4
-    },
-    {
-      "title": "Excess Accumulated Deferred Income Tax",
-      "count": 4
     }
   ],
-  "generated_at": "2026-07-06"
+  "generated_at": "2026-11-28"
 }

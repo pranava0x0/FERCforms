@@ -2,10 +2,15 @@
 quote extraction, and page location. No network."""
 from __future__ import annotations
 
-import pytest
+import copy
+import json
+from pathlib import Path
 
-from pipeline import amounts
-from pipeline.models import Finding, PageText, Recommendation
+import pytest
+from requests import Session
+
+from pipeline import amounts, amounts_enrich, verify_amounts
+from pipeline.models import AuditReport, Finding, ListingEntry, PageText, Recommendation, ReportText
 
 
 @pytest.mark.parametrize(
@@ -168,3 +173,167 @@ def test_locate_page_bare_figure_does_not_match_inside_a_longer_number():
         ),
     ]
     assert amounts.locate_page(mention, pages) is None
+
+
+@pytest.mark.parametrize("other_figure", ["$5,000", "$5.50", "$5 million"])
+def test_page_locator_and_verifier_require_the_complete_monetary_token(other_figure: str) -> None:
+    mention = amounts.DollarMention(raw="$5", quote="The adjustment was $5.", amount_usd=5.0)
+    page = PageText(
+        page=3, char_count=100, is_image_only=False, extractor="pymupdf",
+        text=f"Unrelated costs total {other_figure} for this period.",
+    )
+    assert amounts.locate_page(mention, [page]) is None
+    text = ReportText(id="test", accession_number="test", page_count=3, scanned_pages=[], ocr_used=False, pages=[page])
+    finding = {"index": 1, "amount_usd": 5.0, "amount_usd_quote": mention.quote, "amount_usd_page": 3}
+    assert verify_amounts.check_live_finding("test", finding, text)
+
+
+def _amount_test_entry() -> ListingEntry:
+    return ListingEntry(
+        id="test", company="Test Utility", company_raw="TEST UTILITY",
+        accession_number="20260101-3000", source_page_url="https://elibrary.ferc.gov/example",
+        pdf_download_url="https://elibrary.ferc.gov/example.pdf", captured_at="2026-11-28",
+    )
+
+
+@pytest.mark.parametrize("fresh", [False, True])
+def test_source_page_read_reextracts_pdf_without_touching_text_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fresh: bool,
+) -> None:
+    import fitz
+
+    pdf_path = tmp_path / "source.pdf"
+    with fitz.open() as document:
+        document.new_page().insert_text((72, 72), "An independently read source page contains $10,000 in cited costs.")
+        document.save(pdf_path)
+    cache = tmp_path / "processed" / "test" / "text.json"
+    cache.parent.mkdir(parents=True)
+    cache.write_text("original extraction cache", encoding="utf-8")
+    calls: list[bool] = []
+
+    def fake_download(session: Session, entry: ListingEntry, directory: Path, *, force: bool = False) -> Path:
+        calls.append(force)
+        return pdf_path
+
+    monkeypatch.setattr(amounts.fetch, "download_pdf", fake_download)
+    monkeypatch.setattr(amounts.config, "PROCESSED_DIR", cache.parent.parent)
+    source = amounts.fetch_and_extract(_amount_test_entry(), Session(), fresh=fresh)
+    assert calls == [fresh]
+    assert "$10,000" in source.pages[0].text
+    assert source.pages[0].extractor == "pymupdf"
+    assert cache.read_text(encoding="utf-8") == "original extraction cache"
+
+
+def test_enrichment_preserves_every_nonamount_field_and_is_idempotent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    entry = _amount_test_entry()
+    original = AuditReport(
+        id=entry.id, company=entry.company, company_raw=entry.company_raw,
+        source_page_url=entry.source_page_url, pdf_download_url=entry.pdf_download_url,
+        captured_at=entry.captured_at, page_count=1, finding_count=1,
+        findings=[Finding(index=1, title="Plant — accounting", summary="Costs were $1,234 for this period.")],
+    ).model_dump(mode="json", exclude_unset=True)
+    report_path = tmp_path / "test" / "report.json"
+    report_path.parent.mkdir()
+    report_path.write_text(json.dumps(original, indent=2, ensure_ascii=False), encoding="utf-8")
+    source = ReportText(
+        id=entry.id, accession_number=entry.accession_number, page_count=1, scanned_pages=[], ocr_used=False,
+        pages=[PageText(page=1, char_count=100, is_image_only=False, extractor="pymupdf", text="Costs were $1,234 for this period.")],
+    )
+    monkeypatch.setattr(amounts_enrich.config, "PROCESSED_DIR", tmp_path)
+    monkeypatch.setattr(amounts_enrich.amounts, "fetch_and_extract", lambda *_: source)
+    result = amounts_enrich.enrich_report(entry.id, {entry.id: entry}, Session(), missing_only=True)
+    assert result["cited"] == 1
+    enriched = json.loads(report_path.read_text(encoding="utf-8"))
+    stripped = copy.deepcopy(enriched)
+    for key in ("amount_usd", "amount_usd_quote", "amount_usd_page"):
+        stripped["findings"][0].pop(key)
+    assert stripped == original
+    assert enriched["findings"][0]["amount_usd"] == 1234.0
+    assert verify_amounts.check_offline(entry.id, enriched["findings"][0]) == []
+    assert verify_amounts.check_live_finding(entry.id, enriched["findings"][0], source) == []
+    first_bytes = report_path.read_bytes()
+    rerun = amounts_enrich.enrich_report(entry.id, {entry.id: entry}, Session(), missing_only=True)
+    assert rerun["changed"] == 0
+    assert report_path.read_bytes() == first_bytes
+
+
+def test_fresh_verification_requires_source_page_mode(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.argv", ["verify_amounts", "--fresh"])
+    with pytest.raises(SystemExit) as error:
+        verify_amounts.main()
+    assert error.value.code == 2
+
+
+@pytest.mark.parametrize(
+    "field,value", [("amount_usd", float("nan")), ("amount_usd_page", 0), ("amount_usd_quote", "")],
+)
+def test_offline_verification_rejects_invalid_citation_values(field: str, value: object) -> None:
+    finding = {
+        "index": 1, "summary": "Costs were $5.", "amount_usd": 5.0,
+        "amount_usd_quote": "Costs were $5.", "amount_usd_page": 1,
+    }
+    finding[field] = value
+    assert verify_amounts.check_offline("test", finding)
+
+
+def test_verification_does_not_ignore_an_incomplete_amount_unit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    path = tmp_path / "test" / "report.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps({"findings": [{"index": 1, "amount_usd_quote": "Costs were $5."}]}), encoding="utf-8")
+    monkeypatch.setattr(verify_amounts.config, "PROCESSED_DIR", tmp_path)
+    monkeypatch.setattr("sys.argv", ["verify_amounts"])
+    assert verify_amounts.main() == 1
+
+
+def test_verification_rejects_an_unknown_report_filter(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(verify_amounts.config, "PROCESSED_DIR", tmp_path)
+    monkeypatch.setattr("sys.argv", ["verify_amounts", "--ids", "typo"])
+    with pytest.raises(SystemExit) as error:
+        verify_amounts.main()
+    assert error.value.code == 2
+
+
+def test_all_missing_enrichment_logs_a_failure_and_continues(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    first = _amount_test_entry()
+    second = first.model_copy(update={"id": "second", "accession_number": "20260102-3000"})
+    listing = tmp_path / "listing.json"
+    listing.write_text(json.dumps([entry.model_dump(mode="json") for entry in [first, second]]), encoding="utf-8")
+    for entry in [first, second]:
+        report = AuditReport(
+            id=entry.id, company=entry.company, company_raw=entry.company_raw,
+            source_page_url=entry.source_page_url, pdf_download_url=entry.pdf_download_url,
+            captured_at=entry.captured_at, page_count=1, finding_count=1,
+            findings=[Finding(index=1, title="Costs", summary="Costs were $5.")],
+        )
+        folder = tmp_path / "processed" / entry.id
+        folder.mkdir(parents=True)
+        (folder / "report.json").write_text(report.model_dump_json(), encoding="utf-8")
+    processed: list[str] = []
+
+    def fake_enrich(
+        report_id: str, listing_by_id: dict[str, ListingEntry], session: Session, *, missing_only: bool = False,
+    ) -> dict[str, int | str]:
+        assert missing_only
+        processed.append(report_id)
+        if report_id == first.id:
+            raise amounts.fetch.FetchError("source unavailable")
+        return {"id": report_id, "cited": 1, "uncited_mention": 0, "no_mention": 0, "changed": 1}
+
+    monkeypatch.setattr(amounts_enrich, "enrich_report", fake_enrich)
+    monkeypatch.setattr(amounts_enrich.config, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(amounts_enrich.config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr("sys.argv", ["amounts_enrich", "--all", "--missing", "--listing", str(listing)])
+    assert amounts_enrich.main() == 1
+    assert processed == [first.id, second.id]
+    failure = json.loads((tmp_path / "ingest_log.jsonl").read_text(encoding="utf-8"))
+    assert failure["doc_id"] == first.id
+    assert failure["retryable"] is True
+    assert failure["url"] == first.pdf_download_url

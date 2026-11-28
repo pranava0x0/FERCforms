@@ -111,6 +111,69 @@ def test_recommendations_section_is_letter_agnostic():
     assert "Fix thing A" in structure._recommendations_section(_BODY)
 
 
+def test_recommendations_accept_daa_intro_and_source_heading_alias() -> None:
+    title = "Zero Emission Credits and Renewable Energy Certificates"
+    full = (
+        "D. Recommendations\n"
+        "DAA’s recommendations to remedy the audit findings are listed below.\n"
+        "Accounting for Prepayments\n"
+        "1. Record REC and ZEC costs in the appropriate accounts.\n"
+        "Allowance for Funds Used During Construction\n"
+        "2. Correct the AFUDC rate calculation.\n"
+        "E. Compliance and Implementation of Recommendations\n"
+        "This material is outside the recommendation index.\n"
+    )
+    section = structure._recommendations_section(full)
+    recs = structure._parse_recommendations(section, [title, "Allowance for Funds Used During Construction (AFUDC)"])
+    assert [rec["group"] for rec in recs] == [title, "Allowance for Funds Used During Construction (AFUDC)"]
+    assert "outside the recommendation" not in recs[-1]["text"]
+
+
+def test_recommendation_alias_never_overrides_an_exact_finding_heading() -> None:
+    titles = ["Accounting for Prepayments", "Zero Emission Credits and Renewable Energy Certificates"]
+    recs = structure._parse_recommendations("Accounting for Prepayments\n1. Record prepaid costs correctly.\n", titles)
+    assert recs[0]["group"] == "Accounting for Prepayments"
+
+
+def test_cleco_shortened_heading_starts_a_new_recommendation_group() -> None:
+    recs = structure._parse_recommendations(
+        "Electric Plant Held for Future Use\n48. Refund recovered costs.\n"
+        "Accounting Misclassifications\n49. Correct the expense accounts.\n",
+        ["Electric Plant Held for Future Use", "Other Accounting Misclassifications"],
+    )
+    assert recs[0]["text"] == "Refund recovered costs."
+    assert recs[1]["group"] == "Other Accounting Misclassifications"
+
+
+def test_section_boundary_never_appends_the_next_header_letter() -> None:
+    full = "C. Summary of Compliance Findings\n1. Topic – Actual quotation.\nD. Recommendations\nDAA’s recommendations are listed below.\nTopic\n1. Correct the error.\nE. Compliance and Implementation\n"
+    section = structure._section(full, "Summary of Compliance Findings", ["Recommendations"])
+    assert structure._parse_numbered_findings(section)[0][2] == "Actual quotation."
+    recs = structure._parse_recommendations(structure._recommendations_section(full), ["Topic"])
+    assert recs[0]["text"] == "Correct the error."
+
+
+def test_footnote_reading_view_preserves_full_extraction(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import fitz
+    from pipeline import extract
+
+    entry = _entry()
+    pdf_path = tmp_path / f"{entry.accession_number}.pdf"
+    with fitz.open() as pdf:
+        page = pdf.new_page()
+        page.insert_text((72, 100), "A finding continues on the next page after this")
+        page.draw_line((72, 600), (216, 600), width=0.7)
+        page.insert_text((72, 630), "3 Unrelated footnote must stay in full extracted text.")
+        pdf.save(pdf_path)
+    pages = extract.extract_pages(pdf_path)
+    text = _report_text().model_copy(update={"pages": pages, "page_count": 1})
+    monkeypatch.setattr(config, "RAW_DIR", tmp_path)
+    view = structure._summary_text(entry, text)
+    assert "A finding continues" in view
+    assert "Unrelated footnote" not in view
+    assert "Unrelated footnote" in text.pages[0].text
+
+
 def test_structure_report_end_to_end():
     report = structure.structure_report(_entry(), _report_text())
     assert report.finding_count == 2
@@ -347,6 +410,28 @@ def test_recover_exec_summary_bulleted():
     assert specs[0][0] == "Merger-Related Capital Expenditures"
 
 
+def test_bulleted_summary_with_wrapped_year_recovers_complete_list() -> None:
+    text = (
+        "C. Summary of Noncompliance Findings\n"
+        "Audit staff identified two areas of noncompliance.\n"
+        "• Merger Costs – The company overbilled customers through\n2018.\n"
+        "• Revenue Credits – The company omitted rental revenues.\n"
+        "D. Summary of Recommendations and Corrective Actions Taken\n"
+        "Below is a summary of audit staff’s recommendations to remedy the findings.\n"
+        "Merger Costs\n1. Refund improperly recovered costs.\n"
+        "Revenue Credits\n2. Correct transmission rental credits.\n"
+        "E. Compliance and Implementation of Recommendations\n"
+    )
+    report_text = _report_text().model_copy(update={"pages": [
+        PageText(page=1, char_count=len(text), is_image_only=False, extractor="pdfplumber", text=text),
+    ], "page_count": 1})
+    report = structure.structure_report(_entry(), report_text)
+    assert report.finding_count == 2
+    assert [finding.title for finding in report.findings] == ["Merger Costs", "Revenue Credits"]
+    assert report.findings[0].summary == "The company overbilled customers through 2018."
+    assert sum(len(finding.recommendations) for finding in report.findings) == 2
+
+
 def test_recover_body_section_separates_findings_from_recs():
     """Body 'IV. Finding(s) and Recommendations': only the numbered items that carry a
     'Pertinent Guidance' block are findings — the interleaved numbered recommendations
@@ -451,6 +536,18 @@ def test_recovered_reports_have_expected_findings():
         assert rpt is not None, f"{rid} missing from baked corpus"
         assert rpt["finding_count"] == n, f"{rid}: expected {n} findings, got {rpt['finding_count']}"
         assert all(f["title"] for f in rpt["findings"]), f"{rid}: a finding has no title"
+
+
+def test_reviewed_cleco_recovery_keeps_all_twelve_topics_and_fifty_nine_recs() -> None:
+    path = config.PROCESSED_DIR / "2019-09-27_cleco-power-llc_fa18-3" / "report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    assert report["finding_count"] == 12
+    assert not any(finding["is_other_matter"] for finding in report["findings"])
+    assert [len(finding["recommendations"]) for finding in report["findings"]] == [9, 4, 5, 4, 5, 5, 5, 5, 6, 5, 4, 2]
+    recommendations = [rec for finding in report["findings"] for rec in finding["recommendations"]]
+    assert [rec["number"] for rec in recommendations] == list(range(1, 60))
+    assert report["findings"][9]["title"] == "Other Accounting Misclassifications"
+    assert all("Accounting Misclassifications" not in rec["text"] for rec in report["findings"][8]["recommendations"])
 
 
 @pytest.mark.parametrize(

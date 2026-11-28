@@ -24,7 +24,7 @@ from pathlib import Path
 from collections import Counter
 
 from pipeline import config
-from pipeline.models import AuditReport, PatternsSummary
+from pipeline.models import AuditReport, DocumentEvidence, PatternsSummary
 from pipeline.patterns import load_reports, summarize
 
 logger = logging.getLogger(__name__)
@@ -37,6 +37,8 @@ _COLLECTIONS: list[tuple[str, str]] = [
     ("ferc_audit", "FERC Audits"),
     ("prudence_review", "Prudence Reviews"),
     ("state_audit", "State PUC Audits"),
+    ("state_rate_case", "State Rate Cases (Reference)"),
+    ("state_reference", "State Reference Docs"),
 ]
 
 
@@ -110,13 +112,14 @@ def build_index(reports: list[AuditReport], patterns: PatternsSummary, meta: dic
     out.append("")
     out.append(
         "> Machine-readable findings of noncompliance and staff recommendations mined from "
-        "**utility audit and prudence records**, across three collections: **FERC audits** "
+        "**utility audit and prudence records**, across five collections: **FERC audits** "
         "(the Office of Enforcement's financial (FA) and non-financial (PA) audits of "
-        "utilities, ISOs/RTOs, and pipelines, electric/gas/oil), **FERC prudence reviews** "
-        "(rate-case cost determinations), and **state PUC/PSC/SCC audits** (rate, fuel-cost, "
+        "utilities, ISOs/RTOs, and pipelines, electric/gas/oil), **federal and state prudence reviews** "
+        "(orders and related staff/party documents), and **state PUC/PSC/SCC audits** (rate, fuel-cost, "
         "and management proceedings from several state commissions). FERC audits and the "
         "parsed state management audits are broken into findings -> recommendations (verbatim); "
-        "legal orders, testimony, and settlements are listed with their source. Themes are "
+        "legal orders, testimony, settlements and state reference documents carry their source. "
+        "Page-cited topic excerpts are reading leads, not findings or proof of adoption. Themes are "
         "mined by transparent keyword tagging, never LLM judgement."
     )
     out.append("")
@@ -126,7 +129,8 @@ def build_index(reports: list[AuditReport], patterns: PatternsSummary, meta: dic
         f"{len(reports)} structured records: {by_coll.get('ferc_audit', 0)} FERC audits "
         f"(of {meta.get('reports_total_listed')} listed at {SOURCE}{_industry_suffix(meta)}), "
         f"{by_coll.get('prudence_review', 0)} prudence reviews, and {by_coll.get('state_audit', 0)} "
-        "state PUC audits. Findings and recommendations are quoted verbatim. Independent "
+        f"state PUC audits, {by_coll.get('state_rate_case', 0)} state rate-case documents and "
+        f"{by_coll.get('state_reference', 0)} state reference documents. Findings and recommendations are quoted verbatim. Independent "
         "public-interest tool, not affiliated with FERC. Links below are relative to the site root."
     )
     out.append("")
@@ -135,6 +139,7 @@ def build_index(reports: list[AuditReport], patterns: PatternsSummary, meta: dic
     out.append("- [Patterns](data/patterns.json): cross-report themes with counts by industry and year")
     out.append("- [Patterns by collection](data/patterns_by_collection.json): the same aggregates, per collection/tab")
     out.append("- [Meta](data/meta.json): corpus counts and provenance")
+    out.append("- [Topic evidence](data/topic_evidence.json): page-cited source excerpts and triggering keywords; topics, not adopted findings")
     out.append("- [Full corpus text](llms-full.txt): all findings, recommendations, and source notes in one file (verbatim)")
     out.append("- [LLM context](llms-ctx.txt): the same corpus in the llms.txt XML context shape (`<project>`/`<doc>`)")
     out.append("")
@@ -147,10 +152,10 @@ def build_index(reports: list[AuditReport], patterns: PatternsSummary, meta: dic
         out.append("")
         out.extend(_report_line(r) for r in rs)
         out.append("")
-    out.append("## Common themes (from parsed findings)")
+    out.append("## Common themes (findings, descriptors, and source-topic excerpts)")
     for t in patterns.themes:
         desc = f" — {t.description}" if t.description else ""
-        out.append(f"- {t.theme}{desc} ({t.report_count} report(s), {t.finding_count} finding(s))")
+        out.append(f"- {t.theme}{desc} ({t.report_count} report(s), {t.finding_count} finding(s), {t.evidence_count} topic excerpt(s))")
     out.append("")
     out.append("## Optional")
     out.append("- [Human-readable explorer](index.html)")
@@ -159,7 +164,7 @@ def build_index(reports: list[AuditReport], patterns: PatternsSummary, meta: dic
     return "\n".join(out)
 
 
-def build_full(reports: list[AuditReport], patterns: PatternsSummary, meta: dict) -> str:
+def build_full(reports: list[AuditReport], patterns: PatternsSummary, meta: dict, *, evidence: dict[str, DocumentEvidence] | None = None) -> str:
     total_f = sum(r.finding_count for r in reports)
     total_r = sum(len(f.recommendations) for r in reports for f in r.findings)
     out: list[str] = []
@@ -210,11 +215,18 @@ def build_full(reports: list[AuditReport], patterns: PatternsSummary, meta: dict
                 if r.source_note:
                     out.append("")
                     out.append(r.source_note)
+            if r.id in (evidence or {}):
+                item = evidence[r.id]
+                out.append(f"\n### Source topic excerpts — {item.document_label}")
+                out.append("Topic matches are reading leads; a passage may describe a party's position without adopting it.")
+                for excerpt in item.excerpts:
+                    out.append(f"\n- {excerpt.theme} | keyword: {excerpt.keyword} | PDF p. {excerpt.pdf_page} | source: {item.source_url}")
+                    out.append(excerpt.quote)
     out.append("")
     return "\n".join(out)
 
 
-def _ctx_doc_body(r: AuditReport) -> str:
+def _ctx_doc_body(r: AuditReport, evidence: DocumentEvidence | None = None) -> str:
     """The verbatim body of one <doc> — findings + recommendations, or the
     provenance note for metadata-only records. Mirrors build_full's per-report
     content so llms-ctx.txt and llms-full.txt never diverge."""
@@ -232,11 +244,17 @@ def _ctx_doc_body(r: AuditReport) -> str:
         body.append("Listed for reference (not machine-parsed into findings).")
         if r.source_note:
             body.append(r.source_note)
+    if evidence:
+        body.append(f"Source topic excerpts — {evidence.document_label}; topics do not imply adoption.")
+        for excerpt in evidence.excerpts:
+            body.append(f"{excerpt.theme} | keyword: {excerpt.keyword} | PDF p. {excerpt.pdf_page} | {evidence.source_url}")
+            body.append(excerpt.quote)
     return "\n".join(body)
 
 
 def build_ctx(
-    reports: list[AuditReport], patterns: PatternsSummary, meta: dict, *, include_optional: bool = False
+    reports: list[AuditReport], patterns: PatternsSummary, meta: dict, *, include_optional: bool = False,
+    evidence: dict[str, DocumentEvidence] | None = None,
 ) -> str:
     """The llmstxt.org *context* artifact (the shape `llms_txt2ctx` emits): an XML
     `<project>` wrapping each record as a `<doc>`. Unlike the stock tool, we inline
@@ -272,7 +290,7 @@ def build_ctx(
                 f'source="{html.escape(r.source_page_url, quote=True)}"'
             )
             out.append(f"<doc {attrs}>")
-            out.append(html.escape(_ctx_doc_body(r), quote=False))
+            out.append(html.escape(_ctx_doc_body(r, (evidence or {}).get(r.id)), quote=False))
             out.append("</doc>")
     out.append("</docs>")
     if include_optional:
@@ -285,11 +303,18 @@ def build_ctx(
     return "\n".join(out)
 
 
-def write_llms(out_dir: Path, reports: list[AuditReport], patterns: PatternsSummary, meta: dict) -> None:
+def write_llms(out_dir: Path, reports: list[AuditReport], patterns: PatternsSummary, meta: dict, *, evidence: dict[str, DocumentEvidence] | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "llms.txt").write_text(build_index(reports, patterns, meta), encoding="utf-8")
-    (out_dir / "llms-full.txt").write_text(build_full(reports, patterns, meta), encoding="utf-8")
-    (out_dir / "llms-ctx.txt").write_text(build_ctx(reports, patterns, meta), encoding="utf-8")
+    payloads = {
+        "llms.txt": build_index(reports, patterns, meta),
+        "llms-full.txt": build_full(reports, patterns, meta, evidence=evidence),
+        "llms-ctx.txt": build_ctx(reports, patterns, meta, evidence=evidence),
+    }
+    for name, payload in payloads.items():
+        # PDF extraction preserves line-end spaces. Remove formatting-only
+        # whitespace in Markdown/XML exports; canonical JSON quotes stay intact.
+        clean = "\n".join(line.rstrip() for line in payload.splitlines()).rstrip() + "\n"
+        (out_dir / name).write_text(clean, encoding="utf-8")
 
 
 def _meta_fallback(reports: list[AuditReport]) -> dict:
@@ -314,12 +339,14 @@ def main() -> None:
 
     reports = load_reports(config.PROCESSED_DIR)
     reports.sort(key=lambda r: (r.issued_date or date.min, r.id), reverse=True)
-    patterns = summarize(reports)
+    from pipeline.evidence import load_evidence
+    evidence = load_evidence(config.PROCESSED_DIR, reports)
+    patterns = summarize(reports, evidence)
 
     meta_path = config.SITE_DATA_DIR / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else _meta_fallback(reports)
 
-    write_llms(args.out, reports, patterns, meta)
+    write_llms(args.out, reports, patterns, meta, evidence=evidence)
     logger.info("wrote %s/llms.txt, llms-full.txt, and llms-ctx.txt (%d reports)", args.out, len(reports))
 
 

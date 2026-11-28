@@ -1,0 +1,22 @@
+{
+  "id": "2025-07-07_entergy-arkansas_ar-16-036-fr-frp-application",
+  "source_url": "https://apps.apsc.arkansas.gov/pdf/16/16-036-FR_1090_1.pdf",
+  "pdf_sha256": "54905dc95e958ce165afd3105e1ce2c4def2f37fdfcc643bb32a3232d8959909",
+  "page_count": 48,
+  "captured_at": "2026-11-28",
+  "document_label": "Document excerpt",
+  "excerpts": [
+    {
+      "theme": "Affiliate / intercompany transactions",
+      "keyword": "affiliate",
+      "quote": "A. \nInformation or documents relating to the Company's planned \nacquisition of capacity and/or energy resources from specific non-\naffiliated entities, including prices and quantities. Information, proposals, \nbids, offers or any related information received from marketers, \nindependent power producers or other suppliers, either unsolicited or \nthrough a request for proposals, EAI's analysis or contracted analysis of \nthose offers or of the competitive market including bidders lists, bids \nreceived, bid evaluations, decision memorandum, documentation related \nto models used in evaluating bids, and any information consistent with \nthis category of Protected Information that is included in reports provided \nby an independent monitor;",
+      "pdf_page": 32
+    },
+    {
+      "theme": "Fuel & purchased-power cost recovery",
+      "keyword": "purchased power",
+      "quote": "U. \nContracts or agreements between EAI and a counter-party (or any \naffiliate thereof) related to a purchased power agreement (\"PPA\"), \nincluding the agreement and schedules and exhibits thereto, and other \nagreements, documents, analyses or information relating to the \nnegotiation or execution of such contracts or agreements;",
+      "pdf_page": 35
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "captured_at": "2026-11-28",
+  "source": "https://elibrary.ferc.gov",
+  "since_exclusive": "2026-05-07",
+  "until_inclusive": "2026-11-28",
+  "search_text": "audit",
+  "complete_for_query": true,
+  "pages": [
+    {
+      "page": 1,
+      "returned": 100,
+      "total": 742,
+      "unique_seen": 100
+    },
+    {
+      "page": 2,
+      "returned": 100,
+      "total": 742,
+      "unique_seen": 200
+    },
+    {
+      "page": 3,
+      "returned": 100,
+      "total": 742,
+      "unique_seen": 300
+    },
+    {
+      "page": 4,
+      "returned": 100,
+      "total": 742,
+      "unique_seen": 400
+    },
+    {
+      "page": 5,
+      "returned": 100,
+      "total": 742,
+      "unique_seen": 500
+    },
+    {
+      "page": 6,
+      "returned": 100,
+      "total": 742,
+      "unique_seen": 600
+    },
+    {
+      "page": 7,
+      "returned": 100,
+      "total": 742,
+      "unique_seen": 700
+    },
+    {
+      "page": 8,
+      "returned": 42,
+      "total": 742,
+      "unique_seen": 742
+    }
+  ],
+  "candidates_requiring_pdf_verification": [
+    {
+      "reference": "{981729A4-4B98-CB52-8705-A0D366900000}-{3DA1ECF7-8CA4-C231-97ED-A0D366900000}",
+      "documentId": "981729A4-4B98-CB52-8705-A0D366900000",
+      "description": "Letter order to Idaho Power Company issuing audit report covering the period of 01/01/2022 through 07/31/2026 under PA25-5.",
+      "summary": null,
+      "category": "Issuance",
+      "acesssionNumber": "20260924-3015",
+      "issuedDate": "09/24/2026",
+      "filedDate": "09/24/2026",
+      "postedDate": "09/24/2026",
+      "classTypes": [
+        {
+          "documentClass": "FERC Report/Study",
+          "documentType": "Audit Summary"
+        },
+        {
+          "documentClass": "Order/Opinion",
+          "documentType": "Delegated Order"
+        }
+      ],
+      "availCode": "P",
+      "familyValue": "None",
+      "libraries": [
+        "Electric"
+      ],
+      "score": 82.38,
+      "docketNumbers": [
+        "PA25-5-000"
+      ],
+      "transmittals": [
+        {
+          "fileId": "3DA1ECF7-8CA4-C231-97ED-A0D366900000",
+          "fileType": "PDF",
+          "fileFormat": "Standard",
+          "fileName": "PA25-5-000 Idaho Power Co Final Report.pdf",
+          "fileDesc": "Letter order to Idaho Power Company issuing audit report covering the period of January 1, 2022 to July 31, 2026 under PA25-5-000.",
+          "fileSize": 501789,
+          "transmittalFk": null
+        }
+      ],
+      "affiliations": [
+        {
+          "afType": "AUTHOR",
+          "affiliation": "OFFICE OF ENFORCEMENT AND REGULATORY ACCOUNTING",
+          "lastName": "Burdick",
+          "firstInitial": "J",
+          "middleInitial": ""
+        },
+        {
+          "afType": "RECIPIENT",
+          "affiliation": "IDAHO POWER COMPANY",
+          "lastName": "Hilton",
+          "firstInitial": "J",
+          "middleInitial": "A"
+        }
+      ]
+    },
+    {
+      "reference": "{7BEBB171-6DF2-C8BC-87C0-A0B507100000}-{6C036AEE-D518-CCE7-97B0-A0B507100000}",
+      "documentId": "7BEBB171-6DF2-C8BC-87C0-A0B507100000",
+      "description": "Letter order to Niagara Mohawk Power Corporation issuing audit report covering the period of 01/01/2022 through 12/31/2025 under FA25-3. ",
+      "summary": null,
+      "category": "Issuance",
+      "acesssionNumber": "20260918-3038",
+      "issuedDate": "09/18/2026",
+      "filedDate": "09/18/2026",
+      "postedDate": "09/18/2026",
+      "classTypes": [
+        {
+          "documentClass": "Order/Opinion",
+          "documentType": "Delegated Order"
+        },
+        {
+          "documentClass": "FERC Report/Study",
+          "documentType": "Audit Summary"
+        }
+      ],
+      "availCode": "P",
+      "familyValue": "None",
+      "libraries": [
+        "Gas"
+      ],
+      "score": 82.38,
+      "docketNumbers": [
+        "FA25-3-000"
+      ],
+      "transmittals": [
+        {
+          "fileId": "6C036AEE-D518-CCE7-97B0-A0B507100000",
+          "fileType": "PDF",
+          "fileFormat": "Standard",
+          "fileName": "FA25-3-000 Niagara Mohawk Final Audit Report.pdf",
+          "fileDesc": "Letter order to Niagara Mohawk Power Corporation issuing audit report covering the period of January 1, 2022 through December 31, 2025 under FA25-3-000.",
+          "fileSize": 996019,
+          "transmittalFk": null
+        }
+      ],
+      "affiliations": [
+        {
+          "afType": "RECIPIENT",
+          "affiliation": "NIAGARA MOHAWK POWER CORPORATION",
+          "lastName": "Munday",
+          "firstInitial": "R",
+          "middleInitial": ""
+        },
+        {
+          "afType": "AUTHOR",
+          "affiliation": "OFFICE OF ENFORCEMENT AND REGULATORY ACCOUNTING",
+          "lastName": "Burdick",
+          "firstInitial": "J",
+          "middleInitial": ""
+        }
+      ]
+    },
+    {
+      "reference": "{E67DACC3-297F-C53B-87D6-9FD703900000}-{9233A9CF-FF23-CC64-97D1-9FD703900000}",
+      "documentId": "E67DACC3-297F-C53B-87D6-9FD703900000",
+      "description": "Letter order to Atlantic City Electric Company issuing audit report covering the period of 01/01/2021 through 12/31/2025 under FA25-4. ",
+      "summary": null,
+      "category": "Issuance",
+      "acesssionNumber": "20260806-3006",
+      "issuedDate": "08/06/2026",
+      "filedDate": "08/06/2026",
+      "postedDate": "08/06/2026",
+      "classTypes": [
+        {
+          "documentClass": "FERC Report/Study",
+          "documentType": "Audit Summary"
+        },
+        {
+          "documentClass": "Order/Opinion",
+          "documentType": "Delegated Order"
+        }
+      ],
+      "availCode": "P",
+      "familyValue": "None",
+      "libraries": [
+        "Gas"
+      ],
+      "score": 82.35,
+      "docketNumbers": [
+        "FA25-4-000"
+      ],
+      "transmittals": [
+        {
+          "fileId": "9233A9CF-FF23-CC64-97D1-9FD703900000",
+          "fileType": "PDF",
+          "fileFormat": "Standard",
+          "fileName": "FA25-4 ACE Audit Report.pdf",
+          "fileDesc": "Letter order to Atlantic City Electric Company issuing audit report covering the period of January 1, 2021 through December 31, 2025 under FA25-4-000.",
+          "fileSize": 881153,
+          "transmittalFk": null
+        }
+      ],
+      "affiliations": [
+        {
+          "afType": "AUTHOR",
+          "affiliation": "OFFICE OF ENFORCEMENT AND REGULATORY ACCOUNTING",
+          "lastName": "Burdick",
+          "firstInitial": "J",
+          "middleInitial": ""
+        },
+        {
+          "afType": "RECIPIENT",
+          "affiliation": "ATLANTIC CITY ELECTRIC COMPANY",
+          "lastName": "Holland",
+          "firstInitial": "C",
+          "middleInitial": "L"
+        }
+      ]
+    },
+    {
+      "reference": "{83C6A873-0296-C61B-851A-9F8584000000}-{C5E33C53-776D-C836-944F-9F8584000000}",
+      "documentId": "83C6A873-0296-C61B-851A-9F8584000000",
+      "description": "Letter order approving Houston Pipe Line Company LP's Final Audit Report covering the period of 01/01/2021 to 12/31/2024, under PA24-7. ",
+      "summary": null,
+      "category": "Issuance",
+      "acesssionNumber": "20260721-3030",
+      "issuedDate": "07/21/2026",
+      "filedDate": "07/21/2026",
+      "postedDate": "07/21/2026",
+      "classTypes": [
+        {
+          "documentClass": "FERC Report/Study",
+          "documentType": "Audit Summary"
+        },
+        {
+          "documentClass": "Order/Opinion",
+          "documentType": "Delegated Order"
+        }
+      ],
+      "availCode": "P",
+      "familyValue": "None",
+      "libraries": [
+        "Gas"
+      ],
+      "score": 82.35,
+      "docketNumbers": [
+        "PA24-7-000"
+      ],
+      "transmittals": [
+        {
+          "fileId": "C5E33C53-776D-C836-944F-9F8584000000",
+          "fileType": "PDF",
+          "fileFormat": "Standard",
+          "fileName": "PA24-7-000 - Houston Pipe Line Final Audit Report.pdf",
+          "fileDesc": "“Letter order to Houston Pipe Line Company LP (HPL), approving the final audit report covering the period January 1, 2021, to December 31, 2024, under Docket No. PA24-7-000.”",
+          "fileSize": 1113723,
+          "transmittalFk": null
+        }
+      ],
+      "affiliations": [
+        {
+          "afType": "AUTHOR",
+          "affiliation": "OFFICE OF ENFORCEMENT AND REGULATORY ACCOUNTING",
+          "lastName": "Burdick",
+          "firstInitial": "J",
+          "middleInitial": ""
+        },
+        {
+          "afType": "RECIPIENT",
+          "affiliation": "HOUSTON PIPE LINE COMPANY LP",
+          "lastName": "Yoho",
+          "firstInitial": "L",
+          "middleInitial": ""
+        }
+      ]
+    }
+  ],
+  "scope_note": "Complete for this date-bounded search query; cross-check the official /audits listing. No PDF content is verified by this command."
+}
