@@ -1,11 +1,11 @@
 {
   "ferc_audit": {
-    "report_count": 126,
-    "finding_count": 678,
+    "report_count": 127,
+    "finding_count": 689,
     "other_matter_count": 11,
-    "recommendation_count": 1552,
+    "recommendation_count": 1611,
     "by_industry": {
-      "electric": 91,
+      "electric": 92,
       "oil": 17,
       "gas": 15,
       "unknown": 3
@@ -23,18 +23,18 @@
       "2023": 9,
       "2024": 10,
       "2025": 9,
-      "2026": 6
+      "2026": 7
     },
     "by_function": {
-      "transmission": 71,
-      "generation": 65,
+      "transmission": 72,
+      "generation": 66,
       "distribution": 2
     },
     "by_jurisdiction": [
       {
         "jurisdiction": "FERC",
-        "report_count": 126,
-        "finding_count": 678
+        "report_count": 127,
+        "finding_count": 689
       }
     ],
     "themes": [
@@ -48,7 +48,7 @@
           "improperly included",
           "incorrectly included"
         ],
-        "finding_count": 204,
+        "finding_count": 212,
         "report_count": 78,
         "example_titles": [
           "Zero Emission Credits and Renewable Energy Certificates",
@@ -56,6 +56,8 @@
           "Accounting for Compromise Settlements",
           "Accounting for Equity AFUDC ADIT"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2015": 3,
           "2016": 7,
@@ -108,6 +110,8 @@
           "Excess Accumulated Deferred Income Tax",
           "Accounting for Equity AFUDC ADIT"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2015": 3,
           "2016": 3,
@@ -159,6 +163,8 @@
           "Depreciation Rates and Study",
           "Allocation of Overhead Costs to CWIP"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2016": 4,
           "2017": 5,
@@ -196,6 +202,59 @@
         ]
       },
       {
+        "theme": "AFUDC / cost of capital",
+        "description": "Mis-stated AFUDC — the financing cost capitalized during construction.",
+        "keywords": [
+          "allowance for funds used during construction",
+          "afudc"
+        ],
+        "finding_count": 57,
+        "report_count": 44,
+        "example_titles": [
+          "Allowance for Funds Used During Construction (AFUDC)",
+          "Accounting for Equity AFUDC ADIT",
+          "Allowance for Funds Used During Construction",
+          "Capitalization of Vegetation Management Costs"
+        ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
+        "by_year": {
+          "2016": 2,
+          "2017": 5,
+          "2018": 3,
+          "2019": 4,
+          "2020": 7,
+          "2021": 4,
+          "2022": 6,
+          "2023": 5,
+          "2024": 1,
+          "2025": 3,
+          "2026": 4
+        },
+        "top_companies": [
+          {
+            "company": "Niagara Mohawk Power Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "Atlantic City Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Southern Electric Generating Company",
+            "report_count": 1
+          },
+          {
+            "company": "Southwestern Electric Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Kern River Gas Transmission Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
         "theme": "Below-the-line costs (lobbying, charitable, etc.)",
         "description": "Non-recoverable costs (lobbying, charity, ads) charged to ratepayers.",
         "keywords": [
@@ -213,6 +272,8 @@
           "Accounting for Lobbying Expenses",
           "Accounting for Edison Electric Institute Membership Dues"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2015": 2,
           "2016": 4,
@@ -250,57 +311,6 @@
         ]
       },
       {
-        "theme": "AFUDC / cost of capital",
-        "description": "Mis-stated AFUDC — the financing cost capitalized during construction.",
-        "keywords": [
-          "allowance for funds used during construction",
-          "afudc"
-        ],
-        "finding_count": 56,
-        "report_count": 43,
-        "example_titles": [
-          "Allowance for Funds Used During Construction (AFUDC)",
-          "Accounting for Equity AFUDC ADIT",
-          "Allowance for Funds Used During Construction",
-          "Capitalization of Vegetation Management Costs"
-        ],
-        "by_year": {
-          "2016": 2,
-          "2017": 5,
-          "2018": 3,
-          "2019": 3,
-          "2020": 7,
-          "2021": 4,
-          "2022": 6,
-          "2023": 5,
-          "2024": 1,
-          "2025": 3,
-          "2026": 4
-        },
-        "top_companies": [
-          {
-            "company": "Niagara Mohawk Power Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "Atlantic City Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Southern Electric Generating Company",
-            "report_count": 1
-          },
-          {
-            "company": "Southwestern Electric Power Company",
-            "report_count": 1
-          },
-          {
-            "company": "Kern River Gas Transmission Company",
-            "report_count": 1
-          }
-        ]
-      },
-      {
         "theme": "Property & plant records",
         "description": "Incomplete or inaccurate utility plant and property records.",
         "keywords": [
@@ -310,20 +320,22 @@
           "plant in service",
           "property record"
         ],
-        "finding_count": 73,
-        "report_count": 42,
+        "finding_count": 74,
+        "report_count": 43,
         "example_titles": [
           "Allowance for Funds Used During Construction",
           "Prepaid Pension AFUDC",
           "Noncarrier Property Revenue, Expenses, and Net Income",
           "Property Unit Listing"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2015": 1,
           "2016": 4,
           "2017": 1,
           "2018": 4,
-          "2019": 3,
+          "2019": 4,
           "2020": 5,
           "2021": 6,
           "2022": 4,
@@ -371,6 +383,8 @@
           "Recording of Carrier Property",
           "Recording of Noncarrier Property"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2015": 1,
           "2016": 1,
@@ -418,19 +432,21 @@
           "return on equity",
           "rate design"
         ],
-        "finding_count": 52,
-        "report_count": 25,
+        "finding_count": 53,
+        "report_count": 26,
         "example_titles": [
           "Zero Emission Credits and Renewable Energy Certificates",
           "Annual Membership Dues",
           "Annual Cost of Service Based Analysis Schedule",
           "Nonoperating and Operating Expenses"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2015": 1,
           "2017": 1,
           "2018": 3,
-          "2019": 1,
+          "2019": 2,
           "2020": 3,
           "2021": 4,
           "2022": 3,
@@ -476,6 +492,8 @@
           "Creditworthiness Standards",
           "Posting of Generator Interconnection Study Times"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2016": 4,
           "2018": 6,
@@ -524,6 +542,8 @@
           "Property Unit Listing",
           "Allocation of Overhead Costs to CWIP"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2018": 1,
           "2019": 3,
@@ -573,6 +593,8 @@
           "Industry Trade Association Dues",
           "Accounting for EEI Annual Membership Dues"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2018": 2,
           "2019": 2,
@@ -623,6 +645,8 @@
           "Public Access to Monthly and Yearly Capability Information",
           "Posting of Short Circuit Information"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2018": 1,
           "2020": 1,
@@ -697,6 +721,8 @@
           "Accounting for Fuel Storage and Handling",
           "Auxiliary Fuel Costs in Nuclear Power Generation"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2018": 2,
           "2020": 1,
@@ -753,6 +779,8 @@
           "Regulatory Assets",
           "Storm Damage Accounting and Costs Recovery"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2017": 5
         },
@@ -797,6 +825,8 @@
           "Treatment of Confidential Pipeline Shipper Information",
           "Aggregation of Next-Day Gas Deals"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2015": 1,
           "2016": 1,
@@ -844,6 +874,8 @@
           "Accounting for Amortization of Regulatory Assets",
           "Construction Work in Progress"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2017": 1,
           "2022": 1,
@@ -887,6 +919,8 @@
           "Accounting for Materials and Supplies",
           "Auxiliary Fuel Costs in Nuclear Power Generation"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2023": 1,
           "2025": 1,
@@ -918,6 +952,8 @@
         "example_titles": [
           "Creditworthiness Standards"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2025": 1
         },
@@ -944,6 +980,8 @@
         "example_titles": [
           "Allocation of Information Technology Costs"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2019": 1
         },
@@ -958,11 +996,11 @@
     "top_titles": [
       {
         "title": "FERC Form No. 1 Reporting",
-        "count": 18
+        "count": 19
       },
       {
         "title": "Allowance for Funds Used During Construction",
-        "count": 16
+        "count": 17
       },
       {
         "title": "Allowance for Funds Used During Construction (AFUDC)",
@@ -989,6 +1027,10 @@
         "count": 6
       },
       {
+        "title": "Transmission Revenue Credits",
+        "count": 5
+      },
+      {
         "title": "Excess Accumulated Deferred Income Tax",
         "count": 5
       },
@@ -999,10 +1041,6 @@
       {
         "title": "FERC Form No. 2 Reporting",
         "count": 5
-      },
-      {
-        "title": "Transmission Revenue Credits",
-        "count": 4
       },
       {
         "title": "Annual Cost of Service Based Analysis Schedule",
@@ -1057,15 +1095,15 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-09-24"
+    "generated_at": "2026-11-28"
   },
   "prudence_review": {
-    "report_count": 29,
+    "report_count": 31,
     "finding_count": 37,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 24,
+      "electric": 26,
       "gas": 4,
       "oil": 1
     },
@@ -1080,7 +1118,8 @@
       "2022": 1,
       "2023": 4,
       "2024": 2,
-      "2025": 8
+      "2025": 9,
+      "2026": 1
     },
     "by_function": {},
     "by_jurisdiction": [
@@ -1092,6 +1131,11 @@
       {
         "jurisdiction": "FERC",
         "report_count": 14,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "VA",
+        "report_count": 3,
         "finding_count": 0
       },
       {
@@ -1116,11 +1160,6 @@
       },
       {
         "jurisdiction": "IN",
-        "report_count": 1,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "VA",
         "report_count": 1,
         "finding_count": 0
       },
@@ -1166,13 +1205,21 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 8,
+        "report_count": 11,
         "example_titles": [],
+        "evidence_count": 4,
+        "evidence_report_count": 3,
         "by_year": {
           "2022": 1,
-          "2025": 6
+          "2024": 1,
+          "2025": 7,
+          "2026": 1
         },
         "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 3
+          },
           {
             "company": "Puget Sound Energy",
             "report_count": 2
@@ -1188,9 +1235,52 @@
           {
             "company": "Wisconsin Electric Power Company (We Energies)",
             "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 10,
+        "report_count": 9,
+        "example_titles": [
+          "The extensive record in this proceeding provides a sufficient showing that PG…",
+          "PG&E offers two Green Tariff Shared Renewables Programs, namely “PG&E’s Solar…",
+          "In 2023, no customers took service under the Regional Renewable Choice progra…",
+          "PG&E’s testimony demonstrated that its entries recorded in the Community Sola…"
+        ],
+        "evidence_count": 8,
+        "evidence_report_count": 8,
+        "by_year": {
+          "2013": 1,
+          "2016": 1,
+          "2017": 1,
+          "2020": 1,
+          "2024": 2,
+          "2025": 3
+        },
+        "top_companies": [
+          {
+            "company": "ISO New England Inc. et al.",
+            "report_count": 1
           },
           {
             "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Pacific Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Basin Electric Power Cooperative",
+            "report_count": 1
+          },
+          {
+            "company": "Constellation Mystic Power, LLC",
             "report_count": 1
           }
         ]
@@ -1207,12 +1297,28 @@
           "rate design"
         ],
         "finding_count": 0,
-        "report_count": 2,
+        "report_count": 9,
         "example_titles": [],
+        "evidence_count": 9,
+        "evidence_report_count": 9,
         "by_year": {
-          "2024": 2
+          "2013": 1,
+          "2015": 1,
+          "2016": 1,
+          "2017": 1,
+          "2020": 1,
+          "2024": 2,
+          "2025": 2
         },
         "top_companies": [
+          {
+            "company": "ISO New England Inc. et al.",
+            "report_count": 1
+          },
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
           {
             "company": "Basin Electric Power Cooperative",
             "report_count": 1
@@ -1220,29 +1326,89 @@
           {
             "company": "Constellation Mystic Power, LLC",
             "report_count": 1
+          },
+          {
+            "company": "Delmarva Power & Light Company",
+            "report_count": 1
           }
         ]
       },
       {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
+        "theme": "Affiliate / intercompany transactions",
+        "description": "Transactions with affiliated companies mis-priced or mis-reported.",
         "keywords": [
-          "tariff"
+          "affiliate",
+          "intercompany",
+          "inter-company"
         ],
-        "finding_count": 10,
-        "report_count": 1,
-        "example_titles": [
-          "The extensive record in this proceeding provides a sufficient showing that PG…",
-          "PG&E offers two Green Tariff Shared Renewables Programs, namely “PG&E’s Solar…",
-          "In 2023, no customers took service under the Regional Renewable Choice progra…",
-          "PG&E’s testimony demonstrated that its entries recorded in the Community Sola…"
-        ],
+        "finding_count": 0,
+        "report_count": 7,
+        "example_titles": [],
+        "evidence_count": 7,
+        "evidence_report_count": 7,
         "by_year": {
+          "2013": 1,
+          "2015": 1,
+          "2016": 1,
+          "2017": 1,
+          "2020": 1,
+          "2024": 1,
           "2025": 1
         },
         "top_companies": [
           {
-            "company": "Pacific Gas and Electric Company",
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Basin Electric Power Cooperative",
+            "report_count": 1
+          },
+          {
+            "company": "Delmarva Power & Light Company",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac-Appalachian Transmission Highline, LLC and PJM Interconnection, L.L.C.",
+            "report_count": 1
+          },
+          {
+            "company": "ITC Midwest LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Depreciation",
+        "description": "Unapproved or incorrect depreciation rates applied to plant.",
+        "keywords": [
+          "depreciation"
+        ],
+        "finding_count": 0,
+        "report_count": 4,
+        "example_titles": [],
+        "evidence_count": 4,
+        "evidence_report_count": 4,
+        "by_year": {
+          "2016": 1,
+          "2024": 2,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Basin Electric Power Cooperative",
+            "report_count": 1
+          },
+          {
+            "company": "Constellation Mystic Power, LLC",
+            "report_count": 1
+          },
+          {
+            "company": "ITC Midwest LLC",
             "report_count": 1
           }
         ]
@@ -1258,14 +1424,398 @@
           "non-operating"
         ],
         "finding_count": 0,
+        "report_count": 4,
+        "example_titles": [],
+        "evidence_count": 4,
+        "evidence_report_count": 4,
+        "by_year": {
+          "2015": 1,
+          "2017": 1,
+          "2024": 1,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Basin Electric Power Cooperative",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac-Appalachian Transmission Highline, LLC and PJM Interconnection, L.L.C.",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac-Appalachian Transmission Highline, LLC et al.",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Form reporting (Form No. 1/2/6, Page 700)",
+        "description": "Errors or omissions in the annual FERC forms utilities file.",
+        "keywords": [
+          "form no.",
+          "page 700"
+        ],
+        "finding_count": 0,
+        "report_count": 3,
+        "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2013": 1,
+          "2016": 1,
+          "2020": 1
+        },
+        "top_companies": [
+          {
+            "company": "Delmarva Power & Light Company",
+            "report_count": 1
+          },
+          {
+            "company": "ITC Midwest LLC",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac Electric Power Company and Delmarva Power & Light Company (PHI / MAPP)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Capitalization vs. expense",
+        "description": "Costs capitalized that should be expensed, or the reverse.",
+        "keywords": [
+          "capitaliz"
+        ],
+        "finding_count": 0,
+        "report_count": 3,
+        "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2024": 1,
+          "2025": 2
+        },
+        "top_companies": [
+          {
+            "company": "ISO New England Inc. et al.",
+            "report_count": 1
+          },
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Constellation Mystic Power, LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Property & plant records",
+        "description": "Incomplete or inaccurate utility plant and property records.",
+        "keywords": [
+          "property unit",
+          "carrier property",
+          "noncarrier property",
+          "plant in service",
+          "property record"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2017": 1,
+          "2024": 1
+        },
+        "top_companies": [
+          {
+            "company": "Constellation Mystic Power, LLC",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac-Appalachian Transmission Highline, LLC and PJM Interconnection, L.L.C.",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Workforce, training & succession planning",
+        "description": "Staffing, training, span-of-control, or leadership-succession shortcomings.",
+        "keywords": [
+          "succession",
+          "span of control",
+          "spans of control",
+          "training",
+          "workforce plan",
+          "learning management"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2024": 1,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Basin Electric Power Cooperative",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Information technology & systems",
+        "description": "IT governance, systems, budgets, or project-management deficiencies.",
+        "keywords": [
+          "information technology",
+          "customer information system",
+          "it budget",
+          "it project",
+          "it backlog",
+          "it governance"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2024": 1,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Basin Electric Power Cooperative",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Accounting misclassification",
+        "description": "Costs or revenues booked to the wrong FERC account.",
+        "keywords": [
+          "misclassif",
+          "incorrectly recorded",
+          "improperly recorded",
+          "improperly included",
+          "incorrectly included"
+        ],
+        "finding_count": 0,
         "report_count": 1,
         "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2020": 1
+        },
+        "top_companies": [
+          {
+            "company": "Delmarva Power & Light Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "AFUDC / cost of capital",
+        "description": "Mis-stated AFUDC — the financing cost capitalized during construction.",
+        "keywords": [
+          "allowance for funds used during construction",
+          "afudc"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Informational postings",
+        "description": "Required public postings (e.g., OASIS) missing, late, or incomplete.",
+        "keywords": [
+          "informational posting",
+          "posting of",
+          "outage postings",
+          "postings for monthly"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2024": 1
+        },
+        "top_companies": [
+          {
+            "company": "Constellation Mystic Power, LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Membership dues & industry associations",
+        "description": "Trade-association dues (e.g., EEI) improperly charged to ratepayers.",
+        "keywords": [
+          "membership dues",
+          "industry association"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
         "by_year": {
           "2017": 1
         },
         "top_companies": [
           {
             "company": "Potomac-Appalachian Transmission Highline, LLC and PJM Interconnection, L.L.C.",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Internal audit & internal controls",
+        "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
+        "keywords": [
+          "internal audit",
+          "internal control",
+          "delegation of authority",
+          "code of business conduct",
+          "compliance program"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Customer service & billing",
+        "description": "Customer-service performance, billing accuracy, or call-center issues.",
+        "keywords": [
+          "customer service",
+          "billing and collections",
+          "metering and billing",
+          "billing process",
+          "billing adjustment",
+          "billing accuracy",
+          "billing lag",
+          "call center",
+          "meter reading",
+          "customer experience"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Service reliability & vegetation management",
+        "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
+        "keywords": [
+          "vegetation",
+          "electric reliability",
+          "service reliability",
+          "reliability performance",
+          "reliability metric",
+          "reliability program",
+          "reliability report",
+          "saidi",
+          "caidi",
+          "outage cause",
+          "outages caused",
+          "emergency outage",
+          "outage management",
+          "outage response"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "ISO New England Inc. et al.",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "description": "Storm restoration costs, storm riders/reserves, or securitization.",
+        "keywords": [
+          "storm cost",
+          "storm protection plan",
+          "storm restoration",
+          "storm damage",
+          "storm rider",
+          "storm expense",
+          "storm recovery",
+          "storm deferral",
+          "storm revenue",
+          "storm reserve",
+          "securitization"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
             "report_count": 1
           }
         ]
@@ -1373,17 +1923,17 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-09-24"
+    "generated_at": "2026-11-28"
   },
   "state_audit": {
-    "report_count": 83,
+    "report_count": 93,
     "finding_count": 146,
     "other_matter_count": 0,
     "recommendation_count": 547,
     "by_industry": {
-      "electric": 59,
-      "gas": 22,
-      "unknown": 2
+      "electric": 67,
+      "gas": 23,
+      "unknown": 3
     },
     "by_year": {
       "2011": 1,
@@ -1400,13 +1950,13 @@
       "2023": 9,
       "2024": 18,
       "2025": 19,
-      "2026": 5
+      "2026": 14
     },
     "by_function": {},
     "by_jurisdiction": [
       {
         "jurisdiction": "PA",
-        "report_count": 14,
+        "report_count": 15,
         "finding_count": 106
       },
       {
@@ -1421,7 +1971,7 @@
       },
       {
         "jurisdiction": "CA",
-        "report_count": 18,
+        "report_count": 27,
         "finding_count": 0
       },
       {
@@ -1510,24 +2060,30 @@
           "inter-company"
         ],
         "finding_count": 14,
-        "report_count": 18,
+        "report_count": 20,
         "example_titles": [
           "Cost Allocations and Affiliated Interests",
           "Budget And Finance",
           "Affiliated Interests and Cost Allocations",
           "Affiliated Interests and Cost Allocations (continued)"
         ],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
         "by_year": {
           "2020": 2,
           "2021": 1,
           "2022": 2,
           "2023": 1,
           "2024": 2,
-          "2025": 7
+          "2025": 8
         },
         "top_companies": [
           {
             "company": "San Diego Gas & Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
             "report_count": 1
           },
           {
@@ -1540,10 +2096,6 @@
           },
           {
             "company": "Southern California Gas Company",
-            "report_count": 1
-          },
-          {
-            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
             "report_count": 1
           }
         ]
@@ -1559,13 +2111,15 @@
           "compliance program"
         ],
         "finding_count": 25,
-        "report_count": 16,
+        "report_count": 17,
         "example_titles": [
           "Corporate Governance",
           "Cost Allocations and Affiliated Interests",
           "Governance And Management",
           "Rg&E."
         ],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
         "by_year": {
           "2014": 1,
           "2020": 1,
@@ -1573,15 +2127,71 @@
           "2022": 1,
           "2023": 2,
           "2024": 4,
-          "2025": 3
+          "2025": 4
         },
         "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
           {
             "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
             "report_count": 1
           },
           {
             "company": "Eversource Energy's Connecticut Companies (Connecticut Light and Power Company, Yankee Gas Services Company, Aquarion Water Company)",
+            "report_count": 1
+          },
+          {
+            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "National Fuel Gas Distribution Corporation",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Customer service & billing",
+        "description": "Customer-service performance, billing accuracy, or call-center issues.",
+        "keywords": [
+          "customer service",
+          "billing and collections",
+          "metering and billing",
+          "billing process",
+          "billing adjustment",
+          "billing accuracy",
+          "billing lag",
+          "call center",
+          "meter reading",
+          "customer experience"
+        ],
+        "finding_count": 17,
+        "report_count": 15,
+        "example_titles": [
+          "Customer Service",
+          "Customer Service (continued)",
+          "Customer Operations",
+          "Financial Management"
+        ],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2020": 1,
+          "2021": 1,
+          "2022": 2,
+          "2023": 1,
+          "2024": 3,
+          "2025": 3
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
             "report_count": 1
           },
           {
@@ -1610,13 +2220,15 @@
           "learning management"
         ],
         "finding_count": 27,
-        "report_count": 13,
+        "report_count": 14,
         "example_titles": [
           "Executive Management, Organizational Structure, and Safety",
           "Customer Operations",
           "Performance Management",
           "Human Resources and Diversity (continued)"
         ],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
         "by_year": {
           "2019": 1,
           "2020": 1,
@@ -1624,9 +2236,13 @@
           "2022": 1,
           "2023": 1,
           "2024": 3,
-          "2025": 2
+          "2025": 3
         },
         "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
           {
             "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
             "report_count": 1
@@ -1641,46 +2257,40 @@
           },
           {
             "company": "PPL Electric Utilities Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "Long Island Power Authority and PSEG Long Island, LLC",
             "report_count": 1
           }
         ]
       },
       {
-        "theme": "Customer service & billing",
-        "description": "Customer-service performance, billing accuracy, or call-center issues.",
+        "theme": "Cybersecurity & physical security",
+        "description": "Gaps in cyber defenses or physical security of facilities and systems.",
         "keywords": [
-          "customer service",
-          "billing and collections",
-          "metering and billing",
-          "billing process",
-          "billing adjustment",
-          "billing accuracy",
-          "billing lag",
-          "call center",
-          "meter reading",
-          "customer experience"
+          "cyber",
+          "physical security"
         ],
-        "finding_count": 17,
-        "report_count": 13,
+        "finding_count": 13,
+        "report_count": 12,
         "example_titles": [
-          "Customer Service",
-          "Customer Service (continued)",
+          "Emergency Preparedness",
           "Customer Operations",
-          "Financial Management"
+          "Rg&E.",
+          "Governance"
         ],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
         "by_year": {
-          "2020": 1,
+          "2019": 1,
           "2021": 1,
-          "2022": 2,
-          "2023": 1,
-          "2024": 3,
-          "2025": 2
+          "2022": 1,
+          "2023": 2,
+          "2024": 2,
+          "2025": 3
         },
         "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
           {
             "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
             "report_count": 1
@@ -1690,11 +2300,7 @@
             "report_count": 1
           },
           {
-            "company": "National Fuel Gas Distribution Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "PPL Electric Utilities Corporation",
+            "company": "Mississippi Public Utilities Staff",
             "report_count": 1
           },
           {
@@ -1721,21 +2327,28 @@
           "vehicle replacement"
         ],
         "finding_count": 14,
-        "report_count": 10,
+        "report_count": 11,
         "example_titles": [
           "Purchasing and Materials Management",
           "Outside Services",
           "Materials Management",
           "Fleet Management"
         ],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
         "by_year": {
           "2020": 1,
           "2021": 1,
           "2022": 1,
           "2023": 1,
-          "2024": 3
+          "2024": 3,
+          "2025": 1
         },
         "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
           {
             "company": "National Fuel Gas Distribution Corporation",
             "report_count": 1
@@ -1750,56 +2363,6 @@
           },
           {
             "company": "Philadelphia Gas Works",
-            "report_count": 1
-          },
-          {
-            "company": "FirstEnergy Pennsylvania Companies (Met-Ed, Penelec, Penn Power, West Penn Power)",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Cybersecurity & physical security",
-        "description": "Gaps in cyber defenses or physical security of facilities and systems.",
-        "keywords": [
-          "cyber",
-          "physical security"
-        ],
-        "finding_count": 13,
-        "report_count": 10,
-        "example_titles": [
-          "Emergency Preparedness",
-          "Customer Operations",
-          "Rg&E.",
-          "Governance"
-        ],
-        "by_year": {
-          "2019": 1,
-          "2021": 1,
-          "2022": 1,
-          "2023": 2,
-          "2024": 1,
-          "2025": 2
-        },
-        "top_companies": [
-          {
-            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
-            "report_count": 1
-          },
-          {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "Long Island Power Authority and PSEG Long Island, LLC",
-            "report_count": 1
-          },
-          {
-            "company": "Philadelphia Gas Works",
-            "report_count": 1
-          },
-          {
-            "company": "Florida Power & Light Company",
             "report_count": 1
           }
         ]
@@ -1815,22 +2378,28 @@
           "mutual assist"
         ],
         "finding_count": 11,
-        "report_count": 10,
+        "report_count": 11,
         "example_titles": [
           "Emergency Preparedness",
           "Gas Operations",
           "Rg&E.",
           "Emergency Preparedness (continued)"
         ],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
         "by_year": {
           "2019": 1,
           "2021": 1,
           "2022": 1,
           "2023": 1,
           "2024": 2,
-          "2025": 2
+          "2025": 3
         },
         "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
           {
             "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
             "report_count": 1
@@ -1846,9 +2415,103 @@
           {
             "company": "PPL Electric Utilities Corporation",
             "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Service reliability & vegetation management",
+        "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
+        "keywords": [
+          "vegetation",
+          "electric reliability",
+          "service reliability",
+          "reliability performance",
+          "reliability metric",
+          "reliability program",
+          "reliability report",
+          "saidi",
+          "caidi",
+          "outage cause",
+          "outages caused",
+          "emergency outage",
+          "outage management",
+          "outage response"
+        ],
+        "finding_count": 6,
+        "report_count": 9,
+        "example_titles": [
+          "Electric Operations",
+          "Electric Operations (continued)"
+        ],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2022": 2,
+          "2024": 2,
+          "2025": 2
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
           },
           {
-            "company": "Philadelphia Gas Works",
+            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "PPL Electric Utilities Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "Mississippi Public Utilities Staff",
+            "report_count": 1
+          },
+          {
+            "company": "PECO Energy Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 4,
+        "report_count": 9,
+        "example_titles": [
+          "Customer Service (continued)",
+          "Customer Operations",
+          "Customer Service",
+          "Customer Operations And Communication"
+        ],
+        "evidence_count": 5,
+        "evidence_report_count": 5,
+        "by_year": {
+          "2024": 2,
+          "2025": 4
+        },
+        "top_companies": [
+          {
+            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "report_count": 2
+          },
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Atmos Energy Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
+            "report_count": 1
+          },
+          {
+            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
             "report_count": 1
           }
         ]
@@ -1872,6 +2535,8 @@
           "Information Technology And Cyber Security",
           "Customer Service"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2021": 1,
           "2023": 1,
@@ -1902,38 +2567,36 @@
         ]
       },
       {
-        "theme": "Service reliability & vegetation management",
-        "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
+        "theme": "Cost of service & rates",
+        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
         "keywords": [
-          "vegetation",
-          "electric reliability",
-          "service reliability",
-          "reliability performance",
-          "reliability metric",
-          "reliability program",
-          "reliability report",
-          "saidi",
-          "caidi",
-          "outage cause",
-          "outages caused",
-          "emergency outage",
-          "outage management",
-          "outage response"
+          "cost of service",
+          "cost-of-service",
+          "rate base",
+          "rate of return",
+          "return on equity",
+          "rate design"
         ],
-        "finding_count": 6,
-        "report_count": 6,
+        "finding_count": 3,
+        "report_count": 7,
         "example_titles": [
-          "Electric Operations",
-          "Electric Operations (continued)"
+          "Cost Allocations and Affiliated Interests",
+          "Affiliated Interests and Cost Allocations"
         ],
+        "evidence_count": 4,
+        "evidence_report_count": 4,
         "by_year": {
-          "2022": 2,
+          "2022": 1,
           "2024": 1,
-          "2025": 1
+          "2025": 2
         },
         "top_companies": [
           {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Atmos Energy Corporation",
             "report_count": 1
           },
           {
@@ -1941,15 +2604,62 @@
             "report_count": 1
           },
           {
-            "company": "PECO Energy Company",
-            "report_count": 1
-          },
-          {
             "company": "FirstEnergy Pennsylvania Companies (Met-Ed, Penelec, Penn Power, West Penn Power)",
             "report_count": 1
           },
           {
-            "company": "UGI Utilities, Inc.",
+            "company": "The Connecticut Light and Power Company (Eversource) and United Illuminating Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "description": "Storm restoration costs, storm riders/reserves, or securitization.",
+        "keywords": [
+          "storm cost",
+          "storm protection plan",
+          "storm restoration",
+          "storm damage",
+          "storm rider",
+          "storm expense",
+          "storm recovery",
+          "storm deferral",
+          "storm revenue",
+          "storm reserve",
+          "securitization"
+        ],
+        "finding_count": 2,
+        "report_count": 6,
+        "example_titles": [
+          "Electric Operations",
+          "Deferral of Costs"
+        ],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2024": 2,
+          "2025": 2
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "Mississippi Public Utilities Staff",
+            "report_count": 1
+          },
+          {
+            "company": "Tampa Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "The Connecticut Light and Power Company (Eversource) and United Illuminating Company",
             "report_count": 1
           }
         ]
@@ -1973,6 +2683,8 @@
           "Gas Operations",
           "Contractor Performance"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2021": 1,
           "2025": 2
@@ -2013,6 +2725,8 @@
         "example_titles": [
           "Financial Management"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2020": 1,
           "2021": 1,
@@ -2038,83 +2752,6 @@
           },
           {
             "company": "Columbia Gas of Pennsylvania, Inc.",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
-        "keywords": [
-          "tariff"
-        ],
-        "finding_count": 4,
-        "report_count": 4,
-        "example_titles": [
-          "Customer Service (continued)",
-          "Customer Operations",
-          "Customer Service",
-          "Customer Operations And Communication"
-        ],
-        "by_year": {
-          "2024": 2,
-          "2025": 2
-        },
-        "top_companies": [
-          {
-            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
-            "report_count": 1
-          },
-          {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "National Fuel Gas Distribution Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "Long Island Power Authority and PSEG Long Island, LLC",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Cost of service & rates",
-        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
-        "keywords": [
-          "cost of service",
-          "cost-of-service",
-          "rate base",
-          "rate of return",
-          "return on equity",
-          "rate design"
-        ],
-        "finding_count": 3,
-        "report_count": 4,
-        "example_titles": [
-          "Cost Allocations and Affiliated Interests",
-          "Affiliated Interests and Cost Allocations"
-        ],
-        "by_year": {
-          "2022": 1,
-          "2024": 1
-        },
-        "top_companies": [
-          {
-            "company": "PPL Electric Utilities Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "FirstEnergy Pennsylvania Companies (Met-Ed, Penelec, Penn Power, West Penn Power)",
-            "report_count": 1
-          },
-          {
-            "company": "Connecticut electric distribution companies (Eversource / United Illuminating)",
-            "report_count": 1
-          },
-          {
-            "company": "UGI Utilities, Inc.",
             "report_count": 1
           }
         ]
@@ -2154,8 +2791,10 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 4,
+        "report_count": 5,
         "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
         "by_year": {
           "2023": 1,
           "2024": 2
@@ -2172,46 +2811,9 @@
           {
             "company": "Union Electric Company d/b/a Ameren Missouri",
             "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Storm cost recovery & securitization",
-        "description": "Storm restoration costs, storm riders/reserves, or securitization.",
-        "keywords": [
-          "storm cost",
-          "storm protection plan",
-          "storm restoration",
-          "storm damage",
-          "storm rider",
-          "storm expense",
-          "storm recovery",
-          "storm deferral",
-          "storm revenue",
-          "storm reserve",
-          "securitization"
-        ],
-        "finding_count": 2,
-        "report_count": 3,
-        "example_titles": [
-          "Electric Operations",
-          "Deferral of Costs"
-        ],
-        "by_year": {
-          "2024": 1,
-          "2025": 1
-        },
-        "top_companies": [
-          {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
-            "report_count": 1
           },
           {
-            "company": "Tampa Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Public Service Electric and Gas Company (PSE&G)",
+            "company": "The Connecticut Light and Power Company (Eversource) and United Illuminating Company",
             "report_count": 1
           }
         ]
@@ -2232,6 +2834,8 @@
           "Governance",
           "Accounting and Property Records"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2024": 1
         },
@@ -2258,12 +2862,39 @@
         "example_titles": [
           "Information Systems"
         ],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {
           "2025": 1
         },
         "top_companies": [
           {
             "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Below-the-line costs (lobbying, charitable, etc.)",
+        "description": "Non-recoverable costs (lobbying, charity, ads) charged to ratepayers.",
+        "keywords": [
+          "lobbying",
+          "charitable",
+          "below-the-line",
+          "nonoperating",
+          "non-operating"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
             "report_count": 1
           }
         ]
@@ -2371,15 +3002,15 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-09-24"
+    "generated_at": "2026-11-28"
   },
   "state_rate_case": {
-    "report_count": 122,
+    "report_count": 150,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 110,
+      "electric": 138,
       "gas": 10,
       "unknown": 2
     },
@@ -2391,14 +3022,24 @@
       "2019": 2,
       "2020": 1,
       "2021": 5,
-      "2022": 5,
-      "2023": 7,
-      "2024": 24,
-      "2025": 40,
-      "2026": 5
+      "2022": 6,
+      "2023": 9,
+      "2024": 27,
+      "2025": 55,
+      "2026": 12
     },
     "by_function": {},
     "by_jurisdiction": [
+      {
+        "jurisdiction": "VA",
+        "report_count": 15,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "SC",
+        "report_count": 13,
+        "finding_count": 0
+      },
       {
         "jurisdiction": "IL",
         "report_count": 8,
@@ -2410,8 +3051,13 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "SC",
+        "jurisdiction": "TX",
         "report_count": 7,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "GA",
+        "report_count": 6,
         "finding_count": 0
       },
       {
@@ -2420,7 +3066,12 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "VA",
+        "jurisdiction": "OR",
+        "report_count": 6,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "CA",
         "report_count": 6,
         "finding_count": 0
       },
@@ -2430,7 +3081,7 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "TX",
+        "jurisdiction": "NY",
         "report_count": 5,
         "finding_count": 0
       },
@@ -2465,16 +3116,6 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "NY",
-        "report_count": 4,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "GA",
-        "report_count": 4,
-        "finding_count": 0
-      },
-      {
         "jurisdiction": "SD",
         "report_count": 4,
         "finding_count": 0
@@ -2490,23 +3131,18 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "OR",
-        "report_count": 3,
-        "finding_count": 0
-      },
-      {
         "jurisdiction": "NE",
-        "report_count": 3,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "CA",
         "report_count": 3,
         "finding_count": 0
       },
       {
         "jurisdiction": "WI",
         "report_count": 3,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "PA",
+        "report_count": 2,
         "finding_count": 0
       },
       {
@@ -2616,75 +3252,41 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 34,
+        "report_count": 56,
         "example_titles": [],
+        "evidence_count": 40,
+        "evidence_report_count": 40,
         "by_year": {
           "2005": 2,
           "2012": 1,
+          "2014": 1,
           "2018": 1,
           "2021": 2,
           "2022": 3,
-          "2024": 10,
-          "2025": 9,
-          "2026": 1
+          "2024": 11,
+          "2025": 24,
+          "2026": 2
         },
         "top_companies": [
           {
-            "company": "Idaho Power Company",
-            "report_count": 3
+            "company": "Duke Energy Carolinas, LLC",
+            "report_count": 4
+          },
+          {
+            "company": "Duke Energy Progress, LLC",
+            "report_count": 4
           },
           {
             "company": "Dominion Energy South Carolina, Inc.",
-            "report_count": 3
-          },
-          {
-            "company": "Appalachian Power Company and Wheeling Power Company",
-            "report_count": 2
+            "report_count": 4
           },
           {
             "company": "El Paso Electric Company",
-            "report_count": 2
+            "report_count": 4
           },
           {
-            "company": "Duke Energy Carolinas, LLC",
-            "report_count": 2
-          }
-        ]
-      },
-      {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
-        "keywords": [
-          "tariff"
-        ],
-        "finding_count": 0,
-        "report_count": 7,
-        "example_titles": [],
-        "by_year": {
-          "2019": 1,
-          "2023": 1,
-          "2025": 4
-        },
-        "top_companies": [
-          {
-            "company": "Montana-Dakota Utilities Co.",
-            "report_count": 2
-          },
-          {
-            "company": "Florida investor-owned utilities (energy conservation cost recovery)",
-            "report_count": 2
-          },
-          {
-            "company": "Duke Energy Kentucky, Inc.",
-            "report_count": 1
-          },
-          {
-            "company": "The Narragansett Electric Company d/b/a Rhode Island Energy",
-            "report_count": 1
-          },
-          {
-            "company": "Wisconsin Electric Power Company (We Energies)",
-            "report_count": 1
+            "company": "Idaho Power Company",
+            "report_count": 3
           }
         ]
       },
@@ -2700,32 +3302,85 @@
           "rate design"
         ],
         "finding_count": 0,
-        "report_count": 5,
+        "report_count": 52,
         "example_titles": [],
+        "evidence_count": 51,
+        "evidence_report_count": 51,
         "by_year": {
-          "2023": 2,
-          "2025": 1
+          "2014": 1,
+          "2018": 1,
+          "2019": 1,
+          "2021": 1,
+          "2022": 1,
+          "2023": 5,
+          "2024": 8,
+          "2025": 17,
+          "2026": 7
         },
         "top_companies": [
           {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 5
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 4
+          },
+          {
             "company": "Ameren Illinois Company",
-            "report_count": 1
+            "report_count": 3
           },
           {
-            "company": "NorthWestern Energy",
-            "report_count": 1
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 2
           },
           {
-            "company": "Tucson Electric Power Company",
-            "report_count": 1
+            "company": "Portland General Electric Company",
+            "report_count": 2
+          }
+        ]
+      },
+      {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 0,
+        "report_count": 51,
+        "example_titles": [],
+        "evidence_count": 46,
+        "evidence_report_count": 46,
+        "by_year": {
+          "2018": 1,
+          "2019": 2,
+          "2021": 2,
+          "2022": 2,
+          "2023": 3,
+          "2024": 9,
+          "2025": 16,
+          "2026": 7
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 4
           },
           {
-            "company": "Black Hills/Nebraska Gas Utility Company, LLC d/b/a Black Hills Energy",
-            "report_count": 1
+            "company": "Montana-Dakota Utilities Co.",
+            "report_count": 3
           },
           {
-            "company": "The Empire District Electric Company d/b/a Liberty",
-            "report_count": 1
+            "company": "Appalachian Power Company",
+            "report_count": 2
+          },
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 2
+          },
+          {
+            "company": "Dominion Energy South Carolina, Inc.",
+            "report_count": 2
           }
         ]
       },
@@ -2746,94 +3401,77 @@
           "securitization"
         ],
         "finding_count": 0,
-        "report_count": 4,
+        "report_count": 16,
         "example_titles": [],
+        "evidence_count": 15,
+        "evidence_report_count": 14,
         "by_year": {
           "2022": 1,
-          "2023": 1,
-          "2024": 1,
-          "2025": 1
+          "2023": 3,
+          "2024": 5,
+          "2025": 5,
+          "2026": 2
         },
         "top_companies": [
+          {
+            "company": "Appalachian Power Company and Wheeling Power Company",
+            "report_count": 2
+          },
+          {
+            "company": "Dominion Energy South Carolina, Inc.",
+            "report_count": 2
+          },
           {
             "company": "Florida investor-owned electric utilities (storm protection plan cost recovery)",
             "report_count": 2
           },
           {
-            "company": "Appalachian Power Company and Wheeling Power Company",
+            "company": "Georgia Power Company",
             "report_count": 1
           },
           {
-            "company": "Evergy Kansas Metro, Inc. and Evergy Kansas Central, Inc.",
+            "company": "Louisville Gas and Electric Company",
             "report_count": 1
           }
         ]
       },
       {
-        "theme": "Below-the-line costs (lobbying, charitable, etc.)",
-        "description": "Non-recoverable costs (lobbying, charity, ads) charged to ratepayers.",
+        "theme": "Depreciation",
+        "description": "Unapproved or incorrect depreciation rates applied to plant.",
         "keywords": [
-          "lobbying",
-          "charitable",
-          "below-the-line",
-          "nonoperating",
-          "non-operating"
+          "depreciation"
         ],
         "finding_count": 0,
-        "report_count": 2,
+        "report_count": 15,
         "example_titles": [],
+        "evidence_count": 15,
+        "evidence_report_count": 15,
         "by_year": {
-          "2025": 1,
+          "2019": 1,
+          "2023": 4,
+          "2024": 2,
+          "2025": 6,
           "2026": 1
         },
         "top_companies": [
           {
-            "company": "FirstEnergy Ohio (Ohio Edison, Cleveland Electric Illuminating, Toledo Edison)",
-            "report_count": 2
-          }
-        ]
-      },
-      {
-        "theme": "Affiliate / intercompany transactions",
-        "description": "Transactions with affiliated companies mis-priced or mis-reported.",
-        "keywords": [
-          "affiliate",
-          "intercompany",
-          "inter-company"
-        ],
-        "finding_count": 0,
-        "report_count": 1,
-        "example_titles": [],
-        "by_year": {},
-        "top_companies": [
-          {
-            "company": "Black Hills/Nebraska Gas Utility Company, LLC d/b/a Black Hills Energy",
+            "company": "Louisville Gas and Electric Company",
             "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Customer service & billing",
-        "description": "Customer-service performance, billing accuracy, or call-center issues.",
-        "keywords": [
-          "customer service",
-          "billing and collections",
-          "metering and billing",
-          "billing process",
-          "billing adjustment",
-          "billing accuracy",
-          "billing lag",
-          "call center",
-          "meter reading",
-          "customer experience"
-        ],
-        "finding_count": 0,
-        "report_count": 1,
-        "example_titles": [],
-        "by_year": {},
-        "top_companies": [
+          },
           {
-            "company": "The Empire District Electric Company d/b/a Liberty",
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "New Jersey electric distribution utilities (ACE, JCP&L, PSE&G, Rockland Electric)",
+            "report_count": 1
+          },
+          {
+            "company": "Duke Energy Kentucky, Inc.",
+            "report_count": 1
+          },
+          {
+            "company": "Georgia Power Company",
             "report_count": 1
           }
         ]
@@ -2858,31 +3496,577 @@
           "outage response"
         ],
         "finding_count": 0,
+        "report_count": 15,
+        "example_titles": [],
+        "evidence_count": 14,
+        "evidence_report_count": 14,
+        "by_year": {
+          "2024": 5,
+          "2025": 5,
+          "2026": 2
+        },
+        "top_companies": [
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 2
+          },
+          {
+            "company": "Louisville Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "Southwestern Electric Power Company (SWEPCO)",
+            "report_count": 1
+          },
+          {
+            "company": "Rocky Mountain Power (PacifiCorp)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Affiliate / intercompany transactions",
+        "description": "Transactions with affiliated companies mis-priced or mis-reported.",
+        "keywords": [
+          "affiliate",
+          "intercompany",
+          "inter-company"
+        ],
+        "finding_count": 0,
+        "report_count": 11,
+        "example_titles": [],
+        "evidence_count": 10,
+        "evidence_report_count": 10,
+        "by_year": {
+          "2024": 1,
+          "2025": 5,
+          "2026": 3
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "PacifiCorp d/b/a Pacific Power & Light Company",
+            "report_count": 1
+          },
+          {
+            "company": "Louisville Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "Duke Energy Kentucky, Inc.",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Customer service & billing",
+        "description": "Customer-service performance, billing accuracy, or call-center issues.",
+        "keywords": [
+          "customer service",
+          "billing and collections",
+          "metering and billing",
+          "billing process",
+          "billing adjustment",
+          "billing accuracy",
+          "billing lag",
+          "call center",
+          "meter reading",
+          "customer experience"
+        ],
+        "finding_count": 0,
+        "report_count": 10,
+        "example_titles": [],
+        "evidence_count": 9,
+        "evidence_report_count": 9,
+        "by_year": {
+          "2023": 1,
+          "2024": 2,
+          "2025": 6
+        },
+        "top_companies": [
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "Duke Energy Carolinas, LLC",
+            "report_count": 1
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Niagara Mohawk Power Corporation d/b/a National Grid",
+            "report_count": 1
+          },
+          {
+            "company": "Duke Energy Progress, LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Capitalization vs. expense",
+        "description": "Costs capitalized that should be expensed, or the reverse.",
+        "keywords": [
+          "capitaliz"
+        ],
+        "finding_count": 0,
+        "report_count": 9,
+        "example_titles": [],
+        "evidence_count": 9,
+        "evidence_report_count": 9,
+        "by_year": {
+          "2023": 1,
+          "2024": 2,
+          "2025": 4,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "Louisville Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Niagara Mohawk Power Corporation d/b/a National Grid",
+            "report_count": 1
+          },
+          {
+            "company": "Dominion Energy South Carolina, Inc.",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Workforce, training & succession planning",
+        "description": "Staffing, training, span-of-control, or leadership-succession shortcomings.",
+        "keywords": [
+          "succession",
+          "span of control",
+          "spans of control",
+          "training",
+          "workforce plan",
+          "learning management"
+        ],
+        "finding_count": 0,
+        "report_count": 7,
+        "example_titles": [],
+        "evidence_count": 7,
+        "evidence_report_count": 7,
+        "by_year": {
+          "2023": 2,
+          "2025": 3
+        },
+        "top_companies": [
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "Georgia Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "El Paso Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Baltimore Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Tucson Electric Power Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Cybersecurity & physical security",
+        "description": "Gaps in cyber defenses or physical security of facilities and systems.",
+        "keywords": [
+          "cyber",
+          "physical security"
+        ],
+        "finding_count": 0,
+        "report_count": 5,
+        "example_titles": [],
+        "evidence_count": 5,
+        "evidence_report_count": 5,
+        "by_year": {
+          "2024": 2,
+          "2025": 3
+        },
+        "top_companies": [
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "The Narragansett Electric Company d/b/a Rhode Island Energy",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 1
+          },
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Below-the-line costs (lobbying, charitable, etc.)",
+        "description": "Non-recoverable costs (lobbying, charity, ads) charged to ratepayers.",
+        "keywords": [
+          "lobbying",
+          "charitable",
+          "below-the-line",
+          "nonoperating",
+          "non-operating"
+        ],
+        "finding_count": 0,
+        "report_count": 4,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2023": 2,
+          "2025": 1,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Ohio (Ohio Edison, Cleveland Electric Illuminating, Toledo Edison)",
+            "report_count": 2
+          },
+          {
+            "company": "Baltimore Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "The Potomac Edison Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "AFUDC / cost of capital",
+        "description": "Mis-stated AFUDC — the financing cost capitalized during construction.",
+        "keywords": [
+          "allowance for funds used during construction",
+          "afudc"
+        ],
+        "finding_count": 0,
+        "report_count": 3,
+        "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2014": 1,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Duke Energy Kentucky, Inc.",
+            "report_count": 1
+          },
+          {
+            "company": "Florida Power & Light Company and Duke Energy Florida (nuclear cost recovery)",
+            "report_count": 1
+          },
+          {
+            "company": "Wisconsin Electric Power Company (We Energies)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Property & plant records",
+        "description": "Incomplete or inaccurate utility plant and property records.",
+        "keywords": [
+          "property unit",
+          "carrier property",
+          "noncarrier property",
+          "plant in service",
+          "property record"
+        ],
+        "finding_count": 0,
+        "report_count": 3,
+        "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2023": 1,
+          "2024": 1,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Georgia Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 1
+          },
+          {
+            "company": "Tucson Electric Power Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Internal audit & internal controls",
+        "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
+        "keywords": [
+          "internal audit",
+          "internal control",
+          "delegation of authority",
+          "code of business conduct",
+          "compliance program"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2025": 1,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "Louisville Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Information technology & systems",
+        "description": "IT governance, systems, budgets, or project-management deficiencies.",
+        "keywords": [
+          "information technology",
+          "customer information system",
+          "it budget",
+          "it project",
+          "it backlog",
+          "it governance"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2022": 1,
+          "2023": 1
+        },
+        "top_companies": [
+          {
+            "company": "Tucson Electric Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Public Service Company of Colorado",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Gas safety & pipeline integrity",
+        "description": "Gas leak backlogs, corrosion control, or pipeline-integrity practices.",
+        "keywords": [
+          "class a leak",
+          "main leak",
+          "cathodic",
+          "corros",
+          "damage prevention",
+          "pipeline integrity",
+          "leak management"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2024": 1,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Niagara Mohawk Power Corporation d/b/a National Grid",
+            "report_count": 1
+          },
+          {
+            "company": "Public Service Electric and Gas Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Accounting misclassification",
+        "description": "Costs or revenues booked to the wrong FERC account.",
+        "keywords": [
+          "misclassif",
+          "incorrectly recorded",
+          "improperly recorded",
+          "improperly included",
+          "incorrectly included"
+        ],
+        "finding_count": 0,
         "report_count": 1,
         "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2024": 1
+        },
+        "top_companies": [
+          {
+            "company": "The Narragansett Electric Company d/b/a Rhode Island Energy",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Form reporting (Form No. 1/2/6, Page 700)",
+        "description": "Errors or omissions in the annual FERC forms utilities file.",
+        "keywords": [
+          "form no.",
+          "page 700"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2023": 1
+        },
+        "top_companies": [
+          {
+            "company": "Tucson Electric Power Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Creditworthiness",
+        "description": "Customer credit standards not applied as the tariff requires.",
+        "keywords": [
+          "creditworthiness"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
         "by_year": {
           "2025": 1
         },
         "top_companies": [
           {
-            "company": "Southwestern Electric Power Company (SWEPCO)",
+            "company": "Appalachian Power Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Emergency preparedness & business continuity",
+        "description": "Weak emergency response, storm readiness, or business-continuity planning.",
+        "keywords": [
+          "emergency prepared",
+          "business continu",
+          "emergency response",
+          "emergency management",
+          "mutual assist"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Dividend policy & capital management",
+        "description": "Dividend-policy or capital-management practices flagged by auditors.",
+        "keywords": [
+          "dividend policy",
+          "dividend payment",
+          "dividend payout"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 1,
+        "evidence_report_count": 1,
+        "by_year": {
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Rocky Mountain Power (PacifiCorp)",
             "report_count": 1
           }
         ]
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-09-24"
+    "generated_at": "2026-11-28"
   },
   "state_reference": {
-    "report_count": 84,
+    "report_count": 89,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "unknown": 84
+      "unknown": 84,
+      "electric": 4,
+      "other": 1
     },
-    "by_year": {},
+    "by_year": {
+      "2025": 1,
+      "2026": 4
+    },
     "by_function": {},
     "by_jurisdiction": [
       {
@@ -2916,8 +4100,18 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "CA",
+        "report_count": 3,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "ID",
         "report_count": 3,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "GA",
+        "report_count": 2,
         "finding_count": 0
       },
       {
@@ -2931,12 +4125,12 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "WI",
+        "jurisdiction": "OH",
         "report_count": 1,
         "finding_count": 0
       },
       {
-        "jurisdiction": "GA",
+        "jurisdiction": "WI",
         "report_count": 1,
         "finding_count": 0
       }
@@ -2955,6 +4149,8 @@
         "finding_count": 0,
         "report_count": 19,
         "example_titles": [],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
         "by_year": {},
         "top_companies": [
           {
@@ -2981,6 +4177,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-09-24"
+    "generated_at": "2026-11-28"
   }
 }

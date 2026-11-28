@@ -1,12 +1,16 @@
 """Spec A3: the Ledger view. Acceptance: "ledger sorts"."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 
-FERC_TOTAL = 126
+FERC_TOTAL = json.loads((Path(__file__).resolve().parents[2] / "docs/data/meta.json").read_text())["by_collection"]["ferc_audit"]
 
 
 @pytest.fixture
+
 def ledger_page(page_factory):
     return page_factory(hash_="#/ferc_audit?view=ledger")
 

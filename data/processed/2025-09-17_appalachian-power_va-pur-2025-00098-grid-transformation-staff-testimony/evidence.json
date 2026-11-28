@@ -1,0 +1,34 @@
+{
+  "id": "2025-09-17_appalachian-power_va-pur-2025-00098-grid-transformation-staff-testimony",
+  "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/882701%21.PDF",
+  "pdf_sha256": "56fa6b160f497dbe938b768624483bd5c608e3dc260bd5dafe1c0228e467dc48",
+  "page_count": 63,
+  "captured_at": "2026-11-28",
+  "document_label": "PREFILED STAFF TESTIMONY",
+  "excerpts": [
+    {
+      "theme": "Cost of service & rates",
+      "keyword": "cost allocation",
+      "quote": "6. Staff believes that APCo’s only presentation of benefits associated with its GT Plan investments does not support the Company’s proposed class allocation methodology. Staff recommends that the Commission direct APCo to develop and propose an alternative allocation methodology that better aligns GT Plan cost allocation with the manner in which customer classes benefit from GT Plan investments.",
+      "pdf_page": 4
+    },
+    {
+      "theme": "Cybersecurity & physical security",
+      "keyword": "cyber",
+      "quote": "2 Staff notes that the Commission considered Phase I of die GT Plan in four major categories of related elements: (1) \nCyber and Physical Security and Telecommunications. (2) Advanced Metering Infrastructure and related elements, \n(3) Intelligent Grid Devices, Operations and Automate Control Systems, and Emerging Technology, and (4) Grid \nHardening.",
+      "pdf_page": 54
+    },
+    {
+      "theme": "Customer service & billing",
+      "keyword": "customer service",
+      "quote": "AMI data will not be utilized directly in the proposed projects in the GT Plan, but the \nCompany currently uses AMI data to support system operations and customer service.",
+      "pdf_page": 45
+    },
+    {
+      "theme": "Service reliability & vegetation management",
+      "keyword": "saidi",
+      "quote": "40 Staff notes that SAIDI is calculated by determining the total sum of all customer interruption minutes withm a given \nyear by the number of customers served in that year. SAIFI is calculated by dividing the total number of customer \ninterruptions each year by the total number of customers served. CAIDI is a function of SAIDI and SAIFI and can be \ndetermined by dividing the SAIDI by the SAIFI.",
+      "pdf_page": 15
+    }
+  ]
+}

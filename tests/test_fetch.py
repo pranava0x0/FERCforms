@@ -7,6 +7,10 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from pathlib import Path
+from typing import Any
+
+import pytest
 
 from pipeline import config, fetch
 from pipeline.models import ListingEntry
@@ -95,6 +99,58 @@ def test_retry_then_succeed(tmp_path, monkeypatch):
     assert session.calls["post"] == 2  # first rejected, second ok
 
 
+def test_native_single_public_pdf_avoids_combined_generation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(config, "REQUEST_DELAY_SECONDS", 0)
+    content = b"%PDF-" + b"x" * 5000
+
+    class NativeSession(_FakeSession):
+        def __init__(self) -> None:
+            super().__init__()
+            self.posted = []
+
+        def get(self, url: str, **kwargs: Any) -> _FakeResp:
+            if "GetFileListFromP8" not in url:
+                return super().get(url, **kwargs)
+            response = _FakeResp(ctype="application/json")
+            response.json = lambda: {"DataList": [{
+                "ID": "actual-file-id", "Availability_Mode": "P",
+                "MimeType": "application/pdf", "File_Size_Num": len(content),
+            }]}
+            return response
+
+        def post(self, url: str, **kwargs: Any) -> _FakeResp:
+            self.posted.append((url, kwargs["json"]))
+            return _FakeResp(content=content, ctype="application/octet-stream")
+
+    session = NativeSession()
+    result = fetch.download_pdf(session, _entry(), tmp_path)
+    assert result.read_bytes() == content
+    assert len(session.posted) == 1
+    assert session.posted[0][0].endswith("/DownloadP8File")
+    assert session.posted[0][1]["fileidLst"] == ["actual-file-id"]
+
+
+def test_native_route_never_omits_additional_attachments(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(config, "REQUEST_DELAY_SECONDS", 0)
+
+    class MultipleFilesSession(_FakeSession):
+        def get(self, url: str, **kwargs: Any) -> _FakeResp:
+            if "GetFileListFromP8" not in url:
+                return super().get(url, **kwargs)
+            response = _FakeResp(ctype="application/json")
+            response.json = lambda: {"DataList": [
+                {"ID": "first", "Availability_Mode": "P", "MimeType": "application/pdf"},
+                {"ID": "second", "Availability_Mode": "P", "MimeType": "application/pdf"},
+            ]}
+            return response
+
+        def post(self, url: str, **kwargs: Any) -> _FakeResp:
+            assert "DownloadPDF?" in url
+            return super().post(url, **kwargs)
+
+    assert fetch.download_pdf(MultipleFilesSession(), _entry(), tmp_path).exists()
+
+
 def test_load_listing_roundtrip(tmp_path):
     entry = _entry()
     path = tmp_path / "listing.json"
@@ -102,3 +158,43 @@ def test_load_listing_roundtrip(tmp_path):
     out = fetch.load_listing(path)
     assert len(out) == 1
     assert out[0].accession_number == entry.accession_number
+
+
+def test_malformed_native_filelist_falls_back_to_combined(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(config, "REQUEST_DELAY_SECONDS", 0)
+
+    class MalformedSession(_FakeSession):
+        def get(self, url: str, **kwargs: Any) -> _FakeResp:
+            if "GetFileListFromP8" not in url:
+                return super().get(url, **kwargs)
+            response = _FakeResp(ctype="application/json")
+            response.json = lambda: {"DataList": {"unexpected": "shape"}}
+            return response
+
+        def post(self, url: str, **kwargs: Any) -> _FakeResp:
+            assert "DownloadPDF?" in url
+            return super().post(url, **kwargs)
+
+    assert fetch.download_pdf(MalformedSession(), _entry(), tmp_path).exists()
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_native_errors_back_off_before_combined_request(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, status: int) -> None:
+    events = []
+    monkeypatch.setattr(fetch.time, "sleep", lambda delay: events.append(("sleep", delay)))
+
+    class RateLimitedSession(_FakeSession):
+        def get(self, url: str, **kwargs: Any) -> _FakeResp | fetch.requests.Response:
+            if "GetFileListFromP8" not in url:
+                return super().get(url, **kwargs)
+            response = fetch.requests.Response()
+            response.status_code = status
+            return response
+
+        def post(self, url: str, **kwargs: Any) -> _FakeResp:
+            events.append(("post", url))
+            return super().post(url, **kwargs)
+
+    assert fetch.download_pdf(RateLimitedSession(), _entry(), tmp_path).exists()
+    post_index = next(i for i, event in enumerate(events) if event[0] == "post")
+    assert ("sleep", config.BACKOFF_BASE_SECONDS) in events[:post_index]

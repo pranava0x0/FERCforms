@@ -22,6 +22,8 @@ from __future__ import annotations
 import re
 from typing import NamedTuple, Optional
 
+from requests import Session
+
 from pipeline import config, extract, fetch
 from pipeline.models import Finding, ListingEntry, PageText, ReportText
 
@@ -137,22 +139,38 @@ def locate_page(mention: DollarMention, pages: list[PageText]) -> Optional[int]:
     neither is found on any page."""
     quote_norm = _normalize(mention.quote)
     raw_norm = _normalize(mention.raw)
-    # A trailing \b stops a short figure ("$5") from falsely matching as a prefix
-    # of an unrelated longer one ("$500,000") on some other page.
-    raw_re = re.compile(re.escape(raw_norm) + r"\b") if raw_norm else None
     raw_page = None
     for page in pages:
         page_norm = _normalize(page.text)
         if quote_norm and quote_norm in page_norm:
             return page.page
-        if raw_page is None and raw_re and raw_re.search(page_norm):
+        # Compare complete monetary tokens. A word boundary alone still lets
+        # "$5" match "$5,000", "$5.50", or "$5 million" on an unrelated page.
+        if raw_page is None and raw_norm and any(
+            _normalize(match.group(0)) == raw_norm
+            for match in DOLLAR_RE.finditer(page_norm)
+        ):
             raw_page = page.page
     return raw_page
 
 
-def fetch_and_extract(entry: ListingEntry, session) -> ReportText:
-    """Fetch (cached) + extract a report's source PDF ONCE. Shared by
+def fetch_and_extract(
+    entry: ListingEntry, session: Session, *, fresh: bool = False
+) -> ReportText:
+    """Read a source PDF through PyMuPDF without replacing cached text.json.
+
+    Reuses cached PDF bytes unless `fresh=True` explicitly forces a download.
+    Every call independently opens and extracts the source bytes; it does not
+    reuse the structuring stage's text or re-run the findings parser. Shared by
     pipeline.amounts_enrich and pipeline.verify_amounts so a report with several
     cited findings is only fetched/extracted a single time, not once per finding."""
-    fetch.download_pdf(session, entry, config.RAW_DIR)
-    return extract.extract_report(entry, config.RAW_DIR, config.PROCESSED_DIR)
+    pdf_path = fetch.download_pdf(session, entry, config.RAW_DIR, force=fresh)
+    pages = extract.pymupdf_pages(pdf_path)
+    return ReportText(
+        id=entry.id,
+        accession_number=entry.accession_number,
+        page_count=len(pages),
+        scanned_pages=[page.page for page in pages if page.is_image_only],
+        ocr_used=False,
+        pages=pages,
+    )

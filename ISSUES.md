@@ -1,5 +1,34 @@
 # Issues
 
+## 2026-11-28 · VA/SC brief, integration and browser security
+
+- **Fixed · GitHub #20:** optional Playwright updated to 1.65.2; maintained Chrome launches with explicit sandboxing. A live command-line regression checks version and rejects sandbox-disabling flags. [Security review](docs/security-review-2026-11-28.md).
+- **Fixed · brief evidence and cutoff:** source-linked roles and outcomes remain distinct; proposed-order terms and party requests cannot become commission outcomes. All retrieval groups obey the review date. Coverage exposes unannotated, unavailable and low-text sources.
+- **Fixed · explorer integration:** jurisdiction and topic counts work with the split report index, including URL state. Three overlapping FERC records were deduplicated while retaining the existing quotation receipts; native-PDF page counts and amount citations were reconciled.
+- **Fixed · stale E2E fixtures:** six count assertions assumed 126 audits. They now use baked metadata while preserving exact paging checks; 127 audits are present.
+- Combined validation: 377 unit tests passed / 10 optional-cache skips; 113 browser checks passed; all annotation, topic and amount source checks passed. [Detailed evidence and remaining limits](docs/case-preparation-validation-2026-11-28.md). Historical portal/OCR and publication-inventory backlog entries below are not declared closed by this bounded pilot.
+
+## 2026-09-24 · seven-state expansion
+
+- Added 14 verified official PDFs across VA, TX, PA, NY, OH, GA and OR; 473 total.
+- GA public filing API and OR docket/order redirects now have reusable scripts. Legacy OR
+  encoding handled; GA/OR scans manually reviewed. CPUC download bounds reused by both scripts.
+- Added PECO 2026 MEI as metadata-only. Unsupported MEI extraction remains open.
+- OH regulator performance audit is reference material; PUCO DIS utility-document access remains open.
+- TX multi-attachment settlement is recorded as unselected, not silently treated as one PDF.
+- Existing 459 report objects unchanged. Evidence and remaining targets: [refresh report](docs/state-expansion-2026-09-24.md).
+
+
+## 2026-09-24 California source expansion
+
+Added 15 verified PDFs through a reusable CPUC discovery/metadata-ingest CLI. Separate candidate
+receipts from reviewed seeds; capped downloads, redirect checks, caption/hash evidence and
+no-clobber ingestion. No existing report changed. Non-FERC cards now expose a direct “Read document” link alongside
+the source index, guarded at 375px and desktop. Three PG&E AUP transmittals explicitly state
+no reportable findings; still metadata-only, not asserted as parsed. Dates distinguish publication
+from cover month and decision adoption from issuance. See [source workflow](docs/data-sources.md).
+
+
 ## 2026-09-24 stocktake and targeted refresh
 
 - **Fixed · data refresh:** added three signed FERC audit reports (Niagara Mohawk FA25-3, Atlantic City Electric FA25-4, Houston Pipe Line PA24-7) and one SCE quarterly procurement AUP reference. 440→444 documents; 846→861 findings, plus 11 other matters; 2,026→2,099 recommendations. New FERC excerpts were source-curated against explicit page regions and transmittal counts; 89 quote hashes/page ranges and four PDF hashes are recorded in `data/sources/refresh-verification-20260924.json`. Existing 440 baked report objects unchanged. `test_september_refresh_matches_signed_transmittals` guards curated counts/quotes/citations without a PDF-cache dependency.
@@ -17,6 +46,13 @@ Detailed evidence, architecture, source checks, quote-review queue and ordered f
 Living audit trail. Each bug: date · area · description · root cause (**code bug** vs **test bug** vs **environmental**) · status. On resolution: the fix + the commit that resolved it.
 
 ## Resolved (this session)
+
+- **2026-11-28 · final source and UI validation · closed the requested refresh and evidence work.** Corpus is 427 documents, including 127 FERC audits; 839 noncompliance findings plus 11 Other Matter records, 2,162 recommendations and 133 cited dollar figures in 59 reports. All 133 citations pass source-page verification. New FERC discovery preserves all 742 unique query results and rejects incomplete pagination; official native PDF retrieval resolves combined-download HTTP 524 without selecting private or ambiguous attachments. Four new audits match stated counts, with 89 quotation fields independently verified. Targeted Cleco promotion recovers its stated 12 findings / 59 recommendations; all 71 quotation fields independently match its PDF. Reference-topic evidence adds 326 page-cited excerpts across 104 documents, with zero new state findings. Review caught and fixed stale evidence after empty regeneration, missing sidecars in standalone llms exports, selected-theme accessibility-state drift, inaccurate federal-only prudence copy, extensionless PDF links, and mobile overflow. Regression tests cover the data/export cases; desktop and 375×812 browser checks cover affected flows. Full suite: 241 passed / 9 cache-dependent skips. Details and agent retrospectives: `docs/validation-2026-11-28.md`.
+
+- **2026-11-28 · extraction/structure · reproduced parser-selection bug, not extraction nondeterminism.** Two fresh CLI processes extracted Cleco’s 72 pages identically. A wrapped year `2018.` was treated as item 2018 and suppressed a complete 12-finding TOC. Executive-summary numbering now must start at 1, remain sequential, and match the document-stated count when present. A temporary parse produced all 12; existing curated records were preserved. Kern’s five findings plus one Other Matter are correctly distinct. Extract/structure now accept `--ids` and targeted `--overwrite`; ordinary runs preserve existing output and apply limits after pending filtering. 35 focused tests passed. Historical nondeterminism remains unproven beyond the tested inputs.
+
+
+- **2026-11-28 · local data integrity · pre-existing ignored records contaminated rebuild inputs.** Baseline tests found 68 untracked `data/processed/*/report.json` and five untracked placeholder seed files, all absent from the published 407-document corpus. A rebuild would silently include them. Moved these 73 local files, without deleting them, to `.local-quarantine/2026-11-28/`; its manifest records every original path. Quarantine is locally excluded from Git. Baseline tests pass after isolation; existing committed sources and baked records are untouched. Do not restore these to ingestion paths without source verification.
 
 - **2026-08-10 · code review · 7 findings on PR #18, all confirmed and fixed.** Independent adversarial review (pr-review-toolkit:code-reviewer) of the session's diff before merge, run against `origin/main` to reproduce the bug it claimed to fix (confirmed: `state_audit`'s ledger really was 1650px wide at 1280px on main) and fuzzed the new CA regexes against realistic layout variants. Findings, all real:
   1. **The Ledger's own "Findings" header overflowed its numeric-column width** at every breakpoint including desktop — the text painted past the cell, invisibly, because the adjacent header's opaque sticky background covered the spillover in any screenshot. Root cause: **code bug**, an oversight in the same PR's ledger-width fix (a column's header label was never checked against its column's actual width). Fixed by abbreviating to "Find." (matching the existing "Recs" precedent) and adding `overflow: hidden` to `.ledger th` as a defense-in-depth backstop.

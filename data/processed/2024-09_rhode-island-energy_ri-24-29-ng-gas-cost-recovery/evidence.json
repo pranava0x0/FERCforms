@@ -1,0 +1,40 @@
+{
+  "id": "2024-09_rhode-island-energy_ri-24-29-ng-gas-cost-recovery",
+  "source_url": "https://ripuc.ri.gov/sites/g/files/xkgbur841/files/2024-09/24-29-NG%20Gas%20Cost%20Recovery%20Book%201.pdf",
+  "pdf_sha256": "06030e7195d51ad9587dcade6953a9c9b470fde1d0b8111ddedf6760a9ba6b0d",
+  "page_count": 177,
+  "captured_at": "2026-11-28",
+  "document_label": "Document excerpt",
+  "excerpts": [
+    {
+      "theme": "Accounting misclassification",
+      "keyword": "misclassif",
+      "quote": "2 Please note, there is an increase in billed meters beginning in 2023 reflecting a reclassification of certain customers \nfrom inactive to active to rectify prior misclassifications.  To prevent a statistical model from interpreting this as true \ngrowth, the estimated number of reclassified meters was removed from the history before modeling, and then added \nback afterwards along with estimates of future reclassifications for the forecast period.  This reclassification explains \nsmall step-changes between historical and forecasted meter counts for the Residential Heating, Residential Non-\nHeating, and Commercial classes.  This reclassification of accounts will not, by itself, impact the wholesale forecast.",
+      "pdf_page": 147
+    },
+    {
+      "theme": "Tariff administration & oversight",
+      "keyword": "tariff",
+      "quote": "If the FERC, CFTC, or other applicable regulatory body shall implement any change in law, rule, regulation, tariff or practice that is \nbinding on Seller or Buyer and materially and adversely affects such party’s ability to perform its obligations hereunder, either party \nshall provide Notice of such event to the other party and the parties shall negotiate in good faith an amendment to this Transaction \nConfirmation or take other appropriate action the effect of which is to restore each party, as closely as possible, to its same position \nas prior to such change. If, within sixty (60) days after the implementation of such change, the parties are unable to agree on such \namendment or such other appropriate action, each party will continue to perform its obligations hereunder to the maximum extent \npossible under the applicable law, rule, regulation, tariff or practice, taking all reasonable steps to mitigate the effect of such change \non each other or either party may terminate this Transaction Confirmation upon ten (10) days prior Notice to the other party.",
+      "pdf_page": 69
+    },
+    {
+      "theme": "Capitalization vs. expense",
+      "keyword": "capitaliz",
+      "quote": "This Transaction Confirmation and AMA is entered into pursuant to and is governed by the terms and conditions of the Base \nContract and shall form a single integrated agreement with the Base Contract. For avoidance of any doubt, all amounts payable \nunder this AMA may be netted against any other amounts due (or past due) and owing under the Base Contract. In the event of any \nconflict or inconsistency between the provisions of the Base Contract and the provisions of this Transaction Confirmation and AMA, \nthe provisions of this Transaction Confirmation and AMA shall prevail and be applied to the extent of the conflict or inconsistency. All \ncapitalized terms that are used in this AMA but not defined herein shall have the meanings given to such terms in the Base Contract.",
+      "pdf_page": 69
+    },
+    {
+      "theme": "Cost of service & rates",
+      "keyword": "collateral",
+      "quote": "F. \n Credit Provisions \n \nIndependent Amount.  In the event Seller or Seller’s Credit Support Provider (if applicable) (i) has a Credit Rating below BBB from \nS&P and/or Baa2 from Moody’s, or (ii) does not have a Credit Rating assigned by S&P or Moody’s, Seller shall provide Buyer with an \nIndependent Amount in the form reasonably acceptable to Buyer of either (a) a guaranty from a Credit Support Provider that has a \nCredit Rating of at least BBB by S&P and/or Baa2 by Moody’s, (b) cash, or (c) a Letter of Credit. In either case, in an amount equal to \n10% of the potential mark to market exposure for the transactions hereunder calculated as a function of price volatilities as well as the \nnotional volume; provided, however, that the potential mark to market exposure shall be zero ($0) when Seller’s price is set at the \nGas Daily Index. The Independent Amount shall be calculated by Buyer. The Independent Amount for Buyer means zero ($0). \n \nCollateral Requirement.  The “Collateral Requirement’ for Seller means the Exposure (as defined below), minus the sum of (i) the \namount of cash previously transferred by Seller to Buyer, (ii) the amount of cash held by Buyer as posted collateral as the result of \ndrawing under any Letter of Credit maintained by Seller for the benefit of Buyer, and (iii) the undrawn value of each such Letter of \nCredit; provided, however, that the Collateral Requirement for Seller will be deemed to be zero ($0) if (i) Seller or its Credit Support \nProvider has a Credit Rating of at least BBB from S&P and/or Baa2 from Moody’s, (ii) no Event of Default with respect to Seller or its \nCredit Support Provider (if applicable) has occurred and is continuing, and (iii)the guaranty provided by Seller’s Credit Support \nProvider is in full force and effect (if applicable).  Seller may provide the Collateral Requirement in the form reasonably acceptable to \nBuyer of either (a) a guaranty from a Credit Support Provider that has a Credit Rating of at least BBB by S&P and/or Baa2 by \nMoody’s, (b) cash, or (c) a Letter of Credit. The Collateral Requirement shall be calculated by Buyer.  The Collateral Requirement for \nBuyer means zero ($0). \n \nExposure. “Exposure” shall be calculated as the sum of:",
+      "pdf_page": 59
+    },
+    {
+      "theme": "Fuel & purchased-power cost recovery",
+      "keyword": "fuel retention",
+      "quote": "(“Delivery Period”) of the Term, Buyer shall have the right, but not the obligation, to call on Seller to deliver \nGas on a Firm basis up to the maximum daily quantity (“MDQ”) to the Lincoln, RI city-gate on Tennessee Gas \nPipeline, meter number 420758 (“Tennessee Delivery Point”). The MDQ shall be adjusted upward or \ndownward based upon applicable fuel retention on each segment of the Assigned or Released Assets (i.e., \nEnbridge, TransCanada, Iroquois, and Tennessee). Buyer shall have the right to make the following elections \nduring the Delivery Period:",
+      "pdf_page": 57
+    }
+  ]
+}

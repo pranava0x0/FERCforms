@@ -101,14 +101,20 @@
           "text": "Restate and footnote the comparative year balances reported in the next FERC Form No. 2 filed, including all schedules affected, to reflect and disclose these revisions.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": 100000.0,
+      "amount_usd_quote": ", $100,000) for classifying O&M, A&G, and nonoperating expenses based on the nature of the costs.",
+      "amount_usd_page": 7
     },
     {
       "index": 3,
       "title": "Allowance for Funds Used During Construction (AFUDC)",
       "summary": "Northern Border inappropriately included unpaid contract retentions in its AFUDC accrual calculation and improperly accrued AFUDC on delayed and completed construction projects. These errors resulted in the over accrual of AFUDC and consequently overstated plant in service by approximately $369,000 during the audit period.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": 369000.0,
+      "amount_usd_quote": "These errors resulted in the over accrual of AFUDC and consequently overstated plant in service by approximately $369,000 during the audit period.",
+      "amount_usd_page": 6
     },
     {
       "index": 4,

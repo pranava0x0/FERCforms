@@ -12,8 +12,9 @@
 # tests/e2e/ skips itself cleanly when this isn't installed, so the suite stays
 # one command (`pytest`) for contributors who don't want a browser.
 #
-# After installing, fetch the browser once:  python3 -m playwright install chromium
+# Use Python >=3.10 for this optional harness.
+# After installing, provision maintained Google Chrome once (if absent):  python3 -m playwright install chrome
 #
-# Advisory swept 2026-07-16 against pranava0x0.github.io/vibe-coding-security
-# (index generated 2026-07-15): no advisory listed for playwright. See security.md.
-playwright==1.58.0
+# Requires Python >=3.10 for the optional E2E harness.
+# Advisory swept 2026-11-28; see security.md.
+playwright==1.65.2

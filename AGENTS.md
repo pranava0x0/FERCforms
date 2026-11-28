@@ -39,7 +39,7 @@ tests/e2e/           Playwright suite over the built site — skips itself witho
 
 | Goal | Command |
 | --- | --- |
-| Install deps | `pip install -r requirements.txt` (all already present); browser tests also need `pip install -r requirements-dev.txt && python3 -m playwright install chromium` |
+| Install deps | `pip install -r requirements.txt` (all already present); browser tests need Python >=3.10 and `pip install -r requirements-dev.txt && python3 -m playwright install chrome` |
 | Build listing from snapshot | `python -m pipeline.listing` |
 | Backfill FY2014-2018 (Wayback) | `python -m pipeline.backfill` |
 | Ingest prudence / state-PUC docs | `python -m pipeline.sources` (add `--seed data/seeds/<file>.json`) |
@@ -134,7 +134,7 @@ spec's acceptance criteria (paging, lazy detail, permalinks/back-forward, theme 
 ledger, search races, F-A/touch/no-h-scroll at 375/768/1280).
 
 ```bash
-pip install -r requirements-dev.txt && python3 -m playwright install chromium   # once
+pip install -r requirements-dev.txt && python3 -m playwright install chrome   # once
 pytest                       # runs everything; e2e SKIPS itself if playwright is absent
 pytest tests/e2e -q          # just the browser suite (~90s)
 ```

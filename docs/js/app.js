@@ -60,6 +60,7 @@ const COLLECTIONS = [
 const CARD_FIELDS = [
   "id",
   "collection",
+  "jurisdiction",
   "company",
   "docket",
   "docket_full",
@@ -89,7 +90,7 @@ const state = {
   view: "stream",          // stream | ledger (A3) — desktop/tablet only
   open: null,              // report id deep-linked open (A1)
   finding: null,           // 1-based finding index to scroll to within `open` (A1)
-  filters: { search: "", industry: new Set(), form: new Set(), audit_type: new Set(), functions: new Set(), year: new Set(), theme: new Set(), impact: new Set(), company: new Set() },
+  filters: { search: "", jurisdiction: new Set(), industry: new Set(), form: new Set(), audit_type: new Set(), functions: new Set(), year: new Set(), theme: new Set(), impact: new Set(), company: new Set() },
 };
 
 /* ---------- lazy detail loading ---------- */
@@ -280,6 +281,7 @@ function syncViewToggle() {
 /* Reflect the restored state back into the controls, so a deep link doesn't show
    a filtered stream above an empty-looking filter rail. */
 function syncControlsToState() {
+  document.getElementById("jurisdiction").value = [...state.filters.jurisdiction][0] || "";
   setSearchInputs(state.filters.search);
   syncViewToggle();
   const sortSel = document.getElementById("sort");
@@ -459,6 +461,11 @@ function fillFacet(boxId, chips) {
 
 function renderFilters() {
   const reports = collectionReports();
+  const jurisdictions = uniqueSorted(reports.map((r) => r.jurisdiction));
+  const select = document.getElementById("jurisdiction");
+  select.replaceChildren(el("option", {value:"",text:"All jurisdictions"}), ...jurisdictions.map(j => el("option", {value:j,text:j})));
+  select.value = [...state.filters.jurisdiction][0] || "";
+  document.getElementById("jurisdiction-field").hidden = jurisdictions.length < 2;
   const industries = uniqueSorted(reports.map((r) => r.industry));
   const types = uniqueSorted(reports.map((r) => r.audit_type));
   const functions = uniqueSorted(reports.flatMap((r) => r.functions || []));
@@ -561,6 +568,9 @@ function toggleFilter(group, value, btn) {
 function resetFilters() {
   cancelPendingSearch(); // else a queued search re-applies itself after the reset
   state.filters.search = "";
+  state.filters.jurisdiction.clear();
+  document.getElementById("jurisdiction").value = "";
+  renderPatternsBand();
   state.filters.industry.clear();
   state.filters.form.clear();
   state.filters.audit_type.clear();
@@ -594,6 +604,7 @@ function resetFilters() {
 function matches(report) {
   const f = state.filters;
   if (report.collection !== state.collection) return false;
+  if (f.jurisdiction.size && !f.jurisdiction.has(report.jurisdiction)) return false;
   if (f.impact.size && !report.cost_to_customers) return false;
   if (f.company.size && !f.company.has(report.company)) return false;
   if (f.industry.size && !f.industry.has(report.industry)) return false;
@@ -615,6 +626,9 @@ function matches(report) {
       report.docket,
       report.docket_full,
       report.audit_period,
+      report.doc_type,
+      detailOf(report)?.source_note,
+      ...(detailOf(report)?.topic_evidence?.excerpts || []).map(e => e.quote),
       ...findingsOf(report).map((x) => x.title + " " + (x.summary || "")),
     ]
       .join(" ")
@@ -654,7 +668,21 @@ function renderPatternsBand() {
   const rail = document.getElementById("patterns-rail");
   if (!rail) return;
   rail.replaceChildren();
-  const p = activePatterns();
+  let p = activePatterns();
+  const scoped = collectionReports().filter((r) => !state.filters.jurisdiction.size || state.filters.jurisdiction.has(r.jurisdiction));
+  if (state.filters.jurisdiction.size) {
+    p = { ...p, report_count: scoped.length, themes: p.themes.map((t) => ({
+      ...t,
+      report_count: scoped.filter((r) => (r.themes || []).includes(t.theme)).length,
+      evidence_report_count: scoped.filter((r) => (r.evidence_themes || []).includes(t.theme)).length,
+      finding_count: scoped.reduce((n,r) => n + (r.finding_theme_counts?.[t.theme] || 0), 0),
+    })).filter((t) => t.report_count) };
+  }
+  const audits = state.collection === "ferc_audit";
+  document.getElementById("band-title").textContent = audits ? "Top patterns of noncompliance" : "Recurring topics in these documents";
+  const note = document.querySelector(".patterns-band .band-note");
+  if (note) note.textContent = audits ? "What FERC's auditors flag most often. Tap one to filter the stream below."
+    : "Topic mentions in source excerpts and document descriptions. A match does not establish noncompliance or an adopted position.";
   // Hide the whole band when the active tab has no mined patterns yet.
   const band = rail.closest(".patterns-band");
   if (band) band.hidden = !p.themes.length;
@@ -667,16 +695,17 @@ function renderPatternsBand() {
     const card = el("button", {
       type: "button",
       class: "pattern-card",
-      "aria-pressed": "false",
+      "aria-pressed": state.filters.theme.has(t.theme) ? "true" : "false",
       "data-group": "theme",
       "data-value": t.theme,
       title: `${t.report_count} of ${total} reports (${pct}%)${t.finding_count ? ` · ${t.finding_count} findings` : ""} — tap to filter`,
     }, [
       el("span", { class: "pattern-name", text: t.theme }),
-      t.description ? el("span", { class: "pattern-desc", text: t.description }) : null,
+      audits && t.description ? el("span", { class: "pattern-desc", text: t.description })
+        : el("span", { class: "pattern-desc", text: `${t.evidence_report_count || 0} documents with page-cited topic excerpts${t.finding_count ? ` · ${t.finding_count} audit findings` : ""}` }),
       el("span", { class: "pattern-stat" }, [
         el("span", { class: "pattern-count", text: String(t.report_count) }),
-        el("span", { class: "pattern-of", text: ` of ${total} audits · ${pct}%` }),
+        el("span", { class: "pattern-of", text: ` of ${total} ${audits ? "audits" : "documents"} · ${pct}%` }),
       ]),
       el("span", { class: "pattern-track", "aria-hidden": "true" }, [
         el("span", { class: "pattern-bar", style: `width:${Math.round((t.report_count / max) * 100)}%` }),
@@ -690,6 +719,7 @@ function renderPatternsBand() {
     rail.appendChild(el("li", {}, card));
   });
 }
+
 
 /* ---------- theme panel (A5) ---------- */
 /* When exactly one theme filter is active, the stream gets a header answering the
@@ -862,7 +892,7 @@ function renderJurisdictionCoverage() {
 }
 
 /* ---------- active-filter chips (shows WHY the stream is narrowed) ---------- */
-const _GROUP_ORDER = ["impact", "company", "industry", "audit_type", "functions", "form", "year", "theme"];
+const _GROUP_ORDER = ["jurisdiction", "impact", "company", "industry", "audit_type", "functions", "form", "year", "theme"];
 function activeChipLabel(group, value) {
   if (group === "impact") return "Cost to customers";
   if (group === "company") return value;
@@ -878,6 +908,7 @@ function removeActiveFilter(group, value) {
     setSearchInputs("");
   } else {
     state.filters[group].delete(value);
+    if (group === "jurisdiction") { document.getElementById("jurisdiction").value = ""; renderPatternsBand(); }
     document
       .querySelectorAll(`[data-group="${CSS.escape(group)}"][data-value="${CSS.escape(value)}"]`)
       .forEach((c) => c.setAttribute("aria-pressed", "false"));
@@ -917,7 +948,15 @@ function kv(label, value, muted) {
    target; the shareable form is routed state (`?open=<id>&finding=<n>`), because
    a bare "#f-<report>-<n>" anchor would collide with this app's own use of the
    fragment and decode to the default view. */
-function findingNode(f, reportId) {
+function sourcePageUrl(report, page) {
+  // eLibrary's combined-PDF URL is a POST endpoint; its file-list page is the
+  // human-facing source. Other regulators serve PDFs from extensionless URLs.
+  const url = /elibrary\.ferc\.gov.*\/DownloadPDF/i.test(report.pdf_download_url || "")
+    ? report.source_page_url : (report.pdf_download_url || report.source_page_url);
+  return url ? `${url.split("#")[0]}#page=${page}` : null;
+}
+
+function findingNode(f, reportId, report) {
   const head = el("div", { class: "finding-head" }, [
     el("span", { class: "dot " + (f.is_other_matter ? "other-dot" : "finding-dot"), "aria-hidden": "true" }),
     el("span", { class: "finding-title", text: f.title }),
@@ -958,6 +997,20 @@ function findingNode(f, reportId) {
     if (f.cost_to_customers) tags.push(el("span", { class: "finding-tag cost-tag", title: COST_TIP, text: "Cost to customers" }));
     (f.themes || []).forEach((t) => tags.push(el("span", { class: "finding-tag", text: t })));
     parts.push(el("div", { class: "finding-tags" }, tags));
+  }
+  if (typeof f.amount_usd === "number" && Number.isFinite(f.amount_usd)
+      && f.amount_usd >= 0 && Number.isInteger(f.amount_usd_page) && f.amount_usd_page > 0
+      && typeof f.amount_usd_quote === "string" && f.amount_usd_quote.trim()) {
+    const amount = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", maximumFractionDigits: 2,
+    }).format(f.amount_usd);
+    parts.push(el("details", { class: "amount-citation" }, [
+      el("summary", { text: `Amount cited: ${amount} · PDF p. ${f.amount_usd_page}` }),
+      el("blockquote", { text: f.amount_usd_quote }),
+      el("p", { class: "citation-note", text: "A figure mentioned in this finding. Read the quote for its context and period." }),
+      el("a", { class: "btn-secondary", href: sourcePageUrl(report, f.amount_usd_page),
+        target: "_blank", rel: "noopener", text: `Read source · PDF p. ${f.amount_usd_page} ↗` }),
+    ]));
   }
   if (f.recommendations && f.recommendations.length) {
     const recs = el("ul", { class: "recs" });
@@ -1127,7 +1180,7 @@ function threadNode(r, detail) {
   const root = el("div", { class: "thread-root" }, [el("dl", {}, rows)]);
 
   const findings = (detail.findings || []).length
-    ? el("div", {}, detail.findings.map((f) => findingNode(f, r.id)))
+    ? el("div", {}, detail.findings.map((f) => findingNode(f, r.id, {...r, ...detail})))
     : el("div", { class: "no-findings" }, [
         r.structured === false
           ? el("p", {}, [
@@ -1145,11 +1198,27 @@ function threadNode(r, detail) {
           : null,
       ]);
 
+  const evidence = detail.topic_evidence;
+  const excerpts = evidence?.excerpts || [];
+  const topicNodes = excerpts.length ? el("section", { class: "topic-evidence", "aria-label": "Source topic excerpts" }, [
+    el("h3", { text: `Source topic excerpts · ${evidence.document_label}` }),
+    el("p", { class: "citation-note", text: "Keyword matches for further reading. A passage may describe an applicant or staff position; inclusion does not mean the commission adopted it." }),
+    ...excerpts.map((e) => el("details", { class: "amount-citation" }, [
+      el("summary", { text: `${e.theme} · PDF p. ${e.pdf_page}` }),
+      el("blockquote", { text: e.quote }),
+      el("p", { class: "citation-note", text: `Matched term: “${e.keyword}” · PDF page numbers include covers.` }),
+      el("a", { class: "btn-secondary", href: sourcePageUrl({...r, ...detail}, e.pdf_page), target: "_blank", rel: "noopener", text: `Read source · PDF p. ${e.pdf_page} ↗` }),
+    ])),
+  ]) : null;
+
   // E1 — the source triplet leads (ProPublica's per-filing pattern): the official
   // document first, then the ways to carry it away.
   const sourceLabel = detail.jurisdiction === "FERC" ? "View on eLibrary ↗" : "View source ↗";
   const footer = el("div", { class: "thread-footer" }, [
     el("a", { class: "btn-secondary primary", href: detail.source_page_url, rel: "noopener", target: "_blank", text: sourceLabel }),
+    detail.jurisdiction !== "FERC" && detail.pdf_download_url && detail.pdf_download_url !== detail.source_page_url
+      ? el("a", { class: "btn-secondary", href: detail.pdf_download_url, rel: "noopener", target: "_blank", text: "Read document ↗" })
+      : null,
     detail.archived_via
       ? el("a", { class: "btn-secondary", href: detail.archived_via, rel: "noopener", target: "_blank", text: "View Wayback snapshot ↗" })
       : null,
@@ -1158,7 +1227,7 @@ function threadNode(r, detail) {
     reportIssueLink(r),
   ]);
 
-  return el("div", { class: "thread" }, [root, findings, moreOnCompanyRow(r), footer]);
+  return el("div", { class: "thread" }, [root, findings, topicNodes, moreOnCompanyRow(r), footer]);
 }
 
 /* Fill a card's thread on first expand. The detail file is usually already warm
@@ -1563,6 +1632,11 @@ function renderFooter() {
 
 /* ---------- theme toggle + mobile filters ---------- */
 function wireChrome() {
+  document.getElementById("jurisdiction").addEventListener("change", e => {
+    state.filters.jurisdiction.clear();
+    if (e.target.value) state.filters.jurisdiction.add(e.target.value);
+    renderPatternsBand(); applyFilters(); syncUrl(true);
+  });
   const toggle = document.getElementById("theme-toggle");
   toggle.addEventListener("click", () => {
     const dark = document.documentElement.getAttribute("data-theme") === "dark";

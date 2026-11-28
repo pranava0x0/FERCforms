@@ -5,6 +5,11 @@ a real browser with a slow network showed it.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
+
+FERC_TOTAL = json.loads((Path(__file__).resolve().parents[2] / "docs/data/meta.json").read_text())["by_collection"]["ferc_audit"]
 
 def test_search_matches_finding_bodies_from_the_lazy_detail_file(site_page):
     """Search has to await findings_<collection>.json. "lobbying" appears in
@@ -71,7 +76,7 @@ def test_no_match_shows_the_honest_empty_state(site_page):
     assert site_page.is_visible("#empty-state")
     site_page.click("#empty-reset")
     site_page.wait_for_timeout(400)
-    assert site_page.locator("#result-count").inner_text().startswith("126 report")
+    assert site_page.locator("#result-count").inner_text().startswith(f"{FERC_TOTAL} report")
 
 
 def test_queued_search_does_not_apply_to_another_tab(page_factory, site_url, site_browser):

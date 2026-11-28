@@ -1,0 +1,31 @@
+{
+  "collection": "ferc_audit",
+  "jurisdiction": "FERC",
+  "source": "FERC Office of Enforcement, Division of Audits & Accounting",
+  "doc_type": null,
+  "id": "2026-09-24_idaho-power-company_pa25-5",
+  "company": "Idaho Power Company",
+  "company_raw": "Idaho Power Company (PA25-5)",
+  "docket": "PA25-5",
+  "docket_full": "PA25-5-000",
+  "issued_date": "2026-09-24",
+  "source_page_url": "https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&optimized=false",
+  "pdf_download_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20260924-3015",
+  "captured_at": "2026-11-28",
+  "source_note": "Discovered through the official FERC eLibrary AdvancedSearch API on 2026-11-28; source PDF pages 1–3 verified against utility, docket, and issue date before adding. FERC-origin only.",
+  "archived_via": null,
+  "page_count": 18,
+  "scanned_pages": [],
+  "ocr_used": false,
+  "audit_period": "January 1, 2022 to July 31, 2026",
+  "industry": "electric",
+  "audit_type": "non-financial",
+  "functions": [
+    "generation",
+    "transmission"
+  ],
+  "forms": [],
+  "finding_count": 0,
+  "findings": [],
+  "structured": true
+}

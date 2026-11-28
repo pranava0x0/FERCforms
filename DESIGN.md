@@ -405,6 +405,9 @@ Expanding a card reveals the Wave-style thread **inline** (no full-page nav — 
 
 ### 15.6 FERC content rules (extends [§11](#11-editorial--content-rules))
 
+- **Cited dollar amounts (2026-11-28):** label a figure “Amount cited,” display its verbatim sentence and PDF page, and link to the original. A mentioned amount is not automatically a refund, disallowance, or customer harm. Do not sum the figures; periods and overlapping amounts require separate review. Incomplete citations stay hidden. Citation disclosure controls meet the 44px touch target in both themes.
+- **Reference-document topics (2026-11-28):** page-cited source excerpts remain separate from findings. Non-audit tabs say recurring topics, distinguish page-cited coverage from descriptor tags, and make no claim that a quoted position was adopted. A jurisdiction selector scopes topic counts; the headline corpus counts remain collection-wide. Supplemental reference-topic terms use the existing theme labels and never change audit or customer-harm tagging. See `docs/topic-evidence-design.md` for the additive sidecar contract.
+
 - **Title-case company names on ingest.** FERC data ships ALL-CAPS (`SOUTHERN COMPANY SERVICES, INC.`). Run a prettifier; keep `*_raw`. Whitelist acronyms (LLC, LP, FERC, PJM, MISO, ISO, RTO, NERC, USA).
 - **Quote findings verbatim.** A finding's text is copied, never summarized. Summaries (if any) are visibly marked as generated ([§11](#11-editorial--content-rules) AI rule: 3px accent left-border + model credit).
 - **No machine garbage in the findings stream.** Because findings are verbatim, a card must never show Table-of-Contents furniture (dotted/middle-dot leaders `…… 24`), glyph artifacts (`(cid:9)`), a contentless title (`s`, a page number), or a runaway block that absorbed half the PDF. These come from *loose marker-based parsers* and are forbidden — a structured record that can't be parsed cleanly stays metadata-only ("Listed for reference"). Enforced corpus-wide by `tests/test_sources.py::test_no_garbled_findings_in_committed_corpus` (2026-06-23).
@@ -415,3 +418,7 @@ Expanding a card reveals the Wave-style thread **inline** (no full-page nav — 
 ### 15.7 Theme variants (backlogged)
 
 v1 ships **Plus-stream + threaded**. Two alternates are in [BACKLOG.md](BACKLOG.md) to A/B later: a **Wave-only threaded** reading mode and a **restrained editorial** mode. Build the CSS so the palette and card chrome are swappable (tokens + a `data-theme-variant` attribute) rather than hard-forking the markup.
+
+### 15.8 Case-preparation pilot (2026-11-28)
+
+The dedicated VA/SC brief page reuses the palette, system fonts and native controls. Every speaker, position and outcome annotation has a visible attribution-source link and expandable exact basis quote. Outcomes are passage-specific; an order caption never promotes a party request or examiner recommendation. Cutoff and scoped coverage remain visible above grouped source cards. Exports carry the same claims and citations. All primary controls and source links are at least 44px; the form stacks at 375px. See `docs/case-preparation-implementation.md`.
