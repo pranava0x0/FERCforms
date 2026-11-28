@@ -41,7 +41,10 @@
       "title": "Accounting for Settlements",
       "summary": "EAI incorrectly recorded $230,000 to settle an employee discrimination lawsuit in Account 925, Injuries and Damages, instead of Account 426.5, Other Deductions, in 2012 and 2013. This resulted in the inappropriate inclusion of $20,585 in its transmission revenue requirement.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": 230000.0,
+      "amount_usd_quote": "EAI incorrectly recorded $230,000 to settle an employee discrimination lawsuit in Account 925, Injuries and Damages, instead of Account 426.5, Other Deductions, in 2012 and 2013.",
+      "amount_usd_page": 25
     },
     {
       "index": 3,

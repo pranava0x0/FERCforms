@@ -1,0 +1,29 @@
+[
+  {
+    "id": "2026-07-21_houston-pipe-line-company-lp_pa24-7",
+    "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20260721-3030",
+    "captured_at": "2026-11-28",
+    "page_count": 52,
+    "pdf_sha256": "84911d5897310e143ecea89877f0fb7204083543e679faefa659030489973c6f",
+    "quote_receipt": "data/sources/refresh-verification-20260924.json",
+    "note": "Earlier signed-report quote receipts retained; native PDF has no four-page eLibrary receipt prefix."
+  },
+  {
+    "id": "2026-08-06_atlantic-city-electric-company_fa25-4",
+    "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20260806-3006",
+    "captured_at": "2026-11-28",
+    "page_count": 38,
+    "pdf_sha256": "64c1624d0f91c86ea31f5d44bf2e026e3e21522cfa4f8a420e3fada9e19bca43",
+    "quote_receipt": "data/sources/refresh-verification-20260924.json",
+    "note": "Earlier signed-report quote receipts retained; native PDF has no four-page eLibrary receipt prefix."
+  },
+  {
+    "id": "2026-09-18_niagara-mohawk-power-corporation_fa25-3",
+    "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20260918-3038",
+    "captured_at": "2026-11-28",
+    "page_count": 52,
+    "pdf_sha256": "e99628148aac53dab2287a52fd01b3a796449d3adc9b86812e5b2ab373bc2e92",
+    "quote_receipt": "data/sources/refresh-verification-20260924.json",
+    "note": "Earlier signed-report quote receipts retained; native PDF has no four-page eLibrary receipt prefix."
+  }
+]

@@ -10,6 +10,74 @@ from pipeline import config, extract
 from pipeline.models import ListingEntry, ReportText
 
 
+def test_extract_cli_targeted_overwrite_keeps_other_cached_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    raw_dir, processed_dir = tmp_path / "raw", tmp_path / "processed"
+    raw_dir.mkdir()
+    processed_dir.mkdir()
+    entries = [
+        ListingEntry(
+            id=rid, company=rid, company_raw=rid, accession_number=rid,
+            source_page_url="https://example.gov/report.pdf",
+            pdf_download_url="https://example.gov/report.pdf", captured_at="2026-11-28",
+        )
+        for rid in ("selected", "other")
+    ]
+    for entry in entries:
+        (raw_dir / f"{entry.id}.pdf").write_bytes(b"%PDF-1.4\n%EOF")
+        folder = processed_dir / entry.id
+        folder.mkdir()
+        (folder / "text.json").write_bytes(b"reviewed extraction\n")
+    extracted: list[str] = []
+
+    def record_extract(entry: ListingEntry, _raw: Path, out: Path) -> None:
+        extracted.append(entry.id)
+        (out / entry.id / "text.json").write_bytes(b"new extraction\n")
+
+    monkeypatch.setattr(config, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(config, "PROCESSED_DIR", processed_dir)
+    monkeypatch.setattr(extract, "load_from_reports", lambda _path: entries)
+    monkeypatch.setattr(extract, "extract_report", record_extract)
+    monkeypatch.setattr("sys.argv", ["extract", "--ids", "selected"])
+    extract.main()
+    assert extracted == []  # target selection alone never overwrites cached text
+
+    monkeypatch.setattr("sys.argv", ["extract", "--ids", "selected", "--overwrite"])
+    extract.main()
+    assert extracted == ["selected"]
+    assert (processed_dir / "other" / "text.json").read_bytes() == b"reviewed extraction\n"
+
+
+def test_extract_cli_overwrite_requires_target_ids(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.argv", ["extract", "--overwrite"])
+    with pytest.raises(SystemExit) as error:
+        extract.main()
+    assert error.value.code == 2
+
+
+def test_repeated_extraction_preserves_reading_order_and_text(tmp_path: Path) -> None:
+    """Exercise both text and image-only pages through the real PDF extractor."""
+    import fitz
+
+    pdf_path = tmp_path / "reading-order.pdf"
+    with fitz.open() as pdf:
+        page = pdf.new_page()
+        page.insert_text((72, 72), "1. Cost Allocation - The company allocated costs incorrectly.")
+        page.insert_text((72, 100), "2. Depreciation - The company used unapproved rates.")
+        pdf.new_page()  # both engines must agree this page has no extractable text
+        pdf.save(pdf_path)
+
+    first = extract.extract_pages(pdf_path)
+    second = extract.extract_pages(pdf_path)
+
+    assert first == second
+    assert first[0].text.index("1. Cost Allocation") < first[0].text.index("2. Depreciation")
+    assert first[0].extractor == "pdfplumber"
+    assert second[1].is_image_only
+    assert second[1].text == ""
+
+
 class TestExtractCoversSeedDocuments:
     """Verify that extract.main() processes both listing.json and seed documents."""
 

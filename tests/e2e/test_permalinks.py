@@ -9,10 +9,16 @@ tests the BINDING — that the app actually reads and writes it.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 
 
+FERC_TOTAL = json.loads((Path(__file__).resolve().parents[2] / "docs/data/meta.json").read_text())["by_collection"]["ferc_audit"]
+
 @pytest.fixture
+
 def clipboard_page(site_browser, site_url):
     """A page allowed to read the clipboard, for the Copy-* CTAs."""
     ctx = site_browser.new_context(
@@ -268,7 +274,7 @@ def test_a_stale_open_id_does_not_hang_or_throw(page_factory):
     p = page_factory(hash_="#/ferc_audit?open=not-a-real-report-id")
     p.wait_for_timeout(600)
     assert p.locator("#stream .card").count() == 20  # normal first page
-    assert p.locator("#result-count").inner_text().startswith("126 report")
+    assert p.locator("#result-count").inner_text().startswith(f"{FERC_TOTAL} report")
 
 
 def test_copy_citation_includes_the_permalink(clipboard_page):

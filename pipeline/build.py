@@ -25,7 +25,8 @@ from datetime import date
 from pathlib import Path
 
 from pipeline import config, llmstxt
-from pipeline.models import AuditReport
+from pipeline.evidence import load_evidence
+from pipeline.models import AuditReport, DocumentEvidence
 from pipeline.patterns import (
     _themes_for,
     descriptor_themes,
@@ -56,6 +57,7 @@ COLLECTION_KEYS: list[str] = [c["key"] for c in COLLECTIONS]
 CARD_FIELDS: list[str] = [
     "id",
     "collection",
+    "jurisdiction",
     "company",
     "docket",
     "docket_full",
@@ -76,7 +78,7 @@ CARD_FIELDS: list[str] = [
 # Rollups the index carries so the stream can show a recommendation pill and a
 # report-level $ pill (and sort by them) without fetching finding bodies. Derived
 # from findings at bake time, so merge_split drops them to reverse the split.
-DERIVED_INDEX_FIELDS: tuple[str, ...] = ("rec_count", "amount_max")
+DERIVED_INDEX_FIELDS: tuple[str, ...] = ("rec_count", "amount_max", "evidence_themes", "finding_theme_counts")
 
 
 def _write_json(path: Path, payload) -> None:
@@ -111,6 +113,8 @@ def split_reports(report_dicts: list[dict]) -> tuple[list[dict], dict[str, dict]
         # sum: findings can restate the same dollars, and summing them would invent
         # a number no report states (CLAUDE.md — verbatim only, no estimates).
         entry["amount_max"] = max(amounts) if amounts else None
+        entry["evidence_themes"] = sorted({e["theme"] for e in (r.get("topic_evidence") or {}).get("excerpts", [])})
+        entry["finding_theme_counts"] = dict(Counter(t for f in findings for t in f.get("themes", [])))
         index.append(entry)
         details.setdefault(r["collection"], {})[r["id"]] = {
             k: v for k, v in r.items() if k not in CARD_FIELDS
@@ -129,7 +133,7 @@ def merge_split(index: list[dict], details: dict[str, dict]) -> list[dict]:
     return out
 
 
-def bake_report_dicts(reports: list[AuditReport]) -> list[dict]:
+def bake_report_dicts(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] | None = None) -> list[dict]:
     """Per-report site dicts: model fields plus derived taxonomy tags.
 
     Every finding is tagged with its `themes` (keyword rules stay single-source in
@@ -149,6 +153,10 @@ def bake_report_dicts(reports: list[AuditReport]) -> list[dict]:
         # Reference records (structured=False) are additionally tagged from their
         # displayed descriptors (doc_type + source_note) — see patterns.descriptor_themes.
         report_themes.update(descriptor_themes(r))
+        if r.id in (evidence or {}):
+            sidecar = evidence[r.id]
+            d["topic_evidence"] = json.loads(sidecar.model_dump_json())
+            report_themes.update(e.theme for e in sidecar.excerpts)
         d["themes"] = sorted(report_themes)
         # The ratepayer-harm flag stays finding-derived only — a descriptor tag
         # (e.g. an affiliate-audit doc_type) must never set the harm badge.
@@ -203,9 +211,13 @@ def main() -> None:
 
     # Per-report site dicts with derived taxonomy tags (themes + ratepayer-harm
     # axis), tagged per finding and per report. Rules stay single-source in patterns.py.
-    report_dicts = bake_report_dicts(reports)
+    evidence = load_evidence(config.PROCESSED_DIR, reports)
+    from pipeline.caseprep import bake as bake_caseprep
+    bake_caseprep(args.out, reports)
+    report_dicts = bake_report_dicts(reports, evidence)
+    _write_json(args.out / "topic_evidence.json", {k: json.loads(v.model_dump_json()) for k, v in evidence.items()})
 
-    summary = summarize(reports)
+    summary = summarize(reports, evidence)
     # The stable full-corpus download (documented in the footer + data page). It is
     # no longer the runtime payload — the site loads the index/detail split below.
     _write_json(args.out / "reports.json", report_dicts)
@@ -224,7 +236,7 @@ def main() -> None:
     # OWN top stats/patterns/trends. Every canonical collection is emitted, even
     # empty, so the site always has a summary to render for each tab.
     by_collection = {
-        c["key"]: summarize([r for r in reports if r.collection == c["key"]])
+        c["key"]: summarize([r for r in reports if r.collection == c["key"]], evidence)
         for c in COLLECTIONS
     }
     _write_json(
@@ -237,7 +249,7 @@ def main() -> None:
     _write_json(args.out / "meta.json", meta)
 
     # LLM-friendly entry points (llms.txt + llms-full.txt) at the site root.
-    llmstxt.write_llms(config.DOCS_DIR, reports, summary, meta)
+    llmstxt.write_llms(config.DOCS_DIR, reports, summary, meta, evidence=evidence)
 
     logger.info(
         "baked %d reports -> %s (+ llms.txt, llms-full.txt; by_industry=%s, total_listed=%d)",
