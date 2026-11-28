@@ -522,3 +522,7 @@ seams:
   (Docket 09-035-15) — not a substantive prudence/approval order.
 - **Nevada** — `puc-onbase.nv.gov` is a search-portal-only interface (no direct document links);
   `pucweb1.state.nv.us` links found were image-only/corrupted streams, unverifiable within budget.
+
+## Safe targeted refreshes — 2026-11-28
+
+Normal `pipeline.extract` and `pipeline.structure` refreshes preserve existing artifacts. Deliberate replacement requires `--ids <id> --overwrite` on the relevant stage; inspect and validate the resulting diff before promotion. Repeated fresh extraction was stable in the Cleco/Kern investigation; structural count/sequence validation prevents incidental years or partial lists from suppressing a complete TOC. Do not treat every change in finding count as nondeterminism: Other Matter is counted separately.
