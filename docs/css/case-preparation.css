@@ -1,0 +1,26 @@
+.brief-shell { max-width: 1000px; margin: 24px auto; padding: 0 16px 48px; }
+.brief-shell h1, .brief-shell h2, .brief-shell h3 { font-family: var(--font-serif); }
+.brief-home { font-family: var(--font-serif); font-weight: 700; text-decoration: none; }
+.brief-controls { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.brief-controls > div { min-width: 0; }
+.brief-controls label { display: block; margin-bottom: 6px; font-weight: 600; }
+.brief-controls input:not([type=checkbox]), .brief-controls select { width: 100%; min-height: 44px; min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }
+.brief-controls .brief-check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; }
+.brief-check input { width: 22px; height: 22px; flex: none; }
+.brief-controls button { min-height: 44px; }
+.brief-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.brief-actions button:disabled { opacity: .6; cursor: default; }
+.brief-coverage, .brief-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 20px 0; overflow-wrap: anywhere; }
+.brief-coverage > summary { min-height: 44px; cursor: pointer; font-weight: 600; }
+.brief-counts { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 16px; }
+.brief-counts dt { text-transform: capitalize; }
+.brief-counts dd { margin: 0; font-variant-numeric: tabular-nums; }
+#brief-ledger { padding-left: 24px; }
+#brief-ledger li { margin: 12px 0; }
+.brief-card h3 { margin-top: 0; }
+.brief-card blockquote { margin: 16px 0; padding-left: 16px; border-left: 3px solid var(--accent-line); white-space: pre-wrap; }
+.brief-annotation { background: var(--surface-2); padding: 12px; border-radius: 6px; }
+.brief-shell a.btn-secondary { white-space: normal; min-height: 44px; }
+.brief-shell footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+#brief-error { padding: 16px; border: 2px solid var(--status-finding); }
+@media (min-width: 640px) { .brief-controls { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
