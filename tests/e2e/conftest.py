@@ -15,7 +15,7 @@ production.
 Skipping is deliberate and total: no playwright, no browser binary, or no baked
 data => the whole directory is skipped, never failed. `pytest` stays one command
 for contributors who don't want a browser (`pip install -r requirements-dev.txt`
-plus `python3 -m playwright install chromium` opts in).
+plus `python3 -m playwright install chrome` opts in).
 """
 from __future__ import annotations
 
@@ -73,9 +73,9 @@ def site_browser():
 
     with sync_playwright() as p:
         try:
-            b = p.chromium.launch()
+            b = p.chromium.launch(channel="chrome", chromium_sandbox=True, args=["--enable-automation"])
         except PWError as e:  # browser binary not fetched
-            pytest.skip(f"chromium unavailable ({e}); run: python3 -m playwright install chromium")
+            pytest.skip(f"Google Chrome unavailable ({e}); run: python3 -m playwright install chrome")
         yield b
         b.close()
 

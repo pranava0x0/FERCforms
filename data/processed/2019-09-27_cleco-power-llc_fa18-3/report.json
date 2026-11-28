@@ -28,17 +28,434 @@
     "1",
     "60"
   ],
-  "finding_count": 1,
+  "finding_count": 12,
   "findings": [
     {
       "index": 1,
-      "title": "• Transmission Revenue Credits",
-      "summary": "Cleco Power improperly recorded rental revenue from its affiliate in Account 455, Interdepartmental Rents, instead of in Account 454, Rent from Electric Property. As a result, Cleco Power understated the revenue credits included in its wholesale transmission formula rates, which led to an overstatement of its wholesale transmission revenue requirements by approximately $100,000 and overbilled its wholesale transmission customers from 2016 to 2018. • Accounting for Electric Generation Renewable Expenses – Cleco Power improperly recorded operating and maintenance costs associated with an electric generation renewable plant in Account 923, Outside Services Employed, instead of in Account 553, Maintenance of Generating and Electric Equipment (Major Only). Cleco Power improperly included the operating and maintenance costs associated with the electric generation renewable plant in its transmission formula rate for the purpose of computing billings to wholesale transmission customers. As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $124,000 and overbilled wholesale transmission customers from 2015 to 2018. • Accounting for Jointly Owned Assets – Cleco Power improperly recorded the cost of a transmission asset it did not own in Account 353, Station Equipment, and improperly included the cost of the transmission asset it did not own in its transmission formula rate for the purpose of computing billings to wholesale transmission customers. As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $89,000 and overbilled wholesale transmission customers from 2014 to 2016. • Accounting for Legal Settlements – Cleco Power improperly recorded $100,000 for compromised settlement payments it made for a discriminatory employment practice suit in Account 921, Office Supplies and Expenses, instead of Account 426.5, Other Deductions. As a result, Cleco Power overstated its wholesale transmission revenue requirements and overbilled its wholesale transmission customers for that amount. • Electric Plant Held for Future Use – Cleco Power improperly recovered the cost of generation, distribution and gas pipeline assets recorded in Account 105, Electric Plant Held for Future Use, through its wholesale transmission formula rates. As a result, Cleco Power overstated its wholesale transmission revenue requirement by approximately $158,000 and overbilled wholesale transmission customers from 2014 to 2018. • Other Accounting Misclassifications – Cleco Power improperly accounted for various expenses totaling approximately $481,000 in its books and records from 2014 to 2018. These expenses were included in wholesale transmission formula rate determinations. As a result, Cleco Power overstated its wholesale transmission revenue requirement and overbilled wholesale transmission customers. • Accounting for Regulatory Assets – Cleco Power improperly recorded regulatory assets approved by the Louisiana Public Service Commission (LPSC) in Account 182.1, Extraordinary Property Losses, without Commission approval. • FERC Form No. 1 Reporting – Cleco Power did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. D. Summary of",
+      "title": "Allowance for Funds Used During Construction",
+      "summary": "Cleco Power’s method for computing Allowance for Funds Used During Construction (AFUDC) improperly grossed-up the return on equity rate used in computing AFUDC and, improperly included Account 216.1, Unappropriated Undistributed Subsidiary Earnings (Major only), in the equity component when computing the AFUDC rate. In addition, Cleco Power improperly recorded approximately $24 million of AFUDC debt amounts in Account 182.3, Other Regulatory Assets, instead of Account 101, Electric Plant in Service, and improperly recorded accumulated deferred income tax equity gross-up in Account 282, Accumulated Deferred Income Taxes-Other Property, instead of in Account 283, Accumulated Deferred Income Taxes-Other. As a result of grossing-up the return on equity rate, Cleco Power’s AFUDC rates were higher than the maximum rates permitted by the Commission, which led to Cleco Power accruing excess AFUDC on capital projects of approximately $72 million. As a result, Cleco Power overstated its wholesale transmission revenue requirement by approximately $600,000 and overbilled its wholesale transmission customers from 2014 to 2018.",
       "is_other_matter": false,
-      "recommendations": [],
+      "recommendations": [
+        {
+          "number": 1,
+          "text": "Revise and implement procedures to ensure AFUDC rate calculations are consistent with Order Nos. 561 and 561-A, Electric Plant Instructions 3(A)(17), and other applicable Commission requirements.",
+          "source_page": null
+        },
+        {
+          "number": 2,
+          "text": "Revise its policies and procedures to ensure that it refrain from grossing-up the return on equity rate used in the AFUDC rate computation and exclude Account 216.1 from the equity components used to derive AFUDC rate.",
+          "source_page": null
+        },
+        {
+          "number": 3,
+          "text": "Revise its policies and procedures to appropriately record AFUDC debt cost in Account 101. In addition, implement procedures to appropriately record deferred income taxes associated with the temporary difference from equity Accumulated Deferred Income Taxes (ADIT) regulatory asset in Account 283.",
+          "source_page": null
+        },
+        {
+          "number": 4,
+          "text": "Provide training to staff on the revised procedures implemented under recommendations 1, 2 and 3. Provide periodic training in these areas as needed.",
+          "source_page": null
+        },
+        {
+          "number": 5,
+          "text": "Submit correcting journal entries within 60 days of receiving the final audit report, with proposed accounting entries and supporting documentation to DAA that reflects corrections to remove over-accrued AFUDC balances from Account 182.3 and associated accounts, such as accumulated depreciation and ADIT in Cleco Power’s books and records. If the adjusting entries result in a significant impact to income for the current year, Cleco Power may seek approval from the Commission to account for the transaction as a correction of a prior period error in Account 439.",
+          "source_page": null
+        },
+        {
+          "number": 6,
+          "text": "Submit correcting journal entries within 60 days of receiving the final audit report, with proposed accounting entries and supporting documentation to DAA that reflects corrections to reclassify AFUDC ADIT debt cost balances from Account 182.3 to the appropriate electric plant in service accounts. In addition, submit accounting entries to reclassify the deferred incomes taxes associated with the temporary difference from equity ADIT regulatory asset from Account 282 to Account 283.",
+          "source_page": null
+        },
+        {
+          "number": 7,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA that explains and details the following: (1) calculation of refunds to wholesale customers since 2013, plus interest; (2) determinative components of the refund; (3) refund method; (4) refund amount; and (5) period(s) in which refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 8,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 9,
+          "text": "Refund the amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of Commission regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 24000000.0,
+      "amount_usd_quote": "In addition, Cleco Power improperly recorded approximately $24 million of AFUDC debt amounts in Account 182.3, Other Regulatory Assets, instead of Account 101, Electric Plant in Service, and improperly recorded accumulated deferred income tax equity gross-up in Account 282, Accumulated Deferred Income Taxes-Other Property, instead of in Account 283, Accumulated Deferred Income Taxes-Other.",
+      "amount_usd_page": 7
+    },
+    {
+      "index": 2,
+      "title": "Excess Accumulated Deferred Income Tax Labilities",
+      "summary": "Cleco Power improperly excluded excess and deficient Accumulated Deferred Income Tax (ADIT), created as a result of the 2017 Tax Cut and Jobs Act, in its wholesale transmission formula rate computation. As a result, Cleco Power overstated its wholesale transmission revenue requirement by approximately $9.6 million and overbilled wholesale transmission customers during 2018 and 2019 rate years.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 10,
+          "text": "Implement procedures to ensure that it includes excess and deficient ADIT asset and liability amounts in rate base for the computation of the annual wholesale transmission revenue.",
+          "source_page": null
+        },
+        {
+          "number": 11,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA for review that explains and details the following: (1) calculation of refunds that include the amount of excess and deficient ADIT asset and liability amounts excluded from the transmission formula rates since 2018, plus interest; (2) determinative components of the refund; (3) refund method; and (4) period(s) refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 12,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 13,
+          "text": "Refund amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of Commission regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 9600000.0,
+      "amount_usd_quote": "As a result, Cleco Power overstated its wholesale transmission revenue requirement by approximately $9.6 million and overbilled wholesale transmission customers during 2018 and 2019 rate years.",
+      "amount_usd_page": 7
+    },
+    {
+      "index": 3,
+      "title": "Merger Cost",
+      "summary": "Cleco Power improperly included approximately $9.1 million of merger-related internal labor costs and debt cancellation cost in its wholesale transmission formula rate cost determinations without first submitting a section 205 filing with the Commission. As a result, Cleco Power overstated its wholesale transmission revenue requirement by approximately $389,000 and overbilled wholesale transmission customers from 2015 to 2018.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 14,
+          "text": "Establish, implement and update policies and procedures to ensure that Cleco Power accurately excludes all merger-related costs, including internal labor costs, from its wholesale transmission formula rate, as required by the hold harmless provision in the 2015 Merger Order.",
+          "source_page": null
+        },
+        {
+          "number": 15,
+          "text": "Provide training to its staff on the revised policies and procedures for tracking internal labor costs associated with the merger transaction. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        },
+        {
+          "number": 16,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA that explains and details the following: (1) the calculation of refunds and the amount of improper recoveries that resulted from the inclusion of merger-related internal labor costs in wholesale transmission formula rates during the audit period, plus interest; (2) the determinative components of the refund; (3) the refund method; and (4) the period(s) in which refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 17,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 18,
+          "text": "Refund amounts disclosed in the refund report to wholesale transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 9100000.0,
+      "amount_usd_quote": "Cleco Power improperly included approximately $9.1 million of merger-related internal labor costs and debt cancellation cost in its wholesale transmission formula rate cost determinations without first submitting a section 205 filing with the Commission.",
+      "amount_usd_page": 7
+    },
+    {
+      "index": 4,
+      "title": "Merger Accumulated Deferred Income Taxes",
+      "summary": "Cleco Power improperly included accumulated deferred income taxes related to merger commitment costs in its wholesale transmission formula rates. As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $133,000 and overbilled its wholesale transmission customers from 2017 to 2018.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 19,
+          "text": "Establish, update, and implement policies and procedures to ensure that Cleco Power excludes all merger-related cost, including merger-related ADIT, from its wholesale transmission revenue requirements, as required by the hold harmless provisions in the 2015 Merger Order.",
+          "source_page": null
+        },
+        {
+          "number": 20,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA that explains and details: (1) the calculation of refunds and the amount of improper recoveries that resulted from including merger-related ADIT in the transmission revenue requirements during the audit period, plus interest; (2) the determinative components of the refund; (3) the refund method; (4) the customers to receive refunds, and (5) the period(s) in which refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 21,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 22,
+          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 133000.0,
+      "amount_usd_quote": "As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $133,000 and overbilled its wholesale transmission customers from 2017 to 2018.",
+      "amount_usd_page": 7
+    },
+    {
+      "index": 5,
+      "title": "Transmission Revenue Credits",
+      "summary": "Cleco Power improperly recorded rental revenue from its affiliate in Account 455, Interdepartmental Rents, instead of in Account 454, Rent from Electric Property. As a result, Cleco Power understated the revenue credits included in its wholesale transmission formula rates, which led to an overstatement of its wholesale transmission revenue requirements by approximately $100,000 and overbilled its wholesale transmission customers from 2016 to 2018.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 23,
+          "text": "Implement procedures to ensure that it records all rental revenues in the appropriate revenue accounts under the Commission accounting regulations.",
+          "source_page": null
+        },
+        {
+          "number": 24,
+          "text": "Provide training to its staff on the importance of recording rental revenues in the appropriate USofA accounts for regulatory accounting and rate development. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        },
+        {
+          "number": 25,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA for review that explains and details the following: (1) the calculation of refunds that include the amount of rental revenue excluded from the transmission formula rates since 2014, plus interest; (2) the determinative components of the refund; (3) the refund method; and (4) the period(s) refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 26,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 27,
+          "text": "Refund amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
+          "source_page": null
+        }
+      ],
       "amount_usd": 100000.0,
       "amount_usd_quote": "As a result, Cleco Power understated the revenue credits included in its wholesale transmission formula rates, which led to an overstatement of its wholesale transmission revenue requirements by approximately $100,000 and overbilled its wholesale transmission customers from 2016 to 2018.",
       "amount_usd_page": 7
+    },
+    {
+      "index": 6,
+      "title": "Accounting for Electric Generation Renewable Expenses",
+      "summary": "Cleco Power improperly recorded operating and maintenance costs associated with an electric generation renewable plant in Account 923, Outside Services Employed, instead of in Account 553, Maintenance of Generating and Electric Equipment (Major Only). Cleco Power improperly included the operating and maintenance costs associated with the electric generation renewable plant in its transmission formula rate for the purpose of computing billings to wholesale transmission customers. As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $124,000 and overbilled wholesale transmission customers from 2015 to 2018.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 28,
+          "text": "Establish, implement and update policies and procedures to ensure that Cleco Power accurately records operating and maintenance costs associated with electric generators in the appropriate operation and maintenance accounts.",
+          "source_page": null
+        },
+        {
+          "number": 29,
+          "text": "Provide training to staff on the revised policies and procedures for recording research and development costs. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        },
+        {
+          "number": 30,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA that explains and details the following: (1) the calculation of refunds and the amount of improper recoveries that resulted from the inclusion of research and development costs associated with electric generation renewable project costs in wholesale transmission formula rates during the audit period, plus interest; (2) the determinative components of the refund; (3) the refund method; and (4) the period(s) in which refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 31,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 32,
+          "text": "Refund amounts disclosed in the refund report to wholesale transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 124000.0,
+      "amount_usd_quote": "As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $124,000 and overbilled wholesale transmission customers from 2015 to 2018.",
+      "amount_usd_page": 8
+    },
+    {
+      "index": 7,
+      "title": "Accounting for Jointly Owned Assets",
+      "summary": "Cleco Power improperly recorded the cost of a transmission asset it did not own in Account 353, Station Equipment, and improperly included the cost of the transmission asset it did not own in its transmission formula rate for the purpose of computing billings to wholesale transmission customers. As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $89,000 and overbilled wholesale transmission customers from 2014 to 2016.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 33,
+          "text": "Implement procedures to ensure that it bills all joint owners for their appropriate portion of costs associated with jointly owned assets.",
+          "source_page": null
+        },
+        {
+          "number": 34,
+          "text": "Review all jointly owned assets on its books and determine whether the costs recorded for the assets are appropriately stated and properly associated with its ownership percentage in the jointly owned asset.",
+          "source_page": null
+        },
+        {
+          "number": 35,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA for review that explains and details the following: (1) the calculation of refunds that include the amount of transmission asset owned by others that were recovered in transmission formula rates since 2014, plus interest; (2) the determinative components of the refund; (3) the refund method; and (4) the period(s) refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 36,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 37,
+          "text": "Refund amounts disclosed in the refund report to wholesale customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 89000.0,
+      "amount_usd_quote": "As a result, Cleco Power overstated its wholesale transmission revenue requirements by approximately $89,000 and overbilled wholesale transmission customers from 2014 to 2016.",
+      "amount_usd_page": 8
+    },
+    {
+      "index": 8,
+      "title": "Accounting for Legal Settlements",
+      "summary": "Cleco Power improperly recorded $100,000 for compromised settlement payments it made for a discriminatory employment practice suit in Account 921, Office Supplies and Expenses, instead of Account 426.5, Other Deductions. As a result, Cleco Power overstated its wholesale transmission revenue requirements and overbilled its wholesale transmission customers for that amount.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 38,
+          "text": "Implement procedures to ensure that it records in Account 426.5 all amounts paid for compromise settlements relating to alleged discriminatory employment practices.",
+          "source_page": null
+        },
+        {
+          "number": 39,
+          "text": "Provide training to staff on the importance of recording compromise settlements arising from such employment disputes in Account 426.5 for regulatory accounting and rate development. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        },
+        {
+          "number": 40,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA for review that explains and details the following: (1) the calculation of refunds that include the amount of compromise settlements resulting from employment discrimination disputes recovered in transmission formula rates since 2014, plus interest; (2) the determinative components of the refund; (3) the refund method; and (4) the period(s) in which refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 41,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 42,
+          "text": "Refund amounts disclosed in the refund report to wholesale customers with interest calculated in accordance with section 35.19a of Commission regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 100000.0,
+      "amount_usd_quote": "Cleco Power improperly recorded $100,000 for compromised settlement payments it made for a discriminatory employment practice suit in Account 921, Office Supplies and Expenses, instead of Account 426.5, Other Deductions.",
+      "amount_usd_page": 8
+    },
+    {
+      "index": 9,
+      "title": "Electric Plant Held for Future Use",
+      "summary": "Cleco Power improperly recovered the cost of generation, distribution and gas pipeline assets recorded in Account 105, Electric Plant Held for Future Use, through its wholesale transmission formula rates. As a result, Cleco Power overstated its wholesale transmission revenue requirement by approximately $158,000 and overbilled wholesale transmission customers from 2014 to 2018.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 43,
+          "text": "Establish, implement and update policies and procedures to ensure that Cleco Power reclassifies assets in Account 105 to the appropriate plant in service account when the assets are placed back into service.",
+          "source_page": null
+        },
+        {
+          "number": 44,
+          "text": "Establish, implement and update policies and procedures to ensure that Cleco Power accurately excludes all non-transmission related assets recorded in Account 105 from inclusion in its wholesale transmission formula rate.",
+          "source_page": null
+        },
+        {
+          "number": 45,
+          "text": "Provide training to its staff on the revised policies and procedures for timely reclassifying items in Account 105 that are placed back into service and for excluding all non-transmission related assets in the computation of the wholesale transmission formula rates. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        },
+        {
+          "number": 46,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA for review that explains and details the following: (1) the calculation of refunds that include the amount of non-transmission related asset costs recovered in transmission formula rates since 2014, plus interest; (2) the determinative components of the refund; (3) the refund method; and (4) the period(s) refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 47,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 48,
+          "text": "Refund amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 158000.0,
+      "amount_usd_quote": "As a result, Cleco Power overstated its wholesale transmission revenue requirement by approximately $158,000 and overbilled wholesale transmission customers from 2014 to 2018.",
+      "amount_usd_page": 8
+    },
+    {
+      "index": 10,
+      "title": "Other Accounting Misclassifications",
+      "summary": "Cleco Power improperly accounted for various expenses totaling approximately $481,000 in its books and records from 2014 to 2018. These expenses were included in wholesale transmission formula rate determinations. As a result, Cleco Power overstated its wholesale transmission revenue requirement and overbilled wholesale transmission customers.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 49,
+          "text": "Revise policies and procedures to ensure that Cleco Power properly accounts for expenditures in its books and records.",
+          "source_page": null
+        },
+        {
+          "number": 50,
+          "text": "Provide training to its staff on the revised procedures for properly accounting for expenditures in Cleco Power’s books and records. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        },
+        {
+          "number": 51,
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA that explains and details the following: (1) the calculation of expenses that were inappropriately recovered through Cleco Power’s transmission formula rates; (2) the components of the refund; (3) the refund method; and (4) the period(s) in which refunds will be made.",
+          "source_page": null
+        },
+        {
+          "number": 52,
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
+          "source_page": null
+        },
+        {
+          "number": 53,
+          "text": "Refund amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": 481000.0,
+      "amount_usd_quote": "Cleco Power improperly accounted for various expenses totaling approximately $481,000 in its books and records from 2014 to 2018.",
+      "amount_usd_page": 8
+    },
+    {
+      "index": 11,
+      "title": "Accounting for Regulatory Assets",
+      "summary": "Cleco Power improperly recorded regulatory assets approved by the Louisiana Public Service Commission (LPSC) in Account 182.1, Extraordinary Property Losses, without Commission approval.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 54,
+          "text": "Establish, update, and implement policies and procedures to ensure it only records regulatory assets approved by the Commission in Account 182.1.",
+          "source_page": null
+        },
+        {
+          "number": 55,
+          "text": "Provide training to its staff on the Commission’s accounting requirements for recording regulatory assets in Account 182.1. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        },
+        {
+          "number": 56,
+          "text": "Reclassify the regulatory asset balances recorded in Account 182.1 to the appropriate regulatory asset account (Account 182.3).",
+          "source_page": null
+        },
+        {
+          "number": 57,
+          "text": "Submit correcting journal entries related to the regulatory assets reclassified from Account 182.1 to DAA within 60 days of receiving the final audit report.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 12,
+      "title": "FERC Form No. 1 Reporting",
+      "summary": "Cleco Power did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings.",
+      "is_other_matter": false,
+      "recommendations": [
+        {
+          "number": 58,
+          "text": "Revise and strengthen documented policies, procedures, and practices to ensure information reported in its FERC Form No. 1 filings is correct, accurate and consistent with the instructions of the form.",
+          "source_page": null
+        },
+        {
+          "number": 59,
+          "text": "Provide training to its staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

@@ -55,7 +55,10 @@
       "title": "Accounting for Donations",
       "summary": "AECS improperly recorded two donations totaling $10,000 in Account 921, Office Supplies and Expenses, rather than in Account 426.1, Donations. Due to the service company’s accounting misclassifications, these expenses were improperly accounted for and reported on the books of WPL and IPL. As a result, WPL and IPL included these amounts in wholesale power rate determinations and overcharged wholesale power customers. D. List of",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": 10000.0,
+      "amount_usd_quote": "AECS improperly recorded two donations totaling $10,000 in Account 921, Office Supplies and Expenses, rather than in Account 426.1, Donations.",
+      "amount_usd_page": 6
     }
   ],
   "structured": true
