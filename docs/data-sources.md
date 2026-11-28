@@ -85,29 +85,9 @@ These generalize across the per-state recipes below. They're the difference betw
   (`pipeline/backfill.py`, **ferc.gov-origin only**; records carry `archived_via`).
 - **eLibrary PDFs** — `pipeline/fetch.py` runs the **F5 WAF cookie dance**: GET the `filelist`
   endpoint to seed the session cookie, then POST `DownloadPDF`. Accession-keyed (`YYYYMMDD-####`).
-- **NEW FERC audits since the last `/audits` snapshot (scriptable, no browser needed — verified 2026-06-19).**
-  The live `/audits` page is Cloudflare-walled, but the eLibrary AdvancedSearch API enumerates audit
-  issuances directly. Warm the F5 cookie (`fetch.make_session()` + `fetch._warm(s, <any-recent-acc>)`),
-  then `POST /eLibraryWebAPI/api/Search/AdvancedSearch` with
-  `{"searchText":"<DOCKET-PREFIX>","searchFullText":false,"categories":["Issuance"]}`. **Enumerate the
-  audit docket series** `FA{YY}` (financial) and `PA{YY}` (non-financial), YY ≈ last ~6 FYs. A
-  **completed** report's hit has `documentType:"Audit Summary"` and a description matching
-  `issuing [Aa]udit [Rr]eport` (the `"…Commission is commencing/informing…"` hits are just audit
-  *start* notices — no report yet). Keep hits with `issuedDate` newer than the latest in `listing.json`,
-  dedupe by `acesssionNumber`, then append ListingEntry rows (id `YYYY-MM-DD_<co-slug>_<docket-lower>`,
-  `pdf_download_url=…/api/File/DownloadPDF?accesssionNumber={acc}`) and run
-  `fetch → classify → extract → structure → build`. **Gotcha that cost a revert (2026-06-19):** bare
-  `pipeline.extract` + `pipeline.structure` re-process the WHOLE corpus — they re-extracted/re-parsed
-  ~20 already-committed records and silently regressed some (PGW 11/32 → 1/70). After running them,
-  `git checkout HEAD -- data/processed/` to drop all tracked modifications (the new untracked report
-  dirs survive), then rebuild. (Note params `fromDate`/`toDate` are ignored; `sortBy:"date"` works but
-  the `page` param doesn't — prefix-enumeration is the reliable path.) **Schema note:** the hits are in
-  `data.searchHits[]`; the completed-report signal is a `description` matching `issuing [Aa]udit [Rr]eport`
-  (the `documentType` is usually `General Correspondence`, NOT "Audit Summary" — don't filter on that);
-  `issuedDate` is `MM/DD/YYYY`. **Re-checked 2026-06-22 (no new records):** newest issued audit report
-  remains **FA24-3 (2026-05-07)** — every FY25/FY26 `FA*/PA*` hit is a *"commencing an audit"* start
-  notice, not an issued report (FA26-1…5, PA26-5 etc. are audits in-progress with no report yet). FERC
-  simply hasn't issued an audit report since 2026-05-07; the gap is real, not a scrape miss.
+- **Current FERC discovery recipe — verified 2026-11-28.** Use `python -m pipeline.discover --since 2026-05-07 --until 2026-11-28 --out data/sources/ferc-discovery-20261128.json`. The actual SPA fields are `resultsPerPage`, one-based `curPage`, and `dateSearches:[{dateType:"issued_date",startDate:"YYYY/MM/DD",endDate:"YYYY/MM/DD"}]`. Read every reported result; a ten-hit relevance sample or the obsolete `page` parameter is not complete. This run read **742/742 unique hits across eight pages**, isolated four completed-audit candidates, cross-checked the official `/audits` page, then downloaded and read each PDF before seeding. Houston's description says **approving** its final audit report, which an “issuing” filter misses. Commencement and draft notices are excluded. Query completeness is recorded explicitly; source-PDF verification remains a separate step. See [the refresh note](ferc-refresh-2026-11-28.md).
+- **Safe report updates.** New records use targeted `pipeline.extract --ids ...` and `pipeline.structure --ids ...`. Existing text/reports are preserved unless explicitly targeted with `--overwrite`. Never use a blanket `git checkout HEAD -- data/processed/` as a refresh step: it discards unrelated work. Inspect targeted diffs instead.
+- **Native single-PDF download.** If eLibrary lists exactly one public PDF, `pipeline.fetch` uses the UI's `GetFileListFromP8` → `DownloadP8File` route with the returned file ID and checks byte size/PDF magic. Multiple attachments retain combined-PDF handling. Combined generation returned HTTP 524 for Atlantic City; the native public file succeeded. No guessed file IDs or privileged files are used.
 - **eLibrary discovery (prudence reviews)** — `POST /eLibraryWebAPI/api/Search/AdvancedSearch` returns
   JSON (scriptable, unlike the `www.ferc.gov` HTML). **Working recipe (2026-06-02):** the docket goes
   in **`searchText`** (NOT a dedicated docket field — `docketNumber`/`dockets` are silently ignored),
@@ -526,3 +506,7 @@ seams:
 ## Safe targeted refreshes — 2026-11-28
 
 Normal `pipeline.extract` and `pipeline.structure` refreshes preserve existing artifacts. Deliberate replacement requires `--ids <id> --overwrite` on the relevant stage; inspect and validate the resulting diff before promotion. Repeated fresh extraction was stable in the Cleco/Kern investigation; structural count/sequence validation prevents incidental years or partial lists from suppressing a complete TOC. Do not treat every change in finding count as nondeterminism: Other Matter is counted separately.
+
+## Virginia and South Carolina depth — 2026-11-28
+
+The [state-depth note](state-depth-2026-11-28.md) records 16 verified additions (VA 10 / SC 6), the public VA DocketSearchAPI case/document-list recipe, direct SC docket/order attachments, caption distinctions, substantive issue comparisons and review questions. Reviewed paragraphs are reproducible inputs in `data/topic_evidence_curated.json`. Non-audit patterns are page-cited topic evidence, not machine-created findings or adoption claims.

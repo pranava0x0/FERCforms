@@ -57,6 +57,56 @@ def _warm(session: requests.Session, accession: str) -> None:
     resp.raise_for_status()
 
 
+def _single_public_pdf(session: requests.Session, entry: ListingEntry) -> bytes | None:
+    """Fetch a sole public PDF through the SPA's native file-download route.
+
+    Combined-PDF generation can time out even for a sub-megabyte report. The
+    official UI's GetFileListFromP8 / DownloadP8File route retrieves the existing
+    file directly. Only use it when there is exactly one public PDF, so a report
+    with multiple attachments cannot silently become an incomplete download.
+    """
+    try:
+        time.sleep(config.REQUEST_DELAY_SECONDS)
+        response = session.get(
+            f"{config.ELIBRARY_ORIGIN}/eLibraryWebAPI/api/File/GetFileListFromP8/{entry.accession_number}",
+            timeout=40,
+        )
+        response.raise_for_status()
+        if "json" not in response.headers.get("content-type", ""):
+            return None
+        rows = response.json().get("DataList", [])
+        if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+            return None
+        row = rows[0]
+        if row.get("Availability_Mode") != "P" or row.get("MimeType") != "application/pdf" or not row.get("ID"):
+            return None
+        time.sleep(config.REQUEST_DELAY_SECONDS)
+        response = session.post(
+            config.ELIBRARY_ORIGIN + "/eLibraryWebAPI/api/File/DownloadP8File",
+            json={
+                "FileType": "", "accession": entry.accession_number, "fileid": 0,
+                "FileIDAll": "", "fileidLst": [row["ID"]], "Islegacy": False,
+            },
+            headers={"Referer": _filelist_url(entry.accession_number)}, timeout=45,
+        )
+        response.raise_for_status()
+        content = response.content
+        expected = row.get("File_Size_Num")
+        if content[:5] != _PDF_MAGIC or len(content) <= _MIN_PDF_BYTES:
+            return None
+        if expected and len(content) != expected:
+            logger.warning("single-file size mismatch for %s: %d != %s", entry.accession_number, len(content), expected)
+            return None
+        return content
+    except (requests.RequestException, ValueError, TypeError, AttributeError) as exc:
+        logger.warning("native single-PDF download unavailable for %s: %s", entry.accession_number, exc)
+        if isinstance(exc, requests.HTTPError) and exc.response is not None:
+            status = exc.response.status_code
+            if status == 429 or status >= 500:
+                time.sleep(config.BACKOFF_BASE_SECONDS)
+        return None
+
+
 def download_pdf(
     session: requests.Session,
     entry: ListingEntry,
@@ -84,6 +134,14 @@ def download_pdf(
                 last_error = f"warm-up failed: {exc}"
                 time.sleep(config.BACKOFF_BASE_SECONDS)
                 continue
+        if attempt == 1:
+            content = _single_public_pdf(session, entry)
+            if content is not None:
+                tmp = dest.with_suffix(".pdf.part")
+                tmp.write_bytes(content)
+                tmp.replace(dest)
+                logger.info("downloaded %s (%d bytes, native single PDF)", dest.name, len(content))
+                return dest
         time.sleep(config.REQUEST_DELAY_SECONDS)
         try:
             resp = session.post(

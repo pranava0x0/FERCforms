@@ -17,8 +17,8 @@ const COLLECTIONS = [
   {
     key: "prudence_review",
     label: "Prudence Reviews",
-    lead: "<strong><span class=\"intro-count\">—</span> FERC prudence determinations</strong> from rate-case orders, formal challenges &amp; fuel-cost disputes. These are free-form legal orders — listed with their source, not parsed into findings.",
-    empty: "No FERC prudence determinations in this build yet — coming soon.",
+    lead: "<strong><span class=\"intro-count\">—</span> federal and state prudence-review documents</strong> — orders, staff testimony, formal challenges &amp; fuel-cost disputes. Open a card for page-cited topic excerpts where available and the original source.",
+    empty: "No prudence-review documents in this build yet.",
   },
   {
     key: "state_audit",
@@ -29,7 +29,7 @@ const COLLECTIONS = [
   {
     key: "state_rate_case",
     label: "State Rate Cases (Reference)",
-    lead: "<strong><span class=\"intro-count\">—</span> state regulatory rate-case documents</strong> — base-rate orders, fuel-cost decisions, settlements, and testimony. These are cost-recovery proceedings showing commission-approved/denied costs; listed with their source for regulatory reference.",
+    lead: "<strong><span class=\"intro-count\">—</span> state regulatory rate-case documents</strong> — orders, applications, settlements, and testimony. Open a card for page-cited topic excerpts where available. Proposals and party positions are distinct from adopted decisions.",
     empty: "No state rate-case documents in this build yet.",
   },
   {
@@ -46,7 +46,7 @@ const state = {
   patterns: null,          // global summary (all collections)
   patternsByCollection: {}, // { key: PatternsSummary }
   meta: null,
-  filters: { search: "", industry: new Set(), form: new Set(), audit_type: new Set(), functions: new Set(), year: new Set(), theme: new Set(), impact: new Set() },
+  filters: { search: "", jurisdiction: new Set(), industry: new Set(), form: new Set(), audit_type: new Set(), functions: new Set(), year: new Set(), theme: new Set(), impact: new Set() },
 };
 
 /* Patterns + reports for the active tab. */
@@ -192,6 +192,12 @@ function fillFacet(boxId, chips) {
 
 function renderFilters() {
   const reports = collectionReports();
+  const jurisdictions = uniqueSorted(reports.map((r) => r.jurisdiction));
+  const jurisdictionSelect = document.getElementById("jurisdiction");
+  jurisdictionSelect.replaceChildren(el("option", { value: "", text: "All jurisdictions" }),
+    ...jurisdictions.map((j) => el("option", { value: j, text: j })));
+  jurisdictionSelect.value = [...state.filters.jurisdiction][0] || "";
+  document.getElementById("jurisdiction-field").hidden = jurisdictions.length < 2;
   const industries = uniqueSorted(reports.map((r) => r.industry));
   const types = uniqueSorted(reports.map((r) => r.audit_type));
   const functions = uniqueSorted(reports.flatMap((r) => r.functions || []));
@@ -223,6 +229,7 @@ function toggleFilter(group, value, btn) {
 
 function resetFilters() {
   state.filters.search = "";
+  state.filters.jurisdiction.clear();
   state.filters.industry.clear();
   state.filters.form.clear();
   state.filters.audit_type.clear();
@@ -231,13 +238,16 @@ function resetFilters() {
   state.filters.theme.clear();
   state.filters.impact.clear();
   document.getElementById("search").value = "";
+  document.getElementById("jurisdiction").value = "";
   document.querySelectorAll('[aria-pressed="true"]').forEach((c) => c.setAttribute("aria-pressed", "false"));
+  renderPatternsBand();
   applyFilters();
 }
 
 function matches(report) {
   const f = state.filters;
   if (report.collection !== state.collection) return false;
+  if (f.jurisdiction.size && !f.jurisdiction.has(report.jurisdiction)) return false;
   if (f.impact.size && !report.cost_to_customers) return false;
   if (f.industry.size && !f.industry.has(report.industry)) return false;
   if (f.form.size && !(report.forms || []).some((x) => f.form.has(x))) return false;
@@ -249,6 +259,10 @@ function matches(report) {
     const hay = [
       report.company,
       report.docket_full,
+      report.docket,
+      report.doc_type,
+      report.source_note,
+      ...(report.topic_evidence?.excerpts || []).map((x) => x.quote),
       report.audit_period,
       ...report.findings.map((x) => x.title + " " + (x.summary || "")),
     ]
@@ -273,7 +287,21 @@ function renderPatternsBand() {
   const rail = document.getElementById("patterns-rail");
   if (!rail) return;
   rail.replaceChildren();
-  const p = activePatterns();
+  let p = activePatterns();
+  const scoped = collectionReports().filter((r) => !state.filters.jurisdiction.size || state.filters.jurisdiction.has(r.jurisdiction));
+  if (state.filters.jurisdiction.size) {
+    p = { ...p, report_count: scoped.length, themes: p.themes.map((t) => ({
+      ...t,
+      report_count: scoped.filter((r) => (r.themes || []).includes(t.theme)).length,
+      evidence_report_count: scoped.filter((r) => (r.topic_evidence?.excerpts || []).some((e) => e.theme === t.theme)).length,
+      finding_count: scoped.flatMap((r) => r.findings).filter((f) => (f.themes || []).includes(t.theme)).length,
+    })).filter((t) => t.report_count) };
+  }
+  const audits = state.collection === "ferc_audit";
+  document.getElementById("band-title").textContent = audits ? "Top patterns of noncompliance" : "Recurring topics in these documents";
+  const note = document.querySelector(".patterns-band .band-note");
+  if (note) note.textContent = audits ? "What FERC's auditors flag most often. Tap one to filter the stream below."
+    : "Topic mentions in source excerpts and document descriptions. A match does not establish noncompliance or an adopted position.";
   // Hide the whole band when the active tab has no mined patterns yet.
   const band = rail.closest(".patterns-band");
   if (band) band.hidden = !p.themes.length;
@@ -286,16 +314,17 @@ function renderPatternsBand() {
     const card = el("button", {
       type: "button",
       class: "pattern-card",
-      "aria-pressed": "false",
+      "aria-pressed": state.filters.theme.has(t.theme) ? "true" : "false",
       "data-group": "theme",
       "data-value": t.theme,
       title: `${t.report_count} of ${total} reports (${pct}%)${t.finding_count ? ` · ${t.finding_count} findings` : ""} — tap to filter`,
     }, [
       el("span", { class: "pattern-name", text: t.theme }),
-      t.description ? el("span", { class: "pattern-desc", text: t.description }) : null,
+      audits && t.description ? el("span", { class: "pattern-desc", text: t.description })
+        : el("span", { class: "pattern-desc", text: `${t.evidence_report_count || 0} documents with page-cited topic excerpts${t.finding_count ? ` · ${t.finding_count} audit findings` : ""}` }),
       el("span", { class: "pattern-stat" }, [
         el("span", { class: "pattern-count", text: String(t.report_count) }),
-        el("span", { class: "pattern-of", text: ` of ${total} audits · ${pct}%` }),
+        el("span", { class: "pattern-of", text: ` of ${total} ${audits ? "audits" : "documents"} · ${pct}%` }),
       ]),
       el("span", { class: "pattern-track", "aria-hidden": "true" }, [
         el("span", { class: "pattern-bar", style: `width:${Math.round((t.report_count / max) * 100)}%` }),
@@ -366,7 +395,7 @@ function renderTrends() {
 }
 
 /* ---------- active-filter chips (shows WHY the stream is narrowed) ---------- */
-const _GROUP_ORDER = ["impact", "industry", "audit_type", "functions", "form", "year", "theme"];
+const _GROUP_ORDER = ["jurisdiction", "impact", "industry", "audit_type", "functions", "form", "year", "theme"];
 function activeChipLabel(group, value) {
   if (group === "impact") return "Cost to customers";
   if (group === "audit_type") return _ABBR[value] || value;
@@ -381,6 +410,10 @@ function removeActiveFilter(group, value) {
     if (s) s.value = "";
   } else {
     state.filters[group].delete(value);
+    if (group === "jurisdiction") {
+      document.getElementById("jurisdiction").value = "";
+      renderPatternsBand();
+    }
     document
       .querySelectorAll(`[data-group="${CSS.escape(group)}"][data-value="${CSS.escape(value)}"]`)
       .forEach((c) => c.setAttribute("aria-pressed", "false"));
@@ -417,8 +450,10 @@ function kv(label, value, muted) {
 }
 
 function sourcePageUrl(report, page) {
-  const url = /\.pdf(?:[?#]|$)/i.test(report.pdf_download_url || "")
-    ? report.pdf_download_url : report.source_page_url;
+  // eLibrary's combined-PDF URL is a POST endpoint; its file-list page is the
+  // human-facing source. Other regulators serve PDFs from extensionless URLs.
+  const url = /elibrary\.ferc\.gov.*\/DownloadPDF/i.test(report.pdf_download_url || "")
+    ? report.source_page_url : (report.pdf_download_url || report.source_page_url);
   return url ? `${url.split("#")[0]}#page=${page}` : null;
 }
 
@@ -546,6 +581,19 @@ function cardNode(r) {
           : null,
       ]);
 
+  const evidence = r.topic_evidence;
+  const excerpts = evidence?.excerpts || [];
+  const topicNodes = excerpts.length ? el("section", { class: "topic-evidence", "aria-label": "Source topic excerpts" }, [
+    el("h3", { text: `Source topic excerpts · ${evidence.document_label}` }),
+    el("p", { class: "citation-note", text: "Keyword matches for further reading. A passage may describe an applicant or staff position; inclusion does not mean the commission adopted it." }),
+    ...excerpts.map((e) => el("details", { class: "amount-citation" }, [
+      el("summary", { text: `${e.theme} · PDF p. ${e.pdf_page}` }),
+      el("blockquote", { text: e.quote }),
+      el("p", { class: "citation-note", text: `Matched term: “${e.keyword}” · PDF page numbers include covers.` }),
+      el("a", { class: "btn-secondary", href: sourcePageUrl(r, e.pdf_page), target: "_blank", rel: "noopener", text: `Read source · PDF p. ${e.pdf_page} ↗` }),
+    ])),
+  ]) : null;
+
   const copyBtn = el("button", { type: "button", class: "btn-secondary", text: "Copy citation" });
   copyBtn.addEventListener("click", async () => {
     try {
@@ -567,7 +615,7 @@ function cardNode(r) {
   ]);
 
   card.appendChild(summary);
-  card.appendChild(el("div", { class: "thread" }, [root, findings, footer]));
+  card.appendChild(el("div", { class: "thread" }, [root, findings, topicNodes, footer]));
   return card;
 }
 
@@ -653,6 +701,12 @@ function wireChrome() {
 
   document.getElementById("search").addEventListener("input", (e) => {
     state.filters.search = e.target.value;
+    applyFilters();
+  });
+  document.getElementById("jurisdiction").addEventListener("change", (e) => {
+    state.filters.jurisdiction.clear();
+    if (e.target.value) state.filters.jurisdiction.add(e.target.value);
+    renderPatternsBand();
     applyFilters();
   });
   document.getElementById("reset-filters").addEventListener("click", resetFilters);

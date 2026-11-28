@@ -379,6 +379,7 @@ Expanding a card reveals the Wave-style thread **inline** (no full-page nav — 
 ### 15.6 FERC content rules (extends [§11](#11-editorial--content-rules))
 
 - **Cited dollar amounts (2026-11-28):** label a figure “Amount cited,” display its verbatim sentence and PDF page, and link to the original. A mentioned amount is not automatically a refund, disallowance, or customer harm. Do not sum the figures; periods and overlapping amounts require separate review. Incomplete citations stay hidden. Citation disclosure controls meet the 44px touch target in both themes.
+- **Reference-document topics (2026-11-28):** page-cited source excerpts remain separate from findings. Non-audit tabs say recurring topics, distinguish page-cited coverage from descriptor tags, and make no claim that a quoted position was adopted. A jurisdiction selector scopes topic counts; the headline corpus counts remain collection-wide. Supplemental reference-topic terms use the existing theme labels and never change audit or customer-harm tagging. See `docs/topic-evidence-design.md` for the additive sidecar contract.
 
 - **Title-case company names on ingest.** FERC data ships ALL-CAPS (`SOUTHERN COMPANY SERVICES, INC.`). Run a prettifier; keep `*_raw`. Whitelist acronyms (LLC, LP, FERC, PJM, MISO, ISO, RTO, NERC, USA).
 - **Quote findings verbatim.** A finding's text is copied, never summarized. Summaries (if any) are visibly marked as generated ([§11](#11-editorial--content-rules) AI rule: 3px accent left-border + model credit).

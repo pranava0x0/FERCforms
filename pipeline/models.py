@@ -199,6 +199,33 @@ class ThemeStat(BaseModel):
     finding_count: int            # findings matching this theme
     report_count: int             # distinct reports with >=1 matching finding
     example_titles: list[str]     # up to a few real finding titles that matched
+    evidence_count: int = 0       # source excerpts; never audit findings
+    evidence_report_count: int = 0
+
+
+class TopicExcerpt(BaseModel):
+    """A whole source-text block matching a topic, without an adoption claim."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    theme: str
+    keyword: str
+    quote: str = Field(min_length=80, max_length=2400)
+    pdf_page: int = Field(ge=1)
+
+
+class DocumentEvidence(BaseModel):
+    """Additive evidence sidecar; leaves the reviewed audit report untouched."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    source_url: str
+    pdf_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    page_count: int = Field(ge=1)
+    captured_at: date
+    document_label: str = "Document excerpt"
+    excerpts: list[TopicExcerpt] = Field(default_factory=list)
 
 
 class PatternsSummary(BaseModel):

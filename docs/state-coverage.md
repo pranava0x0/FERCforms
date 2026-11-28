@@ -1,5 +1,7 @@
 # State PUC coverage — completeness audit
 
+**2026-11-28 depth update:** Virginia now holds **17 documents** across two utility systems (14 rate-case / 3 prudence-review documents); South Carolina holds **13 rate-case documents** covering Dominion SC, Duke Energy Carolinas and Duke Energy Progress. Added page-cited source excerpts and paired staff/order material; see [state-depth-2026-11-28.md](state-depth-2026-11-28.md). These are bounded case selections, not complete docket inventories. The table below remains the historical June 7 snapshot, not current corpus counts.
+
 State of the **State PUC Audits** collection as of 2026-06-07. Snapshot: **39 jurisdictions, 114 documents**,
 all metadata-only ("Listed for reference") **except PA**, the only state with parsed verbatim findings
 (3 Management & Operations audits via `pipeline/state_structure.py`). Access mechanics per state live in

@@ -26,6 +26,13 @@ def test_primary_industry_gas():
     assert forms.primary_industry(text) == "gas"
 
 
+def test_intrastate_gas_form_549d_keeps_suffix_and_classifies_gas() -> None:
+    text = "FERC Form No. 549D, Quarterly Transportation and Storage Report of Intrastate Natural Gas and Hinshaw Pipelines."
+    assert forms.detect_forms(text) == ["549D"]
+    assert forms.primary_industry(text) == "gas"
+    assert forms.detect_forms("FERC Form No. 3-Q and FERC Form No. 2-A") == ["2-A", "3-Q"]
+
+
 def test_primary_industry_oil():
     text = "oil pipeline subject to the Interstate Commerce Act, FERC Form No. 6, Part 352"
     assert forms.primary_industry(text) == "oil"
