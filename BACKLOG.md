@@ -4,6 +4,13 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Active 2026-11-28 — cited amounts, reliable refreshes, and state evidence
+
+User-authorized sequence: display and expand cited dollar amounts; make extraction/structuring repeatable and safe; refresh FERC audit issuances; deepen page-cited topic patterns for non-audit records, especially Virginia and South Carolina; specify pre-case review tools in parallel. Existing themes and verbatim-source rules apply.
+
+- ✅ Dollar citation disclosure implemented and browser-verified (desktop and 375×812): amount, quote, PDF-page source link; incomplete citations hidden; no implied refund or aggregate.
+- In progress: corpus-wide amount expansion, extraction safeguards, FERC refresh, evidence sidecars, VA/SC depth and case-review specifications.
+
 ## ⭐ Prioritized queue (reprioritized 2026-06-22)
 
 Single source of priority truth — the ranked order to pull work from. Anchor: the north-star

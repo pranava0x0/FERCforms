@@ -378,6 +378,8 @@ Expanding a card reveals the Wave-style thread **inline** (no full-page nav — 
 
 ### 15.6 FERC content rules (extends [§11](#11-editorial--content-rules))
 
+- **Cited dollar amounts (2026-11-28):** label a figure “Amount cited,” display its verbatim sentence and PDF page, and link to the original. A mentioned amount is not automatically a refund, disallowance, or customer harm. Do not sum the figures; periods and overlapping amounts require separate review. Incomplete citations stay hidden. Citation disclosure controls meet the 44px touch target in both themes.
+
 - **Title-case company names on ingest.** FERC data ships ALL-CAPS (`SOUTHERN COMPANY SERVICES, INC.`). Run a prettifier; keep `*_raw`. Whitelist acronyms (LLC, LP, FERC, PJM, MISO, ISO, RTO, NERC, USA).
 - **Quote findings verbatim.** A finding's text is copied, never summarized. Summaries (if any) are visibly marked as generated ([§11](#11-editorial--content-rules) AI rule: 3px accent left-border + model credit).
 - **No machine garbage in the findings stream.** Because findings are verbatim, a card must never show Table-of-Contents furniture (dotted/middle-dot leaders `…… 24`), glyph artifacts (`(cid:9)`), a contentless title (`s`, a page number), or a runaway block that absorbed half the PDF. These come from *loose marker-based parsers* and are forbidden — a structured record that can't be parsed cleanly stays metadata-only ("Listed for reference"). Enforced corpus-wide by `tests/test_sources.py::test_no_garbled_findings_in_committed_corpus` (2026-06-23).
