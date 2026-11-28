@@ -553,9 +553,9 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
     # That recovery is ADDITIVE: it runs ONLY when this primary path finds 0 real
     # findings, so the validated reports never enter it and cannot regress. Don't
     # globally swap the extractor or loosen the headers here: a naive change regressed
-    # the validated path before (Cleco, MISO). PDF re-extraction is itself
-    # nondeterministic (see ISSUES.md 2026-06-23) — re-structure targeted ids, never
-    # the whole corpus, and keep the snapshot test green.
+    # the validated path before (Cleco, MISO). A year at the end of a wrapped line
+    # ("2018.") can look like a numbered finding. Validate the sequence and stated
+    # count before allowing an executive-summary parse to override the TOC.
     es_block = _section_any(
         full,
         [
@@ -567,6 +567,16 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
         ["Summary of Other Matter", "Recommendations", "II. Background"],
     )
     es_items = _parse_numbered_findings(es_block)
+    stated_count = _stated_finding_count(full_raw)
+    if es_items and (
+        [number for number, _title, _summary in es_items] != list(range(1, len(es_items) + 1))
+        or (stated_count is not None and len(es_items) != stated_count)
+    ):
+        logger.warning(
+            "%s: rejected incomplete executive-summary list (%d parsed, %s stated); trying TOC",
+            entry.id, len(es_items), stated_count,
+        )
+        es_items = []
     if es_items:
         specs = [(t, s, False) for _n, t, s in es_items]
         om_block = _section(full, "Summary of Other Matter", ["Recommendations", "II. Background"])
@@ -831,12 +841,19 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Structure extracted report text into findings")
     ap.add_argument("--listing", type=Path, default=config.LISTING_PATH)
     ap.add_argument("--limit", type=int, default=None, help="only the N most-recent reports")
+    ap.add_argument("--ids", nargs="+", help="restrict processing to these report ids")
+    ap.add_argument(
+        "--overwrite", action="store_true",
+        help="replace existing reports for explicitly selected --ids only",
+    )
     ap.add_argument(
         "--electric-only",
         action="store_true",
         help="restrict to Form 1 / electric reports (uses classification.json)",
     )
     args = ap.parse_args()
+    if args.overwrite and not args.ids:
+        ap.error("--overwrite requires --ids so validated reports cannot be replaced in bulk")
 
     listing = load_listing(args.listing)
     listing_ids = set(listing.keys())
@@ -850,6 +867,11 @@ def main() -> None:
             all_ids.add(rid)
 
     ids = sorted(all_ids, reverse=True)  # Sort for consistent processing
+    if args.ids:
+        unknown = sorted(set(args.ids) - all_ids)
+        if unknown:
+            ap.error(f"unknown report ids: {', '.join(unknown)}")
+        ids = [rid for rid in ids if rid in set(args.ids)]
 
     if args.electric_only:
         classification_path = config.PROCESSED_DIR / "classification.json"
@@ -860,6 +882,14 @@ def main() -> None:
         electric = {rid for rid, c in classification.items() if c.get("industry") == "electric"}
         ids = [rid for rid in ids if rid in electric]
 
+    # A normal pipeline refresh is append-only. Reprocessing an existing report
+    # can erase reviewed findings and cited amounts even when its source is the
+    # same PDF; it must be a deliberately targeted operation.
+    ids = [
+        rid for rid in ids
+        if (config.PROCESSED_DIR / rid / "text.json").exists()
+        and (args.overwrite or not (config.PROCESSED_DIR / rid / "report.json").exists())
+    ]
     if args.limit is not None:
         ids = ids[: args.limit]
 
