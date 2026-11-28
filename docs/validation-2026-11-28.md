@@ -1,5 +1,7 @@
 # Validation and agent review — November 28, 2026
 
+This is the earlier 427-document checkpoint, before integration with PR #19. For the combined 490-document corpus and implemented VA/SC brief, see the [current validation](case-preparation-validation-2026-11-28.md).
+
 ## Source and data boundaries
 
 - Original committed corpus: 407 documents, 813 noncompliance findings, 10 Other Matter records. The earlier 823 count combined the two record kinds.
@@ -36,7 +38,7 @@ Token and tool-use totals were not exposed by the agent tool. Tokens-per-useful-
 
 Baseline tests exposed 68 ignored/untracked report records and five untracked placeholder seed files that could contaminate a rebuild. They were preserved, not deleted, in `.local-quarantine/2026-11-28/`; `manifest.json` records every original path. This local folder is excluded from Git and the pipeline. Source verification is required before restoration to ingestion paths.
 
-## Final verification record
+## Earlier checkpoint — before PR #19 integration
 
 - **427 documents:** 127 FERC audits, 49 state audits, 31 prudence-review documents, 136 state-rate-case documents and 84 state-reference records.
 - **839 noncompliance findings + 11 Other Matter records**, with **2,162 recommendations**. Virginia has 17 documents; South Carolina has 13.

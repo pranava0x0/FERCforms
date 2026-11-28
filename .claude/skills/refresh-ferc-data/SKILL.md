@@ -21,6 +21,15 @@ static site reads. Full per-source access mechanics: [docs/data-sources.md](../.
 Commit discipline (load-bearing): **keep a seed and its baked output (`docs/data/*.json`,
 `docs/llms*.txt`) in the SAME commit.** Run `python3 -m pytest` before every commit.
 
+## California shortcut — use before web research
+
+`python3 -m pipeline.discover_ca discover --kind audit|reference|rate-case --output <receipt.json>`
+reads the known official CPUC indexes, skips held URLs, and caches capped PDFs with pages 1–3
+and hashes. Review candidates, then `ingest --seed <reviewed-seed.json> --receipt <receipt.json>`.
+It accepts metadata-only CA records and refuses changed existing reports. See
+[the reusable CA workflow](../../../docs/data-sources.md#reusable-california-discovery--september-24-2026)
+for selectors, year/match/limit flags and limits. Discovery is not an automatic publisher.
+
 ## 1. Rebuild only (data already ingested)
 
 Edit happened to `pipeline/patterns.py` (themes), `pipeline/llmstxt.py`, or a `report.json`?
@@ -43,7 +52,14 @@ Why all three (each omission bit in the 2026-06-19 session):
 
 ## 2. Full FERC pipeline (from scratch / new audit year)
 
-Run in order (each stage is idempotent + cached; safe to re-run):
+**2026-09-24 safety correction:** this is a from-scratch stage map, **not a safe refresh command
+sequence for the curated corpus**. `structure` can erase accepted state findings and new FERC
+recommendations; `listing` can replace historical entries; `build` admits untracked processed
+records. Use an isolated approved inventory, explicitly selected new IDs, and compare existing
+report objects before publication. Do not run the whole sequence on an existing checkout.
+See [stocktake](../../../docs/stocktake-2026-09-24.md) and its source receipts.
+
+Stage order (for a controlled from-scratch build only):
 
 ```bash
 python3 -m pipeline.listing     # parse data/listing.json from the browser-captured /audits snapshot (2019+)
