@@ -36,7 +36,7 @@ def catalog() -> Catalog:
     ]):
         documents.append({"id": f"doc-{i}", "jurisdiction": state, "collection": "ferc_audit" if state == "FERC" else "state_rate_case",
             "company": f"Utility {i}", "docket": f"case-{i}", "issued_date": issued, "date_receipt": None, "doc_type": "Source document",
-            "forms": forms, "source_url": f"https://www.ferc.gov/source-{i}.pdf", "source_page_url": "https://www.ferc.gov/audits",
+            "forms": forms, "form_receipt": None, "source_url": f"https://www.ferc.gov/source-{i}.pdf", "source_page_url": "https://www.ferc.gov/audits",
             "pdf_sha256": "a"*64, "page_count": 2, "low_text_pages": [], "evidence_count": 1, "omitted_fields": 0, "coverage_note": "verified fixture"})
         evidence.append({"id": f"e-{i}", "document_id": f"doc-{i}", "theme": "Fuel & purchased-power cost recovery",
             "kind": "Document topic excerpt", "quote": "The source discusses fuel costs and the supporting records in this historical proceeding.",
@@ -264,6 +264,22 @@ def test_verified_issue_dates_exclude_adoption_effective_and_month_only_dates(tm
     assert nj.issued_date is None and nj.evidence_count > 0
     nj_review = review(draft, Scope(jurisdiction="NJ", as_of=date(2026,11,28)), catalog)
     assert all(e.document_id != nj.id for e in nj_review.evidence)
+
+
+def test_verified_ferc_form_contexts_use_scope_not_legacy_mentions(tmp_path: Path) -> None:
+    catalog = load_catalog()
+    ohio = next(d for d in catalog.documents if d.id.startswith("2019-09-06_ohio-power"))
+    net_mexico = next(d for d in catalog.documents if d.id.startswith("2024-03-07_net-mexico"))
+    assert ohio.forms == ["1", "3-Q"] and ohio.form_receipt
+    assert net_mexico.forms == ["549D"] and net_mexico.form_receipt
+    draft = draft_file(tmp_path, "FERC Form No. 549D reporting and tariff administration are supported by the detailed source records and internal control schedules.")
+    packet = review(draft, Scope(jurisdiction="FERC", form="549D", as_of=date(2026,11,28)), catalog)
+    docs = {d.id:d for d in packet.documents}
+    assert any(e.document_id == net_mexico.id for e in packet.evidence)
+    assert all("549D" in docs[e.document_id].forms for e in packet.evidence)
+    for form in ("3", "549"):
+        with pytest.raises(ValueError, match="supported FERC form"):
+            review(draft, Scope(jurisdiction="FERC", form=form, as_of=date(2026,11,28)), catalog)
 
 
 @pytest.fixture

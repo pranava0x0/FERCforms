@@ -30,6 +30,7 @@ logger = logging.getLogger(__name__)
 CATALOG_PATH = config.DATA_DIR / "preflight_catalog.json"
 KNOWN_FORMS = {"1", "2", "2-A", "3-Q", "6", "6-Q", "60", "61", "65", "552", "549D", "501-G", "580", "714"}
 DATE_RECEIPTS_PATH = config.DATA_DIR / "preflight_source_dates.json"
+FORM_RECEIPTS_PATH = config.DATA_DIR / "preflight_form_contexts.json"
 
 
 def literal_topic_terms(text: str, rules: dict[str, list[str]]) -> dict[str, list[str]]:
@@ -62,6 +63,25 @@ class SourceDateReceipt(BaseModel):
     note: str = Field(min_length=15, max_length=1000)
 
 
+class FormContextReceipt(BaseModel):
+    """A source-verified correction to a held report's legacy form tags."""
+    model_config = ConfigDict(extra="forbid")
+    report_id: str
+    forms: list[str] = Field(min_length=1)
+    quote: str = Field(min_length=15, max_length=1000)
+    pdf_page: int = Field(ge=1)
+    pdf_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    verified_at: date
+    note: str = Field(min_length=15, max_length=1000)
+
+    @field_validator("forms")
+    @classmethod
+    def known_forms(cls, value: list[str]) -> list[str]:
+        if len(set(value)) != len(value) or set(value) - KNOWN_FORMS:
+            raise ValueError("form receipt requires distinct supported form contexts")
+        return value
+
+
 class CatalogDocument(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")
@@ -73,6 +93,7 @@ class CatalogDocument(BaseModel):
     date_receipt: Optional[SourceDateReceipt] = None
     doc_type: str
     forms: list[str]
+    form_receipt: Optional[FormContextReceipt] = None
     source_url: str
     source_page_url: str
     pdf_sha256: Optional[str] = Field(default=None, pattern=r"^[a-f0-9]{64}$")
@@ -98,6 +119,10 @@ class CatalogDocument(BaseModel):
         if self.date_receipt and (self.date_receipt.report_id != self.id or self.date_receipt.issued_date != self.issued_date
                 or self.date_receipt.pdf_sha256 != self.pdf_sha256 or self.date_receipt.pdf_page > self.page_count):
             raise ValueError("date receipt must identify this verified source and issuance date")
+        if self.form_receipt and (self.jurisdiction != "FERC" or self.form_receipt.report_id != self.id
+                or self.form_receipt.forms != self.forms or self.form_receipt.pdf_sha256 != self.pdf_sha256
+                or self.form_receipt.pdf_page > self.page_count):
+            raise ValueError("form receipt must identify this verified FERC source and form context")
         return self
 
 
@@ -184,6 +209,8 @@ def verify_catalog(catalog: Catalog, raw_dir: Path = config.RAW_DIR) -> tuple[in
             pages: dict[int, list[str]] = {}
             if d.date_receipt:
                 verify_quote(pdf, d.date_receipt.quote, d.date_receipt.pdf_page)
+            if d.form_receipt:
+                verify_quote(pdf, d.form_receipt.quote, d.form_receipt.pdf_page)
             for e in (e for e in catalog.evidence if e.document_id == d.id):
                 citations = [(e.quote, e.pdf_page)]
                 if e.attribution_quote:
@@ -226,6 +253,10 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
     if len({r.report_id for r in date_receipts}) != len(date_receipts) or {r.report_id for r in date_receipts} - {r.id for r in held}:
         raise ValueError("duplicate or unknown source date receipt")
     date_by_report = {r.report_id: r for r in date_receipts}
+    form_receipts = [FormContextReceipt.model_validate(r) for r in json.loads(FORM_RECEIPTS_PATH.read_text())] if FORM_RECEIPTS_PATH.exists() else []
+    if len({r.report_id for r in form_receipts}) != len(form_receipts) or {r.report_id for r in form_receipts} - {r.id for r in held}:
+        raise ValueError("duplicate or unknown form context receipt")
+    form_by_report = {r.report_id: r for r in form_receipts}
     documents, evidence = [], []
     for r in sorted(reports, key=lambda r: r.id):
         path = pdf_for(r, raw_dir)
@@ -233,6 +264,7 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
         omitted = 0
         sha, pages, low = None, 0, []
         date_receipt = date_by_report.get(r.id)
+        form_receipt = form_by_report.get(r.id)
         if path is not None:
             sha = hashlib.sha256(path.read_bytes()).hexdigest()
             with fitz.open(path) as pdf:
@@ -240,6 +272,10 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                     if date_receipt.pdf_sha256 != sha:
                         raise ValueError(f"{r.id}: issuance-date source bytes changed")
                     verify_quote(pdf, date_receipt.quote, date_receipt.pdf_page)
+                if form_receipt:
+                    if form_receipt.pdf_sha256 != sha:
+                        raise ValueError(f"{r.id}: form-context source bytes changed")
+                    verify_quote(pdf, form_receipt.quote, form_receipt.pdf_page)
                 pages = len(pdf)
                 readings = [[p.get_text("text"), p.get_text("text", sort=True)] for p in pdf]
                 views = [[normalize(t) for t in texts] for texts in readings]
@@ -304,7 +340,8 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
         evidence.extend(rows)
         documents.append(CatalogDocument(id=r.id, jurisdiction=r.jurisdiction, collection=r.collection, company=r.company,
             docket=r.docket, issued_date=(date_receipt.issued_date if sha else None) if date_receipt else r.issued_date,
-            date_receipt=date_receipt if sha else None, doc_type=r.doc_type or "FERC audit report", forms=r.forms,
+            date_receipt=date_receipt if sha else None, doc_type=r.doc_type or "FERC audit report",
+            forms=form_receipt.forms if form_receipt else r.forms, form_receipt=form_receipt if sha else None,
             source_url=r.pdf_download_url, source_page_url=r.source_page_url, pdf_sha256=sha, page_count=pages,
             low_text_pages=low, evidence_count=len(rows), omitted_fields=omitted,
             coverage_note="Source PDF unavailable locally; no admitted passages" if sha is None else

@@ -43,6 +43,7 @@ function renderItems(){
       source.append(sourceLink(fileList?"Official FERC report file list":`Official source · PDF page ${e.pdf_page}`,fileList?official:`${official.split("#")[0]}#page=${e.pdf_page}`),sourceLink(`Cached public PDF · p. ${e.pdf_page}`,`/source/${encodeURIComponent(d.id)}.pdf#page=${e.pdf_page}`));
       source.append(node("p",`Evidence ${e.id} · PDF SHA256 ${d.pdf_sha256}`,"provenance"));
       if(d.date_receipt){const dateBasis=node("details");dateBasis.append(node("summary","Read issuance-date basis"),node("blockquote",d.date_receipt.quote),node("p",d.date_receipt.note),sourceLink(`Date basis · PDF page ${d.date_receipt.pdf_page}`,`${official.split("#")[0]}#page=${d.date_receipt.pdf_page}`));source.append(dateBasis);}
+      if(d.form_receipt){const formBasis=node("details");formBasis.append(node("summary","Read verified form context"),node("blockquote",d.form_receipt.quote),node("p",d.form_receipt.note),sourceLink(`Form context · PDF page ${d.form_receipt.pdf_page}`,`/source/${encodeURIComponent(d.id)}.pdf#page=${d.form_receipt.pdf_page}`));source.append(formBasis);}
       if(e.attribution_quote){const basis=node("details");basis.append(node("summary","Read attribution basis"),node("blockquote",e.attribution_quote),sourceLink(`Attribution · PDF page ${e.attribution_page}`,fileList?`/source/${encodeURIComponent(d.id)}.pdf#page=${e.attribution_page}`:`${official.split("#")[0]}#page=${e.attribution_page}`));source.append(basis);}
       sources.append(source);
     }

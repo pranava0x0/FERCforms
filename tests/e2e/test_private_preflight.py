@@ -73,11 +73,12 @@ def open_packet(page: Page, url: str, path: Path) -> dict:
 
 
 @pytest.mark.parametrize("state,form", [("VA",""),("SC",""),("FERC","1"),("FERC","2"),("FERC","6"),
+    ("FERC","3-Q"),("FERC","6-Q"),("FERC","60"),("FERC","65"),("FERC","552"),("FERC","549D"),("FERC","501-G"),("FERC","580"),("FERC","714"),
     ("PA",""),("NY",""),("NJ",""),("FL",""),("IL",""),("MO",""),("CA","")])
 def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: Browser,private_url: str,packet_factory: Callable[...,Path],state: str,form: str) -> None:
     page=site_browser.new_page()
     try:
-        extra = " The ERRA compliance application, fuel adjustment clause and tariff administration records are supported by the following schedules."
+        extra = f" The ERRA compliance application, fuel adjustment clause, internal controls, Form No. {form or '1'} reporting and tariff administration records are supported by the following schedules."
         packet=open_packet(page,private_url,packet_factory(state,form, text="We propose a cost allocation method for fuel costs, purchased power and affiliate transactions with supporting records." + extra))
         assert packet["items"]
         assert page.locator(".question").count()==len(packet["items"])
@@ -104,6 +105,9 @@ def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: B
                 if document["date_receipt"]:
                     source.get_by_text("Read issuance-date basis",exact=True).click()
                     assert source.get_by_role("link",name=re.compile("Date basis")).get_attribute("href").endswith(f'#page={document["date_receipt"]["pdf_page"]}')
+                if document["form_receipt"]:
+                    source.get_by_text("Read verified form context",exact=True).click()
+                    assert source.get_by_role("link",name=re.compile("Form context")).get_attribute("href").endswith(f'#page={document["form_receipt"]["pdf_page"]}')
         first=packet["items"][0]
         page.locator(".draft-jump").first.click()
         assert page.locator("#draft mark").text_content()==first["draft_citation"]["quote"]

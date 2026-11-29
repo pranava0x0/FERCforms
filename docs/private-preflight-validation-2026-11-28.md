@@ -31,3 +31,9 @@ California's PG&E decision was adopted June 12, 2025 but explicitly issued June 
 The browser sends packet validation and explicit export only to loopback. No raw-file upload route, external API, analytics, browser persistence or automatic save is present. The source catalog is public evidence only. Keep inputs/packets in an unshared, unsynced local folder. PDF process limits are not a security sandbox; packet validation does not attest the original file's bytes. Human relevance, time saved and complete legal applicability remain unevaluated.
 
 The [vibe-coding-security index](https://pranava0x0.github.io/vibe-coding-security/llms-ctx.txt) was refreshed and checked against the packages used here. No applicable listed package advisory was found; no runtime dependency was added. The bounded credential-pattern scan covered eight new feature/test files and found no matches. Receipt: `data/sources/private-preflight-security-20261128.json`. This is not a comprehensive vulnerability audit.
+
+## FERC form-context checkpoint
+
+Scope quotations on physical page 1 establish Ohio Power's Forms 1/3-Q and NET Mexico's Form 549D. The private catalog corrects their legacy `3`/`549` tags through `data/preflight_form_contexts.json`, without rewriting shared report records. The superseded annual Form 549 mention on NET Mexico page 16 is not its audit scope. Both correction receipts are hash/page checked and visible beside selected evidence.
+
+All twelve held contexts were exercised through the real CLI and browser: 1, 2, 3-Q, 6, 6-Q, 60, 65, 552, 549D, 501-G, 580 and 714. **404 unit/integration tests and 31 private browser checks passed.** The FERC official file-list link is labeled as a file list; the cached public PDF link carries the actual cited page.
