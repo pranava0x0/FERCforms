@@ -1,0 +1,63 @@
+{
+  "verified_at": "2026-11-28",
+  "scope": "Held public Idaho/Kansas PDFs; exact live bytes and caption pages 1–3 independently read",
+  "documents": [
+    {
+      "report_id": "2022-04-22_evergy-kansas_ks-21-ekme-329-gie-winter-storm-uri-stipulation",
+      "source_url": "https://estar.kcc.ks.gov/estar/ViewFile.aspx/S202204221602125925.pdf?Id=54e98b5e-d9e2-4627-8355-b0c65b057bd9",
+      "status": "failed",
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='estar.kcc.ks.gov', port=443): Max retries exceeded with url: /estar/ViewFile.aspx/S202204221602125925.pdf?Id=54e98b5e-d9e2-4627-8355-b0c65b057bd9 (Caused ",
+      "cached_pdf_sha256": "05f98eb26c5ec726986ce6e503b126d63f335e746ed04fe5499c45499a2f0715",
+      "cached_caption_pages_read": [
+        1,
+        2,
+        3
+      ],
+      "cached_caption_identity": "Evergy Kansas Metro, Inc. and Evergy Kansas Central, Inc. | 21-EKME-329-GIE",
+      "retryable": true
+    },
+    {
+      "report_id": "2022-05-31_idaho-power_id-ipc-e-22-11-order-35421-pca",
+      "source_url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2211/OrdNotc/20220531Final_Order_No_35421.pdf",
+      "final_url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2211/OrdNotc/20220531Final_Order_No_35421.pdf",
+      "status": "verified",
+      "pdf_sha256": "6b8b197ba68dc17fdede08216693fc4422d20de9f378cc82799d2c2fee2d4469",
+      "page_count": 10,
+      "caption_pages_read": [
+        1,
+        2,
+        3
+      ],
+      "caption_identity": "Idaho Power Company | IPC-E-22-11"
+    },
+    {
+      "report_id": "2025-05-30_idaho-power_id-ipc-e-25-20-order-36618-pca",
+      "source_url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2520/OrdNotc/20250530Final_Order_No_36618.pdf",
+      "final_url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2520/OrdNotc/20250530Final_Order_No_36618.pdf",
+      "status": "verified",
+      "pdf_sha256": "3f780af53694e5eb50b69f8588e762576131f86049fc9019d20123bb01354e7e",
+      "page_count": 5,
+      "caption_pages_read": [
+        1,
+        2,
+        3
+      ],
+      "caption_identity": "Idaho Power Company | IPC-E-25-20"
+    },
+    {
+      "report_id": "evergy-kansas-central_ks-25-ekce-294-rts-order-approving-settlement",
+      "source_url": "https://estar.kcc.ks.gov/estar/ViewFile.aspx/Noticed_1._25-294_Order_appoving_unanimous_SA_(002).pdf?Id=a0f02909-3351-4599-8d21-75c879fdd16c",
+      "status": "failed",
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='estar.kcc.ks.gov', port=443): Max retries exceeded with url: /estar/ViewFile.aspx/Noticed_1._25-294_Order_appoving_unanimous_SA_(002).pdf?Id=a0f02909-3351",
+      "cached_pdf_sha256": "22015f22911c1c0866d82d5bd9777f63be43212a3784b48c2967b7bc1967f119",
+      "cached_caption_pages_read": [
+        1,
+        2,
+        3
+      ],
+      "cached_caption_identity": "Evergy Kansas Central, Inc. and Evergy Kansas South, Inc. | 25-EKCE-294-RTS",
+      "retryable": true
+    }
+  ],
+  "cached_source_note": "Kansas live rechecks timed out. Held cached public copies were separately hash- and caption-checked; they are not reported as live-verified."
+}

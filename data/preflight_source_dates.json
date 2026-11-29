@@ -1,0 +1,200 @@
+[
+  {
+    "report_id": "2025-06-12_pacific-gas-and-electric_ca-a24-02-012-d25-06-007-erra",
+    "issued_date": "2025-06-16",
+    "quote": "Date of Issuance 6/16/2025",
+    "pdf_page": 1,
+    "pdf_sha256": "b0ec8b3fd214750dddc35a96f4a8f11c61cfb9b1b2340d1864773e7c6dadc518",
+    "verified_at": "2026-11-28",
+    "note": "The held record uses the June 12 adoption date. The preflight cutoff uses the explicit June 16 issuance date printed on physical PDF page 1.",
+    "basis": "issuance"
+  },
+  {
+    "report_id": "eo-2022-0027_union-electric-ameren-missouri_mo-commission-order-fac-truup-far",
+    "issued_date": "2021-09-15",
+    "quote": "Issue Date: September 15, 2021",
+    "pdf_page": 1,
+    "pdf_sha256": "2072b6c07b98fecc5aab1f52bdc1ac697131c7e0c9ea75ddd88d87a19892fb85",
+    "verified_at": "2026-11-28",
+    "note": "The held record has no day-level date. Physical PDF page 1 explicitly distinguishes the September 15 issue date from the September 25 effective date.",
+    "basis": "issuance"
+  },
+  {
+    "report_id": "connecticut-edcs_ct-17-12-03re011-rate-design-decision-phase-1a",
+    "issued_date": "2021-06-23",
+    "basis": "issuance",
+    "quote": "The foregoing is a true and correct copy of the Decision issued by the Public Utilities Regulatory Authority, State of Connecticut, and was forwarded by Certified Mail to all parties of record in this proceeding on the date indicated. June 23, 2021",
+    "pdf_page": 23,
+    "pdf_sha256": "19c10045f7b23ab743f42f97c85ac4ae9c37c77b5c9ecd2bd6d96766b60a8ce2",
+    "verified_at": "2026-11-28",
+    "note": "Certificate of service confirms issuance/forwarding on June 23, 2021; the cover prints the same date."
+  },
+  {
+    "report_id": "wisconsin-electric-power_wi-very-large-customer-bespoke-tariffs-sc-fisher",
+    "issued_date": "2026-01-23",
+    "basis": "filing",
+    "quote": "RECEIVED: 1/23/2026 1:45:52 PM",
+    "pdf_page": 1,
+    "pdf_sha256": "02dc6b18783653e2035afe6b354b26ab2308046c534bfbe500e246558996f04a",
+    "verified_at": "2026-11-28",
+    "note": "The PSC receipt gives January 23, 2026. This is a received filing date, not a commission determination or proof of adoption."
+  },
+  {
+    "report_id": "black-hills-nebraska-gas_ne-ng-0086-cost-of-service-gas-hedge-denied",
+    "issued_date": "2016-07-19",
+    "basis": "filing",
+    "quote": "Entered:'Ju1y L9, 2016",
+    "pdf_page": 1,
+    "pdf_sha256": "ba7a6267d3370a4364d148987400e4b1dca3b1eb8de6621f867c83442917da17",
+    "verified_at": "2026-11-28",
+    "note": "Physical page 1 was visually checked: the order was entered July 19, 2016. The literal extracted date has OCR errors, retained here without silently rewriting the quote."
+  },
+  {
+    "report_id": "northern-states-power_mn-e002-aa-22-179-fuel-forecast-alj",
+    "issued_date": "2026-03-11",
+    "basis": "document_date",
+    "quote": "March 11, 2026 _______________________________ KIMBERLY MIDDENDORF Administrative Law Judge",
+    "pdf_page": 54,
+    "pdf_sha256": "6789acde7755965d5d98cc0eb27c1d6f9d67ed5fb17ceb94ca3b799eb0078de6",
+    "verified_at": "2026-11-28",
+    "note": "Signed ALJ report date. This is not a commission adoption or a verified docket filing timestamp."
+  },
+  {
+    "report_id": "midamerican-energy_sd-el25-004-tcr-reconciliation",
+    "issued_date": "2025-02-14",
+    "basis": "document_date",
+    "quote": "DATED this 14th day of February, 2025.",
+    "pdf_page": 7,
+    "pdf_sha256": "4d499b7a747738f73b54fe33839beebc17be4f0db8b6e69c8364bf06106ad894",
+    "verified_at": "2026-11-28",
+    "note": "Date printed on the applicant’s signature page; not a commission order, effective date or verified filing timestamp."
+  },
+  {
+    "report_id": "2022-04-22_evergy-kansas_ks-21-ekme-329-gie-winter-storm-uri-stipulation",
+    "issued_date": "2022-04-22",
+    "basis": "filing",
+    "pdf_page": 1,
+    "quote": "Filed Date: 04/22/2022 State Corporation Commission of Kansas",
+    "pdf_sha256": "05f98eb26c5ec726986ce6e503b126d63f335e746ed04fe5499c45499a2f0715",
+    "verified_at": "2026-11-28",
+    "note": "The filing stamp dates this joint motion and attached agreement; commission approval is not captured in this filing."
+  },
+  {
+    "report_id": "evergy-kansas-central_ks-25-ekce-294-rts-order-approving-settlement",
+    "issued_date": "2025-09-25",
+    "basis": "document_date",
+    "pdf_page": 12,
+    "quote": "12 BY THE COMMISSION IT IS SO ORDERED. French, Chairperson; Keen, Commissioner (dissenting, in part); Kuether, Commissioner Dated: _______________ _______________________________________ Celeste Chaney-Tucker Executive Director BGF 09/25/2025",
+    "pdf_sha256": "22015f22911c1c0866d82d5bd9777f63be43212a3784b48c2967b7bc1967f119",
+    "verified_at": "2026-11-28",
+    "note": "Physical page 12 dates the signed commission order September 25, 2025. This is its printed document date, not an independently verified filing timestamp."
+  },
+  {
+    "report_id": "2022-05-31_idaho-power_id-ipc-e-22-11-order-35421-pca",
+    "issued_date": "2022-05-31",
+    "basis": "issuance",
+    "pdf_page": 1,
+    "quote": "Office of the Secretary Service Date May 31, 2022",
+    "pdf_sha256": "6b8b197ba68dc17fdede08216693fc4422d20de9f378cc82799d2c2fee2d4469",
+    "verified_at": "2026-11-28",
+    "note": "Physical page 1 states the order service date; its June 1 rate effective date is separate."
+  },
+  {
+    "report_id": "2025-05-30_idaho-power_id-ipc-e-25-20-order-36618-pca",
+    "issued_date": "2025-05-30",
+    "basis": "issuance",
+    "pdf_page": 1,
+    "quote": "Office of the Secretary Service Date May 30, 2025",
+    "pdf_sha256": "3f780af53694e5eb50b69f8588e762576131f86049fc9019d20123bb01354e7e",
+    "verified_at": "2026-11-28",
+    "note": "Physical page 1 states the order service date; its June 1 rate effective date is separate."
+  },
+  {
+    "report_id": "2025-11-24_swepco_la-u-37794-application",
+    "issued_date": "2026-03-06",
+    "doc_type": "Supplemental testimony of Lynn Ferry-Nelson",
+    "basis": "document_date",
+    "quote": "SUPPLEMENTAL TESTIMONY OF LYNN FERRY-NELSON FOR SOUTHWESTERN ELECTRIC POWER COMPANY MARCH 6, 2026",
+    "pdf_page": 1,
+    "pdf_sha256": "7e28f7082549256af22419387f6271138da8fdb7bd1b432030b543f08b1091a1",
+    "verified_at": "2026-11-28",
+    "note": "The held URL is supplemental testimony dated March 6, 2026, rather than the November 2025 application described in the shared metadata. This corrects only the private catalog. The printed date does not establish a docket filing timestamp."
+  },
+  {
+    "report_id": "2024-09_rhode-island-energy_ri-24-29-ng-gas-cost-recovery",
+    "issued_date": "2024-08-30",
+    "doc_type": null,
+    "basis": "document_date",
+    "quote": "August 30, 2024 VIA ELECTRONIC MAIL AND HAND DELIVERY",
+    "pdf_page": 2,
+    "pdf_sha256": "06030e7195d51ad9587dcade6953a9c9b470fde1d0b8111ddedf6760a9ba6b0d",
+    "verified_at": "2026-11-28",
+    "note": "The transmittal letter is dated August 30, 2024. This replaces the held September 1 date; it does not prove when the Commission received or published the filing."
+  },
+  {
+    "report_id": "2021-12-09_entergy-louisiana_la-lake-charles-construction-review-dickens",
+    "issued_date": null,
+    "doc_type": null,
+    "basis": "document_date",
+    "quote": "PUBLIC REDCTED VERSION DECEMBER 2021",
+    "pdf_page": 1,
+    "pdf_sha256": "f1fa830f9e88ac6673a3837a46077ec8d493bfd0255c8314df661249d43f8c02",
+    "verified_at": "2026-11-28",
+    "note": "Only December 2021 is printed on the held caption. No day-level date was verified for this testimony, so the private cutoff excludes it instead of borrowing the received date from another witness’s filing."
+  },
+  {
+    "report_id": "2021-12-09_entergy-louisiana_la-lake-charles-construction-review-jones",
+    "issued_date": "2021-12-09",
+    "doc_type": null,
+    "basis": "filing",
+    "quote": "COMMISSIONRE C ENED DEC 0 9 2021",
+    "pdf_page": 1,
+    "pdf_sha256": "ab2d5dfd95decab9618ecff094540e8ed01ea240fbbe86dc06534bcaf9d646e8",
+    "verified_at": "2026-11-28",
+    "note": "The physical caption receipt reads received December 9, 2021. The literal extraction is retained, including its spacing/OCR errors; the date is a receipt, not a commission determination."
+  },
+  {
+    "report_id": "2024-02-02_commonwealth-edison_icc-24-0087-cfra-petition",
+    "issued_date": "2024-02-02",
+    "doc_type": null,
+    "basis": "document_date",
+    "quote": "Dated: February 2, 2024 Respectfully Submitted, COMMONWEALTH EDISION COMPANY",
+    "pdf_page": 5,
+    "pdf_sha256": "73ebd08e3d296db47f97280be33cc2454ec96d2e623ae7ea2f5e1a1204bb9ed1",
+    "verified_at": "2026-11-28",
+    "note": "The petition’s signature page gives February 2, 2024. This is a printed document date, not an independent filing timestamp."
+  },
+  {
+    "report_id": "2025-09-04_commonwealth-edison_icc-24-0087-final-order",
+    "issued_date": "2025-09-04",
+    "doc_type": null,
+    "basis": "issuance",
+    "quote": "By Order of the Commission this 4th day of September, 2025.",
+    "pdf_page": 23,
+    "pdf_sha256": "9fd56241d004ec56279f9d13a0bbc750a22dd50ad665a68fee6e90feef43fcfb",
+    "verified_at": "2026-11-28",
+    "note": "The operative final page explicitly dates the Commission order September 4, 2025."
+  },
+  {
+    "report_id": "2018-11-30_pacificorp_or-ue-344-order-18-449-pcam",
+    "issued_date": "2018-11-30",
+    "doc_type": null,
+    "basis": "filing",
+    "quote": "ENTERED NOV 3 0 2018",
+    "pdf_page": 1,
+    "pdf_sha256": "9ed494a0a95d665d85396f1cca687419665b82abfdebe3c574a2502f185113c8",
+    "verified_at": "2026-11-28",
+    "note": "The entered date on physical page 1 is November 30, 2018. The extracted spacing is retained."
+  },
+  {
+    "report_id": "2024-04-18_delmarva-power-light_de-22-0897",
+    "issued_date": "2024-04-18",
+    "doc_type": null,
+    "basis": "issuance",
+    "quote": "AND NOW, this 18th day of April, 2024;",
+    "pdf_page": 1,
+    "pdf_sha256": "04ef28ce520689093e5d5608c9f5658fb6883513139882bb07501d8e46971118",
+    "verified_at": "2026-11-28",
+    "note": "The opening order clause gives April 18, 2024, using ordinal-day formatting."
+  }
+]

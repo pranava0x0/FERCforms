@@ -1,0 +1,34 @@
+{
+  "evaluated_at": "2026-11-28",
+  "fixture": "Generated synthetic Form 1 prose; no private or public filing content copied",
+  "corpus_version": "31f5d2cecc1e1c8069cd7b987c1fc86e5455a67ae9203ddc3fe45945a56c1e4e",
+  "scope": "Synthetic input only; near text limit, real CLI to browser to explicit local export",
+  "input_paragraphs": 39000,
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "color_scheme": "dark",
+  "input_bytes": 7866888,
+  "cli_seconds": 23.541,
+  "packet_bytes": 8178440,
+  "import_validate_render_seconds": 23.499,
+  "export_validate_write_seconds": 23.298,
+  "questions": 100,
+  "omitted": 194900,
+  "export_mode": "0600",
+  "immutable_draft_and_evidence_preserved": true,
+  "all_requests_loopback": true,
+  "no_browser_storage": true,
+  "cleared": true,
+  "temporary_inputs_and_packets_removed": true,
+  "timing_note": "Observed wall-clock times on this machine under concurrent load; not a performance guarantee. Validation reruns matching on import and export.",
+  "fixture_generation": {
+    "paragraph_template": "Schedule {index} reconciles affiliate transactions, capitalization treatment, fuel costs and purchased power expenses with the supporting accounting records and cost allocation schedules for Form No. 1.",
+    "index_start": 0,
+    "index_end": 38999,
+    "separator": "\n\n",
+    "encoding": "UTF-8"
+  },
+  "input_sha256": "9a598cd5569083ecfa001da1fdeea14dcee4941213b54a8c2d9a68a869a1d636"
+}

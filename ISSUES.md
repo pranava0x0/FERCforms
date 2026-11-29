@@ -1,5 +1,12 @@
 # Issues
 
+## 2026-11-28 · private filing preflight
+
+- **Fixed · asynchronous reviewer state:** clearing invalidates delayed imports; Python code-point citations convert to JavaScript UTF-16 offsets; session readiness enables an already-selected packet; an export of an earlier revision cannot mark newer edits as saved. Each has a browser regression. Private text fields disable browser helpers, page exit clears state before history restoration, and deep draft jumps retain visible navigation without private URL state.
+- **Fixed · local input/export boundaries:** descriptor-level checks reject pipes; malformed/deep JSON and oversized length headers fail cleanly; disposable PDF parsing has bounded resources; archive installs can export privately without a Git registry. Output remains exclusive, owner-only and outside Git roots. Stopping the server does not clear an open browser tab.
+- **Fixed in the private catalog · source quality:** generic citation lists, witness biographies and exhibit inventories no longer drive questions. Caption receipts distinguish adoption/issuance, service/filing and printed document dates. The held SWEPCO application URL actually contains March 6, 2026 supplemental testimony; Rhode Island's transmittal is August 30, 2024; Dickens testimony has only a verified cover month and stays undated. Shared seed/report corrections remain for the concurrent corpus session; this PR preserves its files.
+- **Deferred · access and evaluation:** MI returned 403, OH returned non-PDF content, and Kansas live rechecks timed out (held copies remain available). Nevada's notice date is image-only. No alternate URL, challenge bypass or new OCR dependency was used. Human relevance and time-saving evaluation remain open. [Coverage, tests and receipts](docs/private-preflight-validation-2026-11-28.md).
+
 ## 2026-11-28 · VA/SC brief, integration and browser security
 
 - **Fixed · GitHub #20:** optional Playwright updated to 1.65.2; maintained Chrome launches with explicit sandboxing. A live command-line regression checks version and rejects sandbox-disabling flags. [Security review](docs/security-review-2026-11-28.md).

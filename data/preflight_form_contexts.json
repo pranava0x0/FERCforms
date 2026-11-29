@@ -1,0 +1,25 @@
+[
+  {
+    "report_id": "2019-09-06_ohio-power-company_fa17-2",
+    "forms": [
+      "1",
+      "3-Q"
+    ],
+    "quote": "the reporting requirements of the FERC Form No. 1, Annual Report of Major Electric Utilities, Licensees and Others and Supplemental Form 3-Q: Quarterly Financial Report, under 18 C.F.R. § 141.1.",
+    "pdf_page": 1,
+    "pdf_sha256": "3d2f915cc10f4536d8735636c2cab96de45e1dd7987f46bc8145aa22a057f066",
+    "verified_at": "2026-11-28",
+    "note": "The legacy tags read 1 and 3. The physical page 1 audit scope explicitly identifies Supplemental Form 3-Q; this is report context, not a finding-specific form attribution."
+  },
+  {
+    "report_id": "2024-03-07_net-mexico-pipeline-partners-llc_pa23-1",
+    "forms": [
+      "549D"
+    ],
+    "quote": "the reporting requirements of the FERC Form No. 549D, Quarterly Transportation and Storage Report of Intrastate Natural Gas and Hinshaw Pipelines, under 18 C.F.R. § 284.126.",
+    "pdf_page": 1,
+    "pdf_sha256": "8ba7b237f9e5790adcdfa1586f3be5b42adde87b275517de3f6ceffc92e03aab",
+    "verified_at": "2026-11-28",
+    "note": "The legacy tag reads 549. The physical page 1 scope identifies Form 549D. Page 16 describes Form 549 as the superseded annual report, not the audited current form."
+  }
+]
