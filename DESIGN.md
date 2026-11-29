@@ -2,7 +2,7 @@
 
 > This project's design source of truth. **Part I** (the numbered sections below) is the portfolio's universal visual discipline — keep it. **Part II** ([§15, end of file](#15--ferc-document-analysis--project-identity)) is the FERC-specific identity: a **periwinkle** palette and a **Google+ "stream + threaded"** layout. When the two conflict, Part II wins for this project.
 >
-> Companion files: [CLAUDE.md](CLAUDE.md) is the engineering principles; [AGENTS.md](AGENTS.md) is the agent workflow.
+> [AGENTS.md](AGENTS.md) contains the engineering and agent rules. CLAUDE.md imports it.
 
 ---
 
