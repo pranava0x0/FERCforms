@@ -6,7 +6,7 @@ User-authorized run: November 28, 2026, through 22:00 America/New_York (03:00 UT
 
 Use the specified local Python CLI plus vanilla-JavaScript viewer. A browser PDF framework would add a runtime library; a hosted upload service would add an unnecessary privacy boundary. Existing PyMuPDF extraction and a committed historical evidence catalog let the review work offline.
 
-The CLI reads a PDF, UTF-8 text, or page-indexed JSON and reviews it in memory. Only an explicit output argument writes a private packet, outside repository/worktree publication paths. The loopback-only viewer imports packets through the File API; imported drafts and reviewer notes stay in browser memory. An explicit export saves via the local server to a user-entered private path, with the same path protections. No automatic persistence, external API, analytics, model calls or upload route.
+The CLI reads a PDF, UTF-8 text, or page-indexed JSON and reviews it in memory. Only an explicit output argument writes a private packet, outside repository/worktree publication paths. The loopback-only viewer imports packets through the File API and validates them with the local server; reviewer edits stay in browser memory. An explicit export saves via that server to a user-entered private path, with the same path protections. No automatic persistence, external API, analytics, model calls or raw-filing upload route.
 
 ## Evidence and scope
 

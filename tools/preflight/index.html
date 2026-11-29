@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Private Filing Preflight</title>
+  <link rel="stylesheet" href="/viewer.css">
+  <script type="module" src="/viewer.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#review">Skip to review</a>
+  <header><strong>Private filing preflight</strong><button id="theme" type="button" aria-label="Toggle dark mode">Light / dark</button></header>
+  <main>
+    <h1>Review a filing, locally.</h1>
+    <p>Pair draft passages with source-linked questions from historical utility records. These are reading leads for a reviewer, not findings, predictions, or a compliance verdict.</p>
+    <p class="privacy">Local session · No analytics or model API · No automatic saves. Draft text and notes stay on this machine. Official sources open only when clicked, without draft data or a referrer.</p>
+    <section class="panel" aria-labelledby="open-heading">
+      <h2 id="open-heading">Open a private review packet</h2>
+      <p>Create one with the local CLI, then select its JSON file here. Source and draft citations are read-only; your questions, statuses and notes can be edited. Export edits before opening another packet or closing the page.</p>
+      <label for="packet-file">Local review packet (.json)</label>
+      <input id="packet-file" type="file" accept=".json,application/json" autocomplete="off">
+      <div class="actions"><button id="open" type="button" disabled>Open review</button><button id="clear" type="button" disabled>Clear this session</button></div>
+      <p id="status" role="status">Connecting to the local viewer…</p>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <section id="review" aria-label="Private review" hidden>
+      <section class="panel" id="scope" aria-label="Review scope"></section>
+      <details class="panel" id="coverage"><summary>Coverage and limitations</summary><dl id="counts"></dl><ul id="limitations"></ul></details>
+      <div class="review-layout">
+        <section aria-label="Review questions"><h2>Questions to review</h2>
+          <label for="status-filter">Show questions</label><select id="status-filter"><option value="all">All statuses</option><option value="needs_review">Needs review</option><option value="addressed">Addressed</option><option value="dismissed">Dismissed</option></select>
+          <p id="question-count" role="status"></p><div id="items"></div>
+        </section>
+        <section aria-label="Local draft text"><h2>Draft text</h2><p class="muted">Extracted text only. Check the original local filing for tables, images, layout, and omitted text. Supplied JSON page labels have not been verified against a PDF.</p><div id="draft"></div></section>
+      </div>
+      <section class="panel" aria-labelledby="export-heading">
+        <h2 id="export-heading">Save reviewer work</h2>
+        <p>Only this explicit action saves edits. Use a new absolute .json path in an existing private directory, outside every Git checkout. Existing files are never overwritten.</p>
+        <label for="export-path">Private output path</label><input id="export-path" type="text" placeholder="/Users/you/Documents/filing-review.json" autocomplete="off" spellcheck="false">
+        <button id="export" type="button" disabled>Export review packet</button><p id="export-status" role="status"></p>
+      </section>
+    </section>
+    <footer>Stop the local server when finished. Clearing this session removes in-memory review state; it does not delete packets you explicitly saved.</footer>
+  </main>
+</body>
+</html>
