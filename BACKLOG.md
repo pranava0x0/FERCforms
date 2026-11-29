@@ -4,13 +4,13 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
-## Active 2026-11-28 — private filing preflight
+## Done 2026-11-28 — private filing preflight
 
 User requested a local-only filing review for VA, SC and FERC audit forms, then additional state/case testing and verified expansion over a three-hour run. [Implementation plan](docs/private-preflight-plan.md). Work is isolated from the concurrent Claude session. Build source-linked questions, explicit private exports and end-to-end privacy/citation checks; open and review a PR.
 
 The CLI/viewer and explicit private exports are implemented in PR #21. Four automated review findings are fixed with browser regressions. Evidence expansion includes source-date/form receipts, a body-prose gate, and reviewed passages beyond VA/SC. [Validation](docs/private-preflight-validation-2026-11-28.md).
 
-Current checkpoint: 34 states, DC and twelve held FERC form contexts; 439 held records, 252 verified PDFs and 2,187 evidence entries. Both tested PDF extractor versions pass 421 unit/integration and 75 browser checks; 52 whole-public-document/form replays passed their contracts. Long-filing page/topic controls and input/privacy regressions are implemented. The independent rebuild is byte-identical; all 52 paired extractor replays retain the same question fingerprints. Sticky navigation, deep-text jumps and page-exit privacy checks are implemented. Next in this run: review fresh PR feedback and verify final repository/process state. Follow-up: measure reviewer relevance/time; assess a body-prose gate for the shared topic index after concurrent corpus work is reconciled. MI returned 403 and the OH endpoint returned non-PDF content in this run; both are logged, with no alternate URL or challenge bypass.
+Final coverage: 34 states, DC and twelve held FERC form contexts; 439 held records, 252 verified PDFs and 2,187 evidence entries. Both tested PDF extractor versions pass 421 unit/integration and 79 browser checks, including nine whole public documents; 52 public-document/form replays passed their contracts. The independent rebuild is byte-identical; all 52 paired extractor replays retain the same question fingerprints. Long-filing page/topic controls, sticky navigation, deep-text jumps, page-exit privacy checks and input/export regressions are implemented. A near-limit 7.9 MB synthetic review passed the real CLI → browser → private export flow. A fresh review of the application commit found no major issues; PR #21 remains open for the user. Follow-up: measure reviewer relevance/time; reconcile shared metadata corrections and assess the body-prose gate after concurrent corpus work. MI/OH access failures, Nevada's image-only date and remaining HTTPS/source gaps are recorded in validation; no guard was weakened to expand coverage.
 
 ## Done 2026-11-28 — VA / SC case-preparation brief and PR #19 integration
 
@@ -18,7 +18,7 @@ Implemented the static brief with 32 source-checked position/outcome annotations
 
 PR #19 retains its original source expansion and explorer work. The combined corpus has 490 documents, 872 noncompliance findings, 11 Other Matter records and 2,158 recommendations. Validation: 377 unit tests passed, 10 optional-cache skips; 113 browser checks passed. All 32 annotation/attribution pairs, 326 topic excerpts and 133 amount citations passed source checks. GitHub issue #20 is addressed by updated Playwright and explicitly sandboxed maintained Chrome; [security review](docs/security-review-2026-11-28.md).
 
-**Next:** measure retrieval quality and reviewer time in a human pilot, then extend reviewed source passages and combined-docket support. Private filing preflight and the amount comparison workbook remain specified future slices.
+**Next:** measure retrieval quality and reviewer time in a human pilot, then extend reviewed source passages and combined-docket support. Private filing preflight is implemented above; the amount comparison workbook remains a specified future slice.
 
 ## Done 2026-11-28 — cited amounts, reliable refreshes, and state evidence
 
@@ -30,9 +30,9 @@ User-authorized sequence: display and expand cited dollar amounts; make extracti
 - ✅ Four new FERC audits, with paginated official discovery and source verification: **127 FERC audits / 427 documents** overall; **839 noncompliance findings + 11 Other Matter records**, and 2,162 recommendations.
 - ✅ Non-audit topic evidence: **326 page-cited excerpts across 104 documents**, separate from audit findings. Jurisdiction filtering, literal document roles, provenance hashes and canonical reviewed paragraphs preserve context across builds and exports.
 - ✅ VA expanded to **17 documents**, SC to **13**; 16 new PDFs independently re-fetched, caption-verified and deduplicated. See [state-depth analysis](docs/state-depth-2026-11-28.md).
-- ✅ Three proposed case-review tools specified in parallel, including acceptance gates and implementation phases: [case-review-tools.md](docs/case-review-tools.md). Specifications delivered; the bounded VA/SC brief is now implemented above. Private preflight and the comparison workbook remain specifications.
+- ✅ Three proposed case-review tools specified in parallel, including acceptance gates and implementation phases: [case-review-tools.md](docs/case-review-tools.md). Specifications delivered; the bounded VA/SC brief and private preflight are now implemented above. The comparison workbook remains a specification.
 
-This earlier 427-document checkpoint precedes integration with PR #19. The brief is now implemented above; typed amount comparisons and private filing preflight remain future work. Earlier validation: [validation record](docs/validation-2026-11-28.md).
+This earlier 427-document checkpoint precedes integration with PR #19. The brief and private preflight are now implemented above; typed amount comparisons remain future work. Earlier validation: [validation record](docs/validation-2026-11-28.md).
 
 ## ⭐ Prioritized queue (reprioritized 2026-06-22)
 ## Current priorities — 2026-09-24

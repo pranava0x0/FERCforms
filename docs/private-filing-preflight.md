@@ -28,6 +28,8 @@ For South Carolina use `--jurisdiction SC`. For FERC use `--jurisdiction FERC --
 
 Limits are 50 MiB input bytes, 500 PDF/supplied pages, 8 million extracted characters, 3,000 characters per searched draft segment, 100 suggested questions and 24 MiB per packet. A supplied page label may retain its original number (for example, 868); the cap counts supplied pages. PDF extraction runs in a disposable process with a 45-second deadline and CPU/memory limits where supported by the OS. It is not a security sandbox. Coverage exposes searched segments and omitted questions. Short, visibly garbled, table-of-contents and overlong text may be unsearched; review the original filing for layout, tables, images and text outside the admitted segments. No matches never means an all-clear.
 
+Large packets can take tens of seconds to validate on import and export because each action rechecks the review. A near-limit synthetic text review took about 24 seconds per action on the tested machine; timings vary. Keep the viewer open while it reports validation in progress, or use Clear to discard the pending import.
+
 ## Edit and save
 
 Edit questions, reviewer status and notes in the viewer. Source quotes, dates, roles, outcomes, hashes and draft citations are read-only. Negation/exception terms are flagged as context; they are not interpreted as a violation. Repeated exact draft segments share one question per topic and show an occurrence count. Unsupported questions are omitted rather than supplied with an invented citation.

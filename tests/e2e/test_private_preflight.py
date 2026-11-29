@@ -402,11 +402,19 @@ def test_question_limit_is_visible_beside_the_filtered_count(site_browser: Brows
     '2025-02-04_nyseg-rge_ny-23-m-0103-mo-audit-final-report',
     '2025-05-30_idaho-power_id-ipc-e-25-20-order-36618-pca',
     'evergy-kansas-central_ks-25-ekce-294-rts-order-approving-settlement',
+    '2025-06-12_pacific-gas-and-electric_ca-a24-02-012-d25-06-007-erra',
+    '2022-06-30_southern-california-edison_ca-a19-08-013-track-3-decision',
+    '2025-09-25_firstenergy-pennsylvania-electric_pa-mei',
+    '2026-09-18_niagara-mohawk-power-corporation_fa25-3',
 ])
 def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url: str, tmp_path: Path, report_id: str) -> None:
     catalog = json.loads((REPO / 'data/preflight_catalog.json').read_text())
     document = next(d for d in catalog['documents'] if d['id'] == report_id)
     source = REPO / 'data/raw' / f'{report_id}.pdf'
+    if not source.is_file():
+        accession = re.search(r'(?:accesssionNumber|accession_number)=(\d{8}-\d+)', document['source_url'])
+        if accession:
+            source = REPO / 'data/raw' / f'{accession.group(1)}.pdf'
     if not source.is_file():
         pytest.skip('Optional public case PDF cache unavailable')
     assert hashlib.sha256(source.read_bytes()).hexdigest() == document['pdf_sha256']
@@ -415,6 +423,8 @@ def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url:
                '--as-of', document['issued_date'], '--company', document['company'], '--output', str(output)]
     if document['docket']:
         command.extend(['--docket', document['docket']])
+    if document['jurisdiction'] == 'FERC' and document['forms']:
+        command.extend(['--form', document['forms'][0]])
     subprocess.run(command, cwd=REPO, check=True, capture_output=True, timeout=90)
     page = site_browser.new_page()
     requests = []
@@ -428,6 +438,8 @@ def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url:
         assert page.locator('#draft pre').text_content() == (packet['draft']['pages'][-1]['text'] or 'No extracted text.')
         used = {e['document_id'] for e in packet['evidence']}
         assert all(d['pdf_sha256'] != document['pdf_sha256'] and d['issued_date'] <= document['issued_date'] for d in packet['documents'] if d['id'] in used)
+        if packet['scope']['form']:
+            assert all(packet['scope']['form'] in d['forms'] for d in packet['documents'] if d['id'] in used)
         if packet['items']:
             first = packet['items'][0]
             page.locator('.draft-jump').first.click()

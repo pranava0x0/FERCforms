@@ -2,6 +2,8 @@
 
 The CLI and local viewer were exercised using synthetic drafts and already-public documents. No private filing was used, committed or sent to a remote reviewer. Work is isolated in `vibe/private-filing-preflight`; the concurrent Claude worktree is untouched.
 
+Final result: **34 states, DC and twelve held FERC form contexts; 439 held documents, 252 verified PDFs and 2,187 evidence entries.** Both tested extractors passed **421 unit/integration tests (10 optional-cache skips), 79 private browser checks with no skips, and 52 public-case replays**. The sections below retain earlier checkpoints separately.
+
 ## First expansion checkpoint
 
 The catalog holds 283 documents across VA, SC, CA, FL, IL, MO, NJ, NY, PA and FERC. It contains 2,084 page-verified evidence entries from 186 cached public PDFs. These are selected historical passages, not complete docket coverage. A verified PDF can contain no admitted passage; an admitted passage in an undated source is excluded from cutoff searches.
@@ -99,6 +101,20 @@ An independent catalog rebuild with the same cached bytes, receipts, date and Py
 
 All 52 public replay contracts passed with both PDF extractor versions. All 52 question fingerprints match; draft-page fingerprints match for 51 runs. The difference is confined to repeated “fi” fragments on physical pages 360–363 of the 387-page Kentucky LG&E order. Both versions flag those four pages as limited text and exclude them from matching. The comparison records the official source URL and physical page numbers. Receipt: `data/sources/preflight-extractor-comparison-20261128.json`. This observed consistency does not establish cross-version identity for untested documents.
 
-## Final viewer checkpoint
+## Navigation and privacy checkpoint
 
 **75 private browser checks passed on both tested PDF extractor versions.** The final seven checks add sticky navigation, deep plain-text jumps, returning to a question hidden by filters, disabled browser text helpers, and leaving/returning through browser history. Draft/question navigation writes no private identifiers into URLs. A 100-question mobile review can reach its draft and export controls directly; the exact highlighted passage and Back control remain visible. Unit/integration coverage remains **421 passed / 10 optional-cache skips**. The other Claude worktree, canonical corpus files and public explorer remain untouched.
+
+## Near-limit local review
+
+A synthetic 39,000-paragraph Form 1 text input contained 7,866,888 bytes, near the 8-million-character limit. The actual CLI produced an 8,178,440-byte packet in 23.5 seconds. At 375×812 in dark mode, the viewer validated and rendered it in 23.5 seconds, preserved exact draft/source text and reviewer edits, then explicitly exported a mode-0600 packet in 23.3 seconds. All requests stayed on loopback, browser storage stayed empty, and clearing removed the review. The 100-question cap disclosed 194,900 omitted matches. Temporary inputs and packets were removed. These are observed timings under concurrent load, not performance guarantees. Receipt and reproducible synthetic recipe: `data/sources/private-preflight-large-flow-20261128.json`.
+
+The final desktop/light and mobile/dark screenshots were inspected locally after the navigation changes; highlighted text and Back remained visible without horizontal overflow. No screenshot was published.
+
+## Review and remaining work
+
+The final 79-check browser suite passed on both PyMuPDF 1.26.4 and 1.26.5. Nine whole public documents cover VA, SC, NY, ID, KS, CA, PA and FERC, including a California decision with no eligible historical match and a 52-page FERC Form 1 audit. FERC fixture lookup handles accession filenames, so that case runs instead of silently skipping. Scope/self-source checks, exact draft navigation, edits, export permissions, loopback-only requests and empty browser storage are checked in the actual flow. Application code and the source snapshot are unchanged by this final test expansion.
+
+All four earlier automated review findings are fixed and their threads resolved. A fresh [review of the application commit](https://github.com/pranava0x0/FERCforms/pull/21#issuecomment-7249592369), `f294064`, reported no major issues. No GitHub CI checks are configured; the local verification results above are separate from that review.
+
+Next, measure question relevance and reviewer time with a human pilot. Further state expansion needs usable official source evidence: MI/OH access failures and Nevada's image-only date are recorded above. GA's held inventory includes an HTTP reference URL; WV's held fuel orders also use HTTP URLs. They were not admitted by weakening the catalog's HTTPS guard. Maine's held FAQs and Oklahoma's navigation/complaint pages do not establish utility-case evidence. Shared SWEPCO/Rhode Island metadata corrections remain for reconciliation with the concurrent corpus work.
