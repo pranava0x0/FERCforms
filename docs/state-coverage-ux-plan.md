@@ -16,10 +16,12 @@ Private filings/notes stay outside Git and remote services. Only public sources 
 
 ## Instruction review
 
-CLAUDE.md is now only `@AGENTS.md`. The active guide is 8,916 bytes across 64 lines; the instruction-budget checker reports 8.7 KB for both clients, below its 20 KB budget. Before consolidation, Claude loaded 29.5 KB and Codex reached its 32 KB startup cap.
+CLAUDE.md is now only `@AGENTS.md`. The active guide is about 9 KB across 64 lines; the instruction-budget checker reports 8.7 KB for both clients, below its 20 KB budget. Before consolidation, Claude loaded 29.5 KB and Codex reached its 32 KB startup cap.
 
 Removed duplicate workflow/commit rules, React-only guidance, fixed corpus counts, model-specific cost anecdotes, universal “log everything” instructions that conflict with private reviews, and an unconditional assumption that every browser pane is hidden. Source/parser protections, quoted evidence, private export boundaries, actual rendering checks, secret guards and independent review remain. Detailed procedures stay in the existing source/validation guides instead of loading on every request. No private evidence from the reference project was copied.
 
 The full unit/data suite still passes: 421 passed, 10 optional-cache skips.
 
 The first-report baseline failed the 0.9-screen budget in all 20 collection/viewport combinations: 1.65–1.80 screens on phones, 1.04–1.16 on tablets, and up to 2.04 on desktop. A derived official-source URL in the small report index will allow a source click without expanding a report or waiting for its detail file. The index/detail round-trip remains exact; source metadata in the canonical reports is unchanged. Measure the compressed cost rather than loading another source file.
+
+Touch testing found that later collections still required sideways swipes. A visible button grid removes those swipes at the cost of extra header height. The first report remains inside the initial screen (0.45-0.67 screens); every collection and source is reachable in one activation.

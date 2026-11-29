@@ -4,9 +4,9 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
-## Active 2026-11-28 — state coverage, shorter paths and slim agent rules
+## Done 2026-11-28 — state coverage, shorter paths and slim agent rules
 
-User requested more verified state evidence and real-case preflight tests, a return route to the explorer, faster access to reports/sources on mobile/tablet/desktop, UAT/performance/stability measurements, and one short AGENTS.md with CLAUDE.md as its wrapper. [Plan](docs/state-coverage-ux-plan.md). Work is isolated from the other Claude session; open a new PR after verification.
+User requested more verified state evidence and real-case preflight tests, a return route to the explorer, faster access to reports/sources on mobile/tablet/desktop, UAT/performance/stability measurements, and one short AGENTS.md with CLAUDE.md as its wrapper. [Plan](docs/state-coverage-ux-plan.md). Work is isolated from the other Claude session; open a new PR after verification. Four Massachusetts/Vermont orders and seven reviewed annotations are added; all earlier report/catalog entries are preserved. Reports and official sources are visible sooner, all five collections are reachable without a sideways swipe, and both tools return to the explorer. CLAUDE.md imports the shared 8.8 KB agent guide. A reproduced PDF CPU-limit failure is corrected within the existing wall-clock bound. [Validation](docs/state-coverage-validation-2026-11-28.md). Follow-up: expand curated source depth and measure relevance/time with a human reviewer.
 
 ## Done 2026-11-28 — private filing preflight
 

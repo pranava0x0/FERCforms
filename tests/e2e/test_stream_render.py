@@ -102,3 +102,19 @@ def test_reviewed_state_documents_open_with_direct_source(page_factory, seed_fil
         assert card.get_by_role("link", name="Read document").get_attribute("href") == seed["pdf_url"]
     assert card.get_by_role("link", name="View source").get_attribute("href") == seed['source_page_url']
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
+
+
+@pytest.mark.parametrize("width,height", [(375,812),(768,1024),(1280,800),(1440,900)])
+@pytest.mark.parametrize("seed_file,offset", [("ma_dpu.json",0),("ma_dpu.json",1),("vt_puc.json",0),("vt_puc.json",1)])
+def test_massachusetts_vermont_orders_keep_their_caption_and_sources(page_factory, seed_file: str,
+        offset: int, width: int, height: int) -> None:
+    seed = json.loads((Path(__file__).resolve().parents[2] / "data/seeds" / seed_file).read_text())[offset]
+    page = page_factory(width=width, height=height, hash_=f"#/{seed['collection']}?open={seed['id']}")
+    card = page.locator(f"#r-{seed['id']}")
+    card.locator(".thread").wait_for()
+    assert seed['company'] in card.inner_text()
+    assert seed['docket'] in card.inner_text()
+    assert "Listed for reference" in card.locator(".no-findings").inner_text()
+    assert card.locator('.card-source').get_attribute('href') == seed['pdf_url']
+    assert card.get_by_role('link',name='View source').get_attribute('href') == seed['source_page_url']
+    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')

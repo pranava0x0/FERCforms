@@ -196,5 +196,49 @@
     "pdf_sha256": "04ef28ce520689093e5d5608c9f5658fb6883513139882bb07501d8e46971118",
     "verified_at": "2026-11-28",
     "note": "The opening order clause gives April 18, 2024, using ordinal-day formatting."
+  },
+  {
+    "report_id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+    "issued_date": "2024-08-29",
+    "doc_type": null,
+    "basis": "issuance",
+    "quote": "D.P.U. 24-10\nAugust 29, 2024",
+    "pdf_page": 1,
+    "pdf_sha256": "18b1b7d2a8642631855b77d6d5fde48c59d52a2ff6060618919150da1d30b584",
+    "verified_at": "2026-11-28",
+    "note": "Day-level date printed on the physical cover of the Department order, independently checked against the caption. Multi-utility order; not an individual utility audit."
+  },
+  {
+    "report_id": "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
+    "issued_date": "2025-02-28",
+    "doc_type": null,
+    "basis": "issuance",
+    "quote": "February 28, 2025\nD.P.U. 24-140",
+    "pdf_page": 1,
+    "pdf_sha256": "d439839e6a2c34791d19b3e5e5013485684e49a4099be54d775c360874bcfede",
+    "verified_at": "2026-11-28",
+    "note": "Day-level date printed on the physical cover of the Department order, independently checked against the caption. Multi-utility order; not an individual utility audit."
+  },
+  {
+    "report_id": "2020-11-12_vermont-electric-utilities_vt-20-0097-inv-net-metering-order",
+    "issued_date": "2020-11-12",
+    "doc_type": null,
+    "basis": "filing",
+    "quote": "Order entered: 11/12/2020",
+    "pdf_page": 1,
+    "pdf_sha256": "dfa756bb880d350e9934a6b5b69361a3dd0b0af819093e6f422a677421abd6aa",
+    "verified_at": "2026-11-28",
+    "note": "Physical cover visually confirms the entered date. Sort-order extraction places the date beside its label; native extraction stores the date at the end of the page. Entered date is distinct from the later effective date."
+  },
+  {
+    "report_id": "2022-06-17_vermont-electric-utilities_vt-22-0334-inv-net-metering-order",
+    "issued_date": "2022-06-17",
+    "doc_type": null,
+    "basis": "filing",
+    "quote": "Order entered: 06/17/2022",
+    "pdf_page": 1,
+    "pdf_sha256": "10c49e9777d2737da1a0ceac74916f8ede5570c4f60e69cdf8d467fbc7665f5e",
+    "verified_at": "2026-11-28",
+    "note": "Physical cover visually confirms the entered date. Sort-order extraction places the date beside its label; native extraction stores the date at the end of the page. Entered date is distinct from the later effective date."
   }
 ]

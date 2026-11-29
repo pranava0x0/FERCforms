@@ -60,7 +60,7 @@ def test_first_report_requires_no_scroll(site_browser: Browser, site_url: str,
 @pytest.mark.parametrize('collection', COLLECTIONS)
 def test_source_opens_in_one_click_without_report_details(site_browser: Browser, site_url: str,
         width: int, height: int, collection: str) -> None:
-    context=site_browser.new_context(viewport={'width':width,'height':height})
+    context=site_browser.new_context(viewport={'width':width,'height':height}, has_touch=width<1024, is_mobile=width<1024)
     context.add_init_script("Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'});")
     # This checks the navigation path, not the availability of every remote host.
     context.route('**/*',lambda route: route.continue_() if route.request.url.startswith(site_url)
@@ -77,7 +77,12 @@ def test_source_opens_in_one_click_without_report_details(site_browser: Browser,
         url=source.get_attribute('href')
         assert url and urlsplit(url).scheme in {'http','https'}
         with page.expect_popup() as popup_info:
-            source.click()
+            if width<1024:
+                source.tap()
+            elif width==1280:
+                source.focus();page.keyboard.press('Enter')
+            else:
+                source.click()
         popup=popup_info.value
         popup.wait_for_load_state()
         assert popup.url==url
@@ -103,5 +108,25 @@ def test_case_brief_and_return_are_one_click_each(site_browser: Browser, site_ur
         assert back.bounding_box()['height']>=44
         back.click()
         expect(page.locator('#hero-search-input')).to_be_in_viewport()
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize('width,height', [(375,812),(768,1024)])
+def test_every_collection_is_one_tap_away(site_browser: Browser, site_url: str, width: int, height: int) -> None:
+    page=site_browser.new_page(viewport={'width':width,'height':height},has_touch=True,is_mobile=True)
+    try:
+        page.goto(site_url)
+        for collection in COLLECTIONS:
+            tab=page.locator(f'[role="tab"][data-collection="{collection}"]')
+            expect(tab).to_be_in_viewport(ratio=1)
+            box=tab.bounding_box()
+            assert box and box['height']>=44 and box['width']>=44
+            tab.tap()
+            expect(tab).to_have_attribute('aria-selected','true')
+            source=page.locator('#stream .card').first.locator('.card-source')
+            expect(source).to_be_in_viewport(ratio=1)
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.evaluate('scrollY')==0
     finally:
         page.close()

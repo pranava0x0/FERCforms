@@ -1,6 +1,6 @@
 # Private filing preflight
 
-This local tool pairs draft passages with questions and historical source passages. It covers selected records in 34 states, DC and twelve held FERC audit form contexts. It does not validate numeric/XBRL form fields, determine compliance, predict a case outcome or assign a risk score. [Validation and source coverage](private-preflight-validation-2026-11-28.md).
+This local tool pairs draft passages with questions and historical source passages. It covers selected records in 36 states, DC and twelve held FERC audit form contexts. It does not validate numeric/XBRL form fields, determine compliance, predict a case outcome or assign a risk score. [Latest tests and added states](state-coverage-validation-2026-11-28.md).
 
 State keys: AR, AZ, CA, CO, CT, DE, FL, ID, IL, IN, KS, KY, LA, MD, MN, MO, MS, MT, ND, NE, NJ, NM, NY, OR, PA, RI, SC, SD, TN, TX, UT, VA, WA, WI; also DC and FERC. Many states have only one dated source. Coverage is selected historical evidence, not complete dockets or statewide history.
 
@@ -30,7 +30,7 @@ Filtering uses report context, not passage-specific applicability. Two legacy ta
 - UTF-8 `.txt`: one text section, explicitly without invented PDF page numbers.
 - Page-indexed JSON: `{"pages":[{"page":7,"text":"Exact supplied page text…"}]}`. Page labels are supplied by the user and have not been verified against a PDF.
 
-Limits are 50 MiB input bytes, 500 PDF/supplied pages, 8 million extracted characters, 3,000 characters per searched draft segment, 100 suggested questions and 24 MiB per packet. A supplied page label may retain its original number (for example, 868); the cap counts supplied pages. PDF extraction runs in a disposable process with a 45-second deadline and CPU/memory limits where supported by the OS. It is not a security sandbox. Coverage exposes searched segments and omitted questions. Short, visibly garbled, table-of-contents and overlong text may be unsearched; review the original filing for layout, tables, images and text outside the admitted segments. No matches never means an all-clear.
+Limits are 50 MiB input bytes, 500 PDF/supplied pages, 8 million extracted characters, 3,000 characters per searched draft segment, 100 suggested questions and 24 MiB per packet. A supplied page label may retain its original number (for example, 868); the cap counts supplied pages. PDF extraction runs in a disposable process with a 45-second wall-clock deadline, a 40-second CPU allowance and a 1 GiB data-segment limit on supported POSIX systems. It is not a security sandbox. Coverage exposes searched segments and omitted questions. Short, visibly garbled, table-of-contents and overlong text may be unsearched; review the original filing for layout, tables, images and text outside the admitted segments. No matches never means an all-clear.
 
 Large packets can take tens of seconds to validate on import and export because each action rechecks the review. A near-limit synthetic text review took about 24 seconds per action on the tested machine; timings vary. Keep the viewer open while it reports validation in progress, or use Clear to discard the pending import.
 

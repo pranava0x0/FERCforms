@@ -2318,6 +2318,36 @@
       "coverage_note": "Page-verified selected passages"
     },
     {
+      "id": "2020-11-12_vermont-electric-utilities_vt-20-0097-inv-net-metering-order",
+      "jurisdiction": "VT",
+      "collection": "state_rate_case",
+      "company": "Vermont electric distribution utilities (net-metering program)",
+      "docket": "20-0097-INV",
+      "issued_date": "2020-11-12",
+      "date_receipt": {
+        "report_id": "2020-11-12_vermont-electric-utilities_vt-20-0097-inv-net-metering-order",
+        "issued_date": "2020-11-12",
+        "doc_type": null,
+        "basis": "filing",
+        "quote": "Order entered: 11/12/2020",
+        "pdf_page": 1,
+        "pdf_sha256": "dfa756bb880d350e9934a6b5b69361a3dd0b0af819093e6f422a677421abd6aa",
+        "verified_at": "2026-11-28",
+        "note": "Physical cover visually confirms the entered date. Sort-order extraction places the date beside its label; native extraction stores the date at the end of the page. Entered date is distinct from the later effective date."
+      },
+      "doc_type": "Net-metering rate adjustment order",
+      "forms": [],
+      "form_receipt": null,
+      "source_url": "https://publicservice.vermont.gov/sites/dps/files/documents/Biennial%20Update%20of%20the%20Net-Metering%20Program.pdf",
+      "source_page_url": "https://publicservice.vermont.gov/sites/dps/files/documents/Biennial%20Update%20of%20the%20Net-Metering%20Program.pdf",
+      "pdf_sha256": "dfa756bb880d350e9934a6b5b69361a3dd0b0af819093e6f422a677421abd6aa",
+      "page_count": 50,
+      "low_text_pages": [],
+      "evidence_count": 2,
+      "omitted_fields": 0,
+      "coverage_note": "Page-verified selected passages"
+    },
+    {
       "id": "2020-12-04_allete-inc_fa20-2",
       "jurisdiction": "FERC",
       "collection": "ferc_audit",
@@ -3100,6 +3130,36 @@
       ],
       "evidence_count": 10,
       "omitted_fields": 17,
+      "coverage_note": "Page-verified selected passages"
+    },
+    {
+      "id": "2022-06-17_vermont-electric-utilities_vt-22-0334-inv-net-metering-order",
+      "jurisdiction": "VT",
+      "collection": "state_rate_case",
+      "company": "Vermont electric distribution utilities (net-metering program)",
+      "docket": "22-0334-INV",
+      "issued_date": "2022-06-17",
+      "date_receipt": {
+        "report_id": "2022-06-17_vermont-electric-utilities_vt-22-0334-inv-net-metering-order",
+        "issued_date": "2022-06-17",
+        "doc_type": null,
+        "basis": "filing",
+        "quote": "Order entered: 06/17/2022",
+        "pdf_page": 1,
+        "pdf_sha256": "10c49e9777d2737da1a0ceac74916f8ede5570c4f60e69cdf8d467fbc7665f5e",
+        "verified_at": "2026-11-28",
+        "note": "Physical cover visually confirms the entered date. Sort-order extraction places the date beside its label; native extraction stores the date at the end of the page. Entered date is distinct from the later effective date."
+      },
+      "doc_type": "Net-metering rate adjustment order",
+      "forms": [],
+      "form_receipt": null,
+      "source_url": "https://publicservice.vermont.gov/sites/dps/files/documents/Renewable_Energy/Net_Metering/22-0334-INV%20-%202022.06.17%20-%20Final%20Order%20Setting%20Adjustors.pdf",
+      "source_page_url": "https://publicservice.vermont.gov/sites/dps/files/documents/Renewable_Energy/Net_Metering/22-0334-INV%20-%202022.06.17%20-%20Final%20Order%20Setting%20Adjustors.pdf",
+      "pdf_sha256": "10c49e9777d2737da1a0ceac74916f8ede5570c4f60e69cdf8d467fbc7665f5e",
+      "page_count": 54,
+      "low_text_pages": [],
+      "evidence_count": 2,
+      "omitted_fields": 1,
       "coverage_note": "Page-verified selected passages"
     },
     {
@@ -4753,6 +4813,36 @@
       "coverage_note": "Source PDF unavailable locally; no admitted passages"
     },
     {
+      "id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+      "jurisdiction": "MA",
+      "collection": "state_rate_case",
+      "company": "NSTAR Electric; Massachusetts Electric and Nantucket Electric; Fitchburg Gas and Electric Light",
+      "docket": "24-10 / 24-11 / 24-12",
+      "issued_date": "2024-08-29",
+      "date_receipt": {
+        "report_id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+        "issued_date": "2024-08-29",
+        "doc_type": null,
+        "basis": "issuance",
+        "quote": "D.P.U. 24-10\nAugust 29, 2024",
+        "pdf_page": 1,
+        "pdf_sha256": "18b1b7d2a8642631855b77d6d5fde48c59d52a2ff6060618919150da1d30b584",
+        "verified_at": "2026-11-28",
+        "note": "Day-level date printed on the physical cover of the Department order, independently checked against the caption. Multi-utility order; not an individual utility audit."
+      },
+      "doc_type": "Order on electric sector modernization plans",
+      "forms": [],
+      "form_receipt": null,
+      "source_url": "https://www.mass.gov/doc/final-esmp-order-82924/download",
+      "source_page_url": "https://www.mass.gov/doc/final-esmp-order-82924/download",
+      "pdf_sha256": "18b1b7d2a8642631855b77d6d5fde48c59d52a2ff6060618919150da1d30b584",
+      "page_count": 507,
+      "low_text_pages": [],
+      "evidence_count": 4,
+      "omitted_fields": 5,
+      "coverage_note": "Page-verified selected passages"
+    },
+    {
       "id": "2024-09-04_virginia-electric-power_pur-2024-00137",
       "jurisdiction": "VA",
       "collection": "state_rate_case",
@@ -5277,6 +5367,36 @@
       "evidence_count": 0,
       "omitted_fields": 0,
       "coverage_note": "Source PDF unavailable locally; no admitted passages"
+    },
+    {
+      "id": "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
+      "jurisdiction": "MA",
+      "collection": "state_rate_case",
+      "company": "Massachusetts gas and electric energy-efficiency program administrators",
+      "docket": "24-140 through 24-149",
+      "issued_date": "2025-02-28",
+      "date_receipt": {
+        "report_id": "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
+        "issued_date": "2025-02-28",
+        "doc_type": null,
+        "basis": "issuance",
+        "quote": "February 28, 2025\nD.P.U. 24-140",
+        "pdf_page": 1,
+        "pdf_sha256": "d439839e6a2c34791d19b3e5e5013485684e49a4099be54d775c360874bcfede",
+        "verified_at": "2026-11-28",
+        "note": "Day-level date printed on the physical cover of the Department order, independently checked against the caption. Multi-utility order; not an individual utility audit."
+      },
+      "doc_type": "Order on 2025–2027 energy-efficiency plans",
+      "forms": [],
+      "form_receipt": null,
+      "source_url": "https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download",
+      "source_page_url": "https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download",
+      "pdf_sha256": "d439839e6a2c34791d19b3e5e5013485684e49a4099be54d775c360874bcfede",
+      "page_count": 313,
+      "low_text_pages": [],
+      "evidence_count": 2,
+      "omitted_fields": 4,
+      "coverage_note": "Page-verified selected passages"
     },
     {
       "id": "2025-02_consolidated-edison_ny-25-e-0072-rate-case-summary",
@@ -19335,6 +19455,36 @@
       "recommendation_number": null
     },
     {
+      "id": "vt-2020-department-adjustor-recommendation",
+      "document_id": "2020-11-12_vermont-electric-utilities_vt-20-0097-inv-net-metering-order",
+      "theme": "Cost of service & rates",
+      "kind": "Reviewed position/outcome",
+      "quote": "On March 2, 2020, the Department of Public Service recommended a reduction to the \npositive and negative REC adjustors by $0.01/kWh in each of the next two years.  These \nadjustments would be partially offset by the Department’s recommended increase of \napproximately $0.01 in the blended residential rate, resulting in very little change to net-metering \ncompensation from existing rates in the first year.  However, on August 31, 2020, the \nDepartment revised its recommendation, urging that the positive REC adjustor be reduced by \n$0.02/kWh until July 1, 2021, and then by a further reduction of $0.01/kWh until July 1, 2022.",
+      "pdf_page": 12,
+      "speaker": "Vermont Department of Public Service, as reported in the order",
+      "statement_role": "Recommendation",
+      "outcome": "No commission outcome annotated",
+      "attribution_quote": "On March 2, 2020, the Department of Public Service recommended a reduction to the \npositive and negative REC adjustors by $0.01/kWh in each of the next two years.  These \nadjustments would be partially offset by the Department’s recommended increase of \napproximately $0.01 in the blended residential rate, resulting in very little change to net-metering \ncompensation from existing rates in the first year.  However, on August 31, 2020, the \nDepartment revised its recommendation, urging that the positive REC adjustor be reduced by \n$0.02/kWh until July 1, 2021, and then by a further reduction of $0.01/kWh until July 1, 2022.",
+      "attribution_page": 12,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
+      "id": "vt-2020-compensation-adjustments",
+      "document_id": "2020-11-12_vermont-electric-utilities_vt-20-0097-inv-net-metering-order",
+      "theme": "Cost of service & rates",
+      "kind": "Reviewed position/outcome",
+      "quote": "In today’s order, the Commission decides to adjust the incentives available to new net-\nmetering systems in two steps.  Incentives will decrease by two cents per kWh for new systems \nthat apply on and after February 2, 2021, followed by another one-cent per kWh decrease for \nsystems that apply on or after September 1, 2021.  At the same time, we are approving an \napproximately one-cent increase in the blended residential rate, which is the value of the bill-\ncredit offered to all net-metering systems, both existing and proposed.  As a result, the net-effect \nof today’s decision is that overall net-metering compensation (lower incentives plus the higher \nblended residential rate) for new systems will decrease by only one cent per kWh in February \n2021, and existing systems will actually receive higher compensation.  Without the decreases to \nincentives announced today, the cost of new net-metered power also would have increased, \nshifting even more costs to ratepayers who do not net-meter and further increasing statewide \nelectric rates.",
+      "pdf_page": 2,
+      "speaker": "Vermont Public Utility Commission",
+      "statement_role": "Commission determination",
+      "outcome": "Adopted in the quoted passage",
+      "attribution_quote": "In today’s order, the Commission decides to adjust the incentives available to new net-\nmetering systems in two steps.  Incentives will decrease by two cents per kWh for new systems \nthat apply on and after February 2, 2021, followed by another one-cent per kWh decrease for \nsystems that apply on or after September 1, 2021.  At the same time, we are approving an \napproximately one-cent increase in the blended residential rate, which is the value of the bill-\ncredit offered to all net-metering systems, both existing and proposed.  As a result, the net-effect \nof today’s decision is that overall net-metering compensation (lower incentives plus the higher \nblended residential rate) for new systems will decrease by only one cent per kWh in February \n2021, and existing systems will actually receive higher compensation.  Without the decreases to \nincentives announced today, the cost of new net-metered power also would have increased, \nshifting even more costs to ratepayers who do not net-meter and further increasing statewide \nelectric rates.",
+      "attribution_page": 2,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
       "id": "ev-682af32ec2e87df6ffdcdc05",
       "document_id": "2020-12-04_allete-inc_fa20-2",
       "theme": "AFUDC / cost of capital",
@@ -26533,6 +26683,36 @@
       "attribution_page": null,
       "finding_index": 11,
       "recommendation_number": 26
+    },
+    {
+      "id": "vt-2022-stowe-cost-shift-position",
+      "document_id": "2022-06-17_vermont-electric-utilities_vt-22-0334-inv-net-metering-order",
+      "theme": "Cost of service & rates",
+      "kind": "Reviewed position/outcome",
+      "quote": "The current net-metering framework does not adequately account for net-metering \nratepayers paying their equitable share of the utility’s cost of service, because the \ncurrent framework favors ratepayers who can afford to install, lease, or finance \nexpensive net-metering generation and co-located battery storage systems.  This \nresults in a cost-shifting from the ratepayers who can afford to, in effect, opt-out of \nutility rates to those ratepayers who cannot afford to opt-out.  This means that \nratepayers with the highest energy burdens (the percentage of gross household \nincome spent on energy costs) are least likely to take advantage of net-metering \ninstallations and beneficial electrification projects.  Therefore, low- and moderate-\nincome ratepayers will continue to face increasing pressure to pay for a greater \nshare of the distribution system’s cost of service.112",
+      "pdf_page": 40,
+      "speaker": "Stowe Electric, quoted in the order",
+      "statement_role": "Reported position — adoption not captured",
+      "outcome": "No commission outcome annotated",
+      "attribution_quote": "As Stowe Electric stated in its comments:",
+      "attribution_page": 40,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
+      "id": "vt-2022-blended-residential-rate",
+      "document_id": "2022-06-17_vermont-electric-utilities_vt-22-0334-inv-net-metering-order",
+      "theme": "Cost of service & rates",
+      "kind": "Reviewed position/outcome",
+      "quote": "1. The statewide blended residential rate will be $0.17141/kWh, effective September 1, \n2022.",
+      "pdf_page": 48,
+      "speaker": "Vermont Public Utility Commission",
+      "statement_role": "Commission determination",
+      "outcome": "Adopted in the quoted passage",
+      "attribution_quote": "IT IS HEREBY ORDERED, ADJUDGED, AND DECREED by the Vermont Public Utility \nCommission (“Commission”) that:",
+      "attribution_page": 48,
+      "finding_index": null,
+      "recommendation_number": null
     },
     {
       "id": "ev-a1c9551f8b98daf9be741b48",
@@ -35610,6 +35790,66 @@
       "recommendation_number": 10
     },
     {
+      "id": "ma-esmp-future-rate-recovery-review",
+      "document_id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+      "theme": "Cost of service & rates",
+      "kind": "Reviewed position/outcome",
+      "quote": "In Section IX.D., the Department finds that the utilities correctly calculated their \nestimated bill impacts and that the estimated bill impacts resulting from the proposed ESMP \ncosts are within the range of reasonableness in light of the anticipated benefits that the \nproposed ESMPs may provide.  When the Companies propose to include ESMP costs in \nrates, the Department will consider the actual proposed bill impacts in our decision on \nwhether to allow the proposed rate changes consistent with statutory requirements, the \nDepartment’s authority to regulate rates, and well-established precedent.",
+      "pdf_page": 20,
+      "speaker": "Massachusetts Department of Public Utilities",
+      "statement_role": "Commission determination",
+      "outcome": "No commission outcome annotated",
+      "attribution_quote": "In Section IX.D., the Department finds that the utilities correctly calculated their \nestimated bill impacts and that the estimated bill impacts resulting from the proposed ESMP \ncosts are within the range of reasonableness in light of the anticipated benefits that the \nproposed ESMPs may provide.  When the Companies propose to include ESMP costs in \nrates, the Department will consider the actual proposed bill impacts in our decision on \nwhether to allow the proposed rate changes consistent with statutory requirements, the \nDepartment’s authority to regulate rates, and well-established precedent.",
+      "attribution_page": 20,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
+      "id": "ma-esmp-equity-framework-modifications",
+      "document_id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+      "theme": "Cost of service & rates",
+      "kind": "Reviewed position/outcome",
+      "quote": "The Department is committed to an equitable clean energy transition.  The \nDepartment’s approval of the ESMPs is based on the understanding that the Companies will \naggressively seek to minimize ESMP costs through grants, tax incentives, and low-cost \nfinancing programs.  As electrification efforts expand, ensuring affordability and equity, \nincluding the equitable distribution of the extensive benefits from a clean energy economy, is \nof particular importance to avoid overburdening customers financially, particularly those who \nalready bear higher burdens in terms of not only costs but also other cumulative impacts.  In \nSection VII.H., the Department approves the utilities’ equity framework, with modification.  \nThe Companies must coordinate with the Community Engagement Stakeholder Advisory \nGroup to develop clear and cohesive equity policies and practices, including policies and \npractices related to language access, environmental justice, and the siting of electric \ndistribution system infrastructure.",
+      "pdf_page": 19,
+      "speaker": "Massachusetts Department of Public Utilities",
+      "statement_role": "Commission determination",
+      "outcome": "Conditions required in the quoted passage",
+      "attribution_quote": "The Department is committed to an equitable clean energy transition.  The \nDepartment’s approval of the ESMPs is based on the understanding that the Companies will \naggressively seek to minimize ESMP costs through grants, tax incentives, and low-cost \nfinancing programs.  As electrification efforts expand, ensuring affordability and equity, \nincluding the equitable distribution of the extensive benefits from a clean energy economy, is \nof particular importance to avoid overburdening customers financially, particularly those who \nalready bear higher burdens in terms of not only costs but also other cumulative impacts.  In \nSection VII.H., the Department approves the utilities’ equity framework, with modification.  \nThe Companies must coordinate with the Community Engagement Stakeholder Advisory \nGroup to develop clear and cohesive equity policies and practices, including policies and \npractices related to language access, environmental justice, and the siting of electric \ndistribution system infrastructure.",
+      "attribution_page": 19,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
+      "id": "ev-5a27a7f5f72c3836c5b229ae",
+      "document_id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+      "theme": "Tariff administration & oversight",
+      "kind": "Document topic excerpt",
+      "quote": "Explain the Company’s process for managing Group Study project \nchanges, including any differences from the Company’s DG \nInterconnection Tariff.  Indicate whether any Group Study \nmembers have communicated the need for project changes.",
+      "pdf_page": 502,
+      "speaker": "Not separately annotated",
+      "statement_role": "Source excerpt",
+      "outcome": "No outcome annotated",
+      "attribution_quote": null,
+      "attribution_page": null,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
+      "id": "ev-fe408afe3ddf3a778508d95b",
+      "document_id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+      "theme": "Cost of service & rates",
+      "kind": "Document topic excerpt",
+      "quote": "C.\nDetailed cost allocation proposal based on D.P.U. 20-75, Att. A\n(“Department’s Methodology”) that includes a proposed rate recovery period\nfor the CIP through the reconciling charge.",
+      "pdf_page": 497,
+      "speaker": "Not separately annotated",
+      "statement_role": "Source excerpt",
+      "outcome": "No outcome annotated",
+      "attribution_quote": null,
+      "attribution_page": null,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
       "id": "ev-4e4b459c9acdec514996a327",
       "document_id": "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4",
       "theme": "Accounting misclassification",
@@ -37513,6 +37753,36 @@
       "attribution_page": null,
       "finding_index": 11,
       "recommendation_number": 127
+    },
+    {
+      "id": "ma-efficiency-plan-approval-with-modifications",
+      "document_id": "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
+      "theme": "Cost of service & rates",
+      "kind": "Reviewed position/outcome",
+      "quote": "In this Order, the Department of Public Utilities approves the gas and electric Program \nAdministrators’ 2025-2027 Three-Year Energy Efficiency Plans subject to certain modifications \nand directives, including a significant reduction to the proposed budget to limit costs to \nratepayers.",
+      "pdf_page": 12,
+      "speaker": "Massachusetts Department of Public Utilities",
+      "statement_role": "Commission determination",
+      "outcome": "Conditions required in the quoted passage",
+      "attribution_quote": "In this Order, the Department of Public Utilities approves the gas and electric Program \nAdministrators’ 2025-2027 Three-Year Energy Efficiency Plans subject to certain modifications \nand directives, including a significant reduction to the proposed budget to limit costs to \nratepayers.",
+      "attribution_page": 12,
+      "finding_index": null,
+      "recommendation_number": null
+    },
+    {
+      "id": "ev-da895b28f36743dce454731f",
+      "document_id": "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
+      "theme": "Customer service & billing",
+      "kind": "Document topic excerpt",
+      "quote": "The Green Communities Act requires that every three years all electric and gas Program \nAdministrators (i.e., the electric and gas distribution companies and municipal aggregators that \nprovide the efficiency programs to customers) develop energy efficiency plans that pursue the \nacquisition of all available energy efficiency and demand reduction resources that are cost \neffective or less expensive than supply.  G.L. c. 25, § 21(b)(1).  Under the Three-Year Plans, the \nenergy efficiency programs must be constructed to achieve the greenhouse gas emissions \nreductions goals set by the Energy and Environmental Affairs Secretary pursuant to G.L. c. 21N, \n§ 3B.  In addition, pursuant to the Clean Energy Act of 2022, the Program Administrators are \nrequired to develop strategies and investments to ensure equitable access to energy efficiency \nprograms and to reduce or eliminate disparities in program uptake.  St. 2022, c. 179.  To achieve \ntheir goals, the Three-Year Plans emphasize driving electrification to lower greenhouse gas \nemissions (particularly through deployment of heat pumps), addressing barriers to participation \nfor vulnerable and historically underserved customers, improving the customer experience, and \nstrengthening and diversifying the workforce.",
+      "pdf_page": 12,
+      "speaker": "Not separately annotated",
+      "statement_role": "Source excerpt",
+      "outcome": "No outcome annotated",
+      "attribution_quote": null,
+      "attribution_page": null,
+      "finding_index": null,
+      "recommendation_number": null
     },
     {
       "id": "ev-bd1bfa079e84cda9945acd5a",
@@ -42570,5 +42840,5 @@
       "recommendation_number": null
     }
   ],
-  "corpus_version": "31f5d2cecc1e1c8069cd7b987c1fc86e5455a67ae9203ddc3fe45945a56c1e4e"
+  "corpus_version": "17ea6d09e58d7431e4ee7ffffcc86a2498810743dd1e72abb3453406ea21bb9e"
 }

@@ -13,7 +13,7 @@ A static explorer of utility audits and regulatory cases, plus a local filing-re
 
 ## Source and data safeguards
 
-- Official `.gov` or legacy `*.state.xx.us` sources only. Discover a real document URL; never invent one or use a third-party mirror. Fetch the PDF and read its caption/pages 1–3 before labeling utility, docket, type and date. Keep source URL, capture date, physical PDF page and source hash with quoted evidence.
+- Official government sources only: `.gov`, legacy `*.state.xx.us`, or the exact commission-domain allowlist in `pipeline.sources`. Discover a real document URL; never invent one or use a third-party mirror. Fetch the PDF and read its caption/pages 1–3 before labeling utility, docket, type and date. Keep source URL, capture date, physical PDF page and source hash with quoted evidence.
 - Quote exactly. Do not paraphrase a quote, infer a day from a month/URL, promote a request or recommendation to an adopted outcome, or infer legal effect from a caption. Unknown values stay explicit. Stance/sentiment and contested editorial judgments require a curator. No compliance, trust or credibility scores.
 - Five collections: `ferc_audit`, `prudence_review`, `state_audit`, `state_rate_case`, `state_reference`. Canonical keys are in `pipeline/build.py`; frontend mirrors must pass parity tests. Commission self-audits, templates and administrative records are references, not utility audits.
 - State/legal documents stay metadata-only unless a format-specific parser is validated. Findings parsers need structural anchors, bounded regions, correct document-type dispatch and any available self-stated count. Unrecognized formats fall back to metadata-only. Keep the corpus garbage-text guard green.

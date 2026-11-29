@@ -693,3 +693,11 @@ unseeded. NY search is capped/relevance-ranked and not a complete docket export.
 query returned no matching final order in its first 50 rows; that is unknown coverage, not
 evidence that no order exists. The seeded final order was separately located by its official PDF URL. OH's separate
 PUCO DIS utility-case wall remains unresolved; this pass used the Auditor of State's report.
+
+## Massachusetts and Vermont - November 28, 2026
+
+Massachusetts DPU publishes direct official downloads at `mass.gov/doc/.../download`. The electric-sector modernization order (24-10/24-11/24-12, August 29, 2024) and gas/electric efficiency-plan order (24-140 through 24-149, February 28, 2025) were downloaded with the pipeline client and caption-checked on pages 1-3. The first addresses three separate proceedings and is 507 pages; it may supply historical evidence but exceeds the private CLI's 500-page input cap. Neither is labeled a utility audit.
+
+Vermont's Department of Public Service hosts Commission orders as PDFs under `publicservice.vermont.gov/sites/dps/files/documents/`. Net-metering decisions 20-0097-INV (November 12, 2020) and 22-0334-INV (June 17, 2022) set utility compensation rates. Both entered dates were checked visually on the cover; native extraction stores the date out of reading order, while sorted extraction puts it beside "Order entered." Party comments are not commission findings.
+
+Seeds: `ma_dpu.json`, `vt_puc.json`; document URLs, caption readings, hashes and access failures: `data/sources/state-coverage-20261128.json`. All four are metadata-only. New Hampshire's two selected Unitil 24-046 URLs returned 403 and remain unseeded; see the ingest log before retrying. Hawaii discovery led to non-government attachment hosts, so no document from that route was admitted. These are selected sources, not statewide completeness results.

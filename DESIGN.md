@@ -429,4 +429,4 @@ The private viewer lives outside the public site and reuses system fonts, periwi
 
 ## Entry and return navigation
 
-Search, collection selection and reports appear before optional corpus summaries. Keep charts, patterns, coverage and help in the native “Patterns, coverage and help” disclosure. A closed report card provides its official source without loading details. Both tools expose a clear explorer return; long private reviews retain it in sticky navigation. Preserve 44px controls and measure first-report depth across phone, tablet and desktop viewports.
+Search, collection selection and reports appear before optional corpus summaries. Keep charts, patterns, coverage and help in the native “Patterns, coverage and help” disclosure. A closed report card provides its official source without loading details. All five collection choices stay visible on touch layouts; use two columns on phones and three on tablets. Both tools expose a clear explorer return; long private reviews retain it in sticky navigation. Preserve 44px controls and measure first-report depth across phone, tablet and desktop viewports.

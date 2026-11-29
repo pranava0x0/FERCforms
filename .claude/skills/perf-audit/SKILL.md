@@ -52,7 +52,7 @@ is being discarded and re-downloaded — a real regression to fix.
 
 ## 3. Current baseline (2026-11-28)
 
-At 490 records, controlled DNT-enabled Chrome measurements across five collections and four viewports record 10 first-party resources, one index fetch and zero full-corpus fetches. First report depth is 0.40–0.51 screens. Local content-ready times are 69–112 ms; these are not production timings. The index is 43,281 bytes gzip after adding direct official sources (previously 33,085); HTML/CSS/JS grow by under 1 KB combined. Run `FERC_UAT_DIR=uat-screenshots/current python -m pytest tests/e2e/test_entry_journeys.py -q` in the browser environment to reproduce. Keep screenshots local. [Receipt](../../../docs/navigation-uat-2026-11-28.json); UAT summary: `uat.md`.
+At 494 records, controlled DNT-enabled Chrome measurements across five collections and four viewports record 10 first-party resources, one index fetch and zero full-corpus fetches. First report depth is 0.45–0.67 screens. Local content-ready times are 34–40 ms; these are not production timings. The index is 43,922 bytes gzip after adding direct official sources (previously 33,085); HTML/CSS/JS grow by under 1 KB combined. Run `FERC_UAT_DIR=uat-screenshots/current python -m pytest tests/e2e/test_entry_journeys.py -q` in the browser environment to reproduce. Keep screenshots local. [Receipt](../../../docs/navigation-uat-2026-11-28.json); UAT summary: `uat.md`.
 
 ### Previous baseline (2026-09-24)
 

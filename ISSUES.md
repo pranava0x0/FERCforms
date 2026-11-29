@@ -230,3 +230,7 @@ Living audit trail. Each bug: date · area · description · root cause (**code 
 ## 2026-11-28 — reports buried below summaries; tool return paths
 
 Fixed the first-page report depth by closing optional corpus summaries behind one disclosure. Twenty rendered collection/viewport checks now keep the first report inside the first screen. Added closed-card source actions and explicit tool return links. A reproduced return-link failure after editing a deep private note led to a sticky Explorer action; returning clears private state without sending draft data or a referrer. Measurements: `docs/navigation-uat-2026-11-28.json`.
+
+## 2026-11-28 - valid PDF reached the worker CPU limit
+
+The 114-page Southern California Edison Track 3 decision intermittently failed under both tested extractors. An isolated CLI replay identified the 30-second CPU limit (31.696 seconds wall time), rather than an invalid PDF. No partial review was saved. The CPU allowance is now 40 seconds within the existing 45-second wall-clock deadline; file, page, text, memory and export limits are retained. CPU-limit exits have a specific error, and other stopped workers expose only their exit status. A simulated limit-exit regression checks cleanup. Public before/after evidence is in `data/sources/preflight-parser-limit-20261128.json`; no automatic retry was added.
