@@ -1,21 +1,23 @@
 /* Private packet state exists only in memory. No storage, analytics or API keys. */
 const get = id => document.getElementById(id);
 const node = (tag,text,cls) => {const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
-let packet=null,session="";
+let packet=null,session="",importGeneration=0,pendingImport=null;
 const statuses={needs_review:"Needs review",addressed:"Addressed",dismissed:"Dismissed"};
-async function request(path,value) {
-  const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Preflight-Session":session},body:JSON.stringify(value),cache:"no-store"});
+async function request(path,value,signal) {
+  const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Preflight-Session":session},body:JSON.stringify(value),cache:"no-store",signal});
   const result=await response.json();if(!response.ok)throw new Error(result.message || `Local request failed (${response.status})`);return result;
 }
 function showError(message){get("error").textContent=message;get("error").hidden=false;}
-function clearReview(){packet=null;get("review").hidden=true;get("items").replaceChildren();get("draft").replaceChildren();get("scope").replaceChildren();get("counts").replaceChildren();get("limitations").replaceChildren();get("question-count").textContent="";get("error").textContent="";get("error").hidden=true;get("export-path").value="";get("export-status").textContent="";get("packet-file").value="";get("open").disabled=true;get("clear").disabled=true;get("export").disabled=true;get("status").textContent="Session cleared. No in-memory draft or notes remain in the viewer.";}
+function invalidateImport(){importGeneration++;pendingImport?.abort();pendingImport=null;return importGeneration;}
+function clearReview(){invalidateImport();packet=null;get("review").hidden=true;get("items").replaceChildren();get("draft").replaceChildren();get("scope").replaceChildren();get("counts").replaceChildren();get("limitations").replaceChildren();get("question-count").textContent="";get("error").textContent="";get("error").hidden=true;get("export-path").value="";get("export-status").textContent="";get("packet-file").value="";get("open").disabled=true;get("clear").disabled=true;get("export").disabled=true;get("status").textContent="Session cleared. No in-memory draft or notes remain in the viewer.";}
 function sourceLink(label,url){const a=node("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function utf16Offset(text,points){let units=0;for(const character of text){if(points--===0)break;units+=character.length;}return units;}
 function draftView(citation=null){
   get("draft").replaceChildren();
   for(const p of packet.draft.pages){
     const card=node("section",null,"draft-page");card.id=`draft-${p.id}`;card.append(node("h3",p.label));
     if(p.low_text)card.append(node("p","Text unavailable or limited. This may be a blank or scanned page; no OCR was performed.","context"));
-    const text=node("pre");if(citation && citation.page_id===p.id){text.append(document.createTextNode(p.text.slice(0,citation.start)),node("mark",p.text.slice(citation.start,citation.end)),document.createTextNode(p.text.slice(citation.end)));}else{text.textContent=p.text || "No extracted text.";}
+    const text=node("pre");if(citation && citation.page_id===p.id){const start=utf16Offset(p.text,citation.start),end=utf16Offset(p.text,citation.end);text.append(document.createTextNode(p.text.slice(0,start)),node("mark",p.text.slice(start,end)),document.createTextNode(p.text.slice(end)));}else{text.textContent=p.text || "No extracted text.";}
     card.append(text);get("draft").append(card);
   }
 }
@@ -59,16 +61,16 @@ function render(){
 }
 get("theme").addEventListener("click",()=>{const current=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=current==="dark"?"light":"dark";});
 get("packet-file").value="";
-get("packet-file").addEventListener("change",()=>{const file=get("packet-file").files[0];get("open").disabled=!file || !session;get("status").textContent=file?"File selected locally. Open review to validate it. Nothing has been saved.":"Choose a local packet.";});
+get("packet-file").addEventListener("change",()=>{invalidateImport();const file=get("packet-file").files[0];get("open").disabled=!file || !session;get("export").disabled=!packet || !get("export-path").value.trim();get("status").textContent=file?"File selected locally. Open review to validate it. Nothing has been saved.":"Choose a local packet.";});
 get("open").addEventListener("click",async()=>{
-  const file=get("packet-file").files[0];if(!file)return;get("error").hidden=true;get("open").disabled=true;
-  try{if(file.size>24*1024*1024)throw new Error("Packet exceeds the 24 MiB viewer limit.");const value=JSON.parse(await file.text());packet=await request("/validate",value);render();get("status").textContent="Private packet verified against the local catalog. Edits remain in memory until export.";}catch(e){clearReview();showError(e.message);}finally{get("open").disabled=!get("packet-file").files.length;}
+  const file=get("packet-file").files[0];if(!file)return;const generation=invalidateImport();const controller=new AbortController();pendingImport=controller;get("error").hidden=true;get("open").disabled=true;get("clear").disabled=false;get("export").disabled=true;get("status").textContent="Validating this packet locally…";
+  try{if(file.size>24*1024*1024)throw new Error("Packet exceeds the 24 MiB viewer limit.");const text=await file.text();if(generation!==importGeneration)return;const value=JSON.parse(text);const validated=await request("/validate",value,controller.signal);if(generation!==importGeneration)return;packet=validated;render();get("status").textContent="Private packet verified against the local catalog. Edits remain in memory until export.";}catch(e){if(generation!==importGeneration)return;clearReview();showError(e.message);}finally{if(generation===importGeneration){pendingImport=null;get("open").disabled=!get("packet-file").files.length;get("export").disabled=!packet || !get("export-path").value.trim();}}
 });
 get("clear").addEventListener("click",clearReview);
 get("status-filter").addEventListener("change",()=>{if(packet)renderItems();});
-get("export-path").addEventListener("input",()=>{get("export").disabled=!packet || !get("export-path").value.trim();});
+get("export-path").addEventListener("input",()=>{get("export").disabled=!packet || !!pendingImport || !get("export-path").value.trim();});
 get("export").addEventListener("click",async()=>{
-  if(!packet)return;get("error").hidden=true;get("export").disabled=true;
-  try{const result=await request("/export",{path:get("export-path").value,packet});get("export-status").textContent=result.message;}catch(e){showError(e.message);}finally{get("export").disabled=!packet || !get("export-path").value.trim();}
+  if(!packet)return;const generation=importGeneration;get("error").hidden=true;get("export").disabled=true;
+  try{const result=await request("/export",{path:get("export-path").value,packet});if(generation===importGeneration)get("export-status").textContent=result.message;}catch(e){if(generation===importGeneration)showError(e.message);}finally{if(generation===importGeneration)get("export").disabled=!packet || !!pendingImport || !get("export-path").value.trim();}
 });
 try{const response=await fetch("/session",{cache:"no-store"});if(!response.ok)throw new Error("Local session unavailable");session=(await response.json()).session;get("status").textContent="Local viewer ready. Choose a private packet; nothing is saved automatically.";}catch(e){showError(e.message);get("status").textContent="Local viewer unavailable. Restart the local CLI server.";}

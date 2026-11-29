@@ -43,15 +43,18 @@ def private_url() -> Iterator[str]:
 @pytest.fixture
 def packet_factory(tmp_path: Path) -> Callable[..., Path]:
     counter = 0
-    def make(state: str = "VA", form: str = "", as_of: str = "2026-11-28", text: str | None = None, blank: bool = False) -> Path:
+    def make(state: str = "VA", form: str = "", as_of: str = "2026-11-28", text: str | None = None, blank: bool = False, plain: bool = False) -> Path:
         nonlocal counter
         counter += 1
-        draft = tmp_path / f"synthetic-{state}-{form}-{counter}.pdf"
+        draft = tmp_path / f"synthetic-{state}-{form}-{counter}{'.txt' if plain else '.pdf'}"
         packet = tmp_path / f"packet-{counter}.json"
         content = text if text is not None else ("We propose a cost allocation method for fuel costs and purchased power expenses. The fuel factor and rate design are supported by the attached schedules.\n\n"
             f"We report these amounts in Form No. {form or '1'}. Affiliate transactions and capitalization treatment are reconciled to the underlying accounting records.")
         code = "import fitz,sys; p=fitz.open(); page=p.new_page(); page.insert_textbox((50,50,550,750),sys.argv[2]); p.new_page(); p.save(sys.argv[1])"
-        subprocess.run([RUNTIME, "-c", code, str(draft), "" if blank else content], cwd=REPO, check=True, capture_output=True)
+        if plain:
+            draft.write_text(content)
+        else:
+            subprocess.run([RUNTIME, "-c", code, str(draft), "" if blank else content], cwd=REPO, check=True, capture_output=True)
         command = [RUNTIME,"-m","pipeline.preflight","review",str(draft),"--jurisdiction",state,"--as-of",as_of,"--output",str(packet)]
         if form:
             command.extend(["--form",form])
@@ -196,5 +199,43 @@ def test_hostile_text_packet_tampering_and_public_export_are_rejected(site_brows
         page.locator("#packet-file").set_input_files(bad);page.get_by_role("button",name="Open review",exact=True).click()
         expect(page.locator("#error")).to_be_visible();expect(page.locator("#review")).to_be_hidden()
         assert not page.locator(".source").count()
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize("already_open", [False, True])
+def test_clear_session_cancels_delayed_import_without_restoring_private_text(site_browser: Browser,private_url: str,packet_factory: Callable[...,Path],already_open: bool) -> None:
+    path=packet_factory(plain=True,text="Synthetic private fuel costs and purchased power schedules contain CLEAR_RACE_SENTINEL for this local test.")
+    page=site_browser.new_page();pending=[]
+    try:
+        if already_open:
+            open_packet(page,private_url,path)
+        else:
+            page.goto(private_url);expect(page.locator("#status")).to_contain_text("Local viewer ready")
+        page.route("**/validate",lambda route:pending.append(route))
+        page.locator("#packet-file").set_input_files(path)
+        page.get_by_role("button",name="Open review",exact=True).click()
+        expect(page.locator("#status")).to_contain_text("Validating this packet locally")
+        page.get_by_role("button",name="Clear this session",exact=True).click()
+        assert pending
+        pending[0].fulfill(status=200,content_type="application/json",body=path.read_text())
+        page.wait_for_timeout(200)  # Deliver the deliberately delayed response.
+        expect(page.locator("#status")).to_contain_text("Session cleared")
+        expect(page.locator("#review")).to_be_hidden()
+        assert "CLEAR_RACE_SENTINEL" not in page.locator("body").text_content()
+        expect(page.locator("#export")).to_be_disabled()
+    finally:
+        page.close()
+
+
+def test_unicode_code_point_citations_highlight_exact_text(site_browser: Browser,private_url: str,packet_factory: Callable[...,Path]) -> None:
+    text="🧾 Introductory material with a supplementary character before the relevant paragraph.\n\nThe proposed fuel costs include a mathematical 𝛼 factor and a 🧮 calculation in the purchased power schedules.\n\nClosing material."
+    page=site_browser.new_page()
+    try:
+        packet=open_packet(page,private_url,packet_factory(text=text,plain=True))
+        assert packet["items"]
+        page.locator(".draft-jump").first.click()
+        assert page.locator("#draft mark").text_content()==packet["items"][0]["draft_citation"]["quote"]
+        assert page.locator("#draft pre").text_content()==text
     finally:
         page.close()
