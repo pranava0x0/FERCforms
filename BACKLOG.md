@@ -4,6 +4,10 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Active 2026-11-28 — private filing preflight
+
+User requested a local-only filing review for VA, SC and FERC audit forms, then additional state/case testing and verified expansion over a three-hour run. [Implementation plan](docs/private-preflight-plan.md). Work is isolated from the concurrent Claude session. Build source-linked questions, explicit private exports and end-to-end privacy/citation checks; open and review a PR.
+
 ## Done 2026-11-28 — VA / SC case-preparation brief and PR #19 integration
 
 Implemented the static brief with 32 source-checked position/outcome annotations across 13 cases, a review-date cutoff, case-aware grouping, explicit coverage gaps and Markdown/CSV exports. The pilot holds 31 documents (VA 18, SC 13), with annotations in 21. [Implementation and validation](docs/case-preparation-validation-2026-11-28.md).
