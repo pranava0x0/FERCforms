@@ -1,0 +1,20 @@
+[
+  {
+    "report_id": "2025-06-12_pacific-gas-and-electric_ca-a24-02-012-d25-06-007-erra",
+    "issued_date": "2025-06-16",
+    "quote": "Date of Issuance 6/16/2025",
+    "pdf_page": 1,
+    "pdf_sha256": "b0ec8b3fd214750dddc35a96f4a8f11c61cfb9b1b2340d1864773e7c6dadc518",
+    "verified_at": "2026-11-28",
+    "note": "The held record uses the June 12 adoption date. The preflight cutoff uses the explicit June 16 issuance date printed on physical PDF page 1."
+  },
+  {
+    "report_id": "eo-2022-0027_union-electric-ameren-missouri_mo-commission-order-fac-truup-far",
+    "issued_date": "2021-09-15",
+    "quote": "Issue Date: September 15, 2021",
+    "pdf_page": 1,
+    "pdf_sha256": "2072b6c07b98fecc5aab1f52bdc1ac697131c7e0c9ea75ddd88d87a19892fb85",
+    "verified_at": "2026-11-28",
+    "note": "The held record has no day-level date. Physical PDF page 1 explicitly distinguishes the September 15 issue date from the September 25 effective date."
+  }
+]

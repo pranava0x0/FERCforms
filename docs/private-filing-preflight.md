@@ -1,16 +1,16 @@
 # Private filing preflight
 
-This local tool pairs draft passages with questions and historical source passages. It supports Virginia, South Carolina and held FERC audit form contexts, including Forms 1, 2 and 6. It does not validate numeric/XBRL form fields, determine compliance, predict a case outcome or assign a risk score.
+This local tool pairs draft passages with questions and historical source passages. It supports VA, SC, CA, FL, IL, MO, NJ, NY, PA and held FERC audit form contexts, including Forms 1, 2 and 6. It does not validate numeric/XBRL form fields, determine compliance, predict a case outcome or assign a risk score. [Validation and source coverage](private-preflight-validation-2026-11-28.md).
 
 ## Start a review
 
 Use the existing Python pipeline environment. No new runtime package, API key or external service is needed. Run from this repository:
 
 ```sh
-mkdir -p "$HOME/Documents/filing-reviews"
+mkdir -p "$HOME/.local/share/ferc-preflight"
 python -m pipeline.preflight review "/absolute/path/to/draft.pdf" \
   --jurisdiction VA --as-of 2026-11-28 \
-  --output "$HOME/Documents/filing-reviews/review-01.json"
+  --output "$HOME/.local/share/ferc-preflight/review-01.json"
 python -m pipeline.preflight serve --port 8765
 ```
 
@@ -24,15 +24,15 @@ For South Carolina use `--jurisdiction SC`. For FERC use `--jurisdiction FERC --
 - UTF-8 `.txt`: one text section, explicitly without invented PDF page numbers.
 - Page-indexed JSON: `{"pages":[{"page":7,"text":"Exact supplied page text…"}]}`. Page labels are supplied by the user and have not been verified against a PDF.
 
-Limits are 50 MiB input bytes, 500 PDF/supplied pages, 8 million extracted characters, 3,000 characters per searched draft segment, 100 suggested questions and 24 MiB per packet. Coverage exposes searched segments and omitted questions. Short/low-text, table-of-contents and overlong text may be unsearched; review the original filing for layout, tables, images and text outside the admitted segments. No matches never means an all-clear.
+Limits are 50 MiB input bytes, 500 PDF/supplied pages, 8 million extracted characters, 3,000 characters per searched draft segment, 100 suggested questions and 24 MiB per packet. A supplied page label may retain its original number (for example, 868); the cap counts supplied pages. PDF extraction runs in a disposable process with a 45-second deadline and CPU/memory limits where supported by the OS. It is not a security sandbox. Coverage exposes searched segments and omitted questions. Short/low-text, table-of-contents and overlong text may be unsearched; review the original filing for layout, tables, images and text outside the admitted segments. No matches never means an all-clear.
 
 ## Edit and save
 
 Edit questions, reviewer status and notes in the viewer. Source quotes, dates, roles, outcomes, hashes and draft citations are read-only. Negation/exception terms are flagged as context; they are not interpreted as a violation. Repeated exact draft segments share one question per topic and show an occurrence count. Unsupported questions are omitted rather than supplied with an invented citation.
 
-Click **Export review packet** with a new absolute `.json` path in an existing private directory. The server rejects every path inside this repository, its other worktrees, or another Git checkout, including resolved symlinks. It creates a new file with owner-only permissions and never overwrites an existing file. Selecting/opening a packet and editing a note do not save anything. Export before opening another packet, reloading, or closing the tab. **Clear this session** clears in-memory review state; it does not delete explicitly saved packets.
+Click **Export review packet** with a new absolute `.json` path in an existing private directory. Choose an unshared folder that is not cloud-synced. The server rejects every path inside this repository, its other worktrees, or another Git checkout, including resolved symlinks. It completes an owner-only file before publishing it and never overwrites an existing file; a failed write leaves no partial packet. Selecting/opening a packet and editing a note do not save anything. Export before opening another packet, reloading, or closing the tab. **Clear this session** clears in-memory review state and cancels a pending import; it does not delete explicitly saved packets.
 
-Packets record the input byte hash, extractor, engine/rules version, source catalog version, scope, exact draft text/citations and selected historical evidence. Same bytes and versions produce the same evidence IDs. Adding unrelated states does not invalidate saved work when the scoped inventory/results remain identical. Changes to rules or the review's source inventory require regenerating the packet, so changed evidence cannot silently inherit an old assessment.
+Packets record the input byte hash, extractor, engine/rules version, source catalog version, scope, exact draft text/citations and selected historical evidence. Retain the original filing: an imported packet is not a signed attestation of its original bytes. Validation rechecks source inventory and deterministic question/citation consistency, not the original file. Same bytes and versions produce the same evidence IDs. Adding unrelated states does not invalidate saved work when the scoped inventory/results remain identical. Changes to rules or the review's source inventory require regenerating the packet, so changed evidence cannot silently inherit an old assessment.
 
 ## Privacy and source coverage
 

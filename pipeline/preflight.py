@@ -9,12 +9,16 @@ import argparse
 import hashlib
 import json
 import logging
+import multiprocessing
 import os
 import re
 import stat
 import subprocess
+import tempfile
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from datetime import date
+from multiprocessing.connection import Connection
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -28,10 +32,12 @@ from pipeline.preflight_catalog import CATALOG_PATH, KNOWN_FORMS, Catalog, Catal
 logger = logging.getLogger(__name__)
 MAX_BYTES = 50 * 1024 * 1024
 MAX_PAGES = 500
+MAX_PAGE_LABEL = 1_000_000
 MAX_TEXT = 8_000_000
 MAX_PACKET_BYTES = 24 * 1024 * 1024
 MAX_FLAGS = 100
 ENGINE_VERSION = "preflight-1"
+PDF_TIMEOUT_SECONDS = 45.0
 QUESTIONS = {
     "Affiliate / intercompany transactions": "What supporting records explain the affiliate transaction and allocation method described here?",
     "Fuel & purchased-power cost recovery": "What records support the fuel or purchased-power costs and recovery treatment described here?",
@@ -47,7 +53,7 @@ QUESTIONS = {
 class DraftPage(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
-    page_number: Optional[StrictInt] = Field(default=None, ge=1, le=MAX_PAGES)
+    page_number: Optional[StrictInt] = Field(default=None, ge=1, le=MAX_PAGE_LABEL)
     label: str
     text: str = Field(max_length=MAX_TEXT)
     low_text: bool
@@ -124,11 +130,92 @@ class Packet(BaseModel):
     items: list[ReviewItem] = Field(max_length=MAX_FLAGS)
 
 
+def _pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
+    """Native PDF parsing is disposable, bounded, and writes no temporary PDF."""
+    try:
+        if os.name == "posix":
+            import resource
+            for kind, budget in ((resource.RLIMIT_CPU, 30), (resource.RLIMIT_DATA, 1024**3)):
+                _, hard = resource.getrlimit(kind)
+                bounded = budget if hard == resource.RLIM_INFINITY else min(budget, hard)
+                try:
+                    resource.setrlimit(kind, (bounded, hard))
+                except (ValueError, OSError):
+                    # Some OSes expose limits they cannot lower. The parent
+                    # independently enforces the full wall-clock deadline.
+                    pass
+        with fitz.open(stream=data, filetype="pdf") as pdf:
+            if pdf.needs_pass:
+                raise ValueError("Encrypted PDF: use an authorized unencrypted local copy")
+            if not 1 <= len(pdf) <= max_pages:
+                raise ValueError(f"PDF must have 1–{max_pages} pages")
+            pages, total = [], 0
+            for i, page in enumerate(pdf):
+                text = page.get_text("text") or ""
+                total += len(text)
+                if total > MAX_TEXT:
+                    raise ValueError("Extracted text limit exceeded")
+                pages.append({"id": f"page-{i+1}", "page_number": i+1, "label": f"PDF page {i+1}", "text": text,
+                              "low_text": len(text.strip()) < config.MIN_TEXT_CHARS_PER_PAGE})
+            result = {"pages": pages}
+    except ValueError as exc:
+        result = {"error": str(exc)[:500]}
+    except Exception as exc:
+        result = {"error": f"PDF could not be read ({type(exc).__name__}); no review was saved"}
+    try:
+        # JSON IPC, not unpickling data produced by the native parser process.
+        connection.send_bytes(json.dumps(result).encode())
+    except (OSError, EOFError):
+        pass
+    finally:
+        connection.close()
+
+
+def extract_private_pdf(data: bytes, max_pages: int, timeout: float = PDF_TIMEOUT_SECONDS) -> list[DraftPage]:
+    context = multiprocessing.get_context("spawn")
+    reader, writer = context.Pipe(duplex=False)
+    process = context.Process(target=_pdf_worker, args=(data, max_pages, writer), daemon=True)
+    executor = ThreadPoolExecutor(max_workers=1)
+    try:
+        process.start()
+        writer.close()
+        future = executor.submit(reader.recv_bytes, MAX_PACKET_BYTES)
+        try:
+            raw = future.result(timeout=timeout)
+        except FutureTimeout as exc:
+            raise ValueError("PDF parsing exceeded the local time limit; no review was saved") from exc
+        try:
+            result = json.loads(raw)
+        except (ValueError, RecursionError) as exc:
+            raise ValueError("PDF parsing returned an invalid result; no review was saved") from exc
+        if not isinstance(result, dict) or set(result) not in ({"error"}, {"pages"}):
+            raise ValueError("PDF parsing returned an invalid result; no review was saved")
+        if "error" in result:
+            raise ValueError(str(result["error"])[:500])
+        if not isinstance(result["pages"], list) or not 1 <= len(result["pages"]) <= max_pages:
+            raise ValueError("PDF parsing returned an invalid page inventory; no review was saved")
+        return [DraftPage.model_validate(p) for p in result["pages"]]
+    except (EOFError, OSError) as exc:
+        raise ValueError("PDF parsing process stopped before completion; no review was saved") from exc
+    finally:
+        writer.close()
+        if process.pid is not None:
+            if process.is_alive():
+                process.terminate()
+            process.join(timeout=2)
+            if process.is_alive():
+                process.kill()
+                process.join(timeout=2)
+        reader.close()
+        executor.shutdown(wait=True)
+
+
 def read_draft(path: Path, max_bytes: int = MAX_BYTES, max_pages: int = MAX_PAGES) -> Draft:
     info = path.stat()
     if not stat.S_ISREG(info.st_mode) or info.st_size > max_bytes:
         raise ValueError(f"Input must be a regular file no larger than {max_bytes} bytes")
-    data = path.read_bytes()
+    with path.open("rb") as source:
+        data = source.read(max_bytes + 1)
     if len(data) > max_bytes or not data:
         raise ValueError("Empty input or input byte limit exceeded")
     suffix = path.suffix.lower()
@@ -136,24 +223,7 @@ def read_draft(path: Path, max_bytes: int = MAX_BYTES, max_pages: int = MAX_PAGE
     if suffix == ".pdf":
         if not data.startswith(b"%PDF-"):
             raise ValueError("Input is not a PDF")
-        try:
-            with fitz.open(stream=data, filetype="pdf") as pdf:
-                if pdf.needs_pass:
-                    raise ValueError("Encrypted PDF: use an authorized unencrypted local copy")
-                if not 1 <= len(pdf) <= max_pages:
-                    raise ValueError(f"PDF must have 1–{max_pages} pages")
-                total = 0
-                for i, page in enumerate(pdf):
-                    # Same extractor/reading policy as pipeline.extract.pymupdf_pages,
-                    # with an early text limit for private, untrusted inputs.
-                    text = page.get_text("text") or ""
-                    total += len(text)
-                    if total > MAX_TEXT:
-                        raise ValueError("Extracted text limit exceeded")
-                    pages.append(DraftPage(id=f"page-{i+1}", page_number=i+1, label=f"PDF page {i+1}", text=text,
-                                           low_text=len(text.strip()) < config.MIN_TEXT_CHARS_PER_PAGE))
-        except (fitz.FileDataError, fitz.EmptyFileError, RuntimeError) as exc:
-            raise ValueError("PDF could not be read; no review was saved") from exc
+        pages = extract_private_pdf(data, max_pages)
         fmt, extractor = "pdf", f"PyMuPDF {fitz.VersionBind}; text reading order"
     elif suffix in {".txt", ".text"}:
         text = data.decode("utf-8-sig")
@@ -161,7 +231,10 @@ def read_draft(path: Path, max_bytes: int = MAX_BYTES, max_pages: int = MAX_PAGE
                            low_text=len(text.strip()) < config.MIN_TEXT_CHARS_PER_PAGE)]
         fmt, extractor = "text", "UTF-8 text; no PDF pagination"
     elif suffix == ".json":
-        value = json.loads(data)
+        try:
+            value = json.loads(data)
+        except RecursionError as exc:
+            raise ValueError("Page JSON is nested too deeply") from exc
         if not isinstance(value, dict) or set(value) != {"pages"} or not isinstance(value["pages"], list):
             raise ValueError('Page JSON must contain only {"pages":[{"page":1,"text":"…"}]}')
         if not 1 <= len(value["pages"]) <= max_pages:
@@ -170,8 +243,8 @@ def read_draft(path: Path, max_bytes: int = MAX_BYTES, max_pages: int = MAX_PAGE
             if not isinstance(p, dict) or set(p) != {"page", "text"} or not isinstance(p["text"], str):
                 raise ValueError("Each supplied page needs only a page number and text")
             number = p["page"]
-            if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= MAX_PAGES:
-                raise ValueError("Supplied page label must be a positive integer within the page limit")
+            if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= MAX_PAGE_LABEL:
+                raise ValueError(f"Supplied page label must be an integer from 1 to {MAX_PAGE_LABEL}")
             pages.append(DraftPage(id=f"page-{number}", page_number=number, label=f"Supplied page {number}", text=p["text"],
                                    low_text=len(p["text"].strip()) < config.MIN_TEXT_CHARS_PER_PAGE))
         fmt, extractor = "page_json", "User-supplied page-indexed UTF-8 text; pagination not PDF-verified"
@@ -210,7 +283,7 @@ def segments(page: DraftPage) -> list[DraftCitation]:
 
 def rules_version(catalog: Catalog) -> str:
     return digest({"engine": ENGINE_VERSION, "rules": catalog.rules, "questions": QUESTIONS,
-                   "max_flags": MAX_FLAGS, "source_limit": 3, "matching": "literal-left-boundary; whole draft segments; exact docket priority"})
+                   "max_flags": MAX_FLAGS, "source_limit": 3, "matching": "literal-left-boundary; whole draft segments; docket/utility before shared literal terms; curated/date tie-break"})
 
 
 def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
@@ -225,12 +298,13 @@ def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
     eligible = [d for d in dated if d.pdf_sha256 != draft.sha256]
     docs = {d.id: d for d in eligible}
     candidates = [e for e in catalog.evidence if e.document_id in docs]
-    def priority(e: SourceEvidence) -> tuple:
+    source_terms = {e.id: set(literal_topic_terms(e.quote, {e.theme: catalog.rules[e.theme]}).get(e.theme, [])) for e in candidates}
+    def priority(e: SourceEvidence, terms: list[str]) -> tuple:
         d = docs[e.document_id]
         group = 3 if d.jurisdiction != scope.jurisdiction else 0 if scope.docket and (d.docket or "").upper() == scope.docket.strip().upper() else 1 if scope.company and d.company == scope.company else 2
-        return (group, e.kind != "Reviewed position/outcome", -d.issued_date.toordinal(), d.id, e.id)
+        return (group, -len(source_terms[e.id].intersection(terms)), e.kind != "Reviewed position/outcome", -d.issued_date.toordinal(), d.id, e.id)
     by_theme: dict[str, list[SourceEvidence]] = {}
-    for e in sorted(candidates, key=priority):
+    for e in candidates:
         by_theme.setdefault(e.theme, []).append(e)
     all_segments = [s for p in draft.pages if not p.low_text for s in segments(p)]
     repeats = Counter(normalize(s.quote) for s in all_segments)
@@ -252,7 +326,7 @@ def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
                 continue
             picked: list[SourceEvidence] = []
             used_docs: set[str] = set()
-            for e in options:
+            for e in sorted(options, key=lambda e: priority(e, terms)):
                 if e.document_id not in used_docs:
                     picked.append(e)
                     used_docs.add(e.document_id)
@@ -322,7 +396,13 @@ def protected_roots() -> list[Path]:
 
 
 def write_packet(packet: Packet, path: Path) -> Path:
-    target = path.expanduser().resolve()
+    expanded = path.expanduser()
+    if not expanded.is_absolute():
+        raise ValueError("Choose an absolute private output path")
+    try:
+        target = expanded.resolve()
+    except RuntimeError as exc:
+        raise ValueError("Private output path contains a symlink loop") from exc
     if target.suffix.lower() != ".json":
         raise ValueError("Choose a private .json packet output path")
     if any(target == root or root in target.parents for root in protected_roots()):
@@ -334,11 +414,19 @@ def write_packet(packet: Packet, path: Path) -> Path:
     payload = (packet.model_dump_json(indent=2) + "\n").encode()
     if len(payload) > MAX_PACKET_BYTES:
         raise ValueError("Review packet size limit exceeded")
-    # Exclusive creation avoids clobbering a draft/packet and refuses a raced-in
-    # symlink at the final component. Only this explicit action writes private data.
-    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "wb") as output:
-        output.write(payload)
+    # Complete the owner-only file before publishing it. A hard link is atomic
+    # and exclusive: it cannot overwrite a packet or follow a raced-in symlink.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=target.parent, prefix=".preflight-", suffix=".tmp", delete=False) as output:
+            temporary = Path(output.name)
+            output.write(payload)
+            output.flush()
+            os.fsync(output.fileno())
+        os.link(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     return target
 
 

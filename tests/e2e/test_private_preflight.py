@@ -72,11 +72,13 @@ def open_packet(page: Page, url: str, path: Path) -> dict:
     return json.loads(path.read_text())
 
 
-@pytest.mark.parametrize("state,form", [("VA",""),("SC",""),("FERC","1"),("FERC","2"),("FERC","6")])
+@pytest.mark.parametrize("state,form", [("VA",""),("SC",""),("FERC","1"),("FERC","2"),("FERC","6"),
+    ("PA",""),("NY",""),("NJ",""),("FL",""),("IL",""),("MO",""),("CA","")])
 def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: Browser,private_url: str,packet_factory: Callable[...,Path],state: str,form: str) -> None:
     page=site_browser.new_page()
     try:
-        packet=open_packet(page,private_url,packet_factory(state,form))
+        extra = " The ERRA compliance application, fuel adjustment clause and tariff administration records are supported by the following schedules."
+        packet=open_packet(page,private_url,packet_factory(state,form, text="We propose a cost allocation method for fuel costs, purchased power and affiliate transactions with supporting records." + extra))
         assert packet["items"]
         assert page.locator(".question").count()==len(packet["items"])
         evidence={e["id"]:e for e in packet["evidence"]}
@@ -89,9 +91,19 @@ def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: B
                 assert source.locator(".source-quote").text_content()==evidence[eid]["quote"]
                 expect(source.locator(".source-role")).to_contain_text(evidence[eid]["statement_role"])
                 expect(source.locator(".source-role")).to_contain_text(evidence[eid]["outcome"])
-                link=source.get_by_role("link",name=re.compile("Official source"))
-                assert link.get_attribute("href").startswith("https://") and "#page=" in link.get_attribute("href")
+                document=next(d for d in packet["documents"] if d["id"]==evidence[eid]["document_id"])
+                link=source.get_by_role("link",name=re.compile("Official (source|FERC)"))
+                assert link.get_attribute("href").startswith("https://")
+                if "eLibraryWebAPI" in document["source_url"]:
+                    assert link.get_attribute("href")==document["source_page_url"]
+                    assert "filelist" in link.text_content().replace(" ","")
+                else:
+                    assert link.get_attribute("href").endswith(f'#page={evidence[eid]["pdf_page"]}')
                 assert link.get_attribute("rel")=="noopener noreferrer"
+                assert source.get_by_role("link",name=re.compile("Cached public PDF")).get_attribute("href").endswith(f'#page={evidence[eid]["pdf_page"]}')
+                if document["date_receipt"]:
+                    source.get_by_text("Read issuance-date basis",exact=True).click()
+                    assert source.get_by_role("link",name=re.compile("Date basis")).get_attribute("href").endswith(f'#page={document["date_receipt"]["pdf_page"]}')
         first=packet["items"][0]
         page.locator(".draft-jump").first.click()
         assert page.locator("#draft mark").text_content()==first["draft_citation"]["quote"]

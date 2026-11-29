@@ -1,0 +1,11 @@
+{
+  "captured_at": "2026-11-28",
+  "scope": "Private filing preflight, PR #21",
+  "advisory_source": "https://pranava0x0.github.io/vibe-coding-security/llms-ctx.txt",
+  "advisory_sha256": "15733228a70f2a3bf2b665b323761d4b8cd89aeeaa78473a27d7f788c5e59462",
+  "advisory_bytes": 131797,
+  "new_runtime_dependencies": [],
+  "credential_pattern_files_scanned": 8,
+  "credential_pattern_matching_files": [],
+  "applicability": "No applicable listed package advisory. Pydantic Deep and Agno PandasTools are absent; generic requests prose does not refer to the requests package. This is an index applicability check, not a comprehensive vulnerability audit."
+}

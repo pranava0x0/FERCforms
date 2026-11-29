@@ -5,11 +5,14 @@ import json
 import os
 import http.client
 import hashlib
+import multiprocessing
+import time
 import threading
 from datetime import date
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from typing import Iterator
+from multiprocessing.connection import Connection
 
 import fitz
 import pytest
@@ -17,6 +20,7 @@ import pytest
 from pipeline import config
 from pipeline.preflight import Draft, Scope, protected_roots, read_draft, review, validate_packet, write_packet
 from pipeline import preflight_catalog
+from pipeline import preflight
 from pipeline.models import AuditReport
 from pipeline.preflight_catalog import Catalog, SourceEvidence, digest, literal_topic_terms, load_catalog, substantive_reference, verify_catalog
 from pipeline.preflight_server import make_server
@@ -31,7 +35,7 @@ def catalog() -> Catalog:
         ("FERC", "2024-01-01", ["6"]),
     ]):
         documents.append({"id": f"doc-{i}", "jurisdiction": state, "collection": "ferc_audit" if state == "FERC" else "state_rate_case",
-            "company": f"Utility {i}", "docket": f"case-{i}", "issued_date": issued, "doc_type": "Source document",
+            "company": f"Utility {i}", "docket": f"case-{i}", "issued_date": issued, "date_receipt": None, "doc_type": "Source document",
             "forms": forms, "source_url": f"https://www.ferc.gov/source-{i}.pdf", "source_page_url": "https://www.ferc.gov/audits",
             "pdf_sha256": "a"*64, "page_count": 2, "low_text_pages": [], "evidence_count": 1, "omitted_fields": 0, "coverage_note": "verified fixture"})
         evidence.append({"id": f"e-{i}", "document_id": f"doc-{i}", "theme": "Fuel & purchased-power cost recovery",
@@ -84,6 +88,18 @@ def test_negation_is_context_not_an_inferred_violation(tmp_path: Path, catalog: 
     assert len(p.items) == 1 and p.items[0].negation_context
     assert p.items[0].question.startswith("What records support")
     assert p.items[0].status == "needs_review"
+
+
+def test_source_selection_prefers_shared_terms_then_honors_docket_priority(tmp_path: Path, catalog: Catalog) -> None:
+    value = json.loads(catalog.model_dump_json(exclude={"corpus_version"}))
+    value["documents"][2]["issued_date"] = "2025-02-01"
+    value["evidence"][0]["quote"] = "The source reviewed purchased power expenses and the related supporting records for this proceeding."
+    extended = Catalog.model_validate({**value, "corpus_version": digest(value)})
+    draft = draft_file(tmp_path, "The purchased power expenses are supported by the following detailed schedules and accounting records.")
+    packet = review(draft, Scope(jurisdiction="VA", as_of=date(2025,6,1)), extended)
+    assert packet.items[0].source_ids[0] == "e-0"
+    packet = review(draft, Scope(jurisdiction="VA", docket="case-2", as_of=date(2025,6,1)), extended)
+    assert packet.items[0].source_ids[0] == "e-2"
 
 
 def test_toc_duplicates_unsupported_and_blank_never_all_clear(tmp_path: Path, catalog: Catalog) -> None:
@@ -165,10 +181,54 @@ def test_text_and_page_json_contract(tmp_path: Path) -> None:
     path = tmp_path / "pages.json"
     path.write_text(json.dumps({"pages": [{"page": 7, "text": draft.pages[0].text}]}))
     assert read_draft(path).pages[0].page_number == 7
+    path.write_text(json.dumps({"pages": [{"page": 868, "text": draft.pages[0].text}]}))
+    assert read_draft(path).pages[0].page_number == 868
     for value in [{"pages": [{"page": True, "text": "bad"}]}, {"pages": [{"page": 1, "text": "a"}, {"page": 1, "text": "b"}]}, {"pages": [], "unexpected": 1}]:
         path.write_text(json.dumps(value))
         with pytest.raises(ValueError):
             read_draft(path)
+
+
+def stalled_pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
+    time.sleep(10)
+
+
+def crashed_pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
+    connection.close()
+
+
+def invalid_pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
+    connection.send_bytes(b'{"pages": false}')
+    connection.close()
+
+
+@pytest.mark.parametrize("worker,timeout,message", [
+    (stalled_pdf_worker, 0.15, "time limit"),
+    (crashed_pdf_worker, 5, "stopped before completion"),
+    (invalid_pdf_worker, 5, "invalid page inventory"),
+])
+def test_disposable_pdf_worker_failure_leaves_no_children_or_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        worker: object, timeout: float, message: str) -> None:
+    before = {p.pid for p in multiprocessing.active_children()}
+    files = set(tmp_path.iterdir())
+    monkeypatch.setattr(preflight, "_pdf_worker", worker)
+    with pytest.raises(ValueError, match=message):
+        preflight.extract_private_pdf(b"%PDF-synthetic", 500, timeout=timeout)
+    assert {p.pid for p in multiprocessing.active_children()} == before
+    assert set(tmp_path.iterdir()) == files
+
+
+def test_failed_export_is_atomic_and_relative_paths_are_rejected(tmp_path: Path, catalog: Catalog, monkeypatch: pytest.MonkeyPatch) -> None:
+    packet = review(draft_file(tmp_path), Scope(jurisdiction="VA", as_of=date(2025, 6, 1)), catalog)
+    with pytest.raises(ValueError, match="absolute"):
+        write_packet(packet, Path("relative-review.json"))
+    before = set(tmp_path.iterdir())
+    def fail_flush(descriptor: int) -> None:
+        raise OSError("synthetic full disk")
+    monkeypatch.setattr(preflight.os, "fsync", fail_flush)
+    with pytest.raises(OSError, match="full disk"):
+        write_packet(packet, tmp_path / "failed.json")
+    assert set(tmp_path.iterdir()) == before
 
 
 def test_unknown_dates_scope_and_future_sources(tmp_path: Path, catalog: Catalog) -> None:
@@ -185,6 +245,25 @@ def test_committed_catalog_has_verifiable_state_and_form_coverage() -> None:
     for form in ("1", "2", "6"):
         assert any(d.jurisdiction == "FERC" and form in d.forms and d.evidence_count for d in catalog.documents)
     assert len(catalog.evidence) >= 100
+
+
+def test_verified_issue_dates_exclude_adoption_effective_and_month_only_dates(tmp_path: Path) -> None:
+    catalog = load_catalog()
+    ca = next(d for d in catalog.documents if "ca-a24-02-012" in d.id)
+    assert ca.issued_date == date(2025,6,16)
+    assert ca.date_receipt and "6/16/2025" in ca.date_receipt.quote
+    draft = draft_file(tmp_path, "The ERRA compliance application and its fuel adjustment clause costs are supported by the following schedules and reporting records.")
+    before = review(draft, Scope(jurisdiction="CA", as_of=date(2025,6,13)), catalog)
+    assert not before.items
+    after = review(draft, Scope(jurisdiction="CA", as_of=date(2025,6,16)), catalog)
+    assert any(e.document_id == ca.id for e in after.evidence)
+    mo = next(d for d in catalog.documents if "eo-2022-0027_union" in d.id)
+    assert mo.issued_date == date(2021,9,15)
+    assert mo.date_receipt and "September 15, 2021" in mo.date_receipt.quote
+    nj = next(d for d in catalog.documents if "2022-12_pseg" in d.id)
+    assert nj.issued_date is None and nj.evidence_count > 0
+    nj_review = review(draft, Scope(jurisdiction="NJ", as_of=date(2026,11,28)), catalog)
+    assert all(e.document_id != nj.id for e in nj_review.evidence)
 
 
 @pytest.fixture

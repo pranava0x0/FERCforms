@@ -39,10 +39,11 @@ function renderItems(){
       const relation=d.jurisdiction!==packet.scope.jurisdiction?"Other-jurisdiction analogy — review applicability":packet.scope.docket && (d.docket||"").toUpperCase()===packet.scope.docket.trim().toUpperCase()?"Same case":packet.scope.company===d.company?"Same utility history":"Same-jurisdiction example";
       source.append(node("h4",`${d.company} · ${d.jurisdiction} · ${d.docket || "Docket not captured"}`),node("p",`${d.issued_date} · ${d.doc_type}. ${relation}.`),node("p",`${e.kind} · ${e.speaker} · ${e.statement_role} · ${e.outcome}`,"source-role"),node("blockquote",e.quote,"source-quote"));
       if(d.forms.length)source.append(node("p",`Recorded source form context: ${d.forms.join(", ")}. Finding ${e.finding_index ?? "not separately indexed"}${e.recommendation_number?`, recommendation ${e.recommendation_number}`:""}.`,"muted"));
-      const official=d.source_url.includes("elibrary.ferc.gov/eLibraryWebAPI/")?d.source_page_url:d.source_url;
-      source.append(sourceLink(`Official source · PDF page ${e.pdf_page}`,`${official.split("#")[0]}#page=${e.pdf_page}`),sourceLink(`Cached public PDF · p. ${e.pdf_page}`,`/source/${encodeURIComponent(d.id)}.pdf#page=${e.pdf_page}`));
+      const fileList=d.source_url.includes("elibrary.ferc.gov/eLibraryWebAPI/"),official=fileList?d.source_page_url:d.source_url;
+      source.append(sourceLink(fileList?"Official FERC report file list":`Official source · PDF page ${e.pdf_page}`,fileList?official:`${official.split("#")[0]}#page=${e.pdf_page}`),sourceLink(`Cached public PDF · p. ${e.pdf_page}`,`/source/${encodeURIComponent(d.id)}.pdf#page=${e.pdf_page}`));
       source.append(node("p",`Evidence ${e.id} · PDF SHA256 ${d.pdf_sha256}`,"provenance"));
-      if(e.attribution_quote){const basis=node("details");basis.append(node("summary","Read attribution basis"),node("blockquote",e.attribution_quote),sourceLink(`Attribution · PDF page ${e.attribution_page}`,`${official.split("#")[0]}#page=${e.attribution_page}`));source.append(basis);}
+      if(d.date_receipt){const dateBasis=node("details");dateBasis.append(node("summary","Read issuance-date basis"),node("blockquote",d.date_receipt.quote),node("p",d.date_receipt.note),sourceLink(`Date basis · PDF page ${d.date_receipt.pdf_page}`,`${official.split("#")[0]}#page=${d.date_receipt.pdf_page}`));source.append(dateBasis);}
+      if(e.attribution_quote){const basis=node("details");basis.append(node("summary","Read attribution basis"),node("blockquote",e.attribution_quote),sourceLink(`Attribution · PDF page ${e.attribution_page}`,fileList?`/source/${encodeURIComponent(d.id)}.pdf#page=${e.attribution_page}`:`${official.split("#")[0]}#page=${e.attribution_page}`));source.append(basis);}
       sources.append(source);
     }
     card.append(sources);

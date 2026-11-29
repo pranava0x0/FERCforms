@@ -9,7 +9,9 @@ import argparse
 import hashlib
 import json
 import logging
+import os
 import re
+import tempfile
 from datetime import date
 from pathlib import Path
 from typing import Literal, Optional
@@ -27,6 +29,7 @@ from pipeline.sources import is_official_gov
 logger = logging.getLogger(__name__)
 CATALOG_PATH = config.DATA_DIR / "preflight_catalog.json"
 KNOWN_FORMS = {"1", "2", "2-A", "3-Q", "6", "6-Q", "60", "61", "65", "552", "549D", "501-G", "580", "714"}
+DATE_RECEIPTS_PATH = config.DATA_DIR / "preflight_source_dates.json"
 
 
 def literal_topic_terms(text: str, rules: dict[str, list[str]]) -> dict[str, list[str]]:
@@ -47,6 +50,18 @@ def digest(value: object) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+class SourceDateReceipt(BaseModel):
+    """An explicit caption reading when a held record uses another date basis."""
+    model_config = ConfigDict(extra="forbid")
+    report_id: str
+    issued_date: date
+    quote: str = Field(min_length=15, max_length=500)
+    pdf_page: int = Field(ge=1)
+    pdf_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    verified_at: date
+    note: str = Field(min_length=15, max_length=1000)
+
+
 class CatalogDocument(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")
@@ -55,6 +70,7 @@ class CatalogDocument(BaseModel):
     company: str
     docket: Optional[str] = None
     issued_date: Optional[date] = None
+    date_receipt: Optional[SourceDateReceipt] = None
     doc_type: str
     forms: list[str]
     source_url: str
@@ -79,6 +95,9 @@ class CatalogDocument(BaseModel):
             raise ValueError("invalid low-text page inventory")
         if bool(self.pdf_sha256) != bool(self.page_count):
             raise ValueError("source hash and page count must be recorded together")
+        if self.date_receipt and (self.date_receipt.report_id != self.id or self.date_receipt.issued_date != self.issued_date
+                or self.date_receipt.pdf_sha256 != self.pdf_sha256 or self.date_receipt.pdf_page > self.page_count):
+            raise ValueError("date receipt must identify this verified source and issuance date")
         return self
 
 
@@ -87,7 +106,7 @@ class SourceEvidence(BaseModel):
     id: str
     document_id: str
     theme: str
-    kind: Literal["Reviewed position/outcome", "Document topic excerpt", "Audit other matter", "Audit finding excerpt", "Audit recommendation"]
+    kind: Literal["Reviewed position/outcome", "Document topic excerpt", "Audit other matter", "Audit finding excerpt", "Audit recommendation", "Structured source excerpt"]
     quote: str = Field(min_length=40, max_length=3000)
     pdf_page: int = Field(ge=1)
     speaker: str
@@ -163,6 +182,8 @@ def verify_catalog(catalog: Catalog, raw_dir: Path = config.RAW_DIR) -> tuple[in
             if len(pdf) != d.page_count:
                 raise ValueError(f"{d.id}: source page count differs")
             pages: dict[int, list[str]] = {}
+            if d.date_receipt:
+                verify_quote(pdf, d.date_receipt.quote, d.date_receipt.pdf_page)
             for e in (e for e in catalog.evidence if e.document_id == d.id):
                 citations = [(e.quote, e.pdf_page)]
                 if e.attribution_quote:
@@ -188,21 +209,37 @@ def candidate_quotes(text: str) -> list[str]:
 
 
 def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.RAW_DIR) -> Catalog:
-    reports = [r for r in load_reports(config.PROCESSED_DIR) if r.jurisdiction in states
+    held = load_reports(config.PROCESSED_DIR)
+    unknown = set(states) - {r.jurisdiction for r in held}
+    if unknown or not states:
+        raise ValueError(f"No held inventory for requested jurisdictions: {sorted(unknown)}")
+    reports = [r for r in held if r.jurisdiction in states
                and (r.jurisdiction != "FERC" or r.collection == "ferc_audit")]
-    annotations = [Annotation.model_validate(a) for a in json.loads((config.DATA_DIR / "case_annotations.json").read_text())]
+    annotation_paths = [config.DATA_DIR / "case_annotations.json", config.DATA_DIR / "preflight_annotations.json"]
+    annotations = [Annotation.model_validate(a) for path in annotation_paths if path.exists() for a in json.loads(path.read_text())]
+    if len({a.id for a in annotations}) != len(annotations) or {a.report_id for a in annotations} - {r.id for r in held}:
+        raise ValueError("duplicate or unknown preflight annotation")
     by_report: dict[str, list[Annotation]] = {}
     for a in annotations:
         by_report.setdefault(a.report_id, []).append(a)
+    date_receipts = [SourceDateReceipt.model_validate(r) for r in json.loads(DATE_RECEIPTS_PATH.read_text())] if DATE_RECEIPTS_PATH.exists() else []
+    if len({r.report_id for r in date_receipts}) != len(date_receipts) or {r.report_id for r in date_receipts} - {r.id for r in held}:
+        raise ValueError("duplicate or unknown source date receipt")
+    date_by_report = {r.report_id: r for r in date_receipts}
     documents, evidence = [], []
     for r in sorted(reports, key=lambda r: r.id):
         path = pdf_for(r, raw_dir)
         rows: list[SourceEvidence] = []
         omitted = 0
         sha, pages, low = None, 0, []
+        date_receipt = date_by_report.get(r.id)
         if path is not None:
             sha = hashlib.sha256(path.read_bytes()).hexdigest()
             with fitz.open(path) as pdf:
+                if date_receipt:
+                    if date_receipt.pdf_sha256 != sha:
+                        raise ValueError(f"{r.id}: issuance-date source bytes changed")
+                    verify_quote(pdf, date_receipt.quote, date_receipt.pdf_page)
                 pages = len(pdf)
                 readings = [[p.get_text("text"), p.get_text("text", sort=True)] for p in pdf]
                 views = [[normalize(t) for t in texts] for texts in readings]
@@ -245,8 +282,9 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                         else:
                             omitted += 1
                 for f in r.findings:
-                    fields = [(f.summary or "", "Audit other matter" if f.is_other_matter else "Audit finding excerpt", None)]
-                    fields.extend((rec.text, "Audit recommendation", rec.number) for rec in f.recommendations)
+                    audit = r.collection in {"ferc_audit", "state_audit"}
+                    fields = [(f.summary or "", ("Audit other matter" if f.is_other_matter else "Audit finding excerpt") if audit else "Structured source excerpt", None)]
+                    fields.extend((rec.text, "Audit recommendation" if audit else "Structured source excerpt", rec.number) for rec in f.recommendations)
                     for text, kind, rec_number in fields:
                         found = False
                         for quote in candidate_quotes(text):
@@ -265,7 +303,8 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                             omitted += 1
         evidence.extend(rows)
         documents.append(CatalogDocument(id=r.id, jurisdiction=r.jurisdiction, collection=r.collection, company=r.company,
-            docket=r.docket, issued_date=r.issued_date, doc_type=r.doc_type or "FERC audit report", forms=r.forms,
+            docket=r.docket, issued_date=(date_receipt.issued_date if sha else None) if date_receipt else r.issued_date,
+            date_receipt=date_receipt if sha else None, doc_type=r.doc_type or "FERC audit report", forms=r.forms,
             source_url=r.pdf_download_url, source_page_url=r.source_page_url, pdf_sha256=sha, page_count=pages,
             low_text_pages=low, evidence_count=len(rows), omitted_fields=omitted,
             coverage_note="Source PDF unavailable locally; no admitted passages" if sha is None else
@@ -279,7 +318,7 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--states", nargs="+", default=["VA", "SC", "FERC"])
+    parser.add_argument("--states", nargs="+", help="Default: preserve the committed catalog's jurisdictions")
     parser.add_argument("--verified-at", type=date.fromisoformat)
     parser.add_argument("--verify", action="store_true", help="Verify the committed catalog against cached public PDF bytes")
     parser.add_argument("--out", type=Path, default=CATALOG_PATH)
@@ -290,8 +329,18 @@ def main() -> None:
         return
     if args.verified_at is None:
         parser.error("--verified-at is required when building")
-    catalog = build_catalog(args.states, args.verified_at)
-    args.out.write_text(catalog.model_dump_json(indent=2) + "\n")
+    states = args.states or (sorted({d.jurisdiction for d in load_catalog().documents}) if CATALOG_PATH.exists() else ["VA", "SC", "FERC"])
+    catalog = build_catalog(states, args.verified_at)
+    # Publish atomically so a simultaneous local review sees a complete snapshot.
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.out.parent, suffix=".tmp", delete=False) as output:
+            temporary = Path(output.name)
+            output.write(catalog.model_dump_json(indent=2) + "\n")
+        os.replace(temporary, args.out)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
     logger.info("catalog: %d held documents / %d verified evidence rows / %d jurisdictions",
                 len(catalog.documents), len(catalog.evidence), len({d.jurisdiction for d in catalog.documents}))
 

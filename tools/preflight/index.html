@@ -36,8 +36,8 @@
       </div>
       <section class="panel" aria-labelledby="export-heading">
         <h2 id="export-heading">Save reviewer work</h2>
-        <p>Only this explicit action saves edits. Use a new absolute .json path in an existing private directory, outside every Git checkout. Existing files are never overwritten.</p>
-        <label for="export-path">Private output path</label><input id="export-path" type="text" placeholder="/Users/you/Documents/filing-review.json" autocomplete="off" spellcheck="false">
+        <p>Only this explicit action saves edits. Use a new absolute .json path in an existing private directory, outside every Git checkout. Choose an unshared folder that is not cloud-synced. Existing files are never overwritten.</p>
+        <label for="export-path">Private output path</label><input id="export-path" type="text" placeholder="/Users/you/.local/share/ferc-preflight/review.json" autocomplete="off" spellcheck="false">
         <button id="export" type="button" disabled>Export review packet</button><p id="export-status" role="status"></p>
       </section>
     </section>
