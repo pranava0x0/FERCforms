@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,7 +17,7 @@
     <p class="privacy">Local session · No analytics or model API · No automatic saves. Draft text and notes stay on this machine. Official sources open only when clicked, without draft data or a referrer.</p>
     <section class="panel" aria-labelledby="open-heading">
       <h2 id="open-heading">Open a private review packet</h2>
-      <p>Create one with the local CLI, then select its JSON file here. Source and draft citations are read-only; your questions, statuses and notes can be edited. Export edits before opening another packet or closing the page.</p>
+      <p>Create one with the local CLI, then select its JSON file here. Source and draft citations are read-only; your questions, statuses and notes can be edited. Export edits before opening another packet or leaving this page.</p>
       <label for="packet-file">Local review packet (.json)</label>
       <input id="packet-file" type="file" accept=".json,application/json" autocomplete="off">
       <div class="actions"><button id="open" type="button" disabled>Open review</button><button id="clear" type="button" disabled>Clear this session</button></div>
@@ -27,22 +27,23 @@
     <section id="review" aria-label="Private review" hidden>
       <section class="panel" id="scope" aria-label="Review scope"></section>
       <details class="panel" id="coverage"><summary>Coverage and limitations</summary><dl id="counts"></dl><ul id="limitations"></ul></details>
+      <nav class="review-nav" aria-label="Review navigation"><a href="#questions-heading">Questions</a><a href="#draft-heading">Draft</a><a href="#export-heading">Export</a><button id="return-question" class="draft-return" type="button" aria-label="Back to review question" hidden>Back</button></nav>
       <div class="review-layout">
-        <section aria-label="Review questions"><h2>Questions to review</h2>
+        <section aria-label="Review questions"><h2 id="questions-heading" tabindex="-1">Questions to review</h2>
           <label for="status-filter">Show questions</label><select id="status-filter"><option value="all">All statuses</option><option value="needs_review">Needs review</option><option value="addressed">Addressed</option><option value="dismissed">Dismissed</option></select>
           <label for="theme-filter">Topic</label><select id="theme-filter"><option value="all">All topics</option></select>
           <p id="question-count" role="status"></p><div id="items"></div>
         </section>
-        <section aria-label="Local draft text"><h2>Draft text</h2><p class="muted">Extracted text only. Check the original local filing for tables, images, layout, and omitted text. Supplied JSON page labels have not been verified against a PDF.</p>
+        <section aria-label="Local draft text"><h2 id="draft-heading" tabindex="-1">Draft text</h2><p class="muted">Extracted text only. Check the original local filing for tables, images, layout, and omitted text. Supplied JSON page labels have not been verified against a PDF.</p>
           <label for="draft-page-select">Draft page or section</label><select id="draft-page-select"></select>
           <div class="actions"><button id="previous-page" type="button">Previous page</button><button id="next-page" type="button">Next page</button></div>
           <p id="page-position" role="status"></p><div id="draft"></div>
         </section>
       </div>
       <section class="panel" aria-labelledby="export-heading">
-        <h2 id="export-heading">Save reviewer work</h2>
+        <h2 id="export-heading" tabindex="-1">Save reviewer work</h2>
         <p>Only this explicit action saves edits. Use a new absolute .json path in an existing private directory, outside every Git checkout. Choose an unshared folder that is not cloud-synced. Existing files are never overwritten.</p>
-        <label for="export-path">Private output path</label><input id="export-path" type="text" placeholder="/Users/you/.local/share/ferc-preflight/review.json" autocomplete="off" spellcheck="false">
+        <label for="export-path">Private output path</label><input id="export-path" type="text" placeholder="/Users/you/.local/share/ferc-preflight/review.json" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
         <button id="export" type="button" disabled>Export review packet</button><p id="export-status" role="status"></p>
       </section>
     </section>

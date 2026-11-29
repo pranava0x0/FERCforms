@@ -31,3 +31,9 @@ pre { white-space:pre-wrap; font:inherit; overflow-wrap:anywhere; margin:0; }.dr
 .skip { position:absolute; left:16px; top:-100px; padding:12px; background:var(--surface); z-index:2; }.skip:focus { top:12px; }
 @media(min-width:1024px) { .review-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:24px; } }
 @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+
+.review-nav { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:8px; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.review-nav a { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border-radius:6px; background:var(--surface-2); }
+#questions-heading,#draft-heading,#export-heading,.question,.draft-page,mark { scroll-margin-top:90px; }
+.draft-return { margin:0; }
+@media(max-width:360px) { #questions-heading,#draft-heading,#export-heading,.question,.draft-page,mark { scroll-margin-top:150px; } }

@@ -15,11 +15,15 @@
     "Regular input descriptor validation rejects FIFOs",
     "Disposable bounded PDF parser with JSON IPC",
     "Oversized Content-Length and deeply nested/invalid UTF-8 JSON rejected",
-    "Pending import cancellation, UTF-16 highlight conversion and export edit revisions"
+    "Pending import cancellation, UTF-16 highlight conversion and export edit revisions",
+    "Private text controls disable spellcheck/autocomplete/autocorrection; page requests no translation",
+    "Pagehide clears review state before browser-history restoration",
+    "Review navigation contains no private identifiers in URLs"
   ],
   "tested_pdf_extractors": [
     "1.26.4",
     "1.26.5"
   ],
-  "isolated_test_install": "Declared PyMuPDF 1.26.5 installed to a temporary target; existing runtime and requirements unchanged"
+  "isolated_test_install": "Declared PyMuPDF 1.26.5 installed to a temporary target; existing runtime and requirements unchanged",
+  "browser_checks_per_extractor": 75
 }

@@ -1,7 +1,7 @@
 /* Private packet state exists only in memory. No storage, analytics or API keys. */
 const get = id => document.getElementById(id);
 const node = (tag,text,cls) => {const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
-let packet=null,session="",importGeneration=0,pendingImport=null,draftPageIndex=0,editRevision=0;
+let packet=null,session="",importGeneration=0,pendingImport=null,draftPageIndex=0,editRevision=0,activeQuestionId=null;
 const statuses={needs_review:"Needs review",addressed:"Addressed",dismissed:"Dismissed"};
 async function request(path,value,signal) {
   const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Preflight-Session":session},body:JSON.stringify(value),cache:"no-store",signal});
@@ -9,11 +9,13 @@ async function request(path,value,signal) {
 }
 function showError(message){get("error").textContent=message;get("error").hidden=false;}
 function invalidateImport(){importGeneration++;pendingImport?.abort();pendingImport=null;return importGeneration;}
-function clearReview(){invalidateImport();packet=null;editRevision=0;get("review").hidden=true;get("items").replaceChildren();get("draft").replaceChildren();get("scope").replaceChildren();get("counts").replaceChildren();get("limitations").replaceChildren();get("question-count").textContent="";get("draft-page-select").replaceChildren();get("theme-filter").replaceChildren(new Option("All topics","all"));get("status-filter").value="all";get("page-position").textContent="";draftPageIndex=0;get("error").textContent="";get("error").hidden=true;get("export-path").value="";get("export-status").textContent="";get("packet-file").value="";get("open").disabled=true;get("clear").disabled=true;get("export").disabled=true;get("status").textContent="Session cleared. No in-memory draft or notes remain in the viewer.";}
+function clearReview(){invalidateImport();packet=null;editRevision=0;activeQuestionId=null;get("return-question").hidden=true;get("review").hidden=true;get("items").replaceChildren();get("draft").replaceChildren();get("scope").replaceChildren();get("counts").replaceChildren();get("limitations").replaceChildren();get("question-count").textContent="";get("draft-page-select").replaceChildren();get("theme-filter").replaceChildren(new Option("All topics","all"));get("status-filter").value="all";get("page-position").textContent="";draftPageIndex=0;get("error").textContent="";get("error").hidden=true;get("export-path").value="";get("export-status").textContent="";get("packet-file").value="";get("open").disabled=true;get("clear").disabled=true;get("export").disabled=true;get("status").textContent="Session cleared. No in-memory draft or notes remain in the viewer.";}
 function markEdited(){editRevision++;get("export-status").textContent="Unsaved reviewer edits.";}
 function sourceLink(label,url){const a=node("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;}
 function utf16Offset(text,points){let units=0;for(const character of text){if(points--===0)break;units+=character.length;}return units;}
-function draftView(citation=null){
+function focusTarget(target){if(target){target.focus();target.scrollIntoView({block:"start"});}}
+function draftView(citation=null,questionId=null){
+  if(questionId)activeQuestionId=questionId;
   if(citation){
     const index=packet.draft.pages.findIndex(p=>p.id===citation.page_id);
     if(index!==-1)draftPageIndex=index;
@@ -31,7 +33,8 @@ function draftView(citation=null){
     text.append(document.createTextNode(p.text.slice(0,start)),node("mark",p.text.slice(start,end)),document.createTextNode(p.text.slice(end)));
   }else{text.textContent=p.text || "No extracted text.";}
   card.append(text);get("draft").replaceChildren(card);
-  if(citation)card.focus();
+  get("return-question").hidden=!activeQuestionId;
+  if(citation){card.focus({preventScroll:true});(card.querySelector("mark") || card).scrollIntoView({block:"start"});}
 }
 function filteredItems(){
   const status=get("status-filter").value,theme=get("theme-filter").value;
@@ -45,11 +48,11 @@ function renderItems(){
   get("items").replaceChildren();
   const docs=new Map(packet.documents.map(d=>[d.id,d])),evidence=new Map(packet.evidence.map(e=>[e.id,e]));
   for(const item of filteredItems()){
-    const card=node("article",null,"question");card.dataset.questionId=item.id;card.append(node("h3",item.theme));
-    const question=node("textarea");question.id=`edit-${item.id}`;question.value=item.question;question.maxLength=2000;
+    const card=node("article",null,"question");card.dataset.questionId=item.id;card.id=item.id;card.tabIndex=-1;card.append(node("h3",item.theme));
+    const question=node("textarea");question.id=`edit-${item.id}`;question.value=item.question;question.maxLength=2000;question.spellcheck=false;question.autocomplete="off";question.setAttribute("autocapitalize","off");question.setAttribute("autocorrect","off");
     const qlabel=node("label","Reviewer question");qlabel.htmlFor=question.id;question.addEventListener("input",()=>{item.question=question.value;markEdited();});card.append(qlabel,question);
     const original=node("details");original.append(node("summary","Original suggested question"),node("p",item.original_question));card.append(original);
-    const jump=node("a",`Read draft · ${item.draft_citation.label}`,"draft-jump");jump.href=`#draft-${item.draft_citation.page_id}`;jump.addEventListener("click",()=>draftView(item.draft_citation));card.append(jump,node("blockquote",item.draft_citation.quote,"draft-quote"));
+    const jump=node("a",`Read draft · ${item.draft_citation.label}`,"draft-jump");jump.href="#draft-heading";jump.addEventListener("click",event=>{event.preventDefault();draftView(item.draft_citation,item.id);});card.append(jump,node("blockquote",item.draft_citation.quote,"draft-quote"));
     card.append(node("p",`Literal draft terms: ${item.matched_terms.join(", ")}. ${item.occurrences} occurrence(s) of this exact segment.`,"muted"));
     if(item.negation_context)card.append(node("p","Negation or exception words are present. Read the full context; this match does not assert a problem.","context"));
     const sources=node("details",null,"sources");sources.append(node("summary",`${item.source_ids.length} historical source(s)`));
@@ -69,14 +72,14 @@ function renderItems(){
     card.append(sources);
     const select=node("select");select.id=`state-${item.id}`;for(const [key,label] of Object.entries(statuses))select.append(new Option(label,key));select.value=item.status;
     const label=node("label","Reviewer status");label.htmlFor=select.id;select.addEventListener("change",()=>{item.status=select.value;updateCount();markEdited();if(get("status-filter").value!=="all")renderItems();});
-    const note=node("textarea");note.id=`note-${item.id}`;note.value=item.note;note.maxLength=4000;const nlabel=node("label","Private reviewer note");nlabel.htmlFor=note.id;note.addEventListener("input",()=>{item.note=note.value;markEdited();});card.append(label,select,nlabel,note);get("items").append(card);
+    const note=node("textarea");note.id=`note-${item.id}`;note.value=item.note;note.maxLength=4000;note.spellcheck=false;note.autocomplete="off";note.setAttribute("autocapitalize","off");note.setAttribute("autocorrect","off");const nlabel=node("label","Private reviewer note");nlabel.htmlFor=note.id;note.addEventListener("input",()=>{item.note=note.value;markEdited();});card.append(label,select,nlabel,note);get("items").append(card);
   }
   if(!packet.items.length)get("items").append(node("p","No source-linked question in the searched passages. This is not an all-clear. Check coverage, the original filing, and unsearched sources.","panel"));
   else if(!get("items").children.length)get("items").append(node("p","No questions match these topic and status filters."));
   updateCount();
 }
 function render(){
-  editRevision=0;get("export-status").textContent="";
+  editRevision=0;activeQuestionId=null;get("export-status").textContent="";
   const s=packet.scope;get("review").hidden=false;get("scope").replaceChildren(node("h2",packet.draft.filename),node("p",`${s.jurisdiction}${s.form?` · Form ${s.form}`:""} · Review as of ${s.as_of}. Utility priority: ${s.company||"None"}. Docket priority: ${s.docket||"None"}. Other-jurisdiction analogies: ${s.analogies?"Included":"Excluded"}.`),node("p",`Draft SHA256 ${packet.draft.sha256} · ${packet.draft.extractor}`,"provenance"),node("p",`Catalog ${packet.corpus_version} · Rules ${packet.rules_version}`,"provenance"));
   if(packet.coverage.draft_low_text_sections)get("scope").append(node("p",`${packet.coverage.draft_low_text_sections} draft page(s) or section(s) have limited extractable text and were not searched. Review the original filing.`,"context"));
   get("counts").replaceChildren();Object.entries(packet.coverage).forEach(([key,value])=>get("counts").append(node("dt",key.replaceAll("_"," ")),node("dd",String(value))));
@@ -85,6 +88,7 @@ function render(){
   get("draft-page-select").replaceChildren(...packet.draft.pages.map(p=>new Option(p.label,p.id)));
   draftPageIndex=0;renderItems();draftView();get("clear").disabled=false;
 }
+document.querySelectorAll(".review-nav a").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();focusTarget(get(link.getAttribute("href").slice(1)));}));
 get("theme").addEventListener("click",()=>{const current=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=current==="dark"?"light":"dark";});
 get("packet-file").value="";
 get("packet-file").addEventListener("change",()=>{invalidateImport();const file=get("packet-file").files[0];get("clear").disabled=!file && !packet;get("open").disabled=!file || !session;get("export").disabled=!packet || !get("export-path").value.trim();get("status").textContent=file?"File selected locally. Open review to validate it. Nothing has been saved.":"Choose a local packet.";});
@@ -92,7 +96,13 @@ get("open").addEventListener("click",async()=>{
   const file=get("packet-file").files[0];if(!file)return;const generation=invalidateImport();const controller=new AbortController();pendingImport=controller;get("error").textContent="";get("error").hidden=true;get("open").disabled=true;get("clear").disabled=false;get("export").disabled=true;get("status").textContent="Validating this packet locally…";
   try{if(file.size>24*1024*1024)throw new Error("Packet exceeds the 24 MiB viewer limit.");const text=await file.text();if(generation!==importGeneration)return;const value=JSON.parse(text);const validated=await request("/validate",value,controller.signal);if(generation!==importGeneration)return;packet=validated;render();get("status").textContent="Private packet verified against the local catalog. Edits remain in memory until export.";}catch(e){if(generation!==importGeneration)return;clearReview();showError(e.message);}finally{if(generation===importGeneration){pendingImport=null;get("open").disabled=!get("packet-file").files.length;get("export").disabled=!packet || !get("export-path").value.trim();}}
 });
+get("return-question").addEventListener("click",()=>{
+  if(!packet || !activeQuestionId)return;
+  if(!get(activeQuestionId)){get("status-filter").value="all";get("theme-filter").value="all";renderItems();}
+  focusTarget(get(activeQuestionId));
+});
 get("clear").addEventListener("click",clearReview);
+window.addEventListener("pagehide",clearReview);
 get("status-filter").addEventListener("change",()=>{if(packet)renderItems();});
 get("theme-filter").addEventListener("change",()=>{if(packet)renderItems();});
 get("draft-page-select").addEventListener("change",()=>{if(packet){draftPageIndex=packet.draft.pages.findIndex(p=>p.id===get("draft-page-select").value);draftView();}});

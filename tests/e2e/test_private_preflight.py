@@ -447,3 +447,107 @@ def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url:
         assert page.context.storage_state() == {'cookies': [], 'origins': []}
     finally:
         page.close()
+
+
+@pytest.mark.parametrize('width', [375,1280])
+def test_draft_return_restores_filtered_question_without_url_state(site_browser: Browser, private_url: str,
+        packet_factory: Callable[..., Path], width: int) -> None:
+    page = site_browser.new_page(viewport={'width':width,'height':812}, color_scheme='dark')
+    try:
+        packet = open_packet(page, private_url, packet_factory(plain=True))
+        question_id = packet['items'][0]['id']
+        page.locator('#status-filter').select_option('needs_review')
+        card = page.locator(f'[data-question-id="{question_id}"]')
+        card.get_by_label('Private reviewer note', exact=True).fill('Synthetic return-link note')
+        card.locator('.draft-jump').click()
+        assert urlsplit(page.url).fragment == ''
+        assert page.locator('#draft mark').text_content() == packet['items'][0]['draft_citation']['quote']
+        card.get_by_label('Reviewer status', exact=True).select_option('addressed')
+        assert not page.locator(f'[data-question-id="{question_id}"]').count()
+        page.locator('.draft-return').click()
+        expect(page.locator('#status-filter')).to_have_value('all')
+        expect(page.locator('#theme-filter')).to_have_value('all')
+        card = page.locator(f'[data-question-id="{question_id}"]')
+        expect(card.get_by_label('Private reviewer note', exact=True)).to_have_value('Synthetic return-link note')
+        assert page.evaluate('document.activeElement.id') == question_id
+        assert urlsplit(page.url).fragment == ''
+        page.locator('#clear').click()
+        expect(page.locator('.draft-return')).to_be_hidden()
+        assert 'Synthetic return-link note' not in page.locator('body').text_content()
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize('width', [375,1280])
+def test_long_review_shortcuts_reach_export_draft_and_questions(site_browser: Browser, private_url: str,
+        packet_factory: Callable[..., Path], width: int) -> None:
+    text = '\n\n'.join(f'Schedule {i} supports fuel costs, purchased power and cost allocation with the detailed records for this filing.' for i in range(80))
+    page = site_browser.new_page(viewport={'width':width,'height':812}, color_scheme='dark')
+    try:
+        packet = open_packet(page, private_url, packet_factory(text=text, plain=True))
+        assert len(packet['items']) == 100
+        nav = page.get_by_role('navigation', name='Review navigation')
+        for label, target in [('Export','export-heading'),('Draft','draft-heading'),('Questions','questions-heading')]:
+            link = nav.get_by_role('link', name=label, exact=True)
+            link.click()
+            assert page.evaluate('document.activeElement.id') == target
+            assert page.locator('#'+target).bounding_box()['y'] >= nav.bounding_box()['height']
+            assert link.bounding_box()['height'] >= 44
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert not urlsplit(page.url).fragment
+    finally:
+        page.close()
+
+
+def test_private_edit_fields_disable_browser_text_helpers(site_browser: Browser, private_url: str, packet_factory: Callable[..., Path]) -> None:
+    page = site_browser.new_page()
+    try:
+        open_packet(page, private_url, packet_factory(plain=True))
+        assert page.locator('html').get_attribute('translate') == 'no'
+        for field in page.locator('textarea, #export-path').all():
+            assert field.get_attribute('spellcheck') == 'false'
+            assert field.get_attribute('autocomplete') == 'off'
+            assert field.get_attribute('autocapitalize') == 'off'
+            assert field.get_attribute('autocorrect') == 'off'
+    finally:
+        page.close()
+
+
+def test_history_return_does_not_restore_private_packet(site_browser: Browser, private_url: str, packet_factory: Callable[..., Path]) -> None:
+    marker = 'PRIVATE_HISTORY_SYNTHETIC_2907'
+    path = packet_factory(plain=True, text=f'The fuel costs and purchased power records contain the synthetic marker {marker} for this local privacy check.')
+    page = site_browser.new_page()
+    try:
+        open_packet(page, private_url, path)
+        page.locator('.question').first.get_by_label('Private reviewer note', exact=True).fill(marker)
+        page.goto(private_url + '/viewer.css')
+        page.go_back()
+        expect(page.locator('#review')).to_be_hidden()
+        expect(page.locator('#open')).to_be_disabled()
+        assert page.locator('#packet-file').input_value() == ''
+        assert marker not in page.locator('body').text_content()
+        assert page.context.storage_state() == {'cookies': [], 'origins': []}
+    finally:
+        page.close()
+
+
+def test_deep_plain_text_jump_keeps_highlight_and_return_visible(site_browser: Browser, private_url: str, packet_factory: Callable[..., Path]) -> None:
+    text = '\n\n'.join(f'Schedule {i} supports fuel costs, purchased power and cost allocation with the detailed records for this filing.' for i in range(80))
+    page = site_browser.new_page(viewport={'width':375,'height':812}, color_scheme='dark')
+    try:
+        packet = open_packet(page, private_url, packet_factory(text=text, plain=True))
+        last = packet['items'][-1]
+        card = page.locator(f'[data-question-id="{last["id"]}"]')
+        card.locator('.draft-jump').click()
+        assert page.locator('#draft mark').text_content() == last['draft_citation']['quote']
+        nav = page.get_by_role('navigation', name='Review navigation')
+        top = page.locator('#draft mark').bounding_box()['y']
+        assert nav.bounding_box()['height'] <= top < 812
+        back = page.get_by_role('button', name='Back to review question', exact=True)
+        assert 0 <= back.bounding_box()['y'] < 100
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        back.click()
+        assert page.evaluate('document.activeElement.id') == last['id']
+        assert not urlsplit(page.url).fragment
+    finally:
+        page.close()
