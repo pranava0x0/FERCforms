@@ -497,3 +497,13 @@ Add a concise note to the project's CLAUDE.md or `issues.md`. The pattern is:
 The note grows the project's scar tissue. The next agent (or you, a month from now) avoids the same hour-long detour.
 
 That growth — files getting *slightly* more specific with each session's surprises — is the asset. Don't rewrite from scratch; append.
+
+## Private filing preflight (2026-11-28)
+
+`python -m pipeline.preflight review INPUT --jurisdiction VA --as-of YYYY-MM-DD --output /private/new.json` creates a private packet; `python -m pipeline.preflight serve --port 0` opens the loopback viewer. Keep drafts/packets outside every Git checkout and unsynced. Private assets live in `tools/preflight/`, never `docs/`. [Usage and limits](docs/private-filing-preflight.md).
+
+Rebuild public evidence with `python -m pipeline.preflight_catalog --verified-at YYYY-MM-DD`, then `--verify` against the public PDF cache. The default preserves existing jurisdictions and refuses missing/changed previously verified PDFs. Source-date/type and form corrections have exact caption receipts; do not infer a filing day from a month, URL directory or another witness's testimony. A proposed agreement, staff recommendation or examiner report never establishes commission adoption.
+
+For repeatable public-case QA, use `python -m pipeline.preflight_evaluate --out /absolute/public-qa.json --evaluated-at YYYY-MM-DD`. It accepts held report IDs and verifies input hashes before invoking the real CLI. Its receipt contains public metadata/counts only. Packet `documents` includes the held inventory; cutoff/self-source assertions apply to documents referenced by `evidence`, not every held inventory row. Zero questions can reflect thin eligible history.
+
+When tightening passage rules, rebuild through the previous-snapshot loader: it verifies the saved payload hash and source/role/count invariants before applying current passage rules to the replacement. Never use that migration context for normal reviews. Test delayed imports and edits during export; clearing cancels pending imports, and a completed export must not mark newer edits as saved. Check JS syntax before a browser matrix.

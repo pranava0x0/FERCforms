@@ -8,6 +8,10 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 User requested a local-only filing review for VA, SC and FERC audit forms, then additional state/case testing and verified expansion over a three-hour run. [Implementation plan](docs/private-preflight-plan.md). Work is isolated from the concurrent Claude session. Build source-linked questions, explicit private exports and end-to-end privacy/citation checks; open and review a PR.
 
+The CLI/viewer and explicit private exports are implemented in PR #21. Four automated review findings are fixed with browser regressions. Evidence expansion includes source-date/form receipts, a body-prose gate, and reviewed passages beyond VA/SC. [Validation](docs/private-preflight-validation-2026-11-28.md).
+
+Current checkpoint: 34 states, DC and twelve held FERC form contexts; 439 held records, 252 verified PDFs and 2,187 evidence entries. Both tested PDF extractor versions pass 421 unit/integration and 68 browser checks; 52 whole-public-document/form replays passed their contracts. Long-filing page/topic controls and input/privacy regressions are implemented. Next in this run: finish the independent rebuild check and review any new PR feedback. Follow-up: measure reviewer relevance/time; assess a body-prose gate for the shared topic index after concurrent corpus work is reconciled. MI returned 403 and the OH endpoint returned non-PDF content in this run; both are logged, with no alternate URL or challenge bypass.
+
 ## Done 2026-11-28 — VA / SC case-preparation brief and PR #19 integration
 
 Implemented the static brief with 32 source-checked position/outcome annotations across 13 cases, a review-date cutoff, case-aware grouping, explicit coverage gaps and Markdown/CSV exports. The pilot holds 31 documents (VA 18, SC 13), with annotations in 21. [Implementation and validation](docs/case-preparation-validation-2026-11-28.md).

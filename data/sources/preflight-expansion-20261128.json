@@ -1,0 +1,90 @@
+[
+  {
+    "id": "2024-04-10_pacific-gas-and-electric_ca-balancing-accounts-audit",
+    "jurisdiction": "CA",
+    "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/utility-audits--risk--and-compliance-division/reports/energy/2024/energy_2024-04-10_pge_ba.pdf",
+    "resolved_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/utility-audits--risk--and-compliance-division/reports/energy/2024/energy_2024-04-10_pge_ba.pdf",
+    "pdf_sha256": "e712f907b2be0f80bfa833e83d5998819e1f159b501f6bc86dc93b413c4a2896",
+    "page_count": 44,
+    "captured_at": "2026-11-29T01:01:57.864838+00:00",
+    "status": "verified",
+    "caption_pages": [
+      1,
+      2,
+      3
+    ],
+    "caption_note": "PG&E balancing accounts audit for calendar 2021; final transmittal April 10, 2024 on physical page 3. Physical page 1 has no extractable text and PDF xref warnings; cited body pages remain independently verified."
+  },
+  {
+    "id": "2021-04-27_southern-california-gas_ca-balancing-accounts-audit",
+    "jurisdiction": "CA",
+    "source_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/utility-audits--risk--and-compliance-division/reports/energy/2021/energy_2021-04-27_scg_ba.pdf",
+    "resolved_url": "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/utility-audits--risk--and-compliance-division/reports/energy/2021/energy_2021-04-27_scg_ba.pdf",
+    "pdf_sha256": "60b26e6c5536c2f8ccb807c86c222dcd24525bee4daf3e57105d0d194bcd8f63",
+    "page_count": 18,
+    "captured_at": "2026-11-29T01:02:00.339219+00:00",
+    "status": "verified",
+    "caption_pages": [
+      1,
+      2,
+      3
+    ],
+    "caption_note": "SoCalGas balancing accounts performance audit for calendar 2018; final transmittal April 27, 2021; identity/date confirmed on physical pages 1–3."
+  },
+  {
+    "id": "2022-06-30_southern-california-edison_ca-a19-08-013-track-3-decision",
+    "jurisdiction": "CA",
+    "source_url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M490/K158/490158786.PDF",
+    "resolved_url": "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M490/K158/490158786.PDF",
+    "pdf_sha256": "8b568e58319de55c5e01f5270c487570dc4f688b589d7b9fc7c27eb0939bd8f3",
+    "page_count": 114,
+    "captured_at": "2026-11-29T01:02:07.427724+00:00",
+    "status": "verified",
+    "caption_pages": [
+      1,
+      2,
+      3
+    ],
+    "caption_note": "CPUC Decision 22-06-032 in Application 19-08-013; SCE Track 3 wildfire mitigation cost recovery. Issued June 30, 2022, adopted June 23. Physical pages 1–3 verified."
+  },
+  {
+    "id": "2024-09-23_consumers-energy_mi-distribution-audit-part1",
+    "timestamp": "2026-11-29T01:02:09.540256+00:00",
+    "doc_id": "2024-09-23_consumers-energy_mi-distribution-audit-part1",
+    "jurisdiction": "MI",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.michigan.gov/mpsc/-/media/Project/Websites/mpsc/regulatory/reports/3rdparty/Consumers-Energy-Part-One-Report.pdf",
+    "reason": "Private preflight public-source cache expansion; no canonical record changed",
+    "retryable": false,
+    "url": "https://www.michigan.gov/mpsc/-/media/Project/Websites/mpsc/regulatory/reports/3rdparty/Consumers-Energy-Part-One-Report.pdf",
+    "next_steps": "Official URL returned HTTP 403. Future browser capture/manual access review only; do not automatically retry or bypass a challenge."
+  },
+  {
+    "id": "2023-12-08_public-service-company-of-new-mexico_nm-22-00270-ut-recommended-decision",
+    "jurisdiction": "NM",
+    "source_url": "https://www.prc.nm.gov/wp-content/uploads/2023/12/prs10051295doc.pdf",
+    "resolved_url": "https://www.prc.nm.gov/wp-content/uploads/2023/12/prs10051295doc.pdf",
+    "pdf_sha256": "7b6353983220ab7a48a54bbbf4549ebec1b336dd07b7c53cccad44528a3d9196",
+    "page_count": 384,
+    "captured_at": "2026-11-29T01:02:12.216438+00:00",
+    "status": "verified",
+    "caption_pages": [
+      1,
+      2,
+      3
+    ],
+    "caption_note": "PNM rate case 22-00270-UT, recommended decision of hearing examiners Ryan and Medeiros, December 8, 2023. Physical page 1 has garbled encoded text. Pages 2–3 establish identity/date and explicitly state that the recommendation has no legal effect unless the Commission approves it."
+  },
+  {
+    "id": "2022-01-14_firstenergy-ohio_puco-17-2474-el-rdr-rider-dmr-audit",
+    "timestamp": "2026-11-29T01:02:14.467899+00:00",
+    "doc_id": "2022-01-14_firstenergy-ohio_puco-17-2474-el-rdr-rider-dmr-audit",
+    "jurisdiction": "OH",
+    "status": "failed",
+    "error": "Response is not a PDF",
+    "reason": "Private preflight public-source cache expansion; no canonical record changed",
+    "retryable": false,
+    "url": "https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A22A14B01753C02696",
+    "next_steps": "Review the recorded response on a future explicit refresh; no alternate URL or challenge bypass attempted"
+  }
+]

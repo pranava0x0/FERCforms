@@ -1,0 +1,22 @@
+{
+  "evaluated_at": "2026-11-28",
+  "scope": "Synthetic text and an already-public PDF only",
+  "checks": [
+    {
+      "scenario": "Non-Git source archive, synthetic text, explicit private export",
+      "status": "passed",
+      "questions": 2,
+      "output_mode": "0600",
+      "git_registry_required": false
+    },
+    {
+      "scenario": "Held public PDF beyond the input page cap",
+      "input_report_id": "2022-12_pseg_nj-affiliate-management-audit",
+      "input_sha256": "388a6cff6a1ebb7a104c865b467a9914447730b60c577d81e791d7946f7d1a91",
+      "pages": 868,
+      "status": "expected_rejection",
+      "exit_code": 2,
+      "packet_written": false
+    }
+  ]
+}

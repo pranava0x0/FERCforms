@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import re
 import subprocess
@@ -74,7 +75,10 @@ def open_packet(page: Page, url: str, path: Path) -> dict:
 
 @pytest.mark.parametrize("state,form", [("VA",""),("SC",""),("FERC","1"),("FERC","2"),("FERC","6"),
     ("FERC","3-Q"),("FERC","6-Q"),("FERC","60"),("FERC","65"),("FERC","552"),("FERC","549D"),("FERC","501-G"),("FERC","580"),("FERC","714"),
-    ("PA",""),("NY",""),("NJ",""),("FL",""),("IL",""),("MO",""),("CA","")])
+    ("PA",""),("NY",""),("NJ",""),("FL",""),("IL",""),("MO",""),("CA",""),
+    ("AR",""),("AZ",""),("CO",""),("CT",""),("DC",""),("DE",""),("IN",""),("KY",""),("LA",""),
+    ("MD",""),("MS",""),("MT",""),("ND",""),("NE",""),("NM",""),("OR",""),("RI",""),("TN",""),
+    ("TX",""),("UT",""),("WA",""),("WI",""),("MN",""),("SD",""),("ID",""),("KS","")])
 def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: Browser,private_url: str,packet_factory: Callable[...,Path],state: str,form: str) -> None:
     page=site_browser.new_page()
     try:
@@ -93,6 +97,10 @@ def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: B
                 expect(source.locator(".source-role")).to_contain_text(evidence[eid]["statement_role"])
                 expect(source.locator(".source-role")).to_contain_text(evidence[eid]["outcome"])
                 document=next(d for d in packet["documents"] if d["id"]==evidence[eid]["document_id"])
+                assert document["jurisdiction"]==state and document["collection"]!="state_reference"
+                assert document["issued_date"]<=packet["scope"]["as_of"]
+                if form:
+                    assert form in document["forms"]
                 link=source.get_by_role("link",name=re.compile("Official (source|FERC)"))
                 assert link.get_attribute("href").startswith("https://")
                 if "eLibraryWebAPI" in document["source_url"]:
@@ -103,7 +111,7 @@ def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: B
                 assert link.get_attribute("rel")=="noopener noreferrer"
                 assert source.get_by_role("link",name=re.compile("Cached public PDF")).get_attribute("href").endswith(f'#page={evidence[eid]["pdf_page"]}')
                 if document["date_receipt"]:
-                    source.get_by_text("Read issuance-date basis",exact=True).click()
+                    source.get_by_text("Read source-date basis",exact=True).click()
                     assert source.get_by_role("link",name=re.compile("Date basis")).get_attribute("href").endswith(f'#page={document["date_receipt"]["pdf_page"]}')
                 if document["form_receipt"]:
                     source.get_by_text("Read verified form context",exact=True).click()
@@ -112,6 +120,29 @@ def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: B
         page.locator(".draft-jump").first.click()
         assert page.locator("#draft mark").text_content()==first["draft_citation"]["quote"]
         expect(page.locator("#scope")).to_contain_text(f"Review as of {packet['scope']['as_of']}")
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize("state,form",[("VA",""),("FERC","549D")])
+def test_cached_source_link_returns_the_exact_public_pdf(site_browser: Browser, private_url: str,
+        packet_factory: Callable[...,Path], state: str, form: str) -> None:
+    page=site_browser.new_page()
+    try:
+        packet=open_packet(page,private_url,packet_factory(state,form))
+        first=packet["items"][0]
+        card=page.locator(f'[data-question-id="{first["id"]}"]')
+        card.locator(".sources > summary").click()
+        source=card.locator(".source").first
+        link=source.get_by_role("link",name=re.compile("Cached public PDF"))
+        response=page.request.get(private_url+link.get_attribute("href").split("#")[0])
+        if response.status==404:
+            pytest.skip("Optional verified public PDF cache is unavailable")
+        assert response.status==200 and response.headers["cache-control"]=="no-store"
+        body=response.body()
+        evidence=next(e for e in packet["evidence"] if e["id"]==first["source_ids"][0])
+        document=next(d for d in packet["documents"] if d["id"]==evidence["document_id"])
+        assert body.startswith(b"%PDF-") and hashlib.sha256(body).hexdigest()==document["pdf_sha256"]
     finally:
         page.close()
 
@@ -191,6 +222,7 @@ def test_empty_scanned_and_cutoff_states_never_all_clear(site_browser: Browser,p
         open_packet(page,private_url,packet_factory(blank=True))
         expect(page.locator("#items")).to_contain_text("not an all-clear")
         expect(page.locator("#draft")).to_contain_text("Text unavailable or limited")
+        expect(page.locator("#scope")).to_contain_text("were not searched")
         assert not page.locator(".question").count()
         open_packet(page,private_url,packet_factory(as_of="1900-01-01"))
         expect(page.locator("#items")).to_contain_text("not an all-clear")
@@ -253,5 +285,165 @@ def test_unicode_code_point_citations_highlight_exact_text(site_browser: Browser
         page.locator(".draft-jump").first.click()
         assert page.locator("#draft mark").text_content()==packet["items"][0]["draft_citation"]["quote"]
         assert page.locator("#draft pre").text_content()==text
+    finally:
+        page.close()
+
+
+def test_long_draft_navigation_filters_and_clear(site_browser: Browser, private_url: str, tmp_path: Path) -> None:
+    source = tmp_path / 'long-public-style.json'
+    output = tmp_path / 'long-review.json'
+    text = 'The fuel costs, purchased power and cost allocation records support this proposed rate treatment.'
+    source.write_text(json.dumps({'pages': [{'page': 700+i, 'text': text if i == 120 else f'Page {i}: background material with no matched topics.'} for i in range(150)]}))
+    subprocess.run([RUNTIME, '-m', 'pipeline.preflight', 'review', str(source), '--jurisdiction', 'VA', '--as-of', '2026-11-28', '--output', str(output)], cwd=REPO, check=True, capture_output=True)
+    page = site_browser.new_page(viewport={'width': 375, 'height': 812}, color_scheme='dark')
+    try:
+        packet = open_packet(page, private_url, output)
+        assert len(packet['items']) >= 2
+        assert page.locator('.draft-page').count() == 1
+        expect(page.locator('#previous-page')).to_be_disabled()
+        page.locator('.draft-jump').first.click()
+        expect(page.locator('#draft-page-select')).to_have_value('page-820')
+        expect(page.locator('#page-position')).to_contain_text('121 of 150')
+        assert page.locator('#draft mark').text_content() == packet['items'][0]['draft_citation']['quote']
+        assert page.locator('.draft-page').count() == 1
+        page.locator('#next-page').click()
+        expect(page.locator('#draft-page-select')).to_have_value('page-821')
+        page.locator('#draft-page-select').select_option('page-849')
+        expect(page.locator('#next-page')).to_be_disabled()
+        page.locator('#previous-page').click()
+        expect(page.locator('#draft-page-select')).to_have_value('page-848')
+        topic = packet['items'][0]['theme']
+        page.locator('#theme-filter').select_option(topic)
+        assert all(t == topic for t in page.locator('.question h3').all_text_contents())
+        page.locator('.question').first.get_by_label('Reviewer status', exact=True).select_option('addressed')
+        page.locator('#status-filter').select_option('addressed')
+        assert page.locator('.question').count() == 1
+        expect(page.locator('#question-count')).to_contain_text(f"Showing 1 of {len(packet['items'])}")
+        page.locator('#status-filter').select_option('dismissed')
+        expect(page.locator('#items')).to_contain_text('No questions match these topic and status filters')
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        for control in ('#previous-page', '#next-page', '#draft-page-select', '#theme-filter'):
+            assert page.locator(control).bounding_box()['height'] >= 44
+        page.locator('#clear').click()
+        assert page.locator('#draft-page-select option').count() == 0
+        assert page.locator('#theme-filter option').count() == 1
+        assert not page.locator('.draft-page').count()
+        expect(page.locator('#page-position')).to_be_empty()
+    finally:
+        page.close()
+
+
+def test_select_before_session_ready_and_clear_before_open(site_browser: Browser, private_url: str, packet_factory: Callable[..., Path]) -> None:
+    path = packet_factory(plain=True)
+    page = site_browser.new_page()
+    pending, posts = [], []
+    page.route('**/session', lambda route: pending.append(route))
+    page.on('request', lambda request: posts.append(request) if request.method == 'POST' else None)
+    try:
+        page.goto(private_url)
+        page.locator('#packet-file').set_input_files(path)
+        expect(page.locator('#open')).to_be_disabled()
+        expect(page.locator('#clear')).to_be_enabled()
+        assert pending
+        pending[0].fulfill(response=page.request.get(private_url + '/session'))
+        expect(page.locator('#open')).to_be_enabled()
+        page.locator('#clear').click()
+        assert page.locator('#packet-file').input_value() == ''
+        expect(page.locator('#open')).to_be_disabled()
+        assert not posts
+    finally:
+        page.close()
+
+
+def test_edits_during_export_remain_unsaved(site_browser: Browser, private_url: str, packet_factory: Callable[..., Path], tmp_path: Path) -> None:
+    path = packet_factory(plain=True)
+    page = site_browser.new_page()
+    pending = []
+    try:
+        open_packet(page, private_url, path)
+        note = page.locator('.question').first.get_by_label('Private reviewer note', exact=True)
+        note.fill('Earlier synthetic note')
+        first_output = tmp_path / 'earlier-version.json'
+        page.locator('#export-path').fill(str(first_output))
+        page.route('**/export', lambda route: pending.append(route))
+        page.locator('#export').click()
+        expect(page.locator('#export')).to_be_disabled()
+        note.fill('Newer synthetic note that is not saved yet')
+        assert pending
+        pending[0].fulfill(response=pending[0].fetch())
+        expect(page.locator('#export-status')).to_contain_text('Newer reviewer edits remain unsaved')
+        assert json.loads(first_output.read_text())['items'][0]['note'] == 'Earlier synthetic note'
+        assert note.input_value() == 'Newer synthetic note that is not saved yet'
+        page.unroute('**/export')
+        second_output = tmp_path / 'latest-version.json'
+        page.locator('#export-path').fill(str(second_output))
+        page.locator('#export').click()
+        expect(page.locator('#export-status')).to_contain_text('Saved private review packet')
+        assert json.loads(second_output.read_text())['items'][0]['note'] == 'Newer synthetic note that is not saved yet'
+    finally:
+        page.close()
+
+
+def test_question_limit_is_visible_beside_the_filtered_count(site_browser: Browser, private_url: str, packet_factory: Callable[..., Path]) -> None:
+    text = '\n\n'.join(f'Schedule {i} supports the proposed fuel costs, purchased power and cost allocation for the filing period with underlying source records.' for i in range(80))
+    page = site_browser.new_page()
+    try:
+        packet = open_packet(page, private_url, packet_factory(text=text, plain=True))
+        assert len(packet['items']) == 100 and packet['coverage']['questions_omitted_at_limit'] > 0
+        expect(page.locator('#question-count')).to_contain_text('omitted at the 100-question limit')
+        expect(page.locator('#question-count')).to_contain_text('Review coverage and the remaining draft')
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize('report_id', [
+    '2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony',
+    '2025-04-30_dominion-energy-south-carolina_sc-2025-2-e-fuel-final-order',
+    '2025-02-04_nyseg-rge_ny-23-m-0103-mo-audit-final-report',
+    '2025-05-30_idaho-power_id-ipc-e-25-20-order-36618-pca',
+    'evergy-kansas-central_ks-25-ekce-294-rts-order-approving-settlement',
+])
+def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url: str, tmp_path: Path, report_id: str) -> None:
+    catalog = json.loads((REPO / 'data/preflight_catalog.json').read_text())
+    document = next(d for d in catalog['documents'] if d['id'] == report_id)
+    source = REPO / 'data/raw' / f'{report_id}.pdf'
+    if not source.is_file():
+        pytest.skip('Optional public case PDF cache unavailable')
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == document['pdf_sha256']
+    output = tmp_path / 'public-input-review.json'
+    command = [RUNTIME, '-m', 'pipeline.preflight', 'review', str(source), '--jurisdiction', document['jurisdiction'],
+               '--as-of', document['issued_date'], '--company', document['company'], '--output', str(output)]
+    if document['docket']:
+        command.extend(['--docket', document['docket']])
+    subprocess.run(command, cwd=REPO, check=True, capture_output=True, timeout=90)
+    page = site_browser.new_page()
+    requests = []
+    page.on('request', lambda request: requests.append(request))
+    try:
+        packet = open_packet(page, private_url, output)
+        assert packet['draft']['sha256'] == document['pdf_sha256']
+        assert len(packet['draft']['pages']) == document['page_count']
+        assert page.locator('.draft-page').count() == 1
+        page.locator('#draft-page-select').select_option(packet['draft']['pages'][-1]['id'])
+        assert page.locator('#draft pre').text_content() == (packet['draft']['pages'][-1]['text'] or 'No extracted text.')
+        used = {e['document_id'] for e in packet['evidence']}
+        assert all(d['pdf_sha256'] != document['pdf_sha256'] and d['issued_date'] <= document['issued_date'] for d in packet['documents'] if d['id'] in used)
+        if packet['items']:
+            first = packet['items'][0]
+            page.locator('.draft-jump').first.click()
+            assert page.locator('#draft mark').text_content() == first['draft_citation']['quote']
+            page.locator('.question').first.get_by_label('Private reviewer note', exact=True).fill('Public-case QA note')
+        else:
+            expect(page.locator('#items')).to_contain_text('not an all-clear')
+        saved = tmp_path / 'public-case-edited.json'
+        page.locator('#export-path').fill(str(saved))
+        page.locator('#export').click()
+        expect(page.locator('#export-status')).to_contain_text('Saved private review packet')
+        edited = json.loads(saved.read_text())
+        assert edited['draft'] == packet['draft'] and edited['evidence'] == packet['evidence']
+        if packet['items']:
+            assert edited['items'][0]['note'] == 'Public-case QA note'
+        assert all(urlsplit(request.url).hostname == '127.0.0.1' for request in requests)
+        assert page.context.storage_state() == {'cookies': [], 'origins': []}
     finally:
         page.close()

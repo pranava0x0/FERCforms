@@ -102,6 +102,25 @@ def test_source_selection_prefers_shared_terms_then_honors_docket_priority(tmp_p
     assert packet.items[0].source_ids[0] == "e-2"
 
 
+def test_commission_reference_records_do_not_generate_utility_case_questions(tmp_path: Path, catalog: Catalog) -> None:
+    value = json.loads(catalog.model_dump_json(exclude={"corpus_version"}))
+    value["documents"][0].update(collection="state_reference", evidence_count=0)
+    value["evidence"] = [e for e in value["evidence"] if e["document_id"] != "doc-0"]
+    reference = Catalog.model_validate({**value, "corpus_version": digest(value)})
+    packet = review(draft_file(tmp_path), Scope(jurisdiction="VA", as_of=date(2025,6,1)), reference)
+    assert not packet.items and packet.coverage["reference_documents_excluded"] == 1
+    assert packet.coverage["same_input_documents_excluded"] == 0
+    assert packet.coverage["eligible_review_documents"] == 0
+
+
+def test_catalog_ids_allow_held_parentheses_but_never_path_components(catalog: Catalog) -> None:
+    value = json.loads(catalog.documents[0].model_dump_json())
+    assert preflight_catalog.CatalogDocument.model_validate(dict(value,id="dc-rps-report-(1)")).id == "dc-rps-report-(1)"
+    for bad in ("../private", "..", "a/b", "a\\b", "%2e%2e", "", "a?b"):
+        with pytest.raises(ValueError):
+            preflight_catalog.CatalogDocument.model_validate(dict(value,id=bad))
+
+
 def test_toc_duplicates_unsupported_and_blank_never_all_clear(tmp_path: Path, catalog: Catalog) -> None:
     phrase = "Fuel costs and purchased power expenses are described in the following substantive schedules for review."
     p = review(draft_file(tmp_path, "Table of contents\nFuel costs ............ 7\n\n" + phrase + "\n\n" + phrase), Scope(jurisdiction="VA", as_of=date(2025, 6, 1)), catalog)
@@ -254,7 +273,7 @@ def test_verified_issue_dates_exclude_adoption_effective_and_month_only_dates(tm
     assert ca.date_receipt and "6/16/2025" in ca.date_receipt.quote
     draft = draft_file(tmp_path, "The ERRA compliance application and its fuel adjustment clause costs are supported by the following schedules and reporting records.")
     before = review(draft, Scope(jurisdiction="CA", as_of=date(2025,6,13)), catalog)
-    assert not before.items
+    assert all(e.document_id != ca.id for e in before.evidence)
     after = review(draft, Scope(jurisdiction="CA", as_of=date(2025,6,16)), catalog)
     assert any(e.document_id == ca.id for e in after.evidence)
     mo = next(d for d in catalog.documents if "eo-2022-0027_union" in d.id)
@@ -264,6 +283,23 @@ def test_verified_issue_dates_exclude_adoption_effective_and_month_only_dates(tm
     assert nj.issued_date is None and nj.evidence_count > 0
     nj_review = review(draft, Scope(jurisdiction="NJ", as_of=date(2026,11,28)), catalog)
     assert all(e.document_id != nj.id for e in nj_review.evidence)
+    wi = next(d for d in catalog.documents if d.id=="wisconsin-electric-power_wi-very-large-customer-bespoke-tariffs-sc-fisher")
+    assert wi.date_receipt and wi.date_receipt.basis=="filing" and wi.issued_date==date(2026,1,23)
+
+
+def test_missing_or_changed_cache_cannot_erase_verified_catalog_sources(catalog: Catalog) -> None:
+    preflight_catalog.preserve_verified_sources(catalog,catalog)
+    value = json.loads(catalog.model_dump_json(exclude={"corpus_version"}))
+    value["documents"][0].update(pdf_sha256=None,page_count=0,evidence_count=0)
+    value["evidence"] = [e for e in value["evidence"] if e["document_id"]!="doc-0"]
+    downgraded = Catalog.model_validate({**value,"corpus_version":digest(value)})
+    with pytest.raises(ValueError,match="source bytes missing or changed"):
+        preflight_catalog.preserve_verified_sources(catalog,downgraded)
+    value = json.loads(catalog.model_dump_json(exclude={"corpus_version"}))
+    value["documents"][0]["pdf_sha256"] = "b"*64
+    changed = Catalog.model_validate({**value,"corpus_version":digest(value)})
+    with pytest.raises(ValueError,match="source bytes missing or changed"):
+        preflight_catalog.preserve_verified_sources(catalog,changed)
 
 
 def test_verified_ferc_form_contexts_use_scope_not_legacy_mentions(tmp_path: Path) -> None:
@@ -386,9 +422,27 @@ def test_irrelevant_catalog_expansion_preserves_saved_reviewer_work(tmp_path: Pa
 def test_biography_and_embedded_word_noise_are_not_admitted() -> None:
     assert not substantive_reference("Dr. Fang developed expert witness testimony to support Nova Scotia Power's hedging practice.")
     assert substantive_reference("The Commission reviewed the fuel costs and the record supporting the proposed fuel factor.")
+    assert not substantive_reference("618 See PNM Resp. Br. at 113, discussing how other parties attempted to capitalize on this issue.")
+    assert not substantive_reference("APPENDIX A (Commission calculation of the rate base and revenue requirement)")
+    assert not substantive_reference("Ex.-SC-Fisher-13\nA stipulation in another utility's rate case, cited only in the exhibit list.")
     rules = {"fuel": ["fuel cost", "erra compliance"]}
     assert literal_topic_terms("Sierra compliance and biofuel costs are unrelated words.", rules) == {}
     assert literal_topic_terms("Fuel costs are reviewed in this ERRA compliance case.", rules) == {"fuel":["fuel cost","erra compliance"]}
+    accounting = {"Capitalization vs. expense":["capitaliz"]}
+    assert not literal_topic_terms("We capitalize on this opportunity and they capitalize on the issue.",accounting)
+    assert literal_topic_terms("Interest was capitalized on construction costs.",accounting)
+
+
+def test_committed_generic_sources_use_prose_and_reviewed_recommendations_keep_roles() -> None:
+    catalog = load_catalog()
+    assert all(substantive_reference(e.quote) for e in catalog.evidence if e.kind=="Document topic excerpt")
+    nm = next(e for e in catalog.evidence if e.id=="nm-pnm-he-cost-of-service-recommendations")
+    assert nm.statement_role=="Recommendation" and nm.outcome=="No commission outcome annotated"
+    assert "has no legal effect" in nm.attribution_quote
+    md = next(e for e in catalog.evidence if e.id=="md-bge-budget-approval-not-prudence")
+    assert "not making a prudency finding" in md.quote
+    wi = next(e for e in catalog.evidence if e.id=="wi-fisher-capacity-only-fuel-cost-position")
+    assert wi.statement_role=="Reported position — adoption not captured" and wi.pdf_page==44
 
 
 def test_generic_and_party_quotes_cannot_be_promoted_to_outcomes(catalog: Catalog) -> None:
@@ -439,3 +493,157 @@ def test_exact_page_limit_and_encrypted_pdf_are_rejected_before_extraction(tmp_p
         pdf.save(encrypted,encryption=fitz.PDF_ENCRYPT_AES_256,owner_pw="synthetic-owner",user_pw="synthetic-user")
     with pytest.raises(ValueError,match="Encrypted PDF"):
         read_draft(encrypted)
+
+
+@pytest.mark.skipif(os.name != 'posix', reason='POSIX pipe input')
+def test_pipe_input_is_rejected_without_waiting(tmp_path: Path) -> None:
+    path = tmp_path / 'pipe.txt'
+    os.mkfifo(path)
+    started = time.monotonic()
+    with pytest.raises(ValueError, match='regular file'):
+        read_draft(path)
+    assert time.monotonic() - started < 1
+
+
+def test_archive_exports_still_protect_source_and_other_git_roots(tmp_path: Path, catalog: Catalog, monkeypatch: pytest.MonkeyPatch) -> None:
+    packet = review(draft_file(tmp_path), Scope(jurisdiction='VA', as_of=date(2025, 6, 1)), catalog)
+    def missing_git(*args: object, **kwargs: object) -> None:
+        raise FileNotFoundError('git unavailable')
+    monkeypatch.setattr(preflight.subprocess, 'run', missing_git)
+    assert write_packet(packet, tmp_path / 'private.json').is_file()
+    with pytest.raises(ValueError, match='repository/worktree'):
+        write_packet(packet, config.ROOT / 'private-must-not-exist.json')
+    other = tmp_path / 'other-checkout'
+    other.mkdir()
+    (other / '.git').write_text('gitdir: /somewhere')
+    with pytest.raises(ValueError, match='Git checkouts'):
+        write_packet(packet, other / 'private.json')
+
+
+def test_garbled_extraction_is_disclosed_and_not_searched(tmp_path: Path, catalog: Catalog) -> None:
+    text = 'Fuel costs and purchased power ' + '\x01\x02\x03'*40
+    draft = draft_file(tmp_path, text)
+    assert draft.pages[0].low_text
+    packet = review(draft, Scope(jurisdiction='VA', as_of=date(2025, 6, 1)), catalog)
+    assert not packet.items and packet.coverage['draft_low_text_sections'] == 1
+    assert preflight_catalog.limited_text('readable (cid:27) ' * 10)
+    assert not preflight_catalog.limited_text('Énergie 🧮 𝛼 cost allocation costs.\n' * 20)
+    assert not preflight_catalog.limited_text('Ordinary text with one replacement \ufffd character. ' * 2)
+
+
+def test_oversized_length_header_is_rejected_before_integer_conversion(local_server: ThreadingHTTPServer) -> None:
+    headers = local_headers(local_server)
+    assert http_call(local_server, 'POST', '/validate', {}, {**headers, 'Content-Length': '9' * 6000})[0] == 413
+
+
+def test_public_replay_rejects_changed_bytes_and_unheld_inputs_before_cli(tmp_path: Path, catalog: Catalog, monkeypatch: pytest.MonkeyPatch) -> None:
+    from pipeline import preflight_evaluate
+    d = catalog.documents[0]
+    report = AuditReport(id=d.id, company=d.company, company_raw=d.company, source_page_url=d.source_page_url,
+                        pdf_download_url=d.source_url, captured_at=date(2026,11,28), page_count=2)
+    path = tmp_path / 'source.pdf'
+    path.write_bytes(b'%PDF-private-substitution')
+    monkeypatch.setattr(preflight_evaluate, 'pdf_for', lambda *args: path)
+    with pytest.raises(ValueError, match='bytes changed'):
+        preflight_evaluate.verified_input(d, report, tmp_path)
+    wrong = report.model_copy(update={'pdf_download_url': 'https://www.ferc.gov/other.pdf'})
+    with pytest.raises(ValueError, match='identity differs'):
+        preflight_evaluate.verified_input(d, wrong, tmp_path)
+    with pytest.raises(ValueError, match='Extra public report'):
+        preflight_evaluate.replay_plan(catalog, ['/private/filing.pdf'])
+
+
+def test_public_replay_plan_covers_forms_and_excludes_unknown_dates(catalog: Catalog) -> None:
+    from pipeline.preflight_evaluate import replay_plan
+    plan = replay_plan(catalog, [])
+    assert {(d.jurisdiction, form) for d, form in plan} == {('VA',''),('SC',''),('FERC','1'),('FERC','2'),('FERC','6')}
+    assert all(d.issued_date and d.evidence_count and d.collection != 'state_reference' for d, _ in plan)
+    assert all(d.id != 'doc-3' for d, _ in plan)
+    assert len(replay_plan(catalog, ['doc-0'], ['SC'])) == 2
+
+
+@pytest.mark.parametrize('raw', [b'[' * 2000 + b']' * 2000, b'{"draft":"\xff"}'])
+def test_malformed_local_json_leaves_no_export(local_server: ThreadingHTTPServer, tmp_path: Path, raw: bytes) -> None:
+    headers = local_headers(local_server)
+    conn = http.client.HTTPConnection('127.0.0.1', local_server.server_address[1], timeout=3)
+    before = set(tmp_path.iterdir())
+    try:
+        conn.request('POST', '/export', body=raw, headers=headers)
+        response = conn.getresponse()
+        assert response.status == 400 and response.getheader('Cache-Control') == 'no-store'
+        assert json.loads(response.read())['message']
+        assert set(tmp_path.iterdir()) == before
+    finally:
+        conn.close()
+
+
+def test_stricter_passage_rules_allow_rebuild_but_never_runtime_loading(tmp_path: Path, catalog: Catalog) -> None:
+    value = json.loads(catalog.model_dump_json(exclude={'corpus_version'}))
+    value['evidence'][0]['quote'] = 'Dylan has testified as an expert witness on over 150 occasions regarding cost of service, fuel costs, and rate design.'
+    old = {**value, 'corpus_version': digest(value)}
+    path = tmp_path / 'old-public-catalog.json'
+    path.write_text(json.dumps(old))
+    with pytest.raises(ValueError, match='biography'):
+        load_catalog(path)
+    previous = load_catalog(path, previous_snapshot=True)
+    preflight_catalog.preserve_verified_sources(previous, catalog)
+    old['corpus_version'] = '0' * 64
+    path.write_text(json.dumps(old))
+    with pytest.raises(ValueError, match='content/version mismatch'):
+        load_catalog(path, previous_snapshot=True)
+    assert not substantive_reference(value['evidence'][0]['quote'])
+
+
+def test_caption_corrections_cannot_leak_later_testimony_or_invent_month_days(tmp_path: Path) -> None:
+    catalog = load_catalog()
+    by_id = {d.id: d for d in catalog.documents}
+    swepco = by_id['2025-11-24_swepco_la-u-37794-application']
+    assert swepco.issued_date == date(2026,3,6)
+    assert swepco.doc_type == 'Supplemental testimony of Lynn Ferry-Nelson'
+    assert swepco.date_receipt and swepco.date_receipt.doc_type == swepco.doc_type
+    draft = draft_file(tmp_path, 'The fuel costs, cost allocation, capitalization, system improvement plan and rate recovery schedules support the proposed treatment.')
+    early = review(draft, Scope(jurisdiction='LA', as_of=date(2026,3,5)), catalog)
+    assert all(e.document_id != swepco.id for e in early.evidence)
+    dickens = by_id['2021-12-09_entergy-louisiana_la-lake-charles-construction-review-dickens']
+    assert dickens.issued_date is None and dickens.date_receipt and dickens.date_receipt.issued_date is None
+    assert all(e.document_id != dickens.id for e in early.evidence)
+    ri = by_id['2024-09_rhode-island-energy_ri-24-29-ng-gas-cost-recovery']
+    assert ri.issued_date == date(2024,8,30) and ri.date_receipt.basis == 'document_date'
+
+
+def test_previous_snapshot_hash_uses_saved_fields_before_new_defaults(tmp_path: Path, catalog: Catalog) -> None:
+    value = json.loads(catalog.model_dump_json(exclude={'corpus_version'}))
+    value['documents'][0]['date_receipt'] = dict(report_id='doc-0', issued_date='2025-01-01', basis='issuance',
+        quote='The source was issued January 1, 2025.', pdf_page=1, pdf_sha256='a'*64, verified_at='2026-11-28', note='Prior caption date receipt before optional document type was added.')
+    path = tmp_path / 'prior-schema.json'
+    path.write_text(json.dumps({**value, 'corpus_version': digest(value)}))
+    previous = load_catalog(path, previous_snapshot=True)
+    assert previous.documents[0].date_receipt.doc_type is None
+    value['documents'][0]['source_url'] = 'https://unofficial.example/file.pdf'
+    path.write_text(json.dumps({**value, 'corpus_version': digest(value)}))
+    with pytest.raises(ValueError, match='official HTTPS'):
+        load_catalog(path, previous_snapshot=True)
+
+
+def test_metadata_only_catalog_survives_rebuild_and_never_all_clear(tmp_path: Path, catalog: Catalog) -> None:
+    value = json.loads(catalog.model_dump_json(exclude={'corpus_version'}))
+    value['evidence'] = []
+    for document in value['documents']:
+        document['evidence_count'] = 0
+    c = Catalog.model_validate({**value, 'corpus_version': digest(value)})
+    packet = review(draft_file(tmp_path), Scope(jurisdiction='VA', as_of=date(2025,6,1)), c)
+    assert not packet.items and packet.coverage['searched_evidence_rows'] == 0
+    assert 'No match does not mean no issue' in packet.limitations[1]
+    path = tmp_path / 'metadata-catalog.json'
+    path.write_text(c.model_dump_json())
+    assert not load_catalog(path, previous_snapshot=True).evidence
+
+
+def test_public_held_out_input_does_not_need_its_own_admitted_passage(catalog: Catalog) -> None:
+    from pipeline.preflight_evaluate import replay_plan
+    value = json.loads(catalog.model_dump_json(exclude={'corpus_version'}))
+    value['documents'][0]['evidence_count'] = 0
+    value['evidence'] = [e for e in value['evidence'] if e['document_id'] != 'doc-0']
+    c = Catalog.model_validate({**value, 'corpus_version': digest(value)})
+    plan = replay_plan(c, ['doc-0'], ['SC'])
+    assert {(d.id, form) for d, form in plan} == {('doc-1',''),('doc-0','')}

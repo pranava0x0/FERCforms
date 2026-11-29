@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Literal, Optional
 
 import fitz
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
 from pipeline import config
 from pipeline.caseprep import Annotation, OUTCOMES, ROLES, verify_quote
@@ -31,20 +31,66 @@ CATALOG_PATH = config.DATA_DIR / "preflight_catalog.json"
 KNOWN_FORMS = {"1", "2", "2-A", "3-Q", "6", "6-Q", "60", "61", "65", "552", "549D", "501-G", "580", "714"}
 DATE_RECEIPTS_PATH = config.DATA_DIR / "preflight_source_dates.json"
 FORM_RECEIPTS_PATH = config.DATA_DIR / "preflight_form_contexts.json"
+CAPITALIZE_IDIOM = re.compile(r"\bcapitaliz(?:e[sd]?|ing)\s+on\s+(?:(?:this|that|an?|the|these|those)\s+)?(?:issue|opportunit)\w*\b", re.I)
+
+
+def limited_text(text: str) -> bool:
+    """Expose short/visibly broken extraction; do not infer missing PDF content."""
+    clean = text.strip()
+    controls = sum(ord(c) < 32 and c not in "\n\r\t\f" for c in clean)
+    replacements = clean.count("\ufffd")
+    return (len(clean) < config.MIN_TEXT_CHARS_PER_PAGE or
+            controls >= max(3, len(clean) * .02) or
+            replacements >= max(5, len(clean) * .01) or "(cid:" in clean)
 
 
 def literal_topic_terms(text: str, rules: dict[str, list[str]]) -> dict[str, list[str]]:
     low = normalize(text).lower()
+    accounting_text = CAPITALIZE_IDIOM.sub("", low)
     result = {}
     for theme, terms in rules.items():
-        matches = [term for term in terms if re.search(r"(?<!\w)" + re.escape(term.lower()), low)]
+        matches = [term for term in terms if re.search(r"(?<!\w)" + re.escape(term.lower()), accounting_text if term=="capitaliz" else low)]
         if matches:
             result[theme] = matches
     return result
 
 
 def substantive_reference(quote: str) -> bool:
-    return not re.search(r"\b(?:curriculum vitae|expert witness testimony|professional experience|educational background|testified before|list of cases)\b", quote, re.I)
+    if re.match(r"^\d{1,4}\s+[A-Za-z(“\"]", quote.strip()):
+        return False  # Footnote/citation blocks are not a case's body paragraph.
+    if re.match(r"^(?:APPENDIX\b|Ex\.-|Exhibit\s+\S+\s*$)", quote.strip(), re.I):
+        return False  # Exhibit inventories and contents entries are not evidence.
+    if CAPITALIZE_IDIOM.search(normalize(quote)):
+        return False
+    return not re.search(r"\b(?:curriculum vitae|expert witness testimony|testified as an? expert witness|professional experience|educational background|testified before|list of cases)\b", quote, re.I)
+
+
+def topic_prose_quotes(pdf: fitz.Document) -> list[tuple[str, str, int]]:
+    """Selected complete body blocks; never promote them to findings or outcomes."""
+    candidates: dict[str, list[tuple[int, int, str]]] = {}
+    for i, page in enumerate(pdf):
+        for block in page.get_text("blocks", sort=True):
+            if block[6] != 0:
+                continue
+            quote = block[4].strip()
+            clean = normalize(quote)
+            if not 120 <= len(clean) <= 2400 or len(quote) > 2400 or len(clean.split()) < 20:
+                continue
+            if not substantive_reference(quote) or re.search(r"\.{5,}|…{2,}|\(cid:|\ufffd|table of contents", clean, re.I):
+                continue
+            if not re.match(r'^[A-Z0-9“"(]', clean) or clean[-1] not in '.!?;:”)"':
+                continue
+            if sum(c.isalpha() for c in clean) < len(clean) * .55:
+                continue
+            for theme, matches in literal_topic_terms(quote, EVIDENCE_RULES).items():
+                score = len(matches)*1000 + min(len(clean),1000)
+                candidates.setdefault(theme, []).append((score,i+1,quote))
+    result = []
+    for theme in EVIDENCE_RULES:
+        if candidates.get(theme):
+            _, page, quote = sorted(candidates[theme], key=lambda item:(-item[0],item[1],item[2]))[0]
+            result.append((theme,quote,page))
+    return result
 
 
 def digest(value: object) -> str:
@@ -55,7 +101,9 @@ class SourceDateReceipt(BaseModel):
     """An explicit caption reading when a held record uses another date basis."""
     model_config = ConfigDict(extra="forbid")
     report_id: str
-    issued_date: date
+    issued_date: Optional[date]
+    doc_type: Optional[str] = Field(default=None, min_length=3, max_length=200)
+    basis: Literal["issuance", "filing", "document_date"] = "issuance"
     quote: str = Field(min_length=15, max_length=500)
     pdf_page: int = Field(ge=1)
     pdf_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -84,7 +132,7 @@ class FormContextReceipt(BaseModel):
 
 class CatalogDocument(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    id: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")
+    id: str = Field(pattern=r"^[a-zA-Z0-9_()-]+$")
     jurisdiction: str
     collection: str
     company: str
@@ -119,6 +167,8 @@ class CatalogDocument(BaseModel):
         if self.date_receipt and (self.date_receipt.report_id != self.id or self.date_receipt.issued_date != self.issued_date
                 or self.date_receipt.pdf_sha256 != self.pdf_sha256 or self.date_receipt.pdf_page > self.page_count):
             raise ValueError("date receipt must identify this verified source and issuance date")
+        if self.date_receipt and self.date_receipt.doc_type and self.date_receipt.doc_type != self.doc_type:
+            raise ValueError("caption document type must match its verified receipt")
         if self.form_receipt and (self.jurisdiction != "FERC" or self.form_receipt.report_id != self.id
                 or self.form_receipt.forms != self.forms or self.form_receipt.pdf_sha256 != self.pdf_sha256
                 or self.form_receipt.pdf_page > self.page_count):
@@ -165,15 +215,25 @@ class Catalog(BaseModel):
     corpus_version: str = Field(pattern=r"^[a-f0-9]{64}$")
 
     @model_validator(mode="after")
-    def coherent_evidence(self) -> Catalog:
+    def coherent_evidence(self, info: ValidationInfo) -> Catalog:
         docs = {d.id: d for d in self.documents}
         if len(docs) != len(self.documents) or len({e.id for e in self.evidence}) != len(self.evidence):
             raise ValueError("duplicate catalog identity")
         counts: dict[str, int] = {}
+        previous_snapshot = bool(info.context and info.context.get("previous_snapshot"))
         for e in self.evidence:
             d = docs.get(e.document_id)
             if d is None or not d.pdf_sha256 or e.theme not in self.rules or e.pdf_page > d.page_count:
                 raise ValueError("evidence lacks a verified document/theme/page")
+            if d.collection == "state_reference":
+                raise ValueError("reference documents cannot provide utility case evidence")
+            # Rebuilds retain a prior snapshot's integrity/source inventory, even
+            # when stricter passage rules make an old excerpt inadmissible. Only
+            # the replacement is used for reviews, with current checks enabled.
+            if not previous_snapshot and e.kind != "Reviewed position/outcome" and not literal_topic_terms(e.quote, {e.theme:self.rules[e.theme]}):
+                raise ValueError("generic evidence must contain a literal term for its recorded topic")
+            if not previous_snapshot and e.kind == "Document topic excerpt" and not substantive_reference(e.quote):
+                raise ValueError("generic evidence cannot be a citation list, biography, or exhibit inventory")
             if e.attribution_page is not None and e.attribution_page > d.page_count:
                 raise ValueError("attribution page outside PDF")
             if bool(e.attribution_quote) != bool(e.attribution_page):
@@ -182,13 +242,32 @@ class Catalog(BaseModel):
         if any(d.evidence_count != counts.get(d.id, 0) for d in self.documents):
             raise ValueError("catalog evidence counts differ")
         payload = json.loads(self.model_dump_json(exclude={"corpus_version"}))
-        if digest(payload) != self.corpus_version:
+        raw_version_checked = bool(info.context and info.context.get("raw_version_checked"))
+        if not (previous_snapshot and raw_version_checked) and digest(payload) != self.corpus_version:
             raise ValueError("catalog content/version mismatch")
         return self
 
 
-def load_catalog(path: Path = CATALOG_PATH) -> Catalog:
+def load_catalog(path: Path = CATALOG_PATH, *, previous_snapshot: bool = False) -> Catalog:
+    if previous_snapshot:
+        # Check the exact saved payload before additive schema defaults normalize
+        # it. Source/role/count invariants still run; this is rebuild input only.
+        value = json.loads(path.read_bytes())
+        if not isinstance(value, dict) or digest({k:v for k,v in value.items() if k != "corpus_version"}) != value.get("corpus_version"):
+            raise ValueError("catalog content/version mismatch")
+        return Catalog.model_validate(value, context={"previous_snapshot": True, "raw_version_checked": True})
     return Catalog.model_validate_json(path.read_bytes())
+
+
+def preserve_verified_sources(previous: Catalog, rebuilt: Catalog) -> None:
+    """A missing cache must not erase a committed historical source snapshot."""
+    states = {d.jurisdiction for d in rebuilt.documents}
+    actual = {d.id: d for d in rebuilt.documents}
+    lost = [d.id for d in previous.documents if d.jurisdiction in states and d.pdf_sha256
+            and (d.id not in actual or actual[d.id].pdf_sha256 != d.pdf_sha256)]
+    if lost:
+        raise ValueError("Previously verified source bytes missing or changed: " + ", ".join(lost)
+                         + ". Restore the verified public cache; no catalog was written.")
 
 
 def verify_catalog(catalog: Catalog, raw_dir: Path = config.RAW_DIR) -> tuple[int, int]:
@@ -201,9 +280,10 @@ def verify_catalog(catalog: Catalog, raw_dir: Path = config.RAW_DIR) -> tuple[in
         if r is None or r.pdf_download_url != d.source_url:
             raise ValueError(f"{d.id}: held source identity changed")
         path = pdf_for(r, raw_dir)
-        if path is None or hashlib.sha256(path.read_bytes()).hexdigest() != d.pdf_sha256:
+        data = path.read_bytes() if path else None
+        if data is None or hashlib.sha256(data).hexdigest() != d.pdf_sha256:
             raise ValueError(f"{d.id}: verified source bytes missing or changed")
-        with fitz.open(path) as pdf:
+        with fitz.open(stream=data, filetype="pdf") as pdf:
             if len(pdf) != d.page_count:
                 raise ValueError(f"{d.id}: source page count differs")
             pages: dict[int, list[str]] = {}
@@ -266,8 +346,9 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
         date_receipt = date_by_report.get(r.id)
         form_receipt = form_by_report.get(r.id)
         if path is not None:
-            sha = hashlib.sha256(path.read_bytes()).hexdigest()
-            with fitz.open(path) as pdf:
+            data = path.read_bytes()
+            sha = hashlib.sha256(data).hexdigest()
+            with fitz.open(stream=data, filetype="pdf") as pdf:
                 if date_receipt:
                     if date_receipt.pdf_sha256 != sha:
                         raise ValueError(f"{r.id}: issuance-date source bytes changed")
@@ -279,7 +360,7 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                 pages = len(pdf)
                 readings = [[p.get_text("text"), p.get_text("text", sort=True)] for p in pdf]
                 views = [[normalize(t) for t in texts] for texts in readings]
-                low = [i + 1 for i, texts in enumerate(readings) if len(texts[0].strip()) < config.MIN_TEXT_CHARS_PER_PAGE]
+                low = [i + 1 for i, texts in enumerate(readings) if limited_text(texts[0])]
 
                 def add(theme: str, quote: str, page: int, kind: str, **fields: object) -> None:
                     if page > len(views) or not any(normalize(quote) in view for view in views[page-1]):
@@ -308,15 +389,24 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                     sidecar = config.PROCESSED_DIR / r.id / "topic_evidence.json"
                 # VA/SC have reviewed role-bearing passages. Do not dilute them
                 # with keyword-only appendix/CV material from the same filings.
-                if sidecar.exists() and r.jurisdiction not in {"VA", "SC"}:
-                    held = DocumentEvidence.model_validate_json(sidecar.read_bytes())
-                    if held.pdf_sha256 != sha or held.source_url != r.pdf_download_url:
-                        raise ValueError(f"{r.id}: topic source identity changed")
-                    for e in held.excerpts:
-                        if substantive_reference(e.quote):
-                            add(e.theme, e.quote, e.pdf_page, "Document topic excerpt")
-                        else:
-                            omitted += 1
+                if r.jurisdiction not in {"VA", "SC"} and r.collection != "state_reference" and (sidecar.exists() or not r.structured):
+                    accepted: dict[str, tuple[str,int]] = {}
+                    rejected = 0
+                    if sidecar.exists():
+                        topic_evidence = DocumentEvidence.model_validate_json(sidecar.read_bytes())
+                        if topic_evidence.pdf_sha256 != sha or topic_evidence.source_url != r.pdf_download_url:
+                            raise ValueError(f"{r.id}: topic source identity changed")
+                        for e in topic_evidence.excerpts:
+                            if substantive_reference(e.quote):
+                                accepted[e.theme] = (e.quote,e.pdf_page)
+                            else:
+                                rejected += 1
+                    if not r.structured and (not sidecar.exists() or rejected):
+                        for theme, quote, page in topic_prose_quotes(pdf):
+                            accepted.setdefault(theme,(quote,page))
+                    omitted += rejected
+                    for theme,(quote,page) in accepted.items():
+                        add(theme, quote, page, "Document topic excerpt")
                 for f in r.findings:
                     audit = r.collection in {"ferc_audit", "state_audit"}
                     fields = [(f.summary or "", ("Audit other matter" if f.is_other_matter else "Audit finding excerpt") if audit else "Structured source excerpt", None)]
@@ -337,14 +427,18 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                             break
                         if not found and text.strip():
                             omitted += 1
+        if r.collection == "state_reference":
+            omitted += len(rows)
+            rows = []
         evidence.extend(rows)
         documents.append(CatalogDocument(id=r.id, jurisdiction=r.jurisdiction, collection=r.collection, company=r.company,
             docket=r.docket, issued_date=(date_receipt.issued_date if sha else None) if date_receipt else r.issued_date,
-            date_receipt=date_receipt if sha else None, doc_type=r.doc_type or "FERC audit report",
+            date_receipt=date_receipt if sha else None, doc_type=(date_receipt.doc_type if date_receipt and sha else None) or r.doc_type or ("FERC audit report" if r.jurisdiction == "FERC" else "Source document"),
             forms=form_receipt.forms if form_receipt else r.forms, form_receipt=form_receipt if sha else None,
             source_url=r.pdf_download_url, source_page_url=r.source_page_url, pdf_sha256=sha, page_count=pages,
             low_text_pages=low, evidence_count=len(rows), omitted_fields=omitted,
-            coverage_note="Source PDF unavailable locally; no admitted passages" if sha is None else
+            coverage_note="Reference record excluded from utility case comparisons" if r.collection == "state_reference" else
+                "Source PDF unavailable locally; no admitted passages" if sha is None else
                 "Page-verified selected passages" if rows else "Readable/held source; no admitted passages"))
     payload = {"schema_version": 1, "verified_at": verified_at.isoformat(), "extractor": f"PyMuPDF {fitz.VersionBind}",
                "rules": EVIDENCE_RULES, "documents": [json.loads(d.model_dump_json()) for d in documents],
@@ -366,8 +460,14 @@ def main() -> None:
         return
     if args.verified_at is None:
         parser.error("--verified-at is required when building")
-    states = args.states or (sorted({d.jurisdiction for d in load_catalog().documents}) if CATALOG_PATH.exists() else ["VA", "SC", "FERC"])
+    previous = load_catalog(args.out, previous_snapshot=True) if args.out.exists() else load_catalog(previous_snapshot=True) if CATALOG_PATH.exists() else None
+    states = args.states or (sorted({d.jurisdiction for d in previous.documents}) if previous else ["VA", "SC", "FERC"])
     catalog = build_catalog(states, args.verified_at)
+    if previous:
+        try:
+            preserve_verified_sources(previous, catalog)
+        except ValueError as exc:
+            parser.error(str(exc))
     # Publish atomically so a simultaneous local review sees a complete snapshot.
     temporary = None
     try:

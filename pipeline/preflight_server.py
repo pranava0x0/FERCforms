@@ -114,7 +114,7 @@ def handler_for(catalog: Catalog) -> Type[BaseHTTPRequestHandler]:
                 self.message(415, "Bounded application/json body required")
                 return
             length = self.headers.get("Content-Length", "")
-            if not length.isdecimal() or not 0 < int(length) <= MAX_PACKET_BYTES:
+            if not length.isdecimal() or len(length) > len(str(MAX_PACKET_BYTES)) or not 0 < int(length) <= MAX_PACKET_BYTES:
                 self.message(413, "Review packet size limit exceeded")
                 return
             try:
@@ -155,4 +155,4 @@ def serve(port: int, catalog_path: Path) -> None:
         try:
             server.serve_forever()
         except KeyboardInterrupt:
-            logger.info("Private viewer stopped; in-memory session cleared")
+            logger.info("Private viewer stopped; clear or close its browser tab to remove in-memory review state")

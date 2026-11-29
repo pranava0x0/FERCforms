@@ -27,7 +27,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 
 from pipeline import config
 from pipeline.evidence import normalize
-from pipeline.preflight_catalog import CATALOG_PATH, KNOWN_FORMS, Catalog, CatalogDocument, SourceEvidence, digest, literal_topic_terms, load_catalog
+from pipeline.preflight_catalog import CATALOG_PATH, KNOWN_FORMS, Catalog, CatalogDocument, SourceEvidence, digest, limited_text, literal_topic_terms, load_catalog
 
 logger = logging.getLogger(__name__)
 MAX_BYTES = 50 * 1024 * 1024
@@ -76,7 +76,7 @@ class Draft(BaseModel):
             raise ValueError("duplicate page labels or draft text limit exceeded")
         if self.input_format == "text" and any(p.page_number is not None for p in self.pages):
             raise ValueError("plain text cannot have invented PDF page numbers")
-        if any(p.low_text != (len(p.text.strip()) < config.MIN_TEXT_CHARS_PER_PAGE) for p in self.pages):
+        if any(p.low_text != limited_text(p.text) for p in self.pages):
             raise ValueError("draft text-coverage flags differ")
         return self
 
@@ -144,6 +144,8 @@ def _pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
                     # Some OSes expose limits they cannot lower. The parent
                     # independently enforces the full wall-clock deadline.
                     pass
+        fitz.TOOLS.mupdf_display_errors(False)
+        fitz.TOOLS.mupdf_display_warnings(False)
         with fitz.open(stream=data, filetype="pdf") as pdf:
             if pdf.needs_pass:
                 raise ValueError("Encrypted PDF: use an authorized unencrypted local copy")
@@ -156,7 +158,7 @@ def _pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
                 if total > MAX_TEXT:
                     raise ValueError("Extracted text limit exceeded")
                 pages.append({"id": f"page-{i+1}", "page_number": i+1, "label": f"PDF page {i+1}", "text": text,
-                              "low_text": len(text.strip()) < config.MIN_TEXT_CHARS_PER_PAGE})
+                              "low_text": limited_text(text)})
             result = {"pages": pages}
     except ValueError as exc:
         result = {"error": str(exc)[:500]}
@@ -164,7 +166,7 @@ def _pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
         result = {"error": f"PDF could not be read ({type(exc).__name__}); no review was saved"}
     try:
         # JSON IPC, not unpickling data produced by the native parser process.
-        connection.send_bytes(json.dumps(result).encode())
+        connection.send_bytes(json.dumps(result, ensure_ascii=False).encode())
     except (OSError, EOFError):
         pass
     finally:
@@ -211,10 +213,12 @@ def extract_private_pdf(data: bytes, max_pages: int, timeout: float = PDF_TIMEOU
 
 
 def read_draft(path: Path, max_bytes: int = MAX_BYTES, max_pages: int = MAX_PAGES) -> Draft:
-    info = path.stat()
-    if not stat.S_ISREG(info.st_mode) or info.st_size > max_bytes:
-        raise ValueError(f"Input must be a regular file no larger than {max_bytes} bytes")
-    with path.open("rb") as source:
+    # Inspect the opened descriptor, so a renamed path cannot substitute a pipe
+    # after a separate stat. Nonblocking open also rejects FIFOs without waiting.
+    with os.fdopen(os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)), "rb") as source:
+        info = os.fstat(source.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size > max_bytes:
+            raise ValueError(f"Input must be a regular file no larger than {max_bytes} bytes")
         data = source.read(max_bytes + 1)
     if len(data) > max_bytes or not data:
         raise ValueError("Empty input or input byte limit exceeded")
@@ -228,7 +232,7 @@ def read_draft(path: Path, max_bytes: int = MAX_BYTES, max_pages: int = MAX_PAGE
     elif suffix in {".txt", ".text"}:
         text = data.decode("utf-8-sig")
         pages = [DraftPage(id="text-1", label="Text section 1 — no PDF pagination supplied", text=text,
-                           low_text=len(text.strip()) < config.MIN_TEXT_CHARS_PER_PAGE)]
+                           low_text=limited_text(text))]
         fmt, extractor = "text", "UTF-8 text; no PDF pagination"
     elif suffix == ".json":
         try:
@@ -246,7 +250,7 @@ def read_draft(path: Path, max_bytes: int = MAX_BYTES, max_pages: int = MAX_PAGE
             if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= MAX_PAGE_LABEL:
                 raise ValueError(f"Supplied page label must be an integer from 1 to {MAX_PAGE_LABEL}")
             pages.append(DraftPage(id=f"page-{number}", page_number=number, label=f"Supplied page {number}", text=p["text"],
-                                   low_text=len(p["text"].strip()) < config.MIN_TEXT_CHARS_PER_PAGE))
+                                   low_text=limited_text(p["text"])))
         fmt, extractor = "page_json", "User-supplied page-indexed UTF-8 text; pagination not PDF-verified"
     else:
         raise ValueError("Supported inputs: .pdf, .txt, or page-indexed .json")
@@ -283,7 +287,10 @@ def segments(page: DraftPage) -> list[DraftCitation]:
 
 def rules_version(catalog: Catalog) -> str:
     return digest({"engine": ENGINE_VERSION, "rules": catalog.rules, "questions": QUESTIONS,
-                   "max_flags": MAX_FLAGS, "source_limit": 3, "matching": "literal-left-boundary; whole draft segments; docket/utility before shared literal terms; curated/date tie-break"})
+                   "max_flags": MAX_FLAGS, "source_limit": 3, "text_coverage": "short-or-garbled-v1",
+                   "min_text_chars": config.MIN_TEXT_CHARS_PER_PAGE,
+                   "source_scope": "dated; exact form context; exclude identical input and state references",
+                   "matching": "literal-left-boundary; exclude capitalize-on-issue/opportunity idioms; whole draft segments; docket/utility before shared literal terms; curated/date tie-break"})
 
 
 def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
@@ -295,7 +302,8 @@ def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
     held = [d for d in catalog.documents if d.jurisdiction == scope.jurisdiction or scope.analogies]
     compatible = [d for d in held if d.jurisdiction != "FERC" or not scope.form or scope.form in d.forms]
     dated = [d for d in compatible if d.issued_date is not None and d.issued_date <= scope.as_of]
-    eligible = [d for d in dated if d.pdf_sha256 != draft.sha256]
+    different = [d for d in dated if d.pdf_sha256 != draft.sha256]
+    eligible = [d for d in different if d.collection != "state_reference"]
     docs = {d.id: d for d in eligible}
     candidates = [e for e in catalog.evidence if e.document_id in docs]
     source_terms = {e.id: set(literal_topic_terms(e.quote, {e.theme: catalog.rules[e.theme]}).get(e.theme, [])) for e in candidates}
@@ -345,7 +353,8 @@ def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
     selected = [e for e in catalog.evidence if e.id in used]
     coverage = {"held_historical_documents": len(held), "form_compatible_documents": len(compatible),
         "form_excluded_documents": len(held)-len(compatible), "date_eligible_documents": len(dated),
-        "same_input_documents_excluded": len(dated)-len(eligible), "eligible_review_documents": len(eligible),
+        "same_input_documents_excluded": len(dated)-len(different), "reference_documents_excluded": len(different)-len(eligible),
+        "eligible_review_documents": len(eligible),
         "future_documents_excluded": sum(d.issued_date is not None and d.issued_date > scope.as_of for d in compatible),
         "undated_documents_excluded": sum(d.issued_date is None for d in compatible),
         "verified_source_documents": sum(d.pdf_sha256 is not None for d in eligible),
@@ -359,10 +368,10 @@ def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
     limitations = [
         "Questions are deterministic topic matches for human review, not findings, rule applicability, predicted outcomes, or a compliance verdict.",
         "Search covers selected source-verified passages in held documents, not full dockets or every PDF page. No match does not mean no issue.",
-        "Dates are document issuance dates. Later and undated sources are excluded; current legal effect is not established.",
+        "Cutoff compares recorded document dates. Source receipts identify issuance, filed/entered, or printed document dates. Later and undated sources are excluded; current legal effect is not established.",
         "Utility and docket prioritize evidence; other utilities remain examples. Other jurisdictions appear only when analogies are explicitly enabled.",
         "Form filtering uses the source report's recorded form context; an audit passage is not necessarily specific to that form. Numeric and XBRL fields are not validated.",
-        "Low-text pages may be blank or scanned. No OCR is performed. Negation, exceptions, and repeated language require context review.",
+        "Low-text pages may be blank, scanned, or visibly garbled. No OCR is performed. Negation, exceptions, and repeated language require context review.",
     ]
     if unsupported:
         limitations.append("No eligible cited question for: " + "; ".join(sorted(unsupported)))
@@ -390,8 +399,12 @@ def validate_packet(value: object, catalog: Catalog) -> Packet:
 def protected_roots() -> list[Path]:
     """Protect every Git worktree, not only the checkout running this process."""
     roots = [config.ROOT.resolve()]
-    result = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=config.ROOT, capture_output=True, text=True, check=True)
-    roots.extend(Path(line.removeprefix("worktree ")).resolve() for line in result.stdout.splitlines() if line.startswith("worktree "))
+    try:
+        result = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=config.ROOT, capture_output=True, text=True, check=False, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return roots  # Archive installs still protect ROOT and every .git ancestor.
+    if result.returncode == 0:
+        roots.extend(Path(line.removeprefix("worktree ")).resolve() for line in result.stdout.splitlines() if line.startswith("worktree "))
     return roots
 
 
