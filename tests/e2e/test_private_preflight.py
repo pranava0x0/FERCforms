@@ -543,6 +543,35 @@ def test_history_return_does_not_restore_private_packet(site_browser: Browser, p
         page.close()
 
 
+@pytest.mark.parametrize('width,height',[(375,812),(768,1024),(1280,800),(1440,900)])
+def test_return_to_public_explorer_sends_no_private_state(site_browser: Browser, private_url: str,
+        packet_factory: Callable[...,Path], width: int, height: int) -> None:
+    marker='PRIVATE_RETURN_SYNTHETIC_6098'
+    public='https://pranava0x0.github.io/FERCforms/'
+    path=packet_factory(plain=True,text=f'The proposed fuel costs and purchased power expenses include the synthetic marker {marker} for this local test.')
+    page=site_browser.new_page(viewport={'width':width,'height':height})
+    requests=[]
+    # The public page is replayed locally; no test draft is sent to a remote site.
+    page.route(public,lambda route:route.fulfill(content_type='text/html',body='<h1>Public explorer</h1>'))
+    page.on('request',lambda request:requests.append(request))
+    try:
+        open_packet(page,private_url,path)
+        page.locator('.question').first.get_by_label('Private reviewer note',exact=True).fill(marker)
+        back=page.get_by_role('navigation',name='Review navigation').get_by_role('link',name='Explorer',exact=True)
+        expect(back).to_be_in_viewport()
+        assert back.bounding_box()['height']>=44
+        back.click();expect(page).to_have_url(public)
+        external=[r for r in requests if not r.url.startswith(private_url)]
+        assert len(external)==1 and external[0].url==public and external[0].post_data is None
+        assert 'referer' not in external[0].all_headers()
+        page.go_back();expect(page.locator('#review')).to_be_hidden()
+        assert marker not in page.locator('body').text_content()
+        assert page.locator('#packet-file').input_value()==''
+        assert page.context.storage_state()=={'cookies':[],'origins':[]}
+    finally:
+        page.close()
+
+
 def test_deep_plain_text_jump_keeps_highlight_and_return_visible(site_browser: Browser, private_url: str, packet_factory: Callable[..., Path]) -> None:
     text = '\n\n'.join(f'Schedule {i} supports fuel costs, purchased power and cost allocation with the detailed records for this filing.' for i in range(80))
     page = site_browser.new_page(viewport={'width':375,'height':812}, color_scheme='dark')

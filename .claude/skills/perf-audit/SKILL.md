@@ -1,14 +1,11 @@
 ---
 name: perf-audit
-description: Audit the FERC Audit Explorer's front-end performance for THIS project — page weight, request count, gzip transfer size, and preload/double-fetch checks against the static site in docs/. Use when the user says "run perf", "perf test", "check performance", "page weight", "payload size", "is the site too heavy", "audit requests", or similar. There is no automated perf suite — this skill IS the perf check. Encodes the exact measurement commands, the recorded baseline, and the known non-bugs so they aren't re-chased.
+description: Audit the FERC Audit Explorer's front-end performance for THIS project — page weight, request count, gzip transfer size, and preload/double-fetch checks against the static site in docs/. Use when the user says "run perf", "perf test", "check performance", "page weight", "payload size", "is the site too heavy", "audit requests", or similar. Includes repeatable browser journey checks and a compressed payload/request audit. Encodes the exact measurement commands, the recorded baseline, and the known non-bugs so they aren't re-chased.
 ---
 
 # Front-end performance audit — FERC Audit Explorer
 
-The site is static vanilla HTML/CSS/JS in `docs/` reading baked `docs/data/*.json`. There is **no
-pytest perf suite** — perf is a payload + request audit against the project's CLAUDE.md principles
-("minimize page weight and request count", "benchmark against best-in-class", "only load libraries
-used on the page"). This skill is the repeatable closed loop for it.
+The site is static vanilla HTML/CSS/JS in `docs/` reading baked `docs/data/*.json`. Use `tests/e2e/test_entry_journeys.py` for first-report depth, direct source navigation and index-fetch guards. This skill adds the compressed payload/request audit required by AGENTS.md.
 
 **Golden rule (this session's scar tissue): measure, don't assume. Fix only a *confirmed* regression.**
 A static read of `index.html` can make a correct setup look broken (see the preload note below) — always
@@ -53,7 +50,11 @@ then in the page run Resource Timing — it records every real network fetch:
 `reportsIndexFetchCount` **must be 1**. Two entries (`initiatorType` `link` *and* `fetch`) = the preload
 is being discarded and re-downloaded — a real regression to fix.
 
-## 3. Current baseline (2026-09-24)
+## 3. Current baseline (2026-11-28)
+
+At 490 records, controlled DNT-enabled Chrome measurements across five collections and four viewports record 10 first-party resources, one index fetch and zero full-corpus fetches. First report depth is 0.40–0.51 screens. Local content-ready times are 69–112 ms; these are not production timings. The index is 43,281 bytes gzip after adding direct official sources (previously 33,085); HTML/CSS/JS grow by under 1 KB combined. Run `FERC_UAT_DIR=uat-screenshots/current python -m pytest tests/e2e/test_entry_journeys.py -q` in the browser environment to reproduce. Keep screenshots local. [Receipt](../../../docs/navigation-uat-2026-11-28.json); UAT summary: `uat.md`.
+
+### Previous baseline (2026-09-24)
 
 | Metric | Value |
 | --- | --- |

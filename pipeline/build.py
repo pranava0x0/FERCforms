@@ -78,7 +78,7 @@ CARD_FIELDS: list[str] = [
 # Rollups the index carries so the stream can show a recommendation pill and a
 # report-level $ pill (and sort by them) without fetching finding bodies. Derived
 # from findings at bake time, so merge_split drops them to reverse the split.
-DERIVED_INDEX_FIELDS: tuple[str, ...] = ("rec_count", "amount_max", "evidence_themes", "finding_theme_counts")
+DERIVED_INDEX_FIELDS: tuple[str, ...] = ("rec_count", "amount_max", "evidence_themes", "finding_theme_counts", "source_url")
 
 
 def _write_json(path: Path, payload) -> None:
@@ -98,7 +98,7 @@ def _write_json_min(path: Path, payload) -> None:
 def split_reports(report_dicts: list[dict]) -> tuple[list[dict], dict[str, dict]]:
     """Split baked report dicts into (index, details-by-collection).
 
-    Index entries carry CARD_FIELDS plus the two derived rollups; detail entries
+    Index entries carry CARD_FIELDS plus derived card metadata; detail entries
     carry every remaining field, keyed by report id within their collection.
     Pure function — see merge_split for the exact inverse.
     """
@@ -115,6 +115,10 @@ def split_reports(report_dicts: list[dict]) -> tuple[list[dict], dict[str, dict]
         entry["amount_max"] = max(amounts) if amounts else None
         entry["evidence_themes"] = sorted({e["theme"] for e in (r.get("topic_evidence") or {}).get("excerpts", [])})
         entry["finding_theme_counts"] = dict(Counter(t for f in findings for t in f.get("themes", [])))
+        # Keep the official source reachable from a closed card. FERC's public
+        # file list is browser-facing; other collections expose the document URL.
+        entry["source_url"] = (r.get("source_page_url") if r.get("jurisdiction") == "FERC"
+                               else r.get("pdf_download_url") or r.get("source_page_url"))
         index.append(entry)
         details.setdefault(r["collection"], {})[r["id"]] = {
             k: v for k, v in r.items() if k not in CARD_FIELDS
