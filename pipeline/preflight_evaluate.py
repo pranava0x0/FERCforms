@@ -22,7 +22,7 @@ from pipeline import config
 from pipeline.evidence import pdf_for
 from pipeline.models import AuditReport
 from pipeline.preflight import MAX_PAGES, Packet, rules_version, validate_packet
-from pipeline.preflight_catalog import Catalog, CatalogDocument, load_catalog
+from pipeline.preflight_catalog import Catalog, CatalogDocument, digest, load_catalog
 from pipeline.patterns import load_reports
 
 logger = logging.getLogger(__name__)
@@ -93,7 +93,10 @@ def replay_one(document: CatalogDocument, form: str, report: AuditReport, catalo
             if pages[citation.page_id].text[citation.start:citation.end] != citation.quote:
                 raise ValueError('Replay citation offsets differ from the extracted draft')
         return {'input_report_id': document.id, 'input_source_url': document.source_url,
-                'input_sha256': document.pdf_sha256, 'pdf_pages': document.page_count, 'jurisdiction': document.jurisdiction,
+                'input_sha256': document.pdf_sha256, 'input_extractor': packet.draft.extractor,
+                'draft_pages_sha256': digest([p.model_dump(mode='json') for p in packet.draft.pages]),
+                'questions_sha256': digest([item.model_dump(mode='json') for item in packet.items]),
+                'pdf_pages': document.page_count, 'jurisdiction': document.jurisdiction,
                 'form': form, 'as_of': document.issued_date.isoformat(), 'seconds': round(time.monotonic()-started, 3),
                 'status': 'passed', 'questions': len(packet.items), 'coverage': packet.coverage,
                 'selected_document_ids': sorted(evidence_documents),

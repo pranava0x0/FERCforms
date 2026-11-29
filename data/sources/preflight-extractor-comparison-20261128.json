@@ -1,0 +1,73 @@
+{
+  "evaluated_at": "2026-11-28",
+  "scope": "Held public PDF inputs only; no private filing used",
+  "corpus_version": "31f5d2cecc1e1c8069cd7b987c1fc86e5455a67ae9203ddc3fe45945a56c1e4e",
+  "primary_receipt": "data/sources/preflight-case-evaluation-20261128.json",
+  "primary_extractors": [
+    "PyMuPDF 1.26.4; text reading order"
+  ],
+  "pinned_extractors": [
+    "PyMuPDF 1.26.5; text reading order"
+  ],
+  "paired_runs": 52,
+  "distinct_input_pdfs": 50,
+  "all_contract_checks_passed": true,
+  "matching_draft_page_fingerprints": 51,
+  "matching_question_fingerprints": 52,
+  "differences": [
+    {
+      "input_report_id": "2026-02-16_louisville-gas-electric_ky-2025-00114",
+      "form": "",
+      "as_of": "2026-02-16",
+      "different_fields": [
+        "draft_pages_sha256"
+      ],
+      "primary_questions": 100,
+      "pinned_questions": 100,
+      "source_url": "https://psc.ky.gov/pscscf/2025%20Cases/2025-00114/20260216_PSC_ORDER01.pdf",
+      "physical_page_differences": [
+        {
+          "pdf_page": 360,
+          "different_fields": [
+            "text"
+          ],
+          "primary_characters": 492,
+          "pinned_characters": 486,
+          "primary_low_text": true,
+          "pinned_low_text": true
+        },
+        {
+          "pdf_page": 361,
+          "different_fields": [
+            "text"
+          ],
+          "primary_characters": 339,
+          "pinned_characters": 331,
+          "primary_low_text": true,
+          "pinned_low_text": true
+        },
+        {
+          "pdf_page": 362,
+          "different_fields": [
+            "text"
+          ],
+          "primary_characters": 61,
+          "pinned_characters": 59,
+          "primary_low_text": true,
+          "pinned_low_text": true
+        },
+        {
+          "pdf_page": 363,
+          "different_fields": [
+            "text"
+          ],
+          "primary_characters": 75,
+          "pinned_characters": 73,
+          "primary_low_text": true,
+          "pinned_low_text": true
+        }
+      ]
+    }
+  ],
+  "limits": "Observed consistency on these held public PDFs; no general cross-version extraction guarantee"
+}
