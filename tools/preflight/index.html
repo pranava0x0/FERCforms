@@ -10,14 +10,14 @@
 </head>
 <body>
   <a class="skip" href="#review">Skip to review</a>
-  <header><strong>Private filing preflight</strong><button id="theme" type="button" aria-label="Toggle dark mode">Light / dark</button></header>
+  <header><a class="explorer-home" href="https://pranava0x0.github.io/FERCforms/" rel="noreferrer">Back to explorer</a><button id="theme" type="button" aria-label="Toggle dark mode">Light / dark</button></header>
   <main>
-    <h1>Review a filing, locally.</h1>
-    <p>Pair draft passages with source-linked questions from historical utility records. These are reading leads for a reviewer, not findings, predictions, or a compliance verdict.</p>
-    <p class="privacy">Local session · No analytics or model API · No automatic saves. Draft text and notes stay on this machine. Official sources open only when clicked, without draft data or a referrer.</p>
+    <h1>Review a draft filing</h1>
+    <p>Review questions beside the draft and historical source passages.</p>
+    <p class="privacy">Drafts and notes stay on this computer. Nothing is saved automatically. Sources open only when clicked, without draft data or a referrer. Questions need a human review.</p>
     <section class="panel" aria-labelledby="open-heading">
       <h2 id="open-heading">Open a private review packet</h2>
-      <p>Create one with the local CLI, then select its JSON file here. Source and draft citations are read-only; your questions, statuses and notes can be edited. Export edits before opening another packet or leaving this page.</p>
+      <p>Create a packet with the local command, then select it here. Export edits before opening another packet or leaving this page.</p>
       <label for="packet-file">Local review packet (.json)</label>
       <input id="packet-file" type="file" accept=".json,application/json" autocomplete="off">
       <div class="actions"><button id="open" type="button" disabled>Open review</button><button id="clear" type="button" disabled>Clear this session</button></div>
@@ -27,7 +27,7 @@
     <section id="review" aria-label="Private review" hidden>
       <section class="panel" id="scope" aria-label="Review scope"></section>
       <details class="panel" id="coverage"><summary>Coverage and limitations</summary><dl id="counts"></dl><ul id="limitations"></ul></details>
-      <nav class="review-nav" aria-label="Review navigation"><a href="#questions-heading">Questions</a><a href="#draft-heading">Draft</a><a href="#export-heading">Export</a><button id="return-question" class="draft-return" type="button" aria-label="Back to review question" hidden>Back</button></nav>
+      <nav class="review-nav" aria-label="Review navigation"><a href="#questions-heading">Questions</a><a href="#draft-heading">Draft</a><a href="#export-heading">Export</a><a href="https://pranava0x0.github.io/FERCforms/" rel="noreferrer">Explorer</a><button id="return-question" class="draft-return" type="button" aria-label="Back to review question" hidden>Back</button></nav>
       <div class="review-layout">
         <section aria-label="Review questions"><h2 id="questions-heading" tabindex="-1">Questions to review</h2>
           <label for="status-filter">Show questions</label><select id="status-filter"><option value="all">All statuses</option><option value="needs_review">Needs review</option><option value="addressed">Addressed</option><option value="dismissed">Dismissed</option></select>

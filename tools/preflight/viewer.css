@@ -5,6 +5,7 @@
 * { box-sizing:border-box; } [hidden] { display:none !important; }
 body { margin:0; background:var(--bg); color:var(--text); font-size:16px; line-height:1.55; }
 header { display:flex; gap:16px; justify-content:space-between; align-items:center; padding:16px; border-bottom:1px solid var(--border); }
+.explorer-home { display:inline-flex; align-items:center; min-height:44px; padding:8px 0; }
 main { max-width:1320px; padding:16px 16px 48px; margin:auto; }
 h1,h2,h3 { font-family:Charter,"Iowan Old Style",Palatino,Georgia,serif; line-height:1.25; } h1 { font-size:32px; } h2 { font-size:25px; } h3 { font-size:21px; }
 a { color:var(--accent); } button,input,textarea,select { font:inherit; color:inherit; }
@@ -36,4 +37,4 @@ pre { white-space:pre-wrap; font:inherit; overflow-wrap:anywhere; margin:0; }.dr
 .review-nav a { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border-radius:6px; background:var(--surface-2); }
 #questions-heading,#draft-heading,#export-heading,.question,.draft-page,mark { scroll-margin-top:90px; }
 .draft-return { margin:0; }
-@media(max-width:360px) { #questions-heading,#draft-heading,#export-heading,.question,.draft-page,mark { scroll-margin-top:150px; } }
+@media(max-width:639px) { #questions-heading,#draft-heading,#export-heading,.question,.draft-page,mark { scroll-margin-top:150px; } }

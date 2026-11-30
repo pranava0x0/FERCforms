@@ -78,7 +78,7 @@ def open_packet(page: Page, url: str, path: Path) -> dict:
     ("PA",""),("NY",""),("NJ",""),("FL",""),("IL",""),("MO",""),("CA",""),
     ("AR",""),("AZ",""),("CO",""),("CT",""),("DC",""),("DE",""),("IN",""),("KY",""),("LA",""),
     ("MD",""),("MS",""),("MT",""),("ND",""),("NE",""),("NM",""),("OR",""),("RI",""),("TN",""),
-    ("TX",""),("UT",""),("WA",""),("WI",""),("MN",""),("SD",""),("ID",""),("KS","")])
+    ("TX",""),("UT",""),("WA",""),("WI",""),("MN",""),("SD",""),("ID",""),("KS",""),("MA",""),("VT","")])
 def test_cited_questions_have_exact_draft_and_historical_sources(site_browser: Browser,private_url: str,packet_factory: Callable[...,Path],state: str,form: str) -> None:
     page=site_browser.new_page()
     try:
@@ -396,7 +396,7 @@ def test_question_limit_is_visible_beside_the_filtered_count(site_browser: Brows
         page.close()
 
 
-@pytest.mark.parametrize('report_id', [
+@pytest.mark.parametrize('report_id,width,height', [(rid,1280,900) for rid in [
     '2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony',
     '2025-04-30_dominion-energy-south-carolina_sc-2025-2-e-fuel-final-order',
     '2025-02-04_nyseg-rge_ny-23-m-0103-mo-audit-final-report',
@@ -406,8 +406,13 @@ def test_question_limit_is_visible_beside_the_filtered_count(site_browser: Brows
     '2022-06-30_southern-california-edison_ca-a19-08-013-track-3-decision',
     '2025-09-25_firstenergy-pennsylvania-electric_pa-mei',
     '2026-09-18_niagara-mohawk-power-corporation_fa25-3',
-])
-def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url: str, tmp_path: Path, report_id: str) -> None:
+]] + [(rid,width,height) for rid in [
+    '2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order',
+    '2020-11-12_vermont-electric-utilities_vt-20-0097-inv-net-metering-order',
+    '2022-06-17_vermont-electric-utilities_vt-22-0334-inv-net-metering-order',
+] for width,height in [(375,812),(768,1024),(1280,800),(1440,900)]])
+def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url: str, tmp_path: Path,
+        report_id: str, width: int, height: int) -> None:
     catalog = json.loads((REPO / 'data/preflight_catalog.json').read_text())
     document = next(d for d in catalog['documents'] if d['id'] == report_id)
     source = REPO / 'data/raw' / f'{report_id}.pdf'
@@ -426,7 +431,7 @@ def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url:
     if document['jurisdiction'] == 'FERC' and document['forms']:
         command.extend(['--form', document['forms'][0]])
     subprocess.run(command, cwd=REPO, check=True, capture_output=True, timeout=90)
-    page = site_browser.new_page()
+    page = site_browser.new_page(viewport={"width":width,"height":height})
     requests = []
     page.on('request', lambda request: requests.append(request))
     try:
@@ -457,6 +462,7 @@ def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url:
             assert edited['items'][0]['note'] == 'Public-case QA note'
         assert all(urlsplit(request.url).hostname == '127.0.0.1' for request in requests)
         assert page.context.storage_state() == {'cookies': [], 'origins': []}
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     finally:
         page.close()
 
@@ -539,6 +545,40 @@ def test_history_return_does_not_restore_private_packet(site_browser: Browser, p
         assert page.locator('#packet-file').input_value() == ''
         assert marker not in page.locator('body').text_content()
         assert page.context.storage_state() == {'cookies': [], 'origins': []}
+    finally:
+        page.close()
+
+
+@pytest.mark.parametrize('width,height',[(375,812),(768,1024),(1280,800),(1440,900)])
+def test_return_to_public_explorer_sends_no_private_state(site_browser: Browser, private_url: str,
+        packet_factory: Callable[...,Path], width: int, height: int) -> None:
+    marker='PRIVATE_RETURN_SYNTHETIC_6098'
+    public='https://pranava0x0.github.io/FERCforms/'
+    path=packet_factory(plain=True,text=f'The proposed fuel costs and purchased power expenses include the synthetic marker {marker} for this local test.')
+    page=site_browser.new_page(viewport={'width':width,'height':height},has_touch=width<1024,is_mobile=width<1024)
+    requests=[]
+    # The public page is replayed locally; no test draft is sent to a remote site.
+    page.route(public,lambda route:route.fulfill(content_type='text/html',body='<h1>Public explorer</h1>'))
+    page.on('request',lambda request:requests.append(request))
+    try:
+        open_packet(page,private_url,path)
+        page.locator('.question').first.get_by_label('Private reviewer note',exact=True).fill(marker)
+        back=page.get_by_role('navigation',name='Review navigation').get_by_role('link',name='Explorer',exact=True)
+        expect(back).to_be_in_viewport()
+        assert back.bounding_box()['height']>=44
+
+        if width<1024:
+            back.tap()
+        else:
+            back.click()
+        expect(page).to_have_url(public)
+        external=[r for r in requests if not r.url.startswith(private_url)]
+        assert len(external)==1 and external[0].url==public and external[0].post_data is None
+        assert 'referer' not in external[0].all_headers()
+        page.go_back();expect(page.locator('#review')).to_be_hidden()
+        assert marker not in page.locator('body').text_content()
+        assert page.locator('#packet-file').input_value()==''
+        assert page.context.storage_state()=={'cookies':[],'origins':[]}
     finally:
         page.close()
 

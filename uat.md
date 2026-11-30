@@ -1,7 +1,23 @@
 # UAT Baseline — FERC Audit Explorer
 
 _Created: 2026-05-31_
-_Last run: 2026-09-24_
+_Last run: 2026-11-28_
+
+## Final state and navigation checks - November 28, 2026
+
+The catalog now includes selected records in 36 states, DC and twelve held FERC form contexts: 443 documents, 256 verified PDFs and 2,197 passages. Four Massachusetts/Vermont orders add seven reviewed position/outcome annotations; all prior public reports and catalog entries are unchanged. [Validation](docs/state-coverage-validation-2026-11-28.md).
+
+Both extractors passed 424 unit/data checks with 10 optional-cache skips. Browser suites passed 175 public and 97 private checks (272 total, no skips), including three new whole public inputs at all four viewports. Twenty source actions cover touch/Enter/mouse; four private return checks cover touch and history privacy. Fifty-five public-document/form replays passed; the five paired pinned-extractor cases retain the same draft and question fingerprints. The valid California PDF's CPU-limit failure was reproduced and corrected within the existing 45-second wall-clock deadline; failure diagnostics and cleanup are covered.
+
+All five collection buttons are now visible on phones and tablets, removing sideways swipes. The first report stays 0.45-0.67 screens down. Index gzip is 43,922 bytes; the final local DNT-controlled run records 34-40 ms content readiness, ten first-party entries, one index fetch and zero full-corpus downloads. These are local DOM/payload measurements, not production transfers or physical-device results. [Measurements](docs/navigation-uat-2026-11-28.json). The earlier checkpoint below used a horizontal collection strip.
+
+## Reports and return navigation — November 28, 2026
+
+Reports now follow search and collection selection. Patterns, coverage, charts and help remain available in one closed disclosure. Official sources open directly from closed report cards, including when detail data cannot load. The case brief and private review have explicit explorer links; the private review also keeps an Explorer action in its sticky controls. Returning clears the packet and sends no draft, notes or referrer.
+
+Twenty collection/viewport measurements at 375×812, 768×1024, 1280×800 and 1440×900 moved the first report from 1.04–2.04 screens down to 0.40–0.51. Report details and original sources each take one click; the case brief and return each take one navigation. All twenty source actions work without report-detail downloads. The full run passed 236 checks and exposed four offscreen return-link cases; the sticky return fix passed all seven focused navigation checks. The private-viewer rerun passed 82 checks; a California PDF parser stopped during concurrent heavy ingestion. Its isolated replay passed (27.24 seconds); resource limits remain unchanged and the failed run saved no review. The final serial run is recorded with the state expansion. Unit/data suite: 422 passed, 10 optional-cache skips.
+
+Local DNT-controlled content readiness measured 43–91 ms before and 69–112 ms after; this is not a speed improvement or production benchmark. First-party resource entries remain 10, index fetches one, full-corpus fetches zero. Index gzip estimate grows 33,085→43,281 bytes to put official sources on closed cards. HTML/CSS/JS combined grow by under 1 KB compressed. [Measurements](docs/navigation-uat-2026-11-28.json). Browser viewport tests cover responsive layouts; physical phones/tablets and production network conditions were not tested.
 
 ## Seven-state expansion — September 24, 2026
 

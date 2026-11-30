@@ -46,6 +46,7 @@ oauth*.json
 
 # OS
 .DS_Store
+uat-screenshots/
 
 # Local tooling / editor config (preview launch config, local settings, worktrees).
 # Track .claude/skills/ — project skills ship with the repo; ignore everything else.

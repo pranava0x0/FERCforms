@@ -2,7 +2,7 @@
 
 > This project's design source of truth. **Part I** (the numbered sections below) is the portfolio's universal visual discipline — keep it. **Part II** ([§15, end of file](#15--ferc-document-analysis--project-identity)) is the FERC-specific identity: a **periwinkle** palette and a **Google+ "stream + threaded"** layout. When the two conflict, Part II wins for this project.
 >
-> Companion files: [CLAUDE.md](CLAUDE.md) is the engineering principles; [AGENTS.md](AGENTS.md) is the agent workflow.
+> [AGENTS.md](AGENTS.md) contains the engineering and agent rules. CLAUDE.md imports it.
 
 ---
 
@@ -426,3 +426,7 @@ The dedicated VA/SC brief page reuses the palette, system fonts and native contr
 ### 15.9 Private filing preflight (2026-11-28)
 
 The private viewer lives outside the public site and reuses system fonts, periwinkle tokens and 44px controls. Draft/source passages render as text. Source claims stay read-only; reviewer questions, statuses and notes remain visibly separate. A draft link selects its exact physical/supplied page and scrolls to the original highlighted passage. Sticky review shortcuts and Back preserve context on mobile and in long text sections; private identifiers never enter navigation URLs. Render one draft page at a time for long filings; retain original labels in the page picker. Topic and status filters combine, while counts retain the full question denominator and any omitted matches. Limited-text sections remain visible as unsearched. Clear removes page/topic options as well as draft text and notes. Leaving the page clears state before history restoration; private text helpers and translation are disabled. Explicit local export is the only save action; edits made during an export remain marked unsaved. [Private tool](docs/private-filing-preflight.md).
+
+## Entry and return navigation
+
+Search, collection selection and reports appear before optional corpus summaries. Keep charts, patterns, coverage and help in the native “Patterns, coverage and help” disclosure. A closed report card provides its official source without loading details. All five collection choices stay visible on touch layouts; use two columns on phones and three on tablets. Both tools expose a clear explorer return; long private reviews retain it in sticky navigation. Preserve 44px controls and measure first-report depth across phone, tablet and desktop viewports.

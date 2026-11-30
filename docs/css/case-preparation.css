@@ -1,6 +1,6 @@
 .brief-shell { max-width: 1000px; margin: 24px auto; padding: 0 16px 48px; }
 .brief-shell h1, .brief-shell h2, .brief-shell h3 { font-family: var(--font-serif); }
-.brief-home { font-family: var(--font-serif); font-weight: 700; text-decoration: none; }
+.brief-home { display:inline-flex; align-items:center; min-height:44px; font-family: var(--font-serif); font-weight: 700; text-decoration: none; }
 .brief-controls { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .brief-controls > div { min-width: 0; }
 .brief-controls label { display: block; margin-bottom: 6px; font-weight: 600; }
