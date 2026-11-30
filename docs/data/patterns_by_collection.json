@@ -3005,14 +3005,14 @@
     "generated_at": "2026-11-28"
   },
   "state_rate_case": {
-    "report_count": 150,
+    "report_count": 154,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 138,
+      "electric": 141,
       "gas": 10,
-      "unknown": 2
+      "unknown": 3
     },
     "by_year": {
       "2005": 2,
@@ -3020,12 +3020,12 @@
       "2014": 2,
       "2018": 1,
       "2019": 2,
-      "2020": 1,
+      "2020": 2,
       "2021": 5,
-      "2022": 6,
+      "2022": 7,
       "2023": 9,
-      "2024": 27,
-      "2025": 55,
+      "2024": 28,
+      "2025": 56,
       "2026": 12
     },
     "by_function": {},
@@ -3161,6 +3161,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "MA",
+        "report_count": 2,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "DC",
         "report_count": 2,
         "finding_count": 0
@@ -3182,6 +3187,11 @@
       },
       {
         "jurisdiction": "AZ",
+        "report_count": 2,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "VT",
         "report_count": 2,
         "finding_count": 0
       },
@@ -3252,10 +3262,10 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 56,
+        "report_count": 57,
         "example_titles": [],
-        "evidence_count": 40,
-        "evidence_report_count": 40,
+        "evidence_count": 41,
+        "evidence_report_count": 41,
         "by_year": {
           "2005": 2,
           "2012": 1,
@@ -3264,7 +3274,7 @@
           "2021": 2,
           "2022": 3,
           "2024": 11,
-          "2025": 24,
+          "2025": 25,
           "2026": 2
         },
         "top_companies": [
@@ -3291,6 +3301,50 @@
         ]
       },
       {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 0,
+        "report_count": 54,
+        "example_titles": [],
+        "evidence_count": 49,
+        "evidence_report_count": 49,
+        "by_year": {
+          "2018": 1,
+          "2019": 2,
+          "2021": 2,
+          "2022": 3,
+          "2023": 3,
+          "2024": 10,
+          "2025": 17,
+          "2026": 7
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 4
+          },
+          {
+            "company": "Montana-Dakota Utilities Co.",
+            "report_count": 3
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 2
+          },
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 2
+          },
+          {
+            "company": "Dominion Energy South Carolina, Inc.",
+            "report_count": 2
+          }
+        ]
+      },
+      {
         "theme": "Cost of service & rates",
         "description": "Errors in rate-base or return inputs to cost-of-service rates.",
         "keywords": [
@@ -3302,10 +3356,10 @@
           "rate design"
         ],
         "finding_count": 0,
-        "report_count": 52,
+        "report_count": 54,
         "example_titles": [],
-        "evidence_count": 51,
-        "evidence_report_count": 51,
+        "evidence_count": 53,
+        "evidence_report_count": 53,
         "by_year": {
           "2014": 1,
           "2018": 1,
@@ -3313,8 +3367,8 @@
           "2021": 1,
           "2022": 1,
           "2023": 5,
-          "2024": 8,
-          "2025": 17,
+          "2024": 9,
+          "2025": 18,
           "2026": 7
         },
         "top_companies": [
@@ -3341,46 +3395,54 @@
         ]
       },
       {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
+        "theme": "Service reliability & vegetation management",
+        "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
         "keywords": [
-          "tariff"
+          "vegetation",
+          "electric reliability",
+          "service reliability",
+          "reliability performance",
+          "reliability metric",
+          "reliability program",
+          "reliability report",
+          "saidi",
+          "caidi",
+          "outage cause",
+          "outages caused",
+          "emergency outage",
+          "outage management",
+          "outage response"
         ],
         "finding_count": 0,
-        "report_count": 51,
+        "report_count": 16,
         "example_titles": [],
-        "evidence_count": 46,
-        "evidence_report_count": 46,
+        "evidence_count": 15,
+        "evidence_report_count": 15,
         "by_year": {
-          "2018": 1,
-          "2019": 2,
-          "2021": 2,
-          "2022": 2,
-          "2023": 3,
-          "2024": 9,
-          "2025": 16,
-          "2026": 7
+          "2024": 6,
+          "2025": 5,
+          "2026": 2
         },
         "top_companies": [
-          {
-            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 4
-          },
-          {
-            "company": "Montana-Dakota Utilities Co.",
-            "report_count": 3
-          },
           {
             "company": "Appalachian Power Company",
             "report_count": 2
           },
           {
-            "company": "Ameren Illinois Company",
-            "report_count": 2
+            "company": "Louisville Gas and Electric Company",
+            "report_count": 1
           },
           {
-            "company": "Dominion Energy South Carolina, Inc.",
-            "report_count": 2
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "Southwestern Electric Power Company (SWEPCO)",
+            "report_count": 1
+          },
+          {
+            "company": "Rocky Mountain Power (PacifiCorp)",
+            "report_count": 1
           }
         ]
       },
@@ -3477,58 +3539,6 @@
         ]
       },
       {
-        "theme": "Service reliability & vegetation management",
-        "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
-        "keywords": [
-          "vegetation",
-          "electric reliability",
-          "service reliability",
-          "reliability performance",
-          "reliability metric",
-          "reliability program",
-          "reliability report",
-          "saidi",
-          "caidi",
-          "outage cause",
-          "outages caused",
-          "emergency outage",
-          "outage management",
-          "outage response"
-        ],
-        "finding_count": 0,
-        "report_count": 15,
-        "example_titles": [],
-        "evidence_count": 14,
-        "evidence_report_count": 14,
-        "by_year": {
-          "2024": 5,
-          "2025": 5,
-          "2026": 2
-        },
-        "top_companies": [
-          {
-            "company": "Appalachian Power Company",
-            "report_count": 2
-          },
-          {
-            "company": "Louisville Gas and Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Ameren Illinois Company",
-            "report_count": 1
-          },
-          {
-            "company": "Southwestern Electric Power Company (SWEPCO)",
-            "report_count": 1
-          },
-          {
-            "company": "Rocky Mountain Power (PacifiCorp)",
-            "report_count": 1
-          }
-        ]
-      },
-      {
         "theme": "Affiliate / intercompany transactions",
         "description": "Transactions with affiliated companies mis-priced or mis-reported.",
         "keywords": [
@@ -3537,12 +3547,12 @@
           "inter-company"
         ],
         "finding_count": 0,
-        "report_count": 11,
+        "report_count": 12,
         "example_titles": [],
-        "evidence_count": 10,
-        "evidence_report_count": 10,
+        "evidence_count": 11,
+        "evidence_report_count": 11,
         "by_year": {
-          "2024": 1,
+          "2024": 2,
           "2025": 5,
           "2026": 3
         },
@@ -3585,14 +3595,14 @@
           "customer experience"
         ],
         "finding_count": 0,
-        "report_count": 10,
+        "report_count": 11,
         "example_titles": [],
-        "evidence_count": 9,
-        "evidence_report_count": 9,
+        "evidence_count": 10,
+        "evidence_report_count": 10,
         "by_year": {
           "2023": 1,
           "2024": 2,
-          "2025": 6
+          "2025": 7
         },
         "top_companies": [
           {
@@ -3669,13 +3679,13 @@
           "learning management"
         ],
         "finding_count": 0,
-        "report_count": 7,
+        "report_count": 8,
         "example_titles": [],
-        "evidence_count": 7,
-        "evidence_report_count": 7,
+        "evidence_count": 8,
+        "evidence_report_count": 8,
         "by_year": {
           "2023": 2,
-          "2025": 3
+          "2025": 4
         },
         "top_companies": [
           {
@@ -3691,11 +3701,11 @@
             "report_count": 1
           },
           {
-            "company": "Baltimore Gas and Electric Company",
+            "company": "Massachusetts gas and electric energy-efficiency program administrators",
             "report_count": 1
           },
           {
-            "company": "Tucson Electric Power Company",
+            "company": "Baltimore Gas and Electric Company",
             "report_count": 1
           }
         ]
@@ -3841,6 +3851,42 @@
         ]
       },
       {
+        "theme": "Information technology & systems",
+        "description": "IT governance, systems, budgets, or project-management deficiencies.",
+        "keywords": [
+          "information technology",
+          "customer information system",
+          "it budget",
+          "it project",
+          "it backlog",
+          "it governance"
+        ],
+        "finding_count": 0,
+        "report_count": 3,
+        "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2022": 1,
+          "2023": 1,
+          "2024": 1
+        },
+        "top_companies": [
+          {
+            "company": "NSTAR Electric; Massachusetts Electric and Nantucket Electric; Fitchburg Gas and Electric Light",
+            "report_count": 1
+          },
+          {
+            "company": "Tucson Electric Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Public Service Company of Colorado",
+            "report_count": 1
+          }
+        ]
+      },
+      {
         "theme": "Internal audit & internal controls",
         "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
         "keywords": [
@@ -3866,37 +3912,6 @@
           },
           {
             "company": "Potomac Electric Power Company (Pepco)",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Information technology & systems",
-        "description": "IT governance, systems, budgets, or project-management deficiencies.",
-        "keywords": [
-          "information technology",
-          "customer information system",
-          "it budget",
-          "it project",
-          "it backlog",
-          "it governance"
-        ],
-        "finding_count": 0,
-        "report_count": 2,
-        "example_titles": [],
-        "evidence_count": 2,
-        "evidence_report_count": 2,
-        "by_year": {
-          "2022": 1,
-          "2023": 1
-        },
-        "top_companies": [
-          {
-            "company": "Tucson Electric Power Company",
-            "report_count": 1
-          },
-          {
-            "company": "Public Service Company of Colorado",
             "report_count": 1
           }
         ]
