@@ -46,6 +46,7 @@ def _deep_id(site_page, index=86):
 
 
 def test_filters_are_written_to_the_url(site_page):
+    site_page.click('#corpus-overview > summary')
     site_page.click('.pattern-card[data-value="Depreciation"]')
     site_page.wait_for_timeout(400)
     assert "theme=Depreciation" in site_page.evaluate("location.hash")
@@ -55,6 +56,7 @@ def test_filters_are_written_to_the_url(site_page):
 
 
 def test_reload_restores_the_exact_view(site_page):
+    site_page.click('#corpus-overview > summary')
     site_page.click('.pattern-card[data-value="Depreciation"]')
     site_page.wait_for_timeout(400)
     site_page.select_option("#sort", "amount")
@@ -72,6 +74,7 @@ def test_reload_restores_the_exact_view(site_page):
 
 
 def test_back_and_forward_walk_filter_states(site_page):
+    site_page.click('#corpus-overview > summary')
     site_page.click('.pattern-card[data-value="Depreciation"]')
     site_page.wait_for_timeout(400)
     themed = site_page.locator("#result-count").inner_text()

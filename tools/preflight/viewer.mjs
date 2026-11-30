@@ -88,7 +88,7 @@ function render(){
   get("draft-page-select").replaceChildren(...packet.draft.pages.map(p=>new Option(p.label,p.id)));
   draftPageIndex=0;renderItems();draftView();get("clear").disabled=false;
 }
-document.querySelectorAll(".review-nav a").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();focusTarget(get(link.getAttribute("href").slice(1)));}));
+document.querySelectorAll('.review-nav a[href^="#"]').forEach(link=>link.addEventListener("click",event=>{event.preventDefault();focusTarget(get(link.getAttribute("href").slice(1)));}));
 get("theme").addEventListener("click",()=>{const current=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=current==="dark"?"light":"dark";});
 get("packet-file").value="";
 get("packet-file").addEventListener("change",()=>{invalidateImport();const file=get("packet-file").files[0];get("clear").disabled=!file && !packet;get("open").disabled=!file || !session;get("export").disabled=!packet || !get("export-path").value.trim();get("status").textContent=file?"File selected locally. Open review to validate it. Nothing has been saved.":"Choose a local packet.";});

@@ -12,6 +12,7 @@ import logging
 import multiprocessing
 import os
 import re
+import signal
 import stat
 import subprocess
 import tempfile
@@ -38,6 +39,7 @@ MAX_PACKET_BYTES = 24 * 1024 * 1024
 MAX_FLAGS = 100
 ENGINE_VERSION = "preflight-1"
 PDF_TIMEOUT_SECONDS = 45.0
+PDF_CPU_SECONDS = 40
 QUESTIONS = {
     "Affiliate / intercompany transactions": "What supporting records explain the affiliate transaction and allocation method described here?",
     "Fuel & purchased-power cost recovery": "What records support the fuel or purchased-power costs and recovery treatment described here?",
@@ -135,7 +137,7 @@ def _pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
     try:
         if os.name == "posix":
             import resource
-            for kind, budget in ((resource.RLIMIT_CPU, 30), (resource.RLIMIT_DATA, 1024**3)):
+            for kind, budget in ((resource.RLIMIT_CPU, PDF_CPU_SECONDS), (resource.RLIMIT_DATA, 1024**3)):
                 _, hard = resource.getrlimit(kind)
                 bounded = budget if hard == resource.RLIM_INFINITY else min(budget, hard)
                 try:
@@ -198,7 +200,13 @@ def extract_private_pdf(data: bytes, max_pages: int, timeout: float = PDF_TIMEOU
             raise ValueError("PDF parsing returned an invalid page inventory; no review was saved")
         return [DraftPage.model_validate(p) for p in result["pages"]]
     except (EOFError, OSError) as exc:
-        raise ValueError("PDF parsing process stopped before completion; no review was saved") from exc
+        if process.pid is not None:
+            process.join(timeout=0.2)
+        code = process.exitcode
+        cpu_signal = getattr(signal, "SIGXCPU", None)
+        reason = ("PDF parsing reached the local CPU time limit" if cpu_signal and code == -cpu_signal
+                  else f"PDF parsing process stopped before completion (worker exit {code})")
+        raise ValueError(f"{reason}; no review was saved") from exc
     finally:
         writer.close()
         if process.pid is not None:

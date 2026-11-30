@@ -16,7 +16,7 @@ INDEX=json.loads((ROOT/"docs/data/case_preparation.json").read_text())
 
 def open_brief(page_factory: Callable[..., Page],site_url: str,width: int=1280,color_scheme: str="light") -> Page:
     page=page_factory(width=width,height=812,color_scheme=color_scheme)
-    page.get_by_role("link",name="Prepare a VA / SC case brief").click()
+    page.get_by_role("link",name="Case brief").click()
     expect(page.locator("#brief-status")).to_have_text("Brief ready. Coverage and source links are below.")
     return page
 

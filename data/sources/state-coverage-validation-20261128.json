@@ -1,0 +1,69 @@
+{
+  "evaluated_at": "2026-11-28",
+  "scope": "Synthetic drafts and verified public PDFs only; no private filing or notes",
+  "public_reports": 494,
+  "previous_public_reports_unchanged": 490,
+  "catalog_documents": 443,
+  "previous_catalog_documents_unchanged": 439,
+  "verified_public_pdfs": 256,
+  "evidence_entries": 2197,
+  "previous_evidence_unchanged": 2187,
+  "reviewed_position_outcome_entries": 51,
+  "unit_runs": [
+    {
+      "extractor": "PyMuPDF 1.26.4",
+      "passed": 424,
+      "optional_cache_skipped": 10
+    },
+    {
+      "extractor": "PyMuPDF 1.26.5",
+      "passed": 424,
+      "optional_cache_skipped": 10
+    }
+  ],
+  "browser_runs": {
+    "engine": "Chrome 158",
+    "public_passed": 175,
+    "private_passed": 97,
+    "skipped": 0,
+    "viewports": [
+      [
+        375,
+        812
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "focused_source_touch_keyboard_mouse_passed": 20,
+    "focused_private_touch_return_passed": 4
+  },
+  "public_replays": {
+    "passed": 55,
+    "distinct_pdfs": 53,
+    "pinned_extractor_paired_passed": 5,
+    "prior_cases_compared": 52,
+    "prior_question_fingerprints_equal": 52,
+    "prior_draft_fingerprints_equal": 52
+  },
+  "source_verification": {
+    "extractor": "PyMuPDF 1.26.5",
+    "pdfs": 256,
+    "evidence_entries": 2197,
+    "includes": "source hashes, physical quote pages, attribution and date citations"
+  },
+  "limits": [
+    "Selected sources, not complete dockets or human relevance validation",
+    "Real devices, Safari/Firefox and production networks untested",
+    "507-page public order rejected as private input before extraction"
+  ]
+}

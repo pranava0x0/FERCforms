@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import http.client
 import hashlib
 import multiprocessing
@@ -221,10 +222,16 @@ def invalid_pdf_worker(data: bytes, max_pages: int, connection: Connection) -> N
     connection.close()
 
 
+def cpu_limited_pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
+    os.kill(os.getpid(), signal.SIGXCPU)
+
+
 @pytest.mark.parametrize("worker,timeout,message", [
     (stalled_pdf_worker, 0.15, "time limit"),
     (crashed_pdf_worker, 5, "stopped before completion"),
     (invalid_pdf_worker, 5, "invalid page inventory"),
+    pytest.param(cpu_limited_pdf_worker, 5, "CPU time limit", marks=pytest.mark.skipif(
+        not hasattr(signal, 'SIGXCPU'), reason='POSIX CPU-limit signal unavailable')),
 ])
 def test_disposable_pdf_worker_failure_leaves_no_children_or_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
         worker: object, timeout: float, message: str) -> None:
@@ -453,6 +460,23 @@ def test_generic_and_party_quotes_cannot_be_promoted_to_outcomes(catalog: Catalo
     source.update(kind="Reviewed position/outcome", statement_role="Request / proposal", attribution_quote=source["quote"], attribution_page=2)
     with pytest.raises(ValueError, match="party positions"):
         SourceEvidence.model_validate(source)
+
+
+def test_new_orders_keep_recommendations_separate_from_decisions() -> None:
+    catalog = load_catalog()
+    evidence = {e.id: e for e in catalog.evidence}
+    recommendation = evidence['vt-2020-department-adjustor-recommendation']
+    assert recommendation.statement_role == 'Recommendation'
+    assert recommendation.outcome == 'No commission outcome annotated'
+    stowe = evidence['vt-2022-stowe-cost-shift-position']
+    assert stowe.speaker == 'Stowe Electric, quoted in the order'
+    assert stowe.outcome == 'No commission outcome annotated'
+    assert 'As Stowe Electric stated' in stowe.attribution_quote
+    assert evidence['vt-2022-blended-residential-rate'].outcome == 'Adopted in the quoted passage'
+    future_rates = evidence['ma-esmp-future-rate-recovery-review']
+    assert future_rates.outcome == 'No commission outcome annotated'
+    assert 'whether to allow the proposed rate changes' in future_rates.quote
+    assert evidence['ma-efficiency-plan-approval-with-modifications'].outcome == 'Conditions required in the quoted passage'
 
 
 def test_source_verifier_rejects_changed_quote_page_bytes_and_identity(tmp_path: Path, catalog: Catalog, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -1,6 +1,6 @@
 # FERC Audit Explorer — full structured corpus
 
-> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 490 records, 872 findings, 2158 recommendations. Generated 2026-11-28.
+> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 494 records, 872 findings, 2158 recommendations. Generated 2026-11-28.
 
 Primary source: https://www.ferc.gov/audits. Findings and recommendations are quoted verbatim; metadata-only documents (legal orders, testimony, settlements) carry their source note instead. Generated from the same data as data/reports.json.
 
@@ -11484,6 +11484,71 @@ PUCT final order in CenterPoint Houston base rate case, Item 518. Printed page 1
 
 ---
 
+## Massachusetts gas and electric energy-efficiency program administrators
+- Collection: State Rate Cases (Reference) | Source: Massachusetts Department of Public Utilities
+- Docket: 24-140 through 24-149 | Audit type: n/a
+- Issued: 2025-02-28 | Industry: n/a | FERC Form: n/a
+- Source page: https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download
+- Status: listed for reference (not machine-parsed into findings)
+
+Multi-utility gas and electric plans, including Cape Light Compact. The order approves plans subject to modifications and directives; this is not an audit of one utility. Official PDF downloaded with the pipeline client and caption-checked on physical pages 1–3 on November 28, 2026. Metadata-only; findings not inferred.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 258 | source: https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download
+184
+The Compact’s filing in D.P.U. 24-32 refers to tariff M.D.P.U. No. 50E.  However, this
+tariff has since been cancelled and replaced by M.D.P.U. No. 50F, which went into effect
+on January 1, 2025.  The remainder of this discussion references M.D.P.U. No. 50E,
+consistent with the Compact’s filing, and it applies equally to M.D.P.U. No. 50F.
+
+- Cost of service & rates | keyword: cost allocation | PDF p. 257 | source: https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download
+183
+As the Department discusses in Section XIII.F below, the Compact will be required to
+transfer certain duties within its existing shared call center to a statewide contact center
+jointly maintained by all Program Administrators.  The Department directed the Compact
+to file a report describing the process it will use to transfer these energy efficiency-related
+duties to the statewide contact center.  The Compact will retain an individual customer
+call center for joint energy efficiency/municipal aggregation purposes, but the
+Department expects that much of the contact volume related to energy efficiency will be
+transferred to the statewide contact center.  As part of its required transition report, the
+Compact shall document and report the volume and purpose of all call center contacts
+(i.e., whether the contact is related to municipal aggregation of energy efficiency).  The
+Department will review these data, in part, to establish an appropriate shared cost
+allocation factor for the Compact’s call center costs going forward.
+
+- Workforce, training & succession planning | keyword: training | PDF p. 53 | source: https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download
+56
+The special and cross-cutting research area includes topics covering more than one
+research area, such as codes and standards, education and training, and marketing
+(Statewide Plan, Exh. 1, at 266-267).
+
+- Customer service & billing | keyword: customer experience | PDF p. 12 | source: https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download
+The Green Communities Act requires that every three years all electric and gas Program
+Administrators (i.e., the electric and gas distribution companies and municipal aggregators that
+provide the efficiency programs to customers) develop energy efficiency plans that pursue the
+acquisition of all available energy efficiency and demand reduction resources that are cost
+effective or less expensive than supply.  G.L. c. 25, § 21(b)(1).  Under the Three-Year Plans, the
+energy efficiency programs must be constructed to achieve the greenhouse gas emissions
+reductions goals set by the Energy and Environmental Affairs Secretary pursuant to G.L. c. 21N,
+§ 3B.  In addition, pursuant to the Clean Energy Act of 2022, the Program Administrators are
+required to develop strategies and investments to ensure equitable access to energy efficiency
+programs and to reduce or eliminate disparities in program uptake.  St. 2022, c. 179.  To achieve
+their goals, the Three-Year Plans emphasize driving electrification to lower greenhouse gas
+emissions (particularly through deployment of heat pumps), addressing barriers to participation
+for vulnerable and historically underserved customers, improving the customer experience, and
+strengthening and diversifying the workforce.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 116 | source: https://www.mass.gov/doc/2025-2027-three-year-energy-efficiency-plans-order/download
+86
+The AESC Study provides an assessment of avoided electricity, natural gas, and
+delivered fuel costs using a model that simulates the operation of the New England
+wholesale energy and capacity markets.  The AESC Study is conducted on a three-year
+cycle.  2022-2024 Three-Year Plans Order, at 157 n.109.
+
+---
+
 ## Northern Indiana Public Service Company LLC
 - Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
 - Docket: 38706 FAC 145 | Audit type: n/a
@@ -12292,6 +12357,73 @@ Pipeline, meter number 420758 (“Tennessee Delivery Point”). The MDQ shall be
 downward based upon applicable fuel retention on each segment of the Assigned or Released Assets (i.e.,
 Enbridge, TransCanada, Iroquois, and Tennessee). Buyer shall have the right to make the following elections
 during the Delivery Period:
+
+---
+
+## NSTAR Electric; Massachusetts Electric and Nantucket Electric; Fitchburg Gas and Electric Light
+- Collection: State Rate Cases (Reference) | Source: Massachusetts Department of Public Utilities
+- Docket: 24-10 / 24-11 / 24-12 | Audit type: n/a
+- Issued: 2024-08-29 | Industry: electric | FERC Form: n/a
+- Source page: https://www.mass.gov/doc/final-esmp-order-82924/download
+- Status: listed for reference (not machine-parsed into findings)
+
+One order addresses three separate proceedings, not consolidated dockets. Caption names Eversource, National Grid and Unitil electric companies. Plan approval does not by itself approve future rate recovery. Official PDF downloaded with the pipeline client and caption-checked on physical pages 1–3 on November 28, 2026. Metadata-only; findings not inferred.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 337 | source: https://www.mass.gov/doc/final-esmp-order-82924/download
+105
+The Standards for Interconnection of Distributed Generation (“DG Interconnection
+Tariff”) defines a “Group Study” as a single study that may be performed at the same
+time for a Group of proposed DG projects seeking to interconnect with the EPS,
+instead of each proposed DG project separately filing an Interconnection Application
+(either sequentially or in parallel as determined by the company).  The company may
+elect to commence a Group Study before or after the Preceding Study, if any, is
+completed.  The Group Study will produce an estimate for the cost of System
+Modifications to the Company’s EPS within +/- 25 percent or, to the extent a Group
+unanimously requests an extended Group Study (“Extended Group Study”), the Group
+Study will produce an estimate for the cost of System Modifications to the Company’s
+EPS within +/- 15 percent.  An Extended Group Study will be performed only to the
+extent that a Group requests such a study by unanimous consent using the Extended
+Group Study Consent Form at Exhibit J.  NSTAR Electric, M.D.P.U. No. 55A
+at § 1.2; National Grid, M.D.P.U. No. 1468 at § 1.2; Unitil, M.D.P.U. No. 375
+at § 1.2.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 26 | source: https://www.mass.gov/doc/final-esmp-order-82924/download
+9
+USC performs administrative and professional services for Unitil and its utility
+affiliates.  Fitchburg Gas and Electric Light Company, D.P.U. 23-80/D.P.U. 23-81,
+at 5 (June 28, 2024).
+
+- Cost of service & rates | keyword: cost allocation | PDF p. 45 | source: https://www.mass.gov/doc/final-esmp-order-82924/download
+17
+The Department addresses the Companies’ forecasts in Section VI.C.; investment
+proposals in Section VII.C.4. and Section VII.F.4., respectively; net benefits
+(including analysis of the costs and benefits) in Section VII.I.4.; the cost recovery
+framework in Section VIII.D.; alternative to proposed investments in
+Section VII.D.4.; and alternative approaches to financing investments, including cost
+allocation arrangements and alternative funding sources in Section VII.F.4. and
+Section VII.G.3., respectively.
+
+- Information technology & systems | keyword: information technology | PDF p. 25 | source: https://www.mass.gov/doc/final-esmp-order-82924/download
+7
+ESC performs functions such as accounting, auditing, communications, rates, legal,
+regulatory affairs, information technology, and human resources for NSTAR Electric
+and other Eversource Energy subsidiaries.  NSTAR Electric Company, D.P.U. 22-22,
+at 5 n.8 (2022).
+
+- Service reliability & vegetation management | keyword: reliability metric | PDF p. 272 | source: https://www.mass.gov/doc/final-esmp-order-82924/download
+80
+The Department recognizes that certain investments, such as reliability investments
+and updates to distribution and construction standards, may improve system resilience
+(see D.P.U. 24-11, Exhs. NG-ESMP-1 (Corrected) at 432-443, 454).  The
+Department also acknowledges that reliability is a subset of resiliency and, thus, our
+reference to “targeted” resiliency investments is intended to refer to:  (1) targeted
+historical data-driven grid hardening investments intended to go above and beyond the
+Companies’ core obligation to provide reliable service, as defined by the reliability
+metrics in the Service Quality Guidelines, D.P.U. 12-120-D, Att. A at 2, 6 (2015)
+(“SQ Guidelines”); and (2) targeted adaptation investments resulting from CVAs.
 
 ---
 
@@ -13329,6 +13461,29 @@ Enumerated from official SCE GRC index; downloaded and verified PDF pages 1–3;
 
 ---
 
+## Vermont electric distribution utilities (net-metering program)
+- Collection: State Rate Cases (Reference) | Source: Vermont Public Utility Commission
+- Docket: 22-0334-INV | Audit type: n/a
+- Issued: 2022-06-17 | Industry: electric | FERC Form: n/a
+- Source page: https://publicservice.vermont.gov/sites/dps/files/documents/Renewable_Energy/Net_Metering/22-0334-INV%20-%202022.06.17%20-%20Final%20Order%20Setting%20Adjustors.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Statewide biennial utility net-metering compensation decision. Physical cover visually confirms the entered date. Party comments in the order are distinguished from Commission determinations. Official PDF downloaded with the pipeline client and caption-checked on physical pages 1–3 on November 28, 2026. Metadata-only; findings not inferred.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 39 | source: https://publicservice.vermont.gov/sites/dps/files/documents/Renewable_Energy/Net_Metering/22-0334-INV%20-%202022.06.17%20-%20Final%20Order%20Setting%20Adjustors.pdf
+111 REV has raised these same concerns in each of the previous biennial update proceedings.  For example, four
+years ago during the 2018 biennial update, we noted that “REV described several factors that will increase the cost
+to install net-metering systems, including: changes to the federal tax code; increased permitting expenses; tariffs on
+solar panels, steel, and aluminum; and the sunsetting of the investment tax credit in 2020.  REV asserted that net-
+metering credits [would] need to increase by $0.02 to $0.03/kWh to maintain a consistent stream of financing
+relative to pre tax-law changes.  REV further contended that past trends of decreasing installation costs will not
+continue in the future.”  Case No. 18-0086-INV, Order of 5/1/18 at 22.
+
+---
+
 ## Idaho Power Company
 - Collection: State Rate Cases (Reference) | Source: Public Utility Commission of Oregon
 - Docket: UE-398 | Audit type: n/a
@@ -13481,6 +13636,17 @@ currently in effect.
 - Status: listed for reference (not machine-parsed into findings)
 
 Order Approving Stipulation and Settlement Agreement in Black Hills Nebraska Gas general rate increase, NE PSC Application No. NG-109; 14 pp. PDF: psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/2021-01-26 NG-109 Order Approving Stipulation And Settlement Agreement.pdf. Listed for reference (metadata-only).
+
+---
+
+## Vermont electric distribution utilities (net-metering program)
+- Collection: State Rate Cases (Reference) | Source: Vermont Public Utility Commission
+- Docket: 20-0097-INV | Audit type: n/a
+- Issued: 2020-11-12 | Industry: electric | FERC Form: n/a
+- Source page: https://publicservice.vermont.gov/sites/dps/files/documents/Biennial%20Update%20of%20the%20Net-Metering%20Program.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Statewide biennial utility net-metering compensation decision. Physical cover visually confirms the entered date; it is not an individual utility audit. Official PDF downloaded with the pipeline client and caption-checked on physical pages 1–3 on November 28, 2026. Metadata-only; findings not inferred.
 
 ---
 

@@ -1,6 +1,6 @@
 # Security & Supply-Chain Log
 
-Per [CLAUDE.md](CLAUDE.md), check advisories before package changes.
+Per [AGENTS.md](AGENTS.md), check advisories before package changes.
 
 ## Advisory sweeps
 
@@ -29,3 +29,5 @@ Detailed review: [security-review-2026-11-28.md](docs/security-review-2026-11-28
 ## Notes
 
 FERC's challenge-protected audit index remains browser-captured; no challenge-solving or authentication bypass was introduced. Refresh the advisory index before future dependency changes. The index review is an applicability check against that feed, not a comprehensive vulnerability or penetration test.
+
+State/navigation follow-up: no package or service was added. Return-navigation tests check that the public request has no draft data or referrer and that browser history cannot restore a review. A valid public PDF reproduced the 30-second CPU ceiling; its allowance is now 40 seconds within the existing 45-second outer deadline. Stopped workers reveal only a safe reason/exit status and never save partial output. Source, input, memory, local-export and no-storage boundaries remain enforced. See `data/sources/preflight-parser-limit-20261128.json`.
