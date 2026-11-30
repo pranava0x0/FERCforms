@@ -1,11 +1,11 @@
 {
-  "report_count": 490,
+  "report_count": 494,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 327,
-    "unknown": 92,
+    "electric": 330,
+    "unknown": 93,
     "gas": 52,
     "oil": 18,
     "other": 1
@@ -21,12 +21,12 @@
     "2017": 12,
     "2018": 19,
     "2019": 15,
-    "2020": 16,
+    "2020": 17,
     "2021": 19,
-    "2022": 24,
+    "2022": 25,
     "2023": 31,
-    "2024": 57,
-    "2025": 93,
+    "2024": 58,
+    "2025": 94,
     "2026": 38
   },
   "by_function": {
@@ -231,7 +231,17 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "MA",
+      "report_count": 2,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "DE",
+      "report_count": 2,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "VT",
       "report_count": 2,
       "finding_count": 0
     },
@@ -264,15 +274,15 @@
         "rate design"
       ],
       "finding_count": 56,
-      "report_count": 94,
+      "report_count": 96,
       "example_titles": [
         "Zero Emission Credits and Renewable Energy Certificates",
         "Annual Membership Dues",
         "Annual Cost of Service Based Analysis Schedule",
         "Nonoperating and Operating Expenses"
       ],
-      "evidence_count": 64,
-      "evidence_report_count": 64,
+      "evidence_count": 66,
+      "evidence_report_count": 66,
       "by_year": {
         "2013": 1,
         "2014": 1,
@@ -285,8 +295,8 @@
         "2021": 5,
         "2022": 5,
         "2023": 9,
-        "2024": 12,
-        "2025": 24,
+        "2024": 13,
+        "2025": 25,
         "2026": 8
       },
       "top_companies": [
@@ -319,15 +329,15 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 93,
+      "report_count": 96,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 59,
-      "evidence_report_count": 59,
+      "evidence_count": 62,
+      "evidence_report_count": 62,
       "by_year": {
         "2013": 1,
         "2016": 5,
@@ -336,10 +346,10 @@
         "2019": 3,
         "2020": 4,
         "2021": 3,
-        "2022": 5,
+        "2022": 6,
         "2023": 5,
-        "2024": 15,
-        "2025": 25,
+        "2024": 16,
+        "2025": 26,
         "2026": 7
       },
       "top_companies": [
@@ -400,15 +410,15 @@
         "energy cost recovery"
       ],
       "finding_count": 13,
-      "report_count": 81,
+      "report_count": 82,
       "example_titles": [
         "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
         "Accounting for Fuel Storage and Handling",
         "Auxiliary Fuel Costs in Nuclear Power Generation"
       ],
-      "evidence_count": 47,
-      "evidence_report_count": 46,
+      "evidence_count": 48,
+      "evidence_report_count": 47,
       "by_year": {
         "2005": 2,
         "2012": 1,
@@ -419,7 +429,7 @@
         "2022": 5,
         "2023": 1,
         "2024": 16,
-        "2025": 32,
+        "2025": 33,
         "2026": 4
       },
       "top_companies": [
@@ -558,6 +568,62 @@
       ]
     },
     {
+      "theme": "Affiliate / intercompany transactions",
+      "description": "Transactions with affiliated companies mis-priced or mis-reported.",
+      "keywords": [
+        "affiliate",
+        "intercompany",
+        "inter-company"
+      ],
+      "finding_count": 55,
+      "report_count": 66,
+      "example_titles": [
+        "Accounting for Distribution and Meter-Related Costs",
+        "Cost Allocations and Affiliated Interests",
+        "Budget And Finance",
+        "Affiliated Interests and Cost Allocations"
+      ],
+      "evidence_count": 20,
+      "evidence_report_count": 20,
+      "by_year": {
+        "2013": 1,
+        "2015": 2,
+        "2016": 2,
+        "2017": 3,
+        "2018": 5,
+        "2019": 2,
+        "2020": 7,
+        "2021": 5,
+        "2022": 3,
+        "2023": 4,
+        "2024": 8,
+        "2025": 15,
+        "2026": 3
+      },
+      "top_companies": [
+        {
+          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+          "report_count": 2
+        },
+        {
+          "company": "Georgia Power Company",
+          "report_count": 2
+        },
+        {
+          "company": "UGI Utilities, Inc.",
+          "report_count": 2
+        },
+        {
+          "company": "PacifiCorp d/b/a Pacific Power & Light Company",
+          "report_count": 1
+        },
+        {
+          "company": "Louisville Gas and Electric Company",
+          "report_count": 1
+        }
+      ]
+    },
+    {
       "theme": "Depreciation",
       "description": "Unapproved or incorrect depreciation rates applied to plant.",
       "keywords": [
@@ -605,62 +671,6 @@
         },
         {
           "company": "Ameren Illinois Company",
-          "report_count": 1
-        }
-      ]
-    },
-    {
-      "theme": "Affiliate / intercompany transactions",
-      "description": "Transactions with affiliated companies mis-priced or mis-reported.",
-      "keywords": [
-        "affiliate",
-        "intercompany",
-        "inter-company"
-      ],
-      "finding_count": 55,
-      "report_count": 65,
-      "example_titles": [
-        "Accounting for Distribution and Meter-Related Costs",
-        "Cost Allocations and Affiliated Interests",
-        "Budget And Finance",
-        "Affiliated Interests and Cost Allocations"
-      ],
-      "evidence_count": 19,
-      "evidence_report_count": 19,
-      "by_year": {
-        "2013": 1,
-        "2015": 2,
-        "2016": 2,
-        "2017": 3,
-        "2018": 5,
-        "2019": 2,
-        "2020": 7,
-        "2021": 5,
-        "2022": 3,
-        "2023": 4,
-        "2024": 7,
-        "2025": 15,
-        "2026": 3
-      },
-      "top_companies": [
-        {
-          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-          "report_count": 2
-        },
-        {
-          "company": "Georgia Power Company",
-          "report_count": 2
-        },
-        {
-          "company": "UGI Utilities, Inc.",
-          "report_count": 2
-        },
-        {
-          "company": "PacifiCorp d/b/a Pacific Power & Light Company",
-          "report_count": 1
-        },
-        {
-          "company": "Louisville Gas and Electric Company",
           "report_count": 1
         }
       ]
@@ -959,19 +969,19 @@
         "outage response"
       ],
       "finding_count": 10,
-      "report_count": 28,
+      "report_count": 29,
       "example_titles": [
         "Capitalization of Vegetation Management Costs",
         "Electric Operations",
         "Accounting for Vegetation Management Costs",
         "Accounting for Amortization of Regulatory Assets"
       ],
-      "evidence_count": 18,
-      "evidence_report_count": 18,
+      "evidence_count": 19,
+      "evidence_report_count": 19,
       "by_year": {
         "2017": 1,
         "2022": 3,
-        "2024": 7,
+        "2024": 8,
         "2025": 8,
         "2026": 3
       },
@@ -1071,22 +1081,22 @@
         "customer experience"
       ],
       "finding_count": 17,
-      "report_count": 26,
+      "report_count": 27,
       "example_titles": [
         "Customer Service",
         "Customer Service (continued)",
         "Customer Operations",
         "Financial Management"
       ],
-      "evidence_count": 12,
-      "evidence_report_count": 12,
+      "evidence_count": 13,
+      "evidence_report_count": 13,
       "by_year": {
         "2020": 1,
         "2021": 1,
         "2022": 2,
         "2023": 2,
         "2024": 5,
-        "2025": 10
+        "2025": 11
       },
       "top_companies": [
         {
@@ -1123,15 +1133,15 @@
         "learning management"
       ],
       "finding_count": 27,
-      "report_count": 23,
+      "report_count": 24,
       "example_titles": [
         "Executive Management, Organizational Structure, and Safety",
         "Customer Operations",
         "Performance Management",
         "Human Resources and Diversity (continued)"
       ],
-      "evidence_count": 10,
-      "evidence_report_count": 10,
+      "evidence_count": 11,
+      "evidence_report_count": 11,
       "by_year": {
         "2019": 1,
         "2020": 1,
@@ -1139,7 +1149,7 @@
         "2022": 1,
         "2023": 3,
         "2024": 4,
-        "2025": 7
+        "2025": 8
       },
       "top_companies": [
         {
@@ -1272,6 +1282,58 @@
       ]
     },
     {
+      "theme": "Information technology & systems",
+      "description": "IT governance, systems, budgets, or project-management deficiencies.",
+      "keywords": [
+        "information technology",
+        "customer information system",
+        "it budget",
+        "it project",
+        "it backlog",
+        "it governance"
+      ],
+      "finding_count": 10,
+      "report_count": 14,
+      "example_titles": [
+        "Information Systems",
+        "Information Technology",
+        "Information Technology And Cyber Security",
+        "Customer Service"
+      ],
+      "evidence_count": 5,
+      "evidence_report_count": 5,
+      "by_year": {
+        "2019": 1,
+        "2021": 1,
+        "2022": 1,
+        "2023": 2,
+        "2024": 5,
+        "2025": 2
+      },
+      "top_companies": [
+        {
+          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+          "report_count": 1
+        },
+        {
+          "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+          "report_count": 1
+        },
+        {
+          "company": "National Fuel Gas Distribution Corporation",
+          "report_count": 1
+        },
+        {
+          "company": "NSTAR Electric; Massachusetts Electric and Nantucket Electric; Fitchburg Gas and Electric Light",
+          "report_count": 1
+        },
+        {
+          "company": "PPL Electric Utilities Corporation",
+          "report_count": 1
+        }
+      ]
+    },
+    {
       "theme": "Membership dues & industry associations",
       "description": "Trade-association dues (e.g., EEI) improperly charged to ratepayers.",
       "keywords": [
@@ -1318,58 +1380,6 @@
         },
         {
           "company": "Gulf South Pipeline Company, LLC",
-          "report_count": 1
-        }
-      ]
-    },
-    {
-      "theme": "Information technology & systems",
-      "description": "IT governance, systems, budgets, or project-management deficiencies.",
-      "keywords": [
-        "information technology",
-        "customer information system",
-        "it budget",
-        "it project",
-        "it backlog",
-        "it governance"
-      ],
-      "finding_count": 10,
-      "report_count": 13,
-      "example_titles": [
-        "Information Systems",
-        "Information Technology",
-        "Information Technology And Cyber Security",
-        "Customer Service"
-      ],
-      "evidence_count": 4,
-      "evidence_report_count": 4,
-      "by_year": {
-        "2019": 1,
-        "2021": 1,
-        "2022": 1,
-        "2023": 2,
-        "2024": 4,
-        "2025": 2
-      },
-      "top_companies": [
-        {
-          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-          "report_count": 1
-        },
-        {
-          "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
-          "report_count": 1
-        },
-        {
-          "company": "National Fuel Gas Distribution Corporation",
-          "report_count": 1
-        },
-        {
-          "company": "PPL Electric Utilities Corporation",
-          "report_count": 1
-        },
-        {
-          "company": "Basin Electric Power Cooperative",
           "report_count": 1
         }
       ]
