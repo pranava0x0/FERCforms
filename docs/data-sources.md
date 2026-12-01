@@ -703,3 +703,7 @@ unseeded. NY search is capped/relevance-ranked and not a complete docket export.
 query returned no matching final order in its first 50 rows; that is unknown coverage, not
 evidence that no order exists. The seeded final order was separately located by its official PDF URL. OH's separate
 PUCO DIS utility-case wall remains unresolved; this pass used the Auditor of State's report.
+
+## VA / SC large-load refresh (2026-12-01)
+
+`pipeline.discover_state_portals` supports VA exact PUR case numbers via the observed public DocketSearch API and SC direct docket URLs via **Orders attachments only**. The SC distinction prevents compliance cover sheets and proposed filings that mention an order number from being selected as final orders. Three SC documents added (DEP 2025-757, DEC 2025-769, generic procedural 2026-362); metadata-only. SC 2026-172 fetched but not seeded pending applicability review. Targeted VA PUR-2026-00131 notice/final-order discovery found one held notice and no new match. [Commands, verified receipts, scope and stopping points](large-load-methodology.md). `python -m pipeline.large_load --live` checks pinned source bytes; it does not silently accept revised quotations.

@@ -147,6 +147,7 @@ def build_index(reports: list[AuditReport], patterns: PatternsSummary, meta: dic
     )
     out.append("")
     out.append("## Data (machine-readable)")
+    out.append("- [Large-load timeline](large-load.html): selected VA/SC terms with original roles, explicit adoption passages and scheduled dates; [evidence](data/large_load.json), [refresh method](large-load-methodology.md).")
     out.append("- [Transmission view](transmission.html) and [annual data](data/transmission.json): FERC December mileage snapshots; numeric Form 1 transmission plant additions in nominal dollars (2011–2025), with utility/account CSV and revision receipts; separate approximate EIA series in 2023 dollars. Different populations; not cost per mile.")
     out.append("- [Reports](data/reports.json): every structured record with findings, recommendations, and themes")
     out.append("- [Patterns](data/patterns.json): cross-report themes with counts by industry and year")

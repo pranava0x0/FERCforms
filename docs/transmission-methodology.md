@@ -97,3 +97,7 @@ The newer [Berkeley Lab price-trends page](https://emp.lbl.gov/retail-electricit
 - The 2023 discrepancy and December 2024 prior-year table were checked visually; the local page was used in Chrome in both themes. Existing 490 report records stayed unchanged; other baked diffs are build-date metadata and the new index link.
 
 Numeric-data follow-up verification: 416 unit tests passed (10 optional-cache skips); six updated transmission browser checks passed; fresh export replay matched all normalized facts. No new dependencies.
+
+## Follow-up #1 delivered
+
+[Who pays for large loads?](large-load.html) is a VA/SC chronology of 16 reviewed entries from eight documents. Three missing SC orders were added. Proposals, recommendations, agreements, commission determinations and procedural directions retain separate labels; adoption and scheduled-start evidence are linked explicitly. See [refresh and coverage method](large-load-methodology.md).
