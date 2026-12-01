@@ -215,6 +215,8 @@ def main() -> None:
     from pipeline.caseprep import bake as bake_caseprep
     bake_caseprep(args.out, reports)
     report_dicts = bake_report_dicts(reports, evidence)
+    from pipeline.transmission import bake as bake_transmission
+    bake_transmission(args.out, report_dicts)
     _write_json(args.out / "topic_evidence.json", {k: json.loads(v.model_dump_json()) for k, v in evidence.items()})
 
     summary = summarize(reports, evidence)

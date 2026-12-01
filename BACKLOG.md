@@ -4,6 +4,14 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Done 2026-12-01 — transmission spending and construction
+
+Built a separate static transmission view: annual FERC completed line miles by published voltage band, EIA capital additions, source receipts and a document-evidence bridge. Preserve the source categories, dollar year and missing periods. Public EIA SVG values are approximate digitizations, not raw Form 1 data. The screenshot's detailed Yes Energy series is not held. Use deterministic cached fetch/parse/validate commands; no new audit collection or changes to existing findings. The view retains 31 source observations, selects the latest held annual mileage for 2010–2025, and links 35 cited passages in 24 existing documents. See [methodology](docs/transmission-methodology.md) for scope, refresh commands and follow-on ideas.
+
+**Validation:** 401 Python tests passed (10 optional-cache skips); 113 existing browser checks and six new view checks passed. All 17 pinned sources passed a fresh-download comparison.
+
+**Next, in order:** large-load cost allocation timeline (21 documents), asset-base/accounting ledger (19), reliability implementation timeline (25), and fuel-cost recovery tracker (31). These are proposals with reproducible evidence inventories, not completed analyses. Final-order attribution, like-for-like amount roles and outcome metrics remain prerequisites. Exact Yes Energy bands and spending through 2025 require a suitable published dataset; do not substitute total-utility CapEx or planned line additions.
+
 ## Done 2026-11-28 — VA / SC case-preparation brief and PR #19 integration
 
 Implemented the static brief with 32 source-checked position/outcome annotations across 13 cases, a review-date cutoff, case-aware grouping, explicit coverage gaps and Markdown/CSV exports. The pilot holds 31 documents (VA 18, SC 13), with annotations in 21. [Implementation and validation](docs/case-preparation-validation-2026-11-28.md).
