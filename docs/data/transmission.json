@@ -1729,5 +1729,820 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 490
+  "corpus_documents": 490,
+  "plant_additions": {
+    "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
+    "source_updated_at": "2026-11-24T17:29:42.041Z",
+    "captured_at": "2026-12-01",
+    "export_sha256": "d4d676c2f430d13874ede1d66cda0c98ba35fbb4f3fa673ba23535dbfdbb3800",
+    "measure": "Transmission plant additions; nominal USD; latest matching filing per CID/year",
+    "accounts": {
+      "Total": "Total transmission plant additions",
+      "LandAndLandRights": "Land and land rights",
+      "StructuresAndImprovements": "Structures and improvements",
+      "StationEquipment": "Station equipment",
+      "TowersAndFixtures": "Towers and fixtures",
+      "PolesAndFixtures": "Poles and fixtures",
+      "OverheadConductorsAndDevices": "Overhead conductors and devices",
+      "UndergroundConduit": "Underground conduit",
+      "UndergroundConductorsAndDevices": "Underground conductors and devices",
+      "RoadsAndTrails": "Roads and trails",
+      "AssetRetirementCostsForTransmissionPlant": "Asset retirement costs",
+      "ComputerHardware": "Computer hardware",
+      "ComputerSoftware": "Computer software",
+      "CommunicationEquipment": "Communication equipment",
+      "EnergyStorageEquipment": "Energy storage equipment"
+    },
+    "years": [
+      {
+        "year": 2011,
+        "total_usd": "10398871546",
+        "billion_nominal_usd": 10.398871546,
+        "respondents": 155,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "342500106",
+          "StructuresAndImprovements": "452212541",
+          "StationEquipment": "4628028903",
+          "TowersAndFixtures": "667932892",
+          "PolesAndFixtures": "2062912426",
+          "OverheadConductorsAndDevices": "1776782235",
+          "UndergroundConduit": "114067238",
+          "UndergroundConductorsAndDevices": "313057999",
+          "RoadsAndTrails": "41630304",
+          "AssetRetirementCostsForTransmissionPlant": "-253098",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 106,
+          "StructuresAndImprovements": 116,
+          "StationEquipment": 148,
+          "TowersAndFixtures": 82,
+          "PolesAndFixtures": 135,
+          "OverheadConductorsAndDevices": 134,
+          "UndergroundConduit": 44,
+          "UndergroundConductorsAndDevices": 64,
+          "RoadsAndTrails": 28,
+          "AssetRetirementCostsForTransmissionPlant": 9,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2012,
+        "total_usd": "13839862956",
+        "billion_nominal_usd": 13.839862956,
+        "respondents": 155,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "584360129",
+          "StructuresAndImprovements": "598062392",
+          "StationEquipment": "5754104189",
+          "TowersAndFixtures": "1480027142",
+          "PolesAndFixtures": "2435004129",
+          "OverheadConductorsAndDevices": "1871997401",
+          "UndergroundConduit": "239035113",
+          "UndergroundConductorsAndDevices": "604864247",
+          "RoadsAndTrails": "267665198",
+          "AssetRetirementCostsForTransmissionPlant": "4743016",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 106,
+          "StructuresAndImprovements": 118,
+          "StationEquipment": 150,
+          "TowersAndFixtures": 91,
+          "PolesAndFixtures": 137,
+          "OverheadConductorsAndDevices": 138,
+          "UndergroundConduit": 50,
+          "UndergroundConductorsAndDevices": 63,
+          "RoadsAndTrails": 32,
+          "AssetRetirementCostsForTransmissionPlant": 11,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2013,
+        "total_usd": "17028916060",
+        "billion_nominal_usd": 17.02891606,
+        "respondents": 154,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "662265167",
+          "StructuresAndImprovements": "633068306",
+          "StationEquipment": "6847652540",
+          "TowersAndFixtures": "2081174792",
+          "PolesAndFixtures": "3356503865",
+          "OverheadConductorsAndDevices": "2992966342",
+          "UndergroundConduit": "82809647",
+          "UndergroundConductorsAndDevices": "294220460",
+          "RoadsAndTrails": "69511915",
+          "AssetRetirementCostsForTransmissionPlant": "8743026",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 112,
+          "StructuresAndImprovements": 117,
+          "StationEquipment": 150,
+          "TowersAndFixtures": 88,
+          "PolesAndFixtures": 134,
+          "OverheadConductorsAndDevices": 141,
+          "UndergroundConduit": 48,
+          "UndergroundConductorsAndDevices": 66,
+          "RoadsAndTrails": 27,
+          "AssetRetirementCostsForTransmissionPlant": 14,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2014,
+        "total_usd": "19167279163",
+        "billion_nominal_usd": 19.167279163,
+        "respondents": 151,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "499643196",
+          "StructuresAndImprovements": "726997739",
+          "StationEquipment": "7285726242",
+          "TowersAndFixtures": "1678919291",
+          "PolesAndFixtures": "4303035384",
+          "OverheadConductorsAndDevices": "3804558313",
+          "UndergroundConduit": "217859494",
+          "UndergroundConductorsAndDevices": "573688007",
+          "RoadsAndTrails": "62415598",
+          "AssetRetirementCostsForTransmissionPlant": "14435899",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 108,
+          "StructuresAndImprovements": 112,
+          "StationEquipment": 142,
+          "TowersAndFixtures": 87,
+          "PolesAndFixtures": 135,
+          "OverheadConductorsAndDevices": 134,
+          "UndergroundConduit": 42,
+          "UndergroundConductorsAndDevices": 63,
+          "RoadsAndTrails": 23,
+          "AssetRetirementCostsForTransmissionPlant": 9,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2015,
+        "total_usd": "19630516177",
+        "billion_nominal_usd": 19.630516177,
+        "respondents": 157,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "343397055",
+          "StructuresAndImprovements": "724613776",
+          "StationEquipment": "7778958158",
+          "TowersAndFixtures": "1810356865",
+          "PolesAndFixtures": "4516145037",
+          "OverheadConductorsAndDevices": "3426908963",
+          "UndergroundConduit": "92866855",
+          "UndergroundConductorsAndDevices": "781082312",
+          "RoadsAndTrails": "155974086",
+          "AssetRetirementCostsForTransmissionPlant": "213070",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 113,
+          "StructuresAndImprovements": 111,
+          "StationEquipment": 149,
+          "TowersAndFixtures": 98,
+          "PolesAndFixtures": 134,
+          "OverheadConductorsAndDevices": 143,
+          "UndergroundConduit": 44,
+          "UndergroundConductorsAndDevices": 65,
+          "RoadsAndTrails": 23,
+          "AssetRetirementCostsForTransmissionPlant": 6,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2016,
+        "total_usd": "20759507533",
+        "billion_nominal_usd": 20.759507533,
+        "respondents": 157,
+        "missing_totals": 2,
+        "components_usd": {
+          "LandAndLandRights": "640824153",
+          "StructuresAndImprovements": "1197673932",
+          "StationEquipment": "9102710738",
+          "TowersAndFixtures": "883122964",
+          "PolesAndFixtures": "4493003283",
+          "OverheadConductorsAndDevices": "3263435996",
+          "UndergroundConduit": "560813065",
+          "UndergroundConductorsAndDevices": "577627233",
+          "RoadsAndTrails": "40514612",
+          "AssetRetirementCostsForTransmissionPlant": "-218443",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 112,
+          "StructuresAndImprovements": 122,
+          "StationEquipment": 152,
+          "TowersAndFixtures": 95,
+          "PolesAndFixtures": 139,
+          "OverheadConductorsAndDevices": 139,
+          "UndergroundConduit": 51,
+          "UndergroundConductorsAndDevices": 67,
+          "RoadsAndTrails": 31,
+          "AssetRetirementCostsForTransmissionPlant": 12,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2017,
+        "total_usd": "19042316054",
+        "billion_nominal_usd": 19.042316054,
+        "respondents": 155,
+        "missing_totals": 2,
+        "components_usd": {
+          "LandAndLandRights": "578154755",
+          "StructuresAndImprovements": "809833546",
+          "StationEquipment": "8318898518",
+          "TowersAndFixtures": "782121998",
+          "PolesAndFixtures": "4839885261",
+          "OverheadConductorsAndDevices": "3114543381",
+          "UndergroundConduit": "164783596",
+          "UndergroundConductorsAndDevices": "360599837",
+          "RoadsAndTrails": "67834957",
+          "AssetRetirementCostsForTransmissionPlant": "5660205",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 106,
+          "StructuresAndImprovements": 118,
+          "StationEquipment": 148,
+          "TowersAndFixtures": 93,
+          "PolesAndFixtures": 138,
+          "OverheadConductorsAndDevices": 143,
+          "UndergroundConduit": 54,
+          "UndergroundConductorsAndDevices": 72,
+          "RoadsAndTrails": 32,
+          "AssetRetirementCostsForTransmissionPlant": 7,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2018,
+        "total_usd": "22174119307",
+        "billion_nominal_usd": 22.174119307,
+        "respondents": 159,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "719821696",
+          "StructuresAndImprovements": "1089726372",
+          "StationEquipment": "8457643400",
+          "TowersAndFixtures": "924312736",
+          "PolesAndFixtures": "6320576633",
+          "OverheadConductorsAndDevices": "3384568508",
+          "UndergroundConduit": "354768445",
+          "UndergroundConductorsAndDevices": "887547268",
+          "RoadsAndTrails": "45760434",
+          "AssetRetirementCostsForTransmissionPlant": "-10606185",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 110,
+          "StructuresAndImprovements": 121,
+          "StationEquipment": 155,
+          "TowersAndFixtures": 93,
+          "PolesAndFixtures": 138,
+          "OverheadConductorsAndDevices": 143,
+          "UndergroundConduit": 58,
+          "UndergroundConductorsAndDevices": 73,
+          "RoadsAndTrails": 33,
+          "AssetRetirementCostsForTransmissionPlant": 7,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2019,
+        "total_usd": "22874611631",
+        "billion_nominal_usd": 22.874611631,
+        "respondents": 160,
+        "missing_totals": 1,
+        "components_usd": {
+          "LandAndLandRights": "495414632",
+          "StructuresAndImprovements": "1299194618",
+          "StationEquipment": "8621331723",
+          "TowersAndFixtures": "1212825172",
+          "PolesAndFixtures": "6237935321",
+          "OverheadConductorsAndDevices": "4273840639",
+          "UndergroundConduit": "275564718",
+          "UndergroundConductorsAndDevices": "304339046",
+          "RoadsAndTrails": "153340618",
+          "AssetRetirementCostsForTransmissionPlant": "825144",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 109,
+          "StructuresAndImprovements": 120,
+          "StationEquipment": 155,
+          "TowersAndFixtures": 90,
+          "PolesAndFixtures": 144,
+          "OverheadConductorsAndDevices": 145,
+          "UndergroundConduit": 57,
+          "UndergroundConductorsAndDevices": 74,
+          "RoadsAndTrails": 35,
+          "AssetRetirementCostsForTransmissionPlant": 12,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2020,
+        "total_usd": "25872000821",
+        "billion_nominal_usd": 25.872000821,
+        "respondents": 164,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "587045391",
+          "StructuresAndImprovements": "1119631822",
+          "StationEquipment": "9626208843",
+          "TowersAndFixtures": "1436737099",
+          "PolesAndFixtures": "7311604935",
+          "OverheadConductorsAndDevices": "4661997166",
+          "UndergroundConduit": "473903400",
+          "UndergroundConductorsAndDevices": "486754636",
+          "RoadsAndTrails": "154383107",
+          "AssetRetirementCostsForTransmissionPlant": "13734422",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 125,
+          "StructuresAndImprovements": 125,
+          "StationEquipment": 159,
+          "TowersAndFixtures": 90,
+          "PolesAndFixtures": 146,
+          "OverheadConductorsAndDevices": 149,
+          "UndergroundConduit": 63,
+          "UndergroundConductorsAndDevices": 76,
+          "RoadsAndTrails": 34,
+          "AssetRetirementCostsForTransmissionPlant": 14,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2021,
+        "total_usd": "25132789178",
+        "billion_nominal_usd": 25.132789178,
+        "respondents": 173,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "654635405",
+          "StructuresAndImprovements": "1714888032",
+          "StationEquipment": "8801304070",
+          "TowersAndFixtures": "1926484065",
+          "PolesAndFixtures": "6364519589",
+          "OverheadConductorsAndDevices": "4341654435",
+          "UndergroundConduit": "232241992",
+          "UndergroundConductorsAndDevices": "672672208",
+          "RoadsAndTrails": "359589685",
+          "AssetRetirementCostsForTransmissionPlant": "64781924",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "17769"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 130,
+          "StructuresAndImprovements": 137,
+          "StationEquipment": 158,
+          "TowersAndFixtures": 102,
+          "PolesAndFixtures": 150,
+          "OverheadConductorsAndDevices": 154,
+          "UndergroundConduit": 71,
+          "UndergroundConductorsAndDevices": 87,
+          "RoadsAndTrails": 39,
+          "AssetRetirementCostsForTransmissionPlant": 12,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 6
+        },
+        "component_difference_usd": "4",
+        "reconciliation_gaps": [
+          {
+            "cid": "C000045",
+            "company": "Wabash Valley Power Association, Inc.",
+            "report_id": "32767",
+            "difference_usd": "-2"
+          },
+          {
+            "cid": "C000522",
+            "company": "AEP Indiana Michigan Transmission Company, Inc.",
+            "report_id": "33377",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000523",
+            "company": "AEP Kentucky Transmission Company, Inc.",
+            "report_id": "33376",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000524",
+            "company": "AEP Ohio Transmission Company, Inc.",
+            "report_id": "33375",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000530",
+            "company": "Appalachian Power Company",
+            "report_id": "33365",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000533",
+            "company": "Kentucky Power Company",
+            "report_id": "33385",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000534",
+            "company": "Kingsport Power Company",
+            "report_id": "33366",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000535",
+            "company": "Ohio Power Company",
+            "report_id": "33367",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000538",
+            "company": "Wheeling Power Company",
+            "report_id": "33368",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "33012",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001552",
+            "company": "ALABAMA POWER COMPANY",
+            "report_id": "33177",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001702",
+            "company": "AEP Appalachian Transmission Company, Inc.",
+            "report_id": "33372",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C009068",
+            "company": "GridLiance Heartland LLC",
+            "report_id": "33158",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "total_usd": "24082327040",
+        "billion_nominal_usd": 24.08232704,
+        "respondents": 167,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "667051136",
+          "StructuresAndImprovements": "1126492957",
+          "StationEquipment": "8013793361",
+          "TowersAndFixtures": "1805670837",
+          "PolesAndFixtures": "6234285834",
+          "OverheadConductorsAndDevices": "4832755588",
+          "UndergroundConduit": "325683764",
+          "UndergroundConductorsAndDevices": "813497206",
+          "RoadsAndTrails": "249167120",
+          "AssetRetirementCostsForTransmissionPlant": "11552710",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "2376532"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 125,
+          "StructuresAndImprovements": 137,
+          "StationEquipment": 160,
+          "TowersAndFixtures": 105,
+          "PolesAndFixtures": 148,
+          "OverheadConductorsAndDevices": 152,
+          "UndergroundConduit": 68,
+          "UndergroundConductorsAndDevices": 87,
+          "RoadsAndTrails": 49,
+          "AssetRetirementCostsForTransmissionPlant": 14,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 10
+        },
+        "component_difference_usd": "-5",
+        "reconciliation_gaps": [
+          {
+            "cid": "C000134",
+            "company": "Consolidated Edison Company of New York, Inc.",
+            "report_id": "37085",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000602",
+            "company": "The Dayton Power and Light Company",
+            "report_id": "38985",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "37064",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001454",
+            "company": "Cheyenne Light Fuel and Power Company",
+            "report_id": "35640",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001555",
+            "company": "Mississippi Power Company",
+            "report_id": "35673",
+            "difference_usd": "-2"
+          },
+          {
+            "cid": "C001559",
+            "company": "SOUTHERN ELECTRIC GENERATING COMPANY",
+            "report_id": "36957",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "total_usd": "27126376149.25",
+        "billion_nominal_usd": 27.12637614925,
+        "respondents": 170,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "828009614",
+          "StructuresAndImprovements": "1518769035",
+          "StationEquipment": "9311857789.25",
+          "TowersAndFixtures": "1515924815",
+          "PolesAndFixtures": "7608547578",
+          "OverheadConductorsAndDevices": "5092503029",
+          "UndergroundConduit": "590700187",
+          "UndergroundConductorsAndDevices": "347920884",
+          "RoadsAndTrails": "290675038",
+          "AssetRetirementCostsForTransmissionPlant": "20763898",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "704282"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 121,
+          "StructuresAndImprovements": 134,
+          "StationEquipment": 163,
+          "TowersAndFixtures": 101,
+          "PolesAndFixtures": 148,
+          "OverheadConductorsAndDevices": 154,
+          "UndergroundConduit": 72,
+          "UndergroundConductorsAndDevices": 94,
+          "RoadsAndTrails": 49,
+          "AssetRetirementCostsForTransmissionPlant": 18,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 9
+        },
+        "component_difference_usd": "0.00",
+        "reconciliation_gaps": [
+          {
+            "cid": "C001009",
+            "company": "Southern Indiana Gas and Electric Company",
+            "report_id": "46061",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "41753",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001552",
+            "company": "ALABAMA POWER COMPANY",
+            "report_id": "41983",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001555",
+            "company": "Mississippi Power Company",
+            "report_id": "46668",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "total_usd": "32611808994",
+        "billion_nominal_usd": 32.611808994,
+        "respondents": 171,
+        "missing_totals": 1,
+        "components_usd": {
+          "LandAndLandRights": "1187626614",
+          "StructuresAndImprovements": "1981161538",
+          "StationEquipment": "11581640128",
+          "TowersAndFixtures": "2824640258",
+          "PolesAndFixtures": "8189121827",
+          "OverheadConductorsAndDevices": "5125252537",
+          "UndergroundConduit": "839638338",
+          "UndergroundConductorsAndDevices": "582950997",
+          "RoadsAndTrails": "273991769",
+          "AssetRetirementCostsForTransmissionPlant": "26909955",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "-1124968"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 132,
+          "StructuresAndImprovements": 141,
+          "StationEquipment": 163,
+          "TowersAndFixtures": 111,
+          "PolesAndFixtures": 151,
+          "OverheadConductorsAndDevices": 158,
+          "UndergroundConduit": 71,
+          "UndergroundConductorsAndDevices": 92,
+          "RoadsAndTrails": 49,
+          "AssetRetirementCostsForTransmissionPlant": 20,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 13
+        },
+        "component_difference_usd": "1",
+        "reconciliation_gaps": [
+          {
+            "cid": "C001181",
+            "company": "Evergy Metro, Inc.",
+            "report_id": "47314",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "total_usd": "35596312732",
+        "billion_nominal_usd": 35.596312732,
+        "respondents": 190,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "1435897780",
+          "StructuresAndImprovements": "2183992814",
+          "StationEquipment": "12477048042",
+          "TowersAndFixtures": "1762250241",
+          "PolesAndFixtures": "8921736645",
+          "OverheadConductorsAndDevices": "5874192800",
+          "UndergroundConduit": "835491371",
+          "UndergroundConductorsAndDevices": "467800309",
+          "RoadsAndTrails": "174854072",
+          "AssetRetirementCostsForTransmissionPlant": "42551752",
+          "ComputerHardware": "119236699",
+          "ComputerSoftware": "437320178",
+          "CommunicationEquipment": "863913569",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 124,
+          "StructuresAndImprovements": 137,
+          "StationEquipment": 160,
+          "TowersAndFixtures": 108,
+          "PolesAndFixtures": 149,
+          "OverheadConductorsAndDevices": 148,
+          "UndergroundConduit": 72,
+          "UndergroundConductorsAndDevices": 87,
+          "RoadsAndTrails": 52,
+          "AssetRetirementCostsForTransmissionPlant": 23,
+          "ComputerHardware": 80,
+          "ComputerSoftware": 103,
+          "CommunicationEquipment": 107,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "26460",
+        "reconciliation_gaps": [
+          {
+            "cid": "C001182",
+            "company": "Evergy Missouri West, Inc.",
+            "report_id": "50063",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "49966",
+            "difference_usd": "26461"
+          },
+          {
+            "cid": "C005423",
+            "company": "NextEra Energy Transmission New York, Inc.",
+            "report_id": "49891",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C011963",
+            "company": "NorthWestern Energy Public Service Corporation",
+            "report_id": "49514",
+            "difference_usd": "-1"
+          }
+        ]
+      }
+    ],
+    "filings_held": 2638
+  }
 }
