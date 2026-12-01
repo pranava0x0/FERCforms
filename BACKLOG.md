@@ -4,11 +4,13 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
-## In progress 2026-12-01 — transmission source data, then large-load timeline
+## Done 2026-12-01 — numeric transmission data and large-load timeline
 
 Data checkpoint complete: official numeric data now cover 2011–2025 with 18,670 source facts and 2,444 selected utility-years. Both source series, account details and utility/account CSV are available. Verification: 416 unit tests (10 optional-cache skips), six browser checks, and live source replay passed.
 
-User-authorized follow-up: replace the approximation gap with independently labeled numeric Form 1 transmission plant additions from official dataset 44, with filing/period/dimension checks and reproducible refresh. Then build the VA/SC large-load cost-allocation timeline from reviewed source terms, expanding missing official orders. Keep proposals, recommendations and decisions separate; a historical timeline is not a current tariff determination. Commit verified data and timeline as separate coherent items.
+Follow-up #1 complete: [large-load timeline](docs/large-load.html), 16 reviewed entries from eight documents; three SC orders ingested metadata-only. Filters, date cutoffs, linked adoption passages, scheduled-date context, source citations and evidence CSV are implemented. VA/SC discovery and pinned-source live validation are scripted; see [method and next bounded data gaps](docs/large-load-methodology.md). All eight source PDFs matched fresh downloads. 431 unit tests pass (10 optional-cache skips); the existing browser suite plus nine timeline checks cover the final behavior.
+
+Completed user-authorized scope: replace the approximation gap with independently labeled numeric Form 1 transmission plant additions from official dataset 44, with filing/period/dimension checks and reproducible refresh. Then build the VA/SC large-load cost-allocation timeline from reviewed source terms, expanding missing official orders. Keep proposals, recommendations and decisions separate; a historical timeline is not a current tariff determination. Commit verified data and timeline as separate coherent items.
 
 ## Done 2026-12-01 — transmission spending and construction
 

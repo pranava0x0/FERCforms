@@ -213,7 +213,9 @@ def main() -> None:
     # axis), tagged per finding and per report. Rules stay single-source in patterns.py.
     evidence = load_evidence(config.PROCESSED_DIR, reports)
     from pipeline.caseprep import bake as bake_caseprep
-    bake_caseprep(args.out, reports)
+    case_index = bake_caseprep(args.out, reports)
+    from pipeline.large_load import bake as bake_large_load
+    bake_large_load(args.out, case_index)
     report_dicts = bake_report_dicts(reports, evidence)
     from pipeline.transmission import bake as bake_transmission
     bake_transmission(args.out, report_dicts)

@@ -81,7 +81,7 @@ async function init() {
  ['from-year','to-year','voltage','show-spending','spending-source'].forEach(id=>$(id).addEventListener('change',()=>update(id)));$('inspect-year').addEventListener('change',chart);$('evidence-search').addEventListener('input',()=>{shown=5;evidence();});$('more-evidence').addEventListener('click',()=>{shown+=5;evidence();});
  $('receipts').replaceChildren(...data.receipts.map(r=>{const li=node('li');li.append(link(r.id,r.url),document.createTextNode(` · captured ${r.captured_at} · SHA-256 ${r.sha256}`));return li;}));
  $('status').textContent=`Sources captured ${[...new Set(data.receipts.map(r=>r.captured_at))].join(', ')}. Mileage through ${years.at(-1)}; numeric Form 1 additions ${data.plant_additions.years[0].year}–${data.plant_additions.years.at(-1).year}. FERC dataset updated ${data.plant_additions.source_updated_at.slice(0,10)}.`;
- $('ideas').replaceChildren(...data.opportunities.map(o=>{const d=node('article');d.append(node('h3',o.title),node('p',`${o.documents} documents · ${o.passages} cited passages`,'tx-note'),node('p',o.next_step));return d;}));
+ $('ideas').replaceChildren(...data.opportunities.map(o=>{const d=node('article');d.append(node('h3',o.title),node('p',`${o.documents} documents · ${o.passages} cited passages`,'tx-note'),node('p',o.next_step));if(o.title==='Who pays for large loads?')d.append(link('Open the VA / SC timeline','large-load.html'));return d;}));
  $('content').hidden=false;update();evidence();
  } catch(e) {$('status').textContent='';$('error').hidden=false;$('error').textContent=`The transmission view could not load. ${e.message}. Reload to retry, or use the CSV download.`;$('error').append(link('Download CSV','data/transmission.csv'));}
 }

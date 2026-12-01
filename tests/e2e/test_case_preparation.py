@@ -93,7 +93,7 @@ def test_downloads_match_the_selected_brief(page_factory: Callable[..., Page],si
     with page.expect_download() as download_info:page.get_by_role("button",name="Export Markdown").click()
     md=Path(download_info.value.path()).read_text()
     for r in evidence:assert r["evidence_id"] in md and r["source_url"] in md
-    assert "Review as of: 2026-11-28" in md
+    assert f"Review as of: {page.locator('#brief-date').input_value()}" in md
 
 
 @pytest.mark.parametrize("width,scheme",[(375,"light"),(375,"dark"),(1280,"dark")])
