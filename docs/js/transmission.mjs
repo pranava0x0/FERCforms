@@ -1,0 +1,66 @@
+const $ = id => document.getElementById(id);
+const bands = ['≤230 kV', '345 kV', '≥500 kV'];
+const fmt = n => n == null ? 'Not available' : n.toLocaleString('en-US', {maximumFractionDigits: 1});
+const node = (tag, text, cls) => { const e=document.createElement(tag); if(text!=null)e.textContent=text; if(cls)e.className=cls; return e; };
+const link = (label, href) => { const e=node('a',label); e.href=href; return e; };
+const svgNS='http://www.w3.org/2000/svg';
+function svg(tag, attrs, text) {const e=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!=null)e.textContent=text;return e;}
+let data, sources, spending, shown=5;
+$('theme-toggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ferc-theme',t);}catch(e){}});
+function selectedRows() {return data.miles.filter(r=>r.year>=+$('from-year').value&&r.year<=+$('to-year').value);}
+function chosenBands() {return $('voltage').value==='high'?bands.slice(1):bands;}
+function miles(row) {return chosenBands().reduce((s,b)=>s+(row.bands[b]??0),0);}
+function fillYears(id, years, selected) {const el=$(id);el.replaceChildren(...years.map(y=>{const o=node('option',String(y));o.value=y;return o;}));el.value=selected;}
+function detail() {
+ const r=data.miles.find(r=>r.year===+$('inspect-year').value);if(!r)return;
+ const d=$('year-detail');d.replaceChildren();
+ d.append(node('p',`${r.year}: ${fmt(miles(r))} reported miles (${ $('voltage').value==='high'?'345 kV and above':'all published bands'}).`));
+ d.append(node('p',spending[r.year]==null?'Spending: not available in this source.':`Approximate capital additions: $${fmt(spending[r.year])}B (2023 dollars).`));
+ if(Math.abs(Object.values(r.bands).reduce((a,b)=>a+b,0)-r.total)>.21)d.append(node('p',`Source discrepancy: the voltage rows sum to ${fmt(Object.values(r.bands).reduce((a,b)=>a+b,0))} miles; the printed total is ${fmt(r.total)}. Bars use the voltage rows.`));
+ const earlier=data.observations.find(o=>o.year===r.year&&o.report_year===r.year);
+ if(earlier && earlier.report_year!==r.report_year)d.append(node('p',`Printed total: ${fmt(earlier.total)} miles in December ${earlier.report_year}; ${fmt(r.total)} miles in the selected December ${r.report_year} report.`));
+ d.append(link(`Read December ${r.report_year} table · PDF page ${r.pdf_page}`,`${sources[r.source_id].url}#page=${r.pdf_page}`));
+}
+function chart() {
+ const rows=selectedRows(), active=chosenBands(), show=$('show-spending').checked;
+ const s=$('chart');s.replaceChildren(svg('title',{id:'svg-title'},'Completed transmission miles and approximate capital additions'),svg('desc',{id:'svg-desc'},`Latest held FERC observations from ${rows[0].year} to ${rows.at(-1).year}. Bars are reported completed line miles; the optional dashed line is approximate EIA spending in billions of 2023 dollars. Exact displayed values and sources are in the table below.`));
+ const left=65,right=920,top=42,bottom=360,w=right-left,h=bottom-top,step=w/rows.length;
+ const ymax=Math.max(1000,Math.ceil(Math.max(...rows.map(miles))/1000)*1000), moneyMax=50;
+ const xy=(row,i)=>[left+step*(i+.5),bottom-miles(row)/ymax*h];
+ const picked=rows.findIndex(r=>r.year===+$('inspect-year').value);
+ s.append(svg('rect',{x:left+step*picked,y:top,width:step,height:h,class:'selected-year'}));
+ for(let i=0;i<=5;i++) {const y=bottom-h*i/5;s.append(svg('line',{x1:left,x2:right,y1:y,y2:y,class:'grid'}),svg('text',{x:left-10,y:y+5,'text-anchor':'end'},fmt(ymax*i/5)));if(show)s.append(svg('text',{x:right+10,y:y+5},`$${moneyMax*i/5}B`));}
+ s.append(svg('text',{x:left,y:22},'Reported miles'),svg('text',{x:right,y:22,'text-anchor':'end'},show?'Approx. CapEx · 2023 dollars':''));
+ rows.forEach((row,i)=>{let base=bottom;active.forEach(b=>{const val=row.bands[b];if(val==null)return;const height=val/ymax*h;const rect=svg('rect',{x:left+step*i+step*.18,y:base-height,width:step*.64,height,class:`tx-band-${bands.indexOf(b)}`});rect.append(svg('title',{},`${row.year}, ${b}: ${fmt(val)} miles`));s.append(rect);base-=height;});s.append(svg('text',{x:xy(row,i)[0],y:bottom+25,'text-anchor':'middle'},String(row.year)));});
+ if(show) {let segment=[];const flush=()=>{if(segment.length>1)s.append(svg('polyline',{points:segment.join(' '),class:'spending'}));segment=[];}; rows.forEach((r,i)=>{if(spending[r.year]==null){flush();return;}const x=xy(r,i)[0],y=bottom-spending[r.year]/moneyMax*h;segment.push(`${x},${y}`);const p=svg('circle',{cx:x,cy:y,r:3.5,class:'point'});p.append(svg('title',{},`${r.year}: approximately $${fmt(spending[r.year])}B (2023 dollars)`));s.append(p);});flush();}
+ $('legend').replaceChildren(...active.map(b=>{const span=node('span');span.append(node('i','',`tx-swatch tx-band-${bands.indexOf(b)}`),document.createTextNode(b));return span;}));
+ if(show){const span=node('span');span.append(node('i','','tx-line-swatch'),document.createTextNode('Approximate capital additions'));$('legend').append(span);}
+ const avg=rows.reduce((n,r)=>n+miles(r),0)/rows.length;
+ const kpis=[ [`${rows[0].year}–${rows.at(-1).year}`,'Years of reported completions'],[fmt(Math.round(avg)),'Mean reported miles / year in selected range'],[`${rows.filter(r=>spending[r.year]!=null).length} / ${rows.length}`,'Years with approximate spending observations'] ];
+ $('kpis').replaceChildren(...kpis.map(([v,l])=>{const d=node('div',null,'tx-kpi');d.append(node('strong',v),node('span',l));return d;}));
+ detail();
+}
+function table() {
+ const t=$('annual-table');const header=node('tr');['Year',...bands,'Total miles','Approx. CapEx ($B, 2023)','Sources'].forEach(v=>{const th=node('th',v);th.scope='col';header.append(th);});t.querySelector('thead').replaceChildren(header);
+ t.querySelector('tbody').replaceChildren(...selectedRows().map(r=>{const tr=node('tr');[r.year,...bands.map(b=>r.bands[b]==null?'—':fmt(r.bands[b])),fmt(r.total),spending[r.year]==null?'—':`≈ ${fmt(spending[r.year])}`].forEach(v=>tr.append(node('td',String(v))));const td=node('td');td.append(link('FERC',`${sources[r.source_id].url}#page=${r.pdf_page}`));if(spending[r.year]!=null)td.append(document.createTextNode(' · '),link('EIA',sources['eia-capex'].url));tr.append(td);return tr;}));
+}
+function update(changed) {if(+$('from-year').value>+$('to-year').value){if(changed==='from-year')$('to-year').value=$('from-year').value;else $('from-year').value=$('to-year').value;}const years=selectedRows().map(r=>r.year);const old=+$('inspect-year').value;fillYears('inspect-year',years,years.includes(old)?old:years.at(-1));chart();table();const params=new URLSearchParams({from:$('from-year').value,to:$('to-year').value,voltage:$('voltage').value,spending:$('show-spending').checked?'1':'0'});history.replaceState(null,'',`?${params}`);}
+function evidence() {
+ const q=$('evidence-search').value.trim().toLowerCase();const rows=data.evidence.filter(r=>[r.company,r.docket,r.quote].some(v=>(v||'').toLowerCase().includes(q)));const docs=new Set(rows.map(r=>r.id));
+ $('evidence-count').textContent=`${rows.length} matching passages in ${docs.size} documents · ${data.corpus_documents} documents in the full corpus`;
+ $('evidence').replaceChildren(...rows.slice(0,shown).map(r=>{const a=node('article',null,'tx-evidence');a.append(node('div',`${r.docket||'Docket not stated'} · ${r.issued_date||'Date not stated'} · ${r.doc_type||r.collection}`,'meta'),node('h3',r.company),node('blockquote',r.quote));const links=node('div',null,'links');links.append(link(`Source PDF · page ${r.pdf_page}`,`${r.source_url}#page=${r.pdf_page}`),link('Open in explorer',`index.html#/${encodeURIComponent(r.collection)}?open=${encodeURIComponent(r.id)}`));a.append(links);return a;}));
+ if(!rows.length)$('evidence').append(node('p','No matching cited passages. Try another utility, docket or phrase.'));
+ $('more-evidence').hidden=shown>=rows.length;
+}
+async function init() {
+ try {const response=await fetch('data/transmission.json');if(!response.ok)throw new Error(`Data request failed (${response.status})`);data=await response.json();if(!data.miles?.length||!data.receipts?.length)throw new Error('Annual series is empty');
+ sources=Object.fromEntries(data.sources.map(s=>[s.id,s]));spending=Object.fromEntries(data.spending.map(s=>[s.year,s.billion_2023_usd]));
+ const years=data.miles.map(r=>r.year),params=new URLSearchParams(location.search);fillYears('from-year',years,years.includes(+params.get('from'))?+params.get('from'):years[0]);fillYears('to-year',years,years.includes(+params.get('to'))?+params.get('to'):years.at(-1));$('voltage').value=params.get('voltage')==='high'?'high':'all';$('show-spending').checked=params.get('spending')!=='0';
+ ['from-year','to-year','voltage','show-spending'].forEach(id=>$(id).addEventListener('change',()=>update(id)));$('inspect-year').addEventListener('change',chart);$('evidence-search').addEventListener('input',()=>{shown=5;evidence();});$('more-evidence').addEventListener('click',()=>{shown+=5;evidence();});
+ $('receipts').replaceChildren(...data.receipts.map(r=>{const li=node('li');li.append(link(r.id,r.url),document.createTextNode(` · captured ${r.captured_at} · SHA-256 ${r.sha256}`));return li;}));
+ $('status').textContent=`Sources captured ${[...new Set(data.receipts.map(r=>r.captured_at))].join(', ')}. Mileage through ${years.at(-1)}; approximate spending through 2023.`;
+ $('ideas').replaceChildren(...data.opportunities.map(o=>{const d=node('article');d.append(node('h3',o.title),node('p',`${o.documents} documents · ${o.passages} cited passages`,'tx-note'),node('p',o.next_step));return d;}));
+ $('content').hidden=false;update();evidence();
+ } catch(e) {$('status').textContent='';$('error').hidden=false;$('error').textContent=`The transmission view could not load. ${e.message}. Reload to retry, or use the CSV download.`;$('error').append(link('Download CSV','data/transmission.csv'));}
+}
+init();
