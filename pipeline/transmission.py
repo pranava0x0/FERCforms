@@ -350,7 +350,7 @@ def opportunities(reports: list[dict]) -> list[dict]:
     """Inventory research questions against existing cited passages, not descriptors."""
     specs = [
         ('Who pays for large loads?', r'large.load|cost allocation|collateral|minimum demand',
-         'Compare allocation proposals, collateral and minimum-demand terms. Separate requests from adopted terms; expand the existing VA/SC brief.'),
+         'Now available: a VA/SC timeline of collateral, minimum-demand, contract and allocation terms, with separate proposal and adoption evidence.'),
         ('What enters the asset base?', r'capitaliz|construction work|plant in service|AFUDC',
          'Link plant-accounting passages to cited amounts. Add account, period and proposed/adopted status before comparing dollars.'),
         ('What did reliability spending deliver?', r'reliability|outage|storm|resilien',

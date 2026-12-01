@@ -1,4 +1,4 @@
-"""Bounded, repeatable GA docket, OR order and OH performance-audit discovery.
+"""Bounded, repeatable GA/VA/SC docket, OR order and OH performance-audit discovery.
 
 Candidates require caption review and a separate SourceSeed before ingestion.
 No LLM, guessed PDF paths, full-corpus extraction, or automatic classification.
@@ -12,7 +12,7 @@ import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit
 
 import fitz
 import requests
@@ -26,6 +26,8 @@ HOSTS = {
     'GA': {'psc.ga.gov', 'services.psc.ga.gov'},
     'OR': {'apps.puc.state.or.us', 'edocs.puc.state.or.us', 'www.oregon.gov'},
     'OH': {'ohioauditor.gov', 'www.ohioauditor.gov'},
+    'SC': {'dms.psc.sc.gov'},
+    'VA': {'www.scc.virginia.gov', 'scc.virginia.gov'},
 }
 
 
@@ -44,6 +46,10 @@ def document_links(html, base, state):
             keep = '/DownloadFile/' in url and label.lower().endswith('.pdf')
         elif state == 'OR':
             keep = 'orders.asp?OrderNumber=' in url or urlsplit(url).path.lower().endswith('.pdf')
+        elif state == 'SC':
+            keep = bool(re.fullmatch(r'/Attachments/Order/[0-9a-f-]{36}', urlsplit(url).path, re.I))
+            row = a.find_parent('tr')
+            label = row.get_text(' ', strip=True) if row else label
         else:
             keep = '/auditsearch/Reports/' in url and urlsplit(url).path.lower().endswith('.pdf')
         if keep:
@@ -63,6 +69,37 @@ def fetch_index(session, state, url, receipt):
     except UnicodeDecodeError:
         body = raw.decode("windows-1252")
     return body, resolved
+
+
+def va_links(documents, source_url):
+    rows = {}
+    for d in documents:
+        name, filename = d['Document_Name'], d['FileName']
+        if re.search(r'confidential|extraordinarily sensitive', name, re.I) and not re.search(r'public version|redacted', name, re.I):
+            continue
+        if not isinstance(filename, str) or not re.fullmatch(r"[^/\\]+\.PDF", filename, re.I):
+            raise ValueError('Unexpected VA returned filename')
+        url = 'https://www.scc.virginia.gov/docketsearch/DOCS/' + quote(filename, safe='')
+        rows[canonical(url)] = {'url': url, 'label': name, 'source_page_url': source_url,
+                                'filed_at': d['Date_Filed'], 'document_id': d['DocID']}
+    return list(rows.values())
+
+
+def va_index(session, target, receipt):
+    if not re.fullmatch(r'PUR-\d{4}-\d{5}', target):
+        raise ValueError('VA target must be an exact PUR case number')
+    base = 'https://www.scc.virginia.gov/DocketSearchAPI/breeze/'
+    url = base + 'CASES_ESTABDATE/GetCasesEstDate?' + urlencode({
+        '$filter': f"Case_Number eq '{target}'", '$select': 'MATTER_NO,Case_Number'})
+    body, _ = fetch_index(session, 'VA', url, receipt)
+    cases = json.loads(body)
+    if len(cases) != 1 or cases[0]['Case_Number'] != target or not isinstance(cases[0]['MATTER_NO'], int):
+        raise ValueError('VA case identity is missing or ambiguous')
+    url = base + 'CaseDetails/GetDocuments?' + urlencode({
+        '$filter': f"MATTER_NO eq {cases[0]['MATTER_NO']}",
+        '$select': 'Document_Name,Date_Filed,DocID,FileName'})
+    body, _ = fetch_index(session, 'VA', url, receipt)
+    return va_links(json.loads(body), url)
 
 
 def record_failure(state, url, exc, receipt):
@@ -85,7 +122,10 @@ def discover(state, target, match, limit, output, search_text="Order"):
     pattern = re.compile(match, re.I)
     current = target
     try:
-        if state == 'GA':
+        if state == 'VA':
+            va_rows = va_index(session, target, receipt)
+            pages = [(target, None)]
+        elif state == 'GA':
             if not target.isdigit():
                 raise ValueError('GA target must be a docket number')
             # Endpoint and field names observed in the public docket.v2.js client.
@@ -104,8 +144,11 @@ def discover(state, target, match, limit, output, search_text="Order"):
             raise ValueError('No matching filing rows; narrow query/source needs review')
         for page, metadata in pages:
             current = page
-            body, resolved = fetch_index(session, state, page, receipt)
-            rows = document_links(body, resolved, state)
+            if state == 'VA':
+                rows = va_rows
+            else:
+                body, resolved = fetch_index(session, state, page, receipt)
+                rows = document_links(body, resolved, state)
             if not rows:
                 raise ValueError(f'No document links on {page}; inspect layout or scanned attachments')
             for row in rows:
@@ -202,8 +245,8 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     d = sub.add_parser('discover')
     d.add_argument('--state', choices=HOSTS, required=True)
-    d.add_argument('--target', required=True, help='GA docket number; OR docket URL; OH performance-audit detail URL')
-    d.add_argument('--match', default='Order', help='Regex over GA descriptions or OR/OH link labels/URLs')
+    d.add_argument('--target', required=True, help='GA docket number; VA PUR case number; SC docket detail URL (Orders only); OR docket URL; OH performance-audit detail URL')
+    d.add_argument('--match', default='Order', help='Regex over source document descriptions, row labels and URLs')
     d.add_argument('--search-text', default='Order', help='GA server-side search; first 50 results only')
     d.add_argument('--limit', type=int, default=3)
     d.add_argument('--output', type=Path, required=True)
