@@ -9,6 +9,8 @@ and the per-source backlog in [BACKLOG.md](../BACKLOG.md). To actually run a ref
 
 ## Transmission series — December 1, 2026
 
+**Numeric Form 1 additions:** `python -m pipeline.transmission_accounts refresh` captures official dataset 44 via the public page’s XLSX export endpoint, validates source count/JSON samples and annual facts, and saves all matching filing versions. `validate --live` compares freshly downloaded normalized facts; `refresh --force` accepts reviewed revisions. Ordinary Origin/Referer headers are required alongside the project UA. CSV export closes prematurely; large JSON grid requests fail HTTP 400. Use the working bounded XLSX export, not repeated API probing. No extra Python dependency or API key. [Selection and accounting limits](transmission-methodology.md).
+
 `pipeline.transmission` downloads the 16 observed official FERC December PDF URLs in `data/transmission/sources.json`, plus EIA’s capital-additions SVG. It caches by SHA-256, checks annual versus monthly columns, preserves original voltage bands and all 31 annual observations, selects the latest held revision, and publishes only after complete validation. These statistical sources live beside the utility-document corpus; they are not utility audits.
 
 Run `python -m pipeline.transmission refresh` to replay cached sources, `validate --live` to re-fetch and detect revisions without changing published values, and `refresh --force` followed by `python -m pipeline.build` to accept reviewed revisions. Commit canonical series and both baked outputs together. Failures append to `data/transmission/ingest_log.jsonl`; cached successful downloads are reused.

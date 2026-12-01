@@ -71,3 +71,5 @@ MIN_TEXT_CHARS_PER_PAGE: int = 50
 TRANSMISSION_DIR: Path = DATA_DIR / "transmission"
 TRANSMISSION_CACHE: Path = RAW_DIR / "transmission"
 TRANSMISSION_INDEX: str = "https://www.ferc.gov/staff-reports-and-papers"
+PLANT_PAGE: str = "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/"
+PLANT_ENDPOINT: str = "https://data.ferc.gov/api/v1/dataset/44/"

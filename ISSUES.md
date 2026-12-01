@@ -1,5 +1,11 @@
 # Issues
 
+## 2026-12-01 · numeric Form 1 additions
+
+- **Added:** official dataset 44 supplies numeric 2011–2025 plant additions; the EIA approximation remains a separate real-dollar series. Whole-filing revision selection avoids double-counting 194 older matching filing versions.
+- **Preserved source gaps:** 15 nil facts; six latest utility-years without totals; available components differ from reported totals for some filings. In 2025 the aggregate difference is $26,460, primarily Indianapolis Power & Light’s $26,461. Each discrepancy stays visible.
+- **Access:** public CSV export terminates early; large grid requests fail HTTP 400. The ordinary public XLSX export works unattended with Origin/Referer headers and the informative project UA. Source row counts and sampled JSON values cross-check the export.
+
 ## 2026-12-01 · transmission source coverage and revisions
 
 - **Bounded public reconstruction:** official FERC December reports provide broader voltage bands than the reference chart. EIA’s 2003–2023 capital-additions SVG is approximately digitized in real 2023 dollars; no 2024–2025 spending is inferred. The chart does not establish construction cost per mile.

@@ -379,6 +379,9 @@ def bake(out: Path, reports: list[dict]) -> None:
     data['evidence'] = evidence_leads(reports)
     data['opportunities'] = opportunities(reports)
     data['corpus_documents'] = len(reports)
+    out.mkdir(parents=True, exist_ok=True)
+    from pipeline.transmission_accounts import bake as bake_accounts
+    data['plant_additions'] = bake_accounts(out)
     # Keep long table receipts in the canonical input, not the first-paint payload.
     for row in data['miles']:
         row.pop('table_text')
@@ -390,9 +393,11 @@ def bake(out: Path, reports: list[dict]) -> None:
     urls = {s['id']:s['url'] for s in data['sources']}
     with (out/'transmission.csv').open('w',newline='') as f:
         w = csv.writer(f, lineterminator='\n')
-        w.writerow(['year',*BANDS,'total_miles','approx_capex_billion_2023_usd','miles_source','report_year','pdf_page','capex_source','capex_method'])
+        w.writerow(['year',*BANDS,'total_miles','approx_capex_billion_2023_usd','miles_source','report_year','pdf_page','capex_source','capex_method','form1_additions_nominal_usd','form1_respondents','form1_missing_totals','form1_source'])
+        accounts = {r['year']:r for r in data['plant_additions']['years']}
         for r in data['miles']:
-            w.writerow([r['year'],*[r['bands'].get(b,'') for b in BANDS],r['total'],spending.get(r['year'],{}).get('billion_2023_usd',''),urls[r['source_id']],r['report_year'],r['pdf_page'],urls['eia-capex'] if r['year'] in spending else '', 'SVG digitization; approximate' if r['year'] in spending else 'Not available'])
+            a = accounts.get(r['year'],{})
+            w.writerow([r['year'],*[r['bands'].get(b,'') for b in BANDS],r['total'],spending.get(r['year'],{}).get('billion_2023_usd',''),urls[r['source_id']],r['report_year'],r['pdf_page'],urls['eia-capex'] if r['year'] in spending else '', 'SVG digitization; approximate' if r['year'] in spending else 'Not available',a.get('total_usd',''),a.get('respondents',''),a.get('missing_totals',''),data['plant_additions']['source_url'] if a else ''])
     log.info('Baked transmission series and %d cited reading leads',len(data['evidence']))
 
 
