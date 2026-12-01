@@ -3005,12 +3005,12 @@
     "generated_at": "2026-12-01"
   },
   "state_rate_case": {
-    "report_count": 150,
+    "report_count": 153,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 138,
+      "electric": 141,
       "gas": 10,
       "unknown": 2
     },
@@ -3025,19 +3025,19 @@
       "2022": 6,
       "2023": 9,
       "2024": 27,
-      "2025": 55,
-      "2026": 12
+      "2025": 57,
+      "2026": 13
     },
     "by_function": {},
     "by_jurisdiction": [
       {
-        "jurisdiction": "VA",
-        "report_count": 15,
+        "jurisdiction": "SC",
+        "report_count": 16,
         "finding_count": 0
       },
       {
-        "jurisdiction": "SC",
-        "report_count": 13,
+        "jurisdiction": "VA",
+        "report_count": 15,
         "finding_count": 0
       },
       {

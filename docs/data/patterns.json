@@ -1,10 +1,10 @@
 {
-  "report_count": 490,
+  "report_count": 493,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 327,
+    "electric": 330,
     "unknown": 92,
     "gas": 52,
     "oil": 18,
@@ -26,8 +26,8 @@
     "2022": 24,
     "2023": 31,
     "2024": 57,
-    "2025": 93,
-    "2026": 38
+    "2025": 95,
+    "2026": 39
   },
   "by_function": {
     "transmission": 72,
@@ -76,6 +76,11 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "SC",
+      "report_count": 16,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "IL",
       "report_count": 15,
       "finding_count": 0
@@ -83,11 +88,6 @@
     {
       "jurisdiction": "FL",
       "report_count": 14,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "SC",
-      "report_count": 13,
       "finding_count": 0
     },
     {
