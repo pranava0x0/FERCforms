@@ -4,6 +4,12 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## In progress 2026-12-01 — transmission source data, then large-load timeline
+
+Data checkpoint complete: official numeric data now cover 2011–2025 with 18,670 source facts and 2,444 selected utility-years. Both source series, account details and utility/account CSV are available. Verification: 416 unit tests (10 optional-cache skips), six browser checks, and live source replay passed.
+
+User-authorized follow-up: replace the approximation gap with independently labeled numeric Form 1 transmission plant additions from official dataset 44, with filing/period/dimension checks and reproducible refresh. Then build the VA/SC large-load cost-allocation timeline from reviewed source terms, expanding missing official orders. Keep proposals, recommendations and decisions separate; a historical timeline is not a current tariff determination. Commit verified data and timeline as separate coherent items.
+
 ## Done 2026-12-01 — transmission spending and construction
 
 Built a separate static transmission view: annual FERC completed line miles by published voltage band, EIA capital additions, source receipts and a document-evidence bridge. Preserve the source categories, dollar year and missing periods. Public EIA SVG values are approximate digitizations, not raw Form 1 data. The screenshot's detailed Yes Energy series is not held. Use deterministic cached fetch/parse/validate commands; no new audit collection or changes to existing findings. The view retains 31 source observations, selects the latest held annual mileage for 2010–2025, and links 35 cited passages in 24 existing documents. See [methodology](docs/transmission-methodology.md) for scope, refresh commands and follow-on ideas.

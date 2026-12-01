@@ -5,7 +5,7 @@
 Scope: FERC utility audits — electric, gas & oil, extended to prudence reviews and state audits. As of 2026-12-01, the corpus holds 490 structured records: 127 FERC audits (of 127 listed at https://www.ferc.gov/audits (327 electric, 52 gas, 18 oil, 1 other identified)), 31 prudence reviews, and 93 state PUC audits, 150 state rate-case documents and 89 state reference documents. Findings and recommendations are quoted verbatim. Independent public-interest tool, not affiliated with FERC. Links below are relative to the site root.
 
 ## Data (machine-readable)
-- [Transmission view](transmission.html) and [annual data](data/transmission.json): FERC December mileage snapshots; approximate EIA SVG-digitized capital additions in 2023 dollars. Different populations; not cost per mile.
+- [Transmission view](transmission.html) and [annual data](data/transmission.json): FERC December mileage snapshots; numeric Form 1 transmission plant additions in nominal dollars (2011–2025), with utility/account CSV and revision receipts; separate approximate EIA series in 2023 dollars. Different populations; not cost per mile.
 - [Reports](data/reports.json): every structured record with findings, recommendations, and themes
 - [Patterns](data/patterns.json): cross-report themes with counts by industry and year
 - [Patterns by collection](data/patterns_by_collection.json): the same aggregates, per collection/tab
