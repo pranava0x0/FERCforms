@@ -7,6 +7,14 @@ and the per-source backlog in [BACKLOG.md](../BACKLOG.md). To actually run a ref
 
 ---
 
+## Transmission series — December 1, 2026
+
+`pipeline.transmission` downloads the 16 observed official FERC December PDF URLs in `data/transmission/sources.json`, plus EIA’s capital-additions SVG. It caches by SHA-256, checks annual versus monthly columns, preserves original voltage bands and all 31 annual observations, selects the latest held revision, and publishes only after complete validation. These statistical sources live beside the utility-document corpus; they are not utility audits.
+
+Run `python -m pipeline.transmission refresh` to replay cached sources, `validate --live` to re-fetch and detect revisions without changing published values, and `refresh --force` followed by `python -m pipeline.build` to accept reviewed revisions. Commit canonical series and both baked outputs together. Failures append to `data/transmission/ingest_log.jsonl`; cached successful downloads are reused.
+
+The official staff-report index blocks scripted access (HTTP 403). For a new year, save its HTML through a real browser, run `discover --snapshot <file>`, resolve any media-page PDF via the official viewer, and review the candidate before adding its actual URL to the manifest. Never guess annual filenames. [Full method and known source limits](transmission-methodology.md).
+
 ## Reusable California discovery — September 24, 2026
 
 `python3 -m pipeline.discover_ca` covers three **specific CPUC sources**: the UAB energy

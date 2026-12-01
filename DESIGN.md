@@ -422,3 +422,7 @@ v1 ships **Plus-stream + threaded**. Two alternates are in [BACKLOG.md](BACKLOG.
 ### 15.8 Case-preparation pilot (2026-11-28)
 
 The dedicated VA/SC brief page reuses the palette, system fonts and native controls. Every speaker, position and outcome annotation has a visible attribution-source link and expandable exact basis quote. Outcomes are passage-specific; an order caption never promotes a party request or examiner recommendation. Cutoff and scoped coverage remain visible above grouped source cards. Exports carry the same claims and citations. All primary controls and source links are at least 44px; the form stacks at 375px. See `docs/case-preparation-implementation.md`.
+
+### 15.9 Transmission view (2026-12-01)
+
+Separate analytical page with stacked voltage-band bars and an ink spending line. Every axis states units; approximate digitized spending is labeled next to the chart. Missing years are gaps, never zero. Native controls, an accessible data table, source links and CSV provide alternatives to the SVG. Selected year details are available by keyboard and touch. Document matches are reading leads, not causal attribution. Reuse the existing category palette, serif headings and both themes.

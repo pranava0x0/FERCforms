@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transmission: spending and new lines | FERC Document Analysis</title>
+  <meta name="description" content="Compare completed transmission miles with capital additions, inspect annual sources, and follow cited passages in utility documents.">
+  <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/transmission.css">
+  <script>try{const t=localStorage.getItem('ferc-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <script type="module" src="js/transmission.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#chart-panel">Skip to chart</a>
+<header class="site-header"><a href="index.html" class="tx-home">FERC Document Analysis</a><nav aria-label="Tools"><a href="index.html">Documents</a><a href="case-preparation.html">Case brief</a><button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button></nav></header>
+<main class="tx-shell">
+  <div class="tx-eyebrow">Infrastructure notebook</div>
+  <h1>More spending.<br>How much new transmission?</h1>
+  <p class="tx-deck">Put investment beside completed line miles. Then open the public records to investigate what the money pays for.</p>
+  <p id="status" role="status">Loading annual series and source receipts…</p><p id="error" role="alert" hidden></p>
+  <div id="content" hidden>
+    <section class="tx-kpis" id="kpis" aria-label="Series coverage"></section>
+    <section class="tx-panel" id="chart-panel" aria-labelledby="chart-heading">
+      <div class="tx-panel-heading"><div><h2 id="chart-heading">Completed transmission line miles</h2><p>FERC annual tables · EIA capital additions</p></div><a class="btn-secondary" href="data/transmission.csv" download>Download CSV</a></div>
+      <div class="tx-controls">
+        <label>From<select id="from-year" aria-label="From year"></select></label>
+        <label>Through<select id="to-year" aria-label="Through year"></select></label>
+        <label>Voltage coverage<select id="voltage"><option value="all">All published bands</option><option value="high">345 kV and above</option></select></label>
+        <label class="tx-checkbox"><input type="checkbox" id="show-spending" checked> Show approximate spending</label>
+      </div>
+      <div id="legend" class="tx-legend" aria-label="Chart legend"></div>
+      <div class="tx-chart-scroll" tabindex="0" role="region" aria-label="Annual transmission chart; scroll horizontally on narrow screens"><svg id="chart" viewBox="0 0 1000 430" role="img" aria-labelledby="svg-title svg-desc"></svg></div>
+      <p class="tx-note"><strong>Public sources with different coverage.</strong> Bars group the source’s 500/≥500 and any 765 kV rows into ≥500 kV; ≤230 kV cannot be split into 69, 115–161 and 230 kV. The line is <strong>approximately digitized from EIA’s vector chart</strong>, in <strong>2023 dollars</strong>, and ends in 2023. These are different source populations, not project-matched costs.</p>
+      <div class="tx-year-detail"><label>Inspect year<select id="inspect-year"></select></label><div id="year-detail" aria-live="polite"></div></div>
+      <details class="tx-disclosure"><summary>Annual values and citations</summary><div class="tx-table-scroll"><table id="annual-table"><caption>All published bands, independent of the voltage filter. A dash means no row or no spending observation was published in these sources.</caption><thead></thead><tbody></tbody></table></div></details>
+    </section>
+    <section class="tx-reading" aria-labelledby="reading-heading">
+      <div><div class="tx-eyebrow">Follow the evidence</div><h2 id="reading-heading">What might sit behind the spending?</h2><p>Replacement assets, substations, cost allocation and construction accounting are different questions. Our held documents offer specific reading leads, not a national explanation.</p><a href="case-preparation.html" class="btn-secondary">Build a VA / SC case brief</a></div>
+      <div class="tx-explainer"><h3>Miles are only one output</h3><p>Capital additions can include station equipment and upgrades to existing infrastructure. A new-mile count does not measure the capacity, reliability or other benefits of that work.</p><a href="https://www.eia.gov/todayinenergy/detail.php?id=63724">Read EIA’s spending explanation</a><h3>Two axes, two populations</h3><p>The chart is a comparison of trends. Dividing the spending line by the mileage bars would not estimate the cost of constructing a mile of new line.</p></div>
+    </section>
+    <section class="tx-panel" aria-labelledby="evidence-heading"><div class="tx-panel-heading"><div><h2 id="evidence-heading">Inside the documents we hold</h2><p id="evidence-count"></p></div><label>Find a reading lead<input id="evidence-search" type="search" placeholder="Utility, docket or passage"></label></div><p class="tx-note">Literal matches for transmission, substation or reconductoring in existing page-cited excerpts. These passages may state a party’s position; a mention does not establish approval or causation.</p><div id="evidence"></div><button class="btn-secondary" id="more-evidence" type="button">Show more passages</button></section>
+    <section class="tx-ideas" aria-labelledby="ideas-heading"><div class="tx-eyebrow">Next questions</div><h2 id="ideas-heading">Other views this library can support</h2><p>Candidate builds, with a repeatable inventory of matching page-cited passages. Counts measure coverage, not conclusions.</p><div id="ideas" class="tx-method-grid"></div></section>
+    <section class="tx-method" aria-labelledby="method-heading"><h2 id="method-heading">Read the chart with its limits</h2><div class="tx-method-grid"><div><h3>Source vintages</h3><p>Each bar uses the newest reporting-year observation in the held December reports, including the following year’s revised prior-year column when available. These snapshots are not one retrospectively harmonized project database. Early reports explicitly exclude unconfirmed completions. Later reports may revise an earlier year. Original observations are retained in the JSON download; selecting a year shows how its printed total changed.</p></div><div><h3>What is missing</h3><p>The detailed Yes Energy voltage series and comparable capital additions through 2025 are not available in this dataset. This view does not infer those values or extend the EIA line into 2024–2025.</p></div><div><h3>Reproducible refresh</h3><p>Downloads are cached and hashed. Annual columns and totals are checked before publication. Changed formats fail validation and preserve the last complete dataset.</p><a href="transmission-methodology.md">Method, refresh commands and next ideas</a></div></div><details class="tx-disclosure"><summary>Source receipts and capture dates</summary><ul id="receipts"></ul></details></section>
+    <footer class="tx-footer"><a href="index.html">Explore all documents</a><a href="data/transmission.json" download>Download evidence JSON</a><a href="transmission-methodology.md">Methods and build ideas</a></footer>
+  </div>
+  <noscript>JavaScript draws the chart. <a href="data/transmission.csv">Download the annual values and citations as CSV</a>.</noscript>
+</main>
+</body></html>

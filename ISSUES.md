@@ -1,5 +1,14 @@
 # Issues
 
+## 2026-12-01 · transmission source coverage and revisions
+
+- **Bounded public reconstruction:** official FERC December reports provide broader voltage bands than the reference chart. EIA’s 2003–2023 capital-additions SVG is approximately digitized in real 2023 dollars; no 2024–2025 spending is inferred. The chart does not establish construction cost per mile.
+- **Revisions matter:** the view selects the newest reporting-year observation among 31 captured annual/prior-year rows. For example, 2024 changes from 369.9 to 1,697.4 miles in the following December report. It is still a set of report vintages, not a harmonized project census.
+- **Publisher discrepancy retained:** December 2023 (May 2024 revision), PDF page 6, prints 251.4 total versus 251.9 summed voltage rows. Visually verified; a narrowly scoped reconciliation exception retains it in the archive. Selected 2023 comes from the next report (319.7 miles).
+- **Access boundary:** the FERC staff index returned scripted HTTP 403. Annual-link discovery accepts a real-browser HTML snapshot; pinned official PDFs refresh unattended. No challenge bypass.
+- **Checked, unsuitable sources:** Berkeley Lab’s July 2026 price-trends workbook reports total-IOU CapEx, not transmission-only spending; EIA-411 planned additions do not measure completed miles. Revisit only with new source evidence.
+- [Methods, source receipts, commands and next ideas](docs/transmission-methodology.md). The existing 490-document audit/reference corpus is unchanged.
+
 ## 2026-11-28 · VA/SC brief, integration and browser security
 
 - **Fixed · GitHub #20:** optional Playwright updated to 1.65.2; maintained Chrome launches with explicit sandboxing. A live command-line regression checks version and rejects sandbox-disabling flags. [Security review](docs/security-review-2026-11-28.md).
