@@ -1,0 +1,94 @@
+"""Publication inventory gate: only Git-indexed processed records may reach docs/data."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from pipeline import build, config
+from pipeline.models import AuditReport
+from pipeline.publication import PublicationInventoryError, publishable_reports
+
+
+def _git(repo: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+
+def _write(processed: Path, rid: str) -> Path:
+    report = AuditReport(
+        id=rid, company="X", company_raw="X",
+        source_page_url="https://elibrary.ferc.gov/x", pdf_download_url="https://elibrary.ferc.gov/dl",
+        captured_at=date(2026, 12, 3), page_count=1,
+    )
+    path = processed / rid / "report.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(report.model_dump_json())
+    return path
+
+
+@pytest.fixture()
+def repo(tmp_path: Path) -> Path:
+    _git(tmp_path, "init", "-q")
+    processed = tmp_path / "data" / "processed"
+    _write(processed, "approved")
+    _git(tmp_path, "add", "-f", "data/processed/approved/report.json")
+    return tmp_path
+
+
+def test_untracked_record_stops_publication(repo: Path) -> None:
+    processed = repo / "data" / "processed"
+    _write(processed, "discovery-candidate")
+    with pytest.raises(PublicationInventoryError, match="discovery-candidate"):
+        publishable_reports(processed)
+
+
+def test_exclude_untracked_publishes_only_approved(repo: Path, caplog: pytest.LogCaptureFixture) -> None:
+    processed = repo / "data" / "processed"
+    _write(processed, "discovery-candidate")
+    reports = publishable_reports(processed, exclude_untracked=True)
+    assert [r.id for r in reports] == ["approved"]
+    assert "discovery-candidate" in caplog.text
+
+
+def test_staged_record_is_the_approval_step(repo: Path) -> None:
+    processed = repo / "data" / "processed"
+    _write(processed, "reviewed-new")
+    _git(repo, "add", "-f", "data/processed/reviewed-new/report.json")
+    assert {r.id for r in publishable_reports(processed)} == {"approved", "reviewed-new"}
+
+
+def test_invalid_approved_record_stops_instead_of_silently_skipping(repo: Path) -> None:
+    path = repo / "data" / "processed" / "approved" / "report.json"
+    data = json.loads(path.read_text())
+    data["page_count"] = "not a number"
+    path.write_text(json.dumps(data))
+    with pytest.raises(PublicationInventoryError, match="schema validation"):
+        publishable_reports(path.parent.parent)
+
+
+def test_directory_outside_git_checkout_stops(tmp_path: Path) -> None:
+    outside = tmp_path / "processed"
+    _write(outside, "loose")
+    with pytest.raises(PublicationInventoryError):
+        publishable_reports(outside)
+
+
+def test_build_cli_refuses_untracked_record(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    processed = repo / "data" / "processed"
+    _write(processed, "crawler-junk")
+    monkeypatch.setattr(config, "PROCESSED_DIR", processed)
+    monkeypatch.setattr(sys, "argv", ["build", "--out", str(tmp_path / "out")])
+    with pytest.raises(PublicationInventoryError, match="crawler-junk"):
+        build.main()
+    assert not (tmp_path / "out" / "reports.json").exists()
+
+
+def test_committed_corpus_has_no_unapproved_records() -> None:
+    """The checkout's own processed records are all in the approved inventory."""
+    reports = publishable_reports(config.PROCESSED_DIR)
+    on_disk = list(config.PROCESSED_DIR.glob("*/report.json"))
+    assert len(reports) == len(on_disk)

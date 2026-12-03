@@ -16,10 +16,11 @@ from typing import Literal, Optional
 import fitz
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from pipeline.publication import publishable_reports
 from pipeline import config
 from pipeline.evidence import normalize, pdf_for
 from pipeline.models import AuditReport
-from pipeline.patterns import THEME_RULES, load_reports
+from pipeline.patterns import THEME_RULES
 from pipeline.sources import is_official_gov
 
 logger = logging.getLogger(__name__)
@@ -176,8 +177,10 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--exclude-untracked", action="store_true",
+                        help="publish without processed records missing from the Git index (default: stop)")
     args = parser.parse_args()
-    reports = load_reports(config.PROCESSED_DIR)
+    reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked)
     payload = build_index(reports, config.DATA_DIR / "case_annotations.json", config.DATA_DIR / "case_document_receipts.json",
                           config.RAW_DIR if args.verify else None)
     if not args.verify:
