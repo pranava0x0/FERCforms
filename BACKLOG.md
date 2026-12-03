@@ -4,6 +4,14 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Done 2026-12-03 — publication safety and three new states
+
+User asked to continue the backlog and add documents. Backlog P0/P1 items: public stages publish only Git-indexed records and stop on anything else (`pipeline/publication.py`); generated `reports.json`/`findings.csv` must match the approved records exactly; form detection no longer reads a page number as “Form 32”. The generic FERC parser was confirmed to reproduce the curated FA25-3/FA25-4 recommendations; footnote bleed in two summaries remains (ISSUES.md).
+
+Documents: **497 total; 48 jurisdictions.** Added first records for Iowa (IPL RPU-2023-0002 subsequent proceeding order, Aug 26, 2026), Alabama (Alabama Power Rate RSE refund order, Feb 5, 2019) and Hawaii (HECO 2008-0083 second interim decision, Feb 19, 2010), all metadata-only. Each was independently re-downloaded, hash-matched, caption-checked and live-verified. NC, NH and AK official hosts returned 403 to scripted clients; NV dockets need a browser session. Logged in `data/ingest_manifest.jsonl` with next targets.
+
+**Next (med):** browser-capture named NC/NH/AK/NV orders (`fetch:false`); IA INU-2026-0002 management-efficiency docket; HECO 2008-0083 final order and 2019-0085 management audit on a .gov host.
+
 ## Done 2026-11-28 — state coverage, shorter paths and slim agent rules
 
 User requested more verified state evidence and real-case preflight tests, a return route to the explorer, faster access to reports/sources on mobile/tablet/desktop, UAT/performance/stability measurements, and one short AGENTS.md with CLAUDE.md as its wrapper. [Plan](docs/state-coverage-ux-plan.md). Work is isolated from the other Claude session; open a new PR after verification. Four Massachusetts/Vermont orders and seven reviewed annotations are added; all earlier report/catalog entries are preserved. Reports and official sources are visible sooner, all five collections are reachable without a sideways swipe, and both tools return to the explorer. CLAUDE.md imports the shared 8.8 KB agent guide. A reproduced PDF CPU-limit failure is corrected within the existing wall-clock bound. [Validation](docs/state-coverage-validation-2026-11-28.md). Follow-up: expand curated source depth and measure relevance/time with a human reviewer.
