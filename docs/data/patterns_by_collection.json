@@ -1095,7 +1095,7 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-03"
   },
   "prudence_review": {
     "report_count": 31,
@@ -1923,7 +1923,7 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-03"
   },
   "state_audit": {
     "report_count": 93,
@@ -3002,31 +3002,32 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-03"
   },
   "state_rate_case": {
-    "report_count": 154,
+    "report_count": 157,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 141,
+      "electric": 143,
       "gas": 10,
-      "unknown": 3
+      "unknown": 4
     },
     "by_year": {
       "2005": 2,
+      "2010": 1,
       "2012": 1,
       "2014": 2,
       "2018": 1,
-      "2019": 2,
+      "2019": 3,
       "2020": 2,
       "2021": 5,
       "2022": 7,
       "2023": 9,
       "2024": 28,
       "2025": 56,
-      "2026": 12
+      "2026": 13
     },
     "by_function": {},
     "by_jurisdiction": [
@@ -3201,6 +3202,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "IA",
+        "report_count": 1,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "UT",
         "report_count": 1,
         "finding_count": 0
@@ -3212,6 +3218,16 @@
       },
       {
         "jurisdiction": "MT",
+        "report_count": 1,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "AL",
+        "report_count": 1,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "HI",
         "report_count": 1,
         "finding_count": 0
       },
@@ -3262,7 +3278,7 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 57,
+        "report_count": 58,
         "example_titles": [],
         "evidence_count": 41,
         "evidence_report_count": 41,
@@ -3271,6 +3287,7 @@
           "2012": 1,
           "2014": 1,
           "2018": 1,
+          "2019": 1,
           "2021": 2,
           "2022": 3,
           "2024": 11,
@@ -3307,10 +3324,10 @@
           "tariff"
         ],
         "finding_count": 0,
-        "report_count": 54,
+        "report_count": 55,
         "example_titles": [],
-        "evidence_count": 49,
-        "evidence_report_count": 49,
+        "evidence_count": 50,
+        "evidence_report_count": 50,
         "by_year": {
           "2018": 1,
           "2019": 2,
@@ -3319,7 +3336,7 @@
           "2023": 3,
           "2024": 10,
           "2025": 17,
-          "2026": 7
+          "2026": 8
         },
         "top_companies": [
           {
@@ -3356,10 +3373,10 @@
           "rate design"
         ],
         "finding_count": 0,
-        "report_count": 54,
+        "report_count": 55,
         "example_titles": [],
-        "evidence_count": 53,
-        "evidence_report_count": 53,
+        "evidence_count": 54,
+        "evidence_report_count": 54,
         "by_year": {
           "2014": 1,
           "2018": 1,
@@ -3369,7 +3386,7 @@
           "2023": 5,
           "2024": 9,
           "2025": 18,
-          "2026": 7
+          "2026": 8
         },
         "top_companies": [
           {
@@ -4066,7 +4083,7 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-03"
   },
   "state_reference": {
     "report_count": 89,
@@ -4192,6 +4209,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-03"
   }
 }

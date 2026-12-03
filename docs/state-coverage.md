@@ -1,5 +1,9 @@
 # State PUC coverage — current inventory
 
+## December 3, 2026 update
+
+**497 documents, 48 jurisdictions.** First held records for Iowa, Alabama and Hawaii (one metadata-only order each). Still none for North Carolina, New Hampshire and Alaska: their official hosts refused scripted downloads, and no mirror or bypass was used. See the ingest manifest for next targets.
+
 ## November 28, 2026 update
 
 The combined PR #19 corpus holds **490 documents**. Virginia has **18** (15 rate-case documents and 3 prudence reviews); South Carolina has **13**. Their case-preparation pilot covers all 31 in its inventory, with 32 source-checked annotations in 21 documents across 13 cases. Twenty-four have readable source text. These are held-source counts, not complete dockets. [Current validation](case-preparation-validation-2026-11-28.md).

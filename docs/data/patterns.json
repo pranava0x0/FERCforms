@@ -1,17 +1,18 @@
 {
-  "report_count": 494,
+  "report_count": 497,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 330,
-    "unknown": 93,
+    "electric": 332,
+    "unknown": 94,
     "gas": 52,
     "oil": 18,
     "other": 1
   },
   "by_year": {
     "2005": 2,
+    "2010": 1,
     "2011": 1,
     "2012": 2,
     "2013": 2,
@@ -20,14 +21,14 @@
     "2016": 15,
     "2017": 12,
     "2018": 19,
-    "2019": 15,
+    "2019": 16,
     "2020": 17,
     "2021": 19,
     "2022": 25,
     "2023": 31,
     "2024": 58,
     "2025": 94,
-    "2026": 38
+    "2026": 39
   },
   "by_function": {
     "transmission": 72,
@@ -251,7 +252,22 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "IA",
+      "report_count": 1,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "NM",
+      "report_count": 1,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "AL",
+      "report_count": 1,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "HI",
       "report_count": 1,
       "finding_count": 0
     },
@@ -274,15 +290,15 @@
         "rate design"
       ],
       "finding_count": 56,
-      "report_count": 96,
+      "report_count": 97,
       "example_titles": [
         "Zero Emission Credits and Renewable Energy Certificates",
         "Annual Membership Dues",
         "Annual Cost of Service Based Analysis Schedule",
         "Nonoperating and Operating Expenses"
       ],
-      "evidence_count": 66,
-      "evidence_report_count": 66,
+      "evidence_count": 67,
+      "evidence_report_count": 67,
       "by_year": {
         "2013": 1,
         "2014": 1,
@@ -297,7 +313,7 @@
         "2023": 9,
         "2024": 13,
         "2025": 25,
-        "2026": 8
+        "2026": 9
       },
       "top_companies": [
         {
@@ -329,15 +345,15 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 96,
+      "report_count": 97,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 62,
-      "evidence_report_count": 62,
+      "evidence_count": 63,
+      "evidence_report_count": 63,
       "by_year": {
         "2013": 1,
         "2016": 5,
@@ -350,7 +366,7 @@
         "2023": 5,
         "2024": 16,
         "2025": 26,
-        "2026": 7
+        "2026": 8
       },
       "top_companies": [
         {
@@ -410,7 +426,7 @@
         "energy cost recovery"
       ],
       "finding_count": 13,
-      "report_count": 82,
+      "report_count": 83,
       "example_titles": [
         "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
@@ -424,6 +440,7 @@
         "2012": 1,
         "2014": 1,
         "2018": 3,
+        "2019": 1,
         "2020": 1,
         "2021": 3,
         "2022": 5,
@@ -1710,5 +1727,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-11-28"
+  "generated_at": "2026-12-03"
 }
