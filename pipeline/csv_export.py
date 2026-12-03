@@ -2,18 +2,17 @@
 from __future__ import annotations
 
 import csv
-import json
 import logging
 from pathlib import Path
 from typing import Optional
 
 from pipeline import config
-from pipeline.models import AuditReport
+from pipeline.publication import publishable_reports
 
 logger = logging.getLogger(__name__)
 
 
-def export_findings_csv(output_path: Optional[Path] = None) -> Path:
+def export_findings_csv(output_path: Optional[Path] = None, exclude_untracked: bool = False) -> Path:
     """Export all findings and recommendations to a CSV file.
 
     One row per recommendation (findings may have multiple recs).
@@ -52,14 +51,9 @@ def export_findings_csv(output_path: Optional[Path] = None) -> Path:
         writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
 
-        for report_path in sorted(config.PROCESSED_DIR.glob("*/report.json")):
-            try:
-                report_data = json.loads(report_path.read_text(encoding="utf-8"))
-                report = AuditReport.model_validate(report_data)
-            except Exception as e:
-                logger.warning("failed to load %s: %s", report_path, e)
-                continue
-
+        # Same approved inventory as the site build; publishable_reports returns
+        # reports in on-disk id order and stops on unapproved/invalid records.
+        for report in publishable_reports(config.PROCESSED_DIR, exclude_untracked=exclude_untracked):
             if not report.findings:
                 continue
 
@@ -111,8 +105,11 @@ def export_findings_csv(output_path: Optional[Path] = None) -> Path:
 
 
 if __name__ == "__main__":
-    import sys
+    import argparse
 
     logging.basicConfig(level=logging.INFO)
-    output = export_findings_csv()
+    ap = argparse.ArgumentParser(description="Export published findings to docs/data/findings.csv")
+    ap.add_argument("--exclude-untracked", action="store_true",
+                    help="export without processed records missing from the Git index (default: stop)")
+    output = export_findings_csv(exclude_untracked=ap.parse_args().exclude_untracked)
     print(f"✓ Exported to {output}")

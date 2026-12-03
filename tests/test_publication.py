@@ -92,3 +92,26 @@ def test_committed_corpus_has_no_unapproved_records() -> None:
     reports = publishable_reports(config.PROCESSED_DIR)
     on_disk = list(config.PROCESSED_DIR.glob("*/report.json"))
     assert len(reports) == len(on_disk)
+
+
+def test_committed_site_data_matches_approved_records() -> None:
+    """Generated-output parity: committed reports.json and findings.csv are exactly what
+    the approved records bake to, so a seed/report cannot land without its rebuild."""
+    from datetime import date as _date
+
+    from pipeline import csv_export
+    from pipeline.evidence import load_evidence
+
+    reports = publishable_reports(config.PROCESSED_DIR)
+    reports.sort(key=lambda r: (r.issued_date or _date.min, r.id), reverse=True)
+    baked = build.bake_report_dicts(reports, load_evidence(config.PROCESSED_DIR, reports))
+    committed = json.loads((config.SITE_DATA_DIR / "reports.json").read_text(encoding="utf-8"))
+    assert [d["id"] for d in baked] == [d["id"] for d in committed]
+    assert json.loads(json.dumps(baked, default=str)) == committed
+
+
+def test_committed_findings_csv_matches_approved_records(tmp_path: Path) -> None:
+    from pipeline import csv_export
+
+    out = csv_export.export_findings_csv(output_path=tmp_path / "findings.csv")
+    assert out.read_bytes() == (config.SITE_DATA_DIR / "findings.csv").read_bytes()

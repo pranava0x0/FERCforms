@@ -56,7 +56,7 @@ including the 2026 PECO MEI. Reusable discovery and review receipts shipped;
    than preserving stale findings. Keep original untracked records outside builds meanwhile.
 2. **P1: extraction and provenance.** Snapshot-tested boundaries, `DAA’s` recommendation intros,
    correct Form 549D/scope classification; PDF hashes, parser versions and quote page ranges;
-   distinct partial/unreadable/not-attempted states; generated CSV/JSON parity gate. Preserve
+   distinct partial/unreadable/not-attempted states; ✅ generated CSV/JSON parity gate (2026-12-03). Preserve
    the three curated September-refresh records until generic reruns reproduce their receipts.
 3. **P1: insight semantics (approval required).** Separate descriptor tags from finding evidence,
    facts from violations, and customer-cost direction from topic. PacifiCorp underbilling must
