@@ -50,8 +50,9 @@ Seven-state refresh added 14 official PDFs (VA1, TX2, PA3, NY1, OH1, GA3, OR3),
 including the 2026 PECO MEI. Reusable discovery and review receipts shipped;
 [coverage and remaining seams](docs/state-expansion-2026-09-24.md).
 
-1. **P0: publication and rerun safety.** Approved-record inventory gate; discovery candidates
-   cannot publish; unify `sources`/`structure` dispatch; reject changed source identity rather
+1. **P0: publication and rerun safety.** ✅ 2026-12-03: approved-record inventory gate — public
+   stages publish only Git-indexed records and stop on unapproved ones, so discovery candidates
+   cannot publish (`pipeline/publication.py`, `tests/test_publication.py`). Still open: unify `sources`/`structure` dispatch; reject changed source identity rather
    than preserving stale findings. Keep original untracked records outside builds meanwhile.
 2. **P1: extraction and provenance.** Snapshot-tested boundaries, `DAA’s` recommendation intros,
    correct Form 549D/scope classification; PDF hashes, parser versions and quote page ranges;

@@ -15,6 +15,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+from pipeline.publication import publishable_reports
 from pipeline import config
 from pipeline.models import AuditReport, DocumentEvidence, JurisdictionStat, PatternsSummary, ThemeStat
 
@@ -311,9 +312,11 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(description="Mine cross-report patterns")
     ap.add_argument("--out", type=Path, default=config.PROCESSED_DIR / "patterns.json")
+    ap.add_argument("--exclude-untracked", action="store_true",
+                    help="publish without processed records missing from the Git index (default: stop)")
     args = ap.parse_args()
 
-    reports = load_reports(config.PROCESSED_DIR)
+    reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked)
     if not reports:
         logger.warning("no structured reports found in %s (run structure first)", config.PROCESSED_DIR)
         return

@@ -135,6 +135,7 @@ def test_regeneration_removes_stale_topic_after_source_changes(tmp_path: Path, m
     monkeypatch.setattr(evidence.config, "DATA_DIR", data)
     monkeypatch.setattr(evidence.config, "RAW_DIR", raw)
     monkeypatch.setattr(evidence.config, "PROCESSED_DIR", processed)
+    monkeypatch.setattr(evidence, "publishable_reports", lambda path, **_: patterns.load_reports(path))
     monkeypatch.setattr(sys, "argv", ["evidence", "--ids", report.id])
     assert evidence.main() == 0
     sidecar = report_dir / "evidence.json"
@@ -152,7 +153,7 @@ def test_regeneration_removes_stale_topic_after_source_changes(tmp_path: Path, m
 def test_standalone_llms_cli_keeps_topic_evidence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     report, pdf = _fixture(tmp_path)
     item = evidence.build_evidence(report, pdf)
-    monkeypatch.setattr(llmstxt, "load_reports", lambda _path: [report])
+    monkeypatch.setattr(llmstxt, "publishable_reports", lambda _path, **_: [report])
     monkeypatch.setattr(evidence, "load_evidence", lambda _path, _reports: {report.id: item})
     monkeypatch.setattr(sys, "argv", ["llmstxt", "--out", str(tmp_path)])
     llmstxt.main()

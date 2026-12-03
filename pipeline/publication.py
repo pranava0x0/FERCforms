@@ -1,0 +1,93 @@
+"""Publication inventory gate for the public site.
+
+Every processed ``report.json`` on disk is not automatically approved for
+publication: discovery runs, crawler experiments and old local checkouts leave
+untracked records under ``data/processed/`` that a glob would otherwise bake into
+``docs/data``. The approved inventory is the set of report files in the Git index
+(committed or explicitly staged with ``git add -f``). Staging a reviewed record is
+therefore the deliberate approval step; nothing else can publish it.
+
+Public stages (build, patterns, evidence, llms.txt, case preparation) load reports
+through :func:`publishable_reports`. Untracked records stop the stage unless the
+caller explicitly asks to exclude them, and an approved record that fails schema
+validation always stops it.
+"""
+from __future__ import annotations
+
+import logging
+import subprocess
+from pathlib import Path
+
+from pipeline import config
+from pipeline.models import AuditReport
+
+logger = logging.getLogger(__name__)
+
+REPORT_NAME = "report.json"
+
+
+class PublicationInventoryError(RuntimeError):
+    """Raised when on-disk records do not match the approved publication inventory."""
+
+
+def tracked_report_paths(processed_dir: Path) -> set[Path]:
+    """Return resolved ``report.json`` paths under ``processed_dir`` present in its Git index."""
+    repo_root = processed_dir.resolve()
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo_root), "ls-files", "-z", "--full-name", "--", str(processed_dir.resolve())],
+            check=True,
+            capture_output=True,
+            timeout=60,
+        )
+        top = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "--show-toplevel"],
+            check=True, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise PublicationInventoryError(
+            f"cannot read the Git index for {processed_dir}; publication needs a Git checkout ({exc})"
+        ) from exc
+    paths: set[Path] = set()
+    for raw in result.stdout.split(b"\0"):
+        if not raw:
+            continue
+        rel = Path(raw.decode("utf-8"))
+        if rel.name == REPORT_NAME:
+            paths.add((Path(top) / rel).resolve())
+    return paths
+
+
+def publishable_reports(
+    processed_dir: Path = config.PROCESSED_DIR,
+    *,
+    exclude_untracked: bool = False,
+) -> list[AuditReport]:
+    """Load only approved (Git-indexed) reports, refusing unapproved on-disk records.
+
+    ``exclude_untracked`` proceeds without the unapproved records (each is logged by
+    id); otherwise their presence raises :class:`PublicationInventoryError`.
+    """
+    tracked = tracked_report_paths(processed_dir)
+    on_disk = sorted(processed_dir.glob(f"*/{REPORT_NAME}"))
+    untracked = [p for p in on_disk if p.resolve() not in tracked]
+    if untracked:
+        ids = [p.parent.name for p in untracked]
+        if not exclude_untracked:
+            shown = ", ".join(ids[:20]) + (f" … (+{len(ids) - 20} more)" if len(ids) > 20 else "")
+            raise PublicationInventoryError(
+                f"{len(ids)} processed record(s) are not in the approved inventory (Git index): {shown}. "
+                "Review and `git add -f` approved records, move unapproved ones out of data/processed, "
+                "or rerun with --exclude-untracked."
+            )
+        for rid in ids:
+            logger.warning("excluded unapproved record from publication: %s", rid)
+    reports: list[AuditReport] = []
+    for path in on_disk:
+        if path.resolve() not in tracked:
+            continue
+        try:
+            reports.append(AuditReport.model_validate_json(path.read_text(encoding="utf-8")))
+        except ValueError as exc:
+            raise PublicationInventoryError(f"approved record failed schema validation: {path.parent.name}: {exc}") from exc
+    return reports
