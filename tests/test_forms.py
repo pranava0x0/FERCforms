@@ -66,3 +66,12 @@ def test_audit_type_from_docket():
     assert forms.audit_type_from_docket("PA22-7") == "non-financial"
     assert forms.audit_type_from_docket("XY00-0") is None
     assert forms.audit_type_from_docket(None) is None
+
+
+def test_detect_forms_ignores_page_number_after_wrapped_form_label():
+    """PA24-7 (Houston Pipe Line) p. 32: "FERC Form No.\\n32\\nHouston Pipe Line" is a page break."""
+    text = "on a quarterly basis in its FERC Form No.\n32\nHouston Pipe Line Company LP\nDocket No. PA24-7-000"
+    assert forms.detect_forms(text) == []
+    assert forms.detect_forms("in accordance with the FERC Form No.\n549D instructions.") == ["549D"]
+    assert forms.detect_forms("refile its FERC Form No. 549Ds for the period") == ["549D"]
+    assert forms.detect_forms("FERC Form No. 1\nnext sentence") == ["1"]
