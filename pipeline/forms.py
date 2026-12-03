@@ -12,7 +12,13 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-_FORM_RE = re.compile(r"FERC Form No\.?\s*(\d+(?:-?[A-Z])?)\b")
+# A form number on the same line, or wrapped onto the next line with trailing text.
+# A bare number alone on the following line is a PDF page number after a wrapped
+# "FERC Form No." (PA24-7 page 32), not a form. Plural "549Ds" counts as 549D.
+_FORM_NUM = r"(\d+(?:-?[A-Z])?)"
+_FORM_RE = re.compile(
+    r"FERC Form No\.?(?:[ \t]*" + _FORM_NUM + r"|[ \t]*\n[ \t]*" + _FORM_NUM + r"(?![ \t]*(?:\n|$)))(?=s?\b)"
+)
 FORM_TO_INDUSTRY: dict[str, str] = {"1": "electric", "2": "gas", "6": "oil", "549D": "gas"}
 # FERC's own terms (ferc.gov/audits): 'FA' = Financial Audit, 'PA' = Non-Financial
 # Audit (e.g. compliance or operational audits) — not "performance audit".
@@ -45,7 +51,7 @@ _COMPILED = {ind: [(re.compile(p), w) for p, w in pats] for ind, pats in _SIGNAL
 
 def detect_forms(text: str) -> list[str]:
     """All distinct FERC form numbers mentioned, sorted."""
-    return sorted(set(_FORM_RE.findall(text)))
+    return sorted({same or wrapped for same, wrapped in _FORM_RE.findall(text)})
 
 
 def primary_industry(text: str) -> Optional[str]:
