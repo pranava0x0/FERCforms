@@ -143,6 +143,15 @@ def test_split_reports_round_trips():
     assert build.merge_split(index, details) == dicts
 
 
+def test_closed_card_source_uses_the_official_browser_or_document_url() -> None:
+    ferc = _report("f", "electric")
+    state = _report("s", "electric", collection="state_rate_case").model_copy(update={"jurisdiction":"VA"})
+    index, details = build.split_reports(build.bake_report_dicts([ferc,state]))
+    assert index[0]["source_url"] == ferc.source_page_url
+    assert index[1]["source_url"] == state.pdf_download_url
+    assert details["ferc_audit"]["f"]["pdf_download_url"] == ferc.pdf_download_url
+
+
 def test_split_index_carries_only_card_fields_plus_rollups():
     """The index must not smuggle finding bodies back into the first paint — that
     is the entire point of the split (F5)."""

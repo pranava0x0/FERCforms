@@ -54,16 +54,19 @@
         <span class="brand-sub">Findings from FERC's electric, gas &amp; oil utility audit reports</span>
       </span>
     </div>
+    <nav class="site-tools" aria-label="Tools">
+      <a class="tool-link" href="case-preparation.html">Case brief</a>
     <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
       <span class="theme-icon" aria-hidden="true">◐</span>
     </button>
+    </nav>
   </header>
 
   <!-- Hero (E1) — the genre's universal entry point: one search box above a corpus
        trust line (what / how much / from whom / how fresh). Search lives here, not
        buried in the filter rail; the rail keeps the facets. -->
   <section class="hero" aria-labelledby="hero-title">
-    <h1 class="hero-title" id="hero-title">What has FERC flagged about a utility?</h1>
+    <h1 class="hero-title" id="hero-title">Utility audits and cases</h1>
     <p class="trust-line" id="trust-line">Loading the corpus…</p>
     <div class="hero-search">
       <label class="sr-only" for="hero-search-input">Search a utility, docket, or keyword</label>
@@ -72,9 +75,12 @@
   </section>
 
   <!-- Collection tabs — FERC audits vs. prudence reviews vs. state PUC audits -->
-  <p class="intro"><a class="btn-secondary" href="case-preparation.html">Prepare a VA / SC case brief →</a> <a class="btn-secondary" href="transmission.html">Transmission spending and new lines</a> <a class="btn-secondary" href="large-load.html">Who pays for large loads?</a></p>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Document collections"></nav>
 
+  <p class="collection-note" id="collection-note"></p>
+  <details class="corpus-overview" id="corpus-overview">
+    <summary>Patterns, coverage and help</summary>
+    <p class="intro"><a class="btn-secondary" href="transmission.html">Transmission spending and new lines</a> <a class="btn-secondary" href="large-load.html">Who pays for large loads?</a></p>
   <!-- Intro + how to use -->
   <section class="intro" aria-label="About this explorer">
     <p class="intro-lead" id="intro-lead">
@@ -142,6 +148,8 @@
         <tbody id="juris-table-body"></tbody>
       </table>
     </div>
+  </details>
+
   </details>
 
   <div class="layout">

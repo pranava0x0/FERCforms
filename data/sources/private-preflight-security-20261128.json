@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-11-28",
+  "scope": "Private filing preflight, PR #21",
+  "advisory_source": "https://pranava0x0.github.io/vibe-coding-security/llms-ctx.txt",
+  "advisory_sha256": "15733228a70f2a3bf2b665b323761d4b8cd89aeeaa78473a27d7f788c5e59462",
+  "advisory_bytes": 131797,
+  "new_runtime_dependencies": [],
+  "credential_pattern_files_scanned": 9,
+  "credential_pattern_matching_files": [],
+  "applicability": "No applicable listed package advisory. Pydantic Deep and Agno PandasTools are absent; generic requests prose does not refer to the requests package. This is an index applicability check, not a comprehensive vulnerability audit.",
+  "reviewed_controls": [
+    "Host/Origin/session checks and no-store responses",
+    "No external draft requests or browser persistence",
+    "Exclusive owner-only exports outside Git roots; archive installs supported",
+    "Regular input descriptor validation rejects FIFOs",
+    "Disposable bounded PDF parser with JSON IPC",
+    "Oversized Content-Length and deeply nested/invalid UTF-8 JSON rejected",
+    "Pending import cancellation, UTF-16 highlight conversion and export edit revisions",
+    "Private text controls disable spellcheck/autocomplete/autocorrection; page requests no translation",
+    "Pagehide clears review state before browser-history restoration",
+    "Review navigation contains no private identifiers in URLs"
+  ],
+  "tested_pdf_extractors": [
+    "1.26.4",
+    "1.26.5"
+  ],
+  "isolated_test_install": "Declared PyMuPDF 1.26.5 installed to a temporary target; existing runtime and requirements unchanged",
+  "browser_checks_per_extractor": 79
+}
