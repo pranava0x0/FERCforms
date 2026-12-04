@@ -15,9 +15,10 @@ from pathlib import Path
 
 import fitz
 
+from pipeline.publication import add_publication_args, publishable_reports
 from pipeline import config
 from pipeline.models import AuditReport, DocumentEvidence, TopicExcerpt
-from pipeline.patterns import THEME_RULES, load_reports
+from pipeline.patterns import THEME_RULES
 
 logger = logging.getLogger(__name__)
 # Reference-topic terms augment existing labels without changing audit tagging
@@ -163,8 +164,9 @@ def main() -> int:
     parser.add_argument("--ids", nargs="+")
     parser.add_argument("--jurisdiction", nargs="+")
     parser.add_argument("--verify", action="store_true", help="verify committed sidecars against cached PDFs")
+    add_publication_args(parser)
     args = parser.parse_args()
-    reports = load_reports(config.PROCESSED_DIR)
+    reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked)
     curated_path = config.DATA_DIR / "topic_evidence_curated.json"
     curated: dict[str, DocumentEvidence] = {}
     if curated_path.exists():

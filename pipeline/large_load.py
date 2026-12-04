@@ -18,7 +18,7 @@ from pipeline import config
 from pipeline.caseprep import build_index
 from pipeline.discover_ca import write_json, download, digest
 from pipeline.discover_state_portals import validate
-from pipeline.patterns import load_reports
+from pipeline.publication import add_publication_args, publishable_reports
 
 CATEGORIES = {
     'eligibility': 'Eligibility', 'collateral': 'Collateral',
@@ -87,9 +87,11 @@ def build(index: dict, path: Path) -> dict:
             'scope':'Selected VA/SC passages, not complete dockets or a current-tariff determination.'}
 
 
-def bake(out: Path, index: Optional[dict] = None, verify: bool = False) -> dict:
+def bake(out: Path, index: Optional[dict] = None, verify: bool = False,
+         exclude_untracked: bool = False) -> dict:
     if index is None:
-        index = build_index(load_reports(config.PROCESSED_DIR),config.DATA_DIR/'case_annotations.json',
+        # Same approved inventory as the site build: unreviewed edits never publish.
+        index = build_index(publishable_reports(config.PROCESSED_DIR, exclude_untracked=exclude_untracked),config.DATA_DIR/'case_annotations.json',
                             config.DATA_DIR/'case_document_receipts.json',config.RAW_DIR if verify else None)
     data = build(index,config.DATA_DIR/'large_load_terms.json')
     write_json(out/'large_load.json',data)
@@ -130,8 +132,9 @@ def verify_live(data: dict) -> dict:
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--verify',action='store_true')
     ap.add_argument('--live', action='store_true', help='Re-fetch pinned source documents; preserve evidence on drift')
+    add_publication_args(ap)
     args=ap.parse_args()
-    index=build_index(load_reports(config.PROCESSED_DIR),config.DATA_DIR/'case_annotations.json',
+    index=build_index(publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked),config.DATA_DIR/'case_annotations.json',
                       config.DATA_DIR/'case_document_receipts.json',config.RAW_DIR if args.verify or args.live else None)
     data=build(index,config.DATA_DIR/'large_load_terms.json')
     if args.live: verify_live(data)

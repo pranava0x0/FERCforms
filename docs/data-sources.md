@@ -715,3 +715,10 @@ Massachusetts DPU publishes direct official downloads at `mass.gov/doc/.../downl
 Vermont's Department of Public Service hosts Commission orders as PDFs under `publicservice.vermont.gov/sites/dps/files/documents/`. Net-metering decisions 20-0097-INV (November 12, 2020) and 22-0334-INV (June 17, 2022) set utility compensation rates. Both entered dates were checked visually on the cover; native extraction stores the date out of reading order, while sorted extraction puts it beside "Order entered." Party comments are not commission findings.
 
 Seeds: `ma_dpu.json`, `vt_puc.json`; document URLs, caption readings, hashes and access failures: `data/sources/state-coverage-20261128.json`. All four are metadata-only. New Hampshire's two selected Unitil 24-046 URLs returned 403 and remain unseeded; see the ingest log before retrying. Hawaii discovery led to non-government attachment hosts, so no document from that route was admitted. These are selected sources, not statewide completeness results.
+
+## December 3, 2026 — Iowa, Alabama, Hawaii access notes
+
+- **IA:** `iuc.iowa.gov/media/<n>/download` serves Commission orders as plain PDFs (the `efs.iowa.gov` filing system remains walled). Every page carries a “Filed with the Iowa Utilities Commission on <date>” stamp to date from.
+- **AL:** `pscpublicaccess.alabama.gov/pscpublicaccess/ViewFile.aspx?Id=<guid>` returns PDFs to a plain GET. Docket index pages were not captured; locate documents by docket number. Older orders are scans.
+- **HI:** `files.hawaii.gov/dcca/dca/dno/dno<year>/` holds decision-and-order PDFs; file names are not reliable dates (the 2008-0083 order file says 2009, stamp says Feb 19, 2010). Many PUC docket attachments sit on SpringCM, which is not admitted.
+- **NC / NH / AK:** `starw1.ncuc.gov`, `puc.nh.gov`/`energy.nh.gov` and `rca.alaska.gov` returned 403 to scripted clients on December 3, 2026. Use an authorized browser capture and `fetch:false`.
