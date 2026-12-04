@@ -430,3 +430,13 @@ The private viewer lives outside the public site and reuses system fonts, periwi
 ## Entry and return navigation
 
 Search, collection selection and reports appear before optional corpus summaries. Keep charts, patterns, coverage and help in the native “Patterns, coverage and help” disclosure. A closed report card provides its official source without loading details. All five collection choices stay visible on touch layouts; use two columns on phones and three on tablets. Both tools expose a clear explorer return; long private reviews retain it in sticky navigation. Preserve 44px controls and measure first-report depth across phone, tablet and desktop viewports.
+
+### 15.10 Transmission view (2026-12-01)
+
+Separate analytical page with stacked voltage-band bars and an ink spending line. Every axis states units. The nominal Form 1 line and the same population adjusted to 2023 dollars using the numeric EIA GDP deflator are separately labeled. Chart digitizations are retired; the derived line must never be labeled EIA’s published spending series. Missing years are gaps, never zero. Native controls, an accessible data table, source links and CSV provide alternatives to the SVG. Selected year details are available by keyboard and touch. Document matches are reading leads, not causal attribution. Reuse the existing category palette, serif headings and both themes.
+
+Both additions options use the same Form 1 population with visible respondent counts; the dollar basis is explicit. Account details disclose missing totals, per-account coverage and reconciliation differences by utility. Never splice nominal and real dollar bases into one line.
+
+### Large-load chronology (2026-12-01)
+
+Use the existing editorial serif headings, semantic colors and native filters. One vertical entry per reviewed term, ordered by document date. Always show the original speaker/role, source page, and separately linked adoption passage when needed. Scheduled start dates are distinct from issuance dates; do not label an entry as current law. Context and exemptions travel with the entry and exports. Mobile uses a single column with no page overflow.
