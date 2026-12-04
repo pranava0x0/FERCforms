@@ -10,7 +10,7 @@ therefore the deliberate approval step; nothing else can publish it.
 Public stages (build, patterns, evidence, llms.txt, case preparation) load reports
 through :func:`publishable_reports`. Untracked records stop the stage unless the
 caller explicitly asks to exclude them, and an approved record that fails schema
-validation always stops it.
+validation, or was rewritten since it was staged, always stops it.
 """
 from __future__ import annotations
 
@@ -58,6 +58,26 @@ def tracked_report_paths(processed_dir: Path) -> set[Path]:
     return paths
 
 
+def modified_report_paths(processed_dir: Path) -> set[Path]:
+    """Resolved tracked ``report.json`` paths whose working-tree content differs from the index."""
+    try:
+        top = subprocess.run(
+            ["git", "-C", str(processed_dir.resolve()), "rev-parse", "--show-toplevel"],
+            check=True, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+        result = subprocess.run(
+            ["git", "-C", top, "ls-files", "-m", "-z", "--full-name", "--", str(processed_dir.resolve())],
+            check=True, capture_output=True, timeout=60,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise PublicationInventoryError(f"cannot compare {processed_dir} with the Git index ({exc})") from exc
+    return {
+        (Path(top) / raw.decode("utf-8")).resolve()
+        for raw in result.stdout.split(b"\0")
+        if raw and Path(raw.decode("utf-8")).name == REPORT_NAME
+    }
+
+
 def publishable_reports(
     processed_dir: Path = config.PROCESSED_DIR,
     *,
@@ -70,6 +90,15 @@ def publishable_reports(
     """
     tracked = tracked_report_paths(processed_dir)
     on_disk = sorted(processed_dir.glob(f"*/{REPORT_NAME}"))
+    # Approval is of reviewed content, not just a path: an approved record rewritten
+    # since it was staged (a rerun, a parser change) always stops publication.
+    changed = modified_report_paths(processed_dir)
+    modified = sorted(p.parent.name for p in on_disk if p.resolve() in changed)
+    if modified:
+        raise PublicationInventoryError(
+            f"{len(modified)} approved record(s) changed since approval: {', '.join(modified[:20])}. "
+            "Review the diff and `git add -f` to approve, or restore the approved version."
+        )
     untracked = [p for p in on_disk if p.resolve() not in tracked]
     if untracked:
         ids = [p.parent.name for p in untracked]
