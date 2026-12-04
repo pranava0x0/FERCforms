@@ -1,5 +1,13 @@
 # Issues
 
+## 2026-12-04 · independent review: quotation hashes
+
+PR #24 review found that transmission reading leads copied URL, page, quote and capture date but omitted the held PDF hash. Reproduced with a failing export regression, added `pdf_sha256` to every lead, and rebuilt the public JSON. The regression compares each hash with its original report evidence.
+
+## 2026-12-04 · integrated timeline permalink
+
+The newer main header measures 121px on a 375px viewport, exceeding the timeline’s fixed 120px scroll margin. The existing permalink browser test reproduced an obscured entry after reload. A ResizeObserver now sets the offset from the measured header plus 16px; the regression covers 375/768/1280px. Existing main records and the private filing-review tool are preserved in the integration.
+
 ## 2026-12-04 · transmission API validation and data provenance
 
 - Retired SVG-digitized EIA financial values from the active pipeline and view. EIA's article has no linked numeric table, and its electricity API catalog does not expose the Ventyx-derived transmission-spending series. The replacement option is explicitly our Form 1 population adjusted with numeric EIA GDPDIUS, checked against quarterly values; original approximations remain in a retired archive.
