@@ -92,6 +92,16 @@ def publishable_reports(
     on_disk = sorted(processed_dir.glob(f"*/{REPORT_NAME}"))
     # Approval is of reviewed content, not just a path: an approved record rewritten
     # since it was staged (a rerun, a parser change) always stops publication.
+    # A tracked record deleted or moved without staging the removal must not silently
+    # shrink the published corpus; removal needs the same deliberate approval.
+    present = {p.resolve() for p in on_disk}
+    root = processed_dir.resolve()
+    missing = sorted(p.parent.name for p in tracked if p.parent.parent == root and p not in present)
+    if missing:
+        raise PublicationInventoryError(
+            f"{len(missing)} approved record(s) are missing from disk: {', '.join(missing[:20])}. "
+            "Restore them, or stage the removal with `git rm` to approve it."
+        )
     changed = modified_report_paths(processed_dir)
     modified = sorted(p.parent.name for p in on_disk if p.resolve() in changed)
     if modified:
