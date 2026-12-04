@@ -260,6 +260,15 @@ function renderCollectionSurfaces() {
   const def = COLLECTIONS.find((c) => c.key === state.collection);
   const lead = document.getElementById("intro-lead");
   if (lead && def) lead.innerHTML = def.lead; // trusted static strings (COLLECTIONS)
+  const descriptions = {
+    ferc_audit: "Verbatim audit findings and recommendations.",
+    prudence_review: "Cost reviews and decisions. Check each source for its role.",
+    state_audit: "Utility audits; some reports have no extracted findings.",
+    state_rate_case: "Rate-case filings and orders, listed for reference.",
+    state_reference: "Administrative documents and reference material.",
+  };
+  const note = document.getElementById("collection-note");
+  if (note) note.textContent = descriptions[state.collection] || "";
   renderKPIs();
   renderFilters();
   renderPatternsBand();
@@ -1297,6 +1306,7 @@ function cardNode(r) {
         el("span", { class: "company", text: r.company }),
         el("span", { class: "sub-meta" }, subBits),
       ]),
+      r.source_url ? el("a", { class: "card-source", href: r.source_url, target: "_blank", rel: "noopener noreferrer", text: "Source", "aria-label": `Official source for ${r.company}` }) : null,
       el("span", { class: "disclosure" }, [el("span", { class: "chev", "aria-hidden": "true", text: "▾" })]),
     ]),
     cardSubject(r) ? el("p", { class: "headline", text: cardSubject(r) }) : null,
@@ -1605,18 +1615,9 @@ function renderTrustLine() {
   if (!host) return;
   const p = state.patterns || {};
   const m = state.meta || {};
-  // Counted at bake time (meta.jurisdictions_covered) — `jurisdiction` is a
-  // detail field, so the index alone can't count regulators.
-  const juris = m.jurisdictions_covered || [];
-  const states = juris.filter((j) => j !== "FERC").length;
-  const who = juris.includes("FERC") ? `FERC + ${states} state regulator${states === 1 ? "" : "s"}` : `${juris.length} regulators`;
-  const years = Object.keys(p.by_year || {}).sort();
-  const span = years.length ? `, ${years[0]}→present` : "";
   host.replaceChildren(
-    el("strong", { text: `${p.finding_count || 0} verbatim findings` }),
-    document.createTextNode(" from "),
-    el("strong", { text: `${p.report_count || 0} audit & regulatory documents` }),
-    document.createTextNode(` — ${who}${span} · updated ${fmtDate(m.generated_at)}`)
+    el("strong", { text: `${p.report_count || 0} public documents` }),
+    document.createTextNode(` · Updated ${fmtDate(m.generated_at)}`)
   );
 }
 
