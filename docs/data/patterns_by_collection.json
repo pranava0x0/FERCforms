@@ -1095,7 +1095,7 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-04"
   },
   "prudence_review": {
     "report_count": 31,
@@ -1923,7 +1923,7 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-04"
   },
   "state_audit": {
     "report_count": 93,
@@ -3002,15 +3002,15 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-04"
   },
   "state_rate_case": {
-    "report_count": 154,
+    "report_count": 157,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 141,
+      "electric": 144,
       "gas": 10,
       "unknown": 3
     },
@@ -3025,19 +3025,19 @@
       "2022": 7,
       "2023": 9,
       "2024": 28,
-      "2025": 56,
-      "2026": 12
+      "2025": 58,
+      "2026": 13
     },
     "by_function": {},
     "by_jurisdiction": [
       {
-        "jurisdiction": "VA",
-        "report_count": 15,
+        "jurisdiction": "SC",
+        "report_count": 16,
         "finding_count": 0
       },
       {
-        "jurisdiction": "SC",
-        "report_count": 13,
+        "jurisdiction": "VA",
+        "report_count": 15,
         "finding_count": 0
       },
       {
@@ -4066,7 +4066,7 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-04"
   },
   "state_reference": {
     "report_count": 89,
@@ -4192,6 +4192,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-11-28"
+    "generated_at": "2026-12-04"
   }
 }

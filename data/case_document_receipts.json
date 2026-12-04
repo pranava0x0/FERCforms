@@ -324,5 +324,35 @@
     "scanned_pages": [],
     "extractor": "PyMuPDF 1.26.4",
     "verified_at": "2026-11-28"
+  },
+  {
+    "report_id": "2025-12-12_duke-energy-progress_sc-2025-154-e-large-load-order",
+    "source_url": "https://dms.psc.sc.gov/Attachments/Order/57f7c237-b3d5-49ed-8535-ea2fdbee50d5",
+    "pdf_sha256": "af3a0383cad873937af1cf893883fbda86f601ab41e7e219bfeefd2d2a6fa560",
+    "page_count": 197,
+    "readable_pages": 197,
+    "scanned_pages": [],
+    "extractor": "PyMuPDF 1.26.4",
+    "verified_at": "2026-12-01"
+  },
+  {
+    "report_id": "2025-12-31_duke-energy-carolinas_sc-2025-172-e-large-load-order",
+    "source_url": "https://dms.psc.sc.gov/Attachments/Order/571f82c7-9482-4d1f-99d4-d29efb7ffb50",
+    "pdf_sha256": "b8f176774b295ebfa5e1d6107857e56a93792ed21e6d69a84730421b7066560a",
+    "page_count": 196,
+    "readable_pages": 196,
+    "scanned_pages": [],
+    "extractor": "PyMuPDF 1.26.4",
+    "verified_at": "2026-12-01"
+  },
+  {
+    "report_id": "2026-06-25_duke-energy-carolinas-progress_sc-2026-138-e-large-load-schedule",
+    "source_url": "https://dms.psc.sc.gov/Attachments/Order/341c10d7-d3f1-45b1-b494-91a718f21ebf",
+    "pdf_sha256": "b188f32e2fb7e9b4239d076b9064c4c584c4892dd354464678e2964683e0985a",
+    "page_count": 2,
+    "readable_pages": 2,
+    "scanned_pages": [],
+    "extractor": "PyMuPDF 1.26.4",
+    "verified_at": "2026-12-01"
   }
 ]
