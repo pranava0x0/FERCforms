@@ -75,3 +75,10 @@ def test_detect_forms_ignores_page_number_after_wrapped_form_label():
     assert forms.detect_forms("in accordance with the FERC Form No.\n549D instructions.") == ["549D"]
     assert forms.detect_forms("refile its FERC Form No. 549Ds for the period") == ["549D"]
     assert forms.detect_forms("FERC Form No. 1\nnext sentence") == ["1"]
+
+
+def test_wrapped_form_number_with_crlf_line_break():
+    from pipeline.forms import detect_forms
+
+    assert detect_forms("FERC Form No.\r\n1 annual report") == ["1"]
+    assert detect_forms("FERC Form No.\r\n32\r\nnext page") == []

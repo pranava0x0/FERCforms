@@ -491,30 +491,32 @@ def process_seed(
         # PSE&G, etc.). If THIS run produced no findings but an existing report.json has
         # some, the existing one was structured by another stage — preserve it.
         existing = out_dir / "report.json"
-        if report.finding_count == 0 and existing.exists():
+        prior: dict = {}
+        if existing.exists():
             try:
                 prior = json.loads(existing.read_text(encoding="utf-8"))
             except Exception:  # noqa: BLE001 — unreadable prior: fall through and overwrite
                 prior = {}
-            if prior.get("finding_count", 0) > 0 and _source_identity_changed(prior, report):
-                # Preserving these findings would pin them to a different document.
-                # Leave the reviewed record untouched and stop for a curator.
-                logger.error(
-                    "%s: source identity changed (url %s -> %s, pages %s -> %s); "
-                    "not preserving %d stale findings",
-                    seed.id, prior.get("pdf_download_url"), report.pdf_download_url,
-                    prior.get("page_count"), report.page_count, prior["finding_count"],
-                )
-                identity_changed.append(seed.id)
-                continue
-            if prior.get("finding_count", 0) > 0:
-                logger.warning(
-                    "%s: keeping existing %d-finding report.json — this metadata-only "
-                    "pass would have clobbered findings structured by another stage",
-                    seed.id, prior["finding_count"],
-                )
-                written += 1
-                continue
+        prior_findings = prior.get("finding_count", 0) if isinstance(prior, dict) else 0
+        if prior_findings > 0 and _source_identity_changed(prior, report):
+            # Reviewed findings belong to a different document than this run read —
+            # neither keep them nor overwrite them with a fresh parse; stop for a curator.
+            logger.error(
+                "%s: source identity changed (url %s -> %s, pages %s -> %s); "
+                "not touching %d reviewed findings",
+                seed.id, prior.get("pdf_download_url"), report.pdf_download_url,
+                prior.get("page_count"), report.page_count, prior_findings,
+            )
+            identity_changed.append(seed.id)
+            continue
+        if report.finding_count == 0 and prior_findings > 0:
+            logger.warning(
+                "%s: keeping existing %d-finding report.json — this metadata-only "
+                "pass would have clobbered findings structured by another stage",
+                seed.id, prior_findings,
+            )
+            written += 1
+            continue
         existing.write_text(report.model_dump_json(indent=2), encoding="utf-8")
         logger.info("ingested %s (%d pages, %s)", seed.id, page_count, kind)
         written += 1
@@ -546,10 +548,15 @@ def main() -> None:
 
     total_written = 0
     total_no_pdf: list[str] = []
+    identity_errors: list[str] = []
     for sp in seed_paths:
-        written, no_pdf = process_seed(
-            sp, raw_dir=config.RAW_DIR, processed_dir=config.PROCESSED_DIR, force=args.force
-        )
+        try:
+            written, no_pdf = process_seed(
+                sp, raw_dir=config.RAW_DIR, processed_dir=config.PROCESSED_DIR, force=args.force
+            )
+        except SourceIdentityError as exc:
+            identity_errors.append(f"{sp.name}: {exc}")
+            continue
         total_written += written
         total_no_pdf += no_pdf
 
@@ -559,6 +566,8 @@ def main() -> None:
     )
     for sid in total_no_pdf:
         logger.warning("  no PDF fetched (record still written from seed): %s", sid)
+    if identity_errors:
+        raise SourceIdentityError("; ".join(identity_errors))
 
 
 if __name__ == "__main__":

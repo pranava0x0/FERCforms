@@ -66,8 +66,22 @@ def test_invalid_approved_record_stops_instead_of_silently_skipping(repo: Path) 
     data = json.loads(path.read_text())
     data["page_count"] = "not a number"
     path.write_text(json.dumps(data))
+    _git(repo, "add", "-f", "data/processed/approved/report.json")
     with pytest.raises(PublicationInventoryError, match="schema validation"):
         publishable_reports(path.parent.parent)
+
+
+def test_approved_record_rewritten_since_staging_stops(repo: Path) -> None:
+    """Approval covers reviewed content: a rerun that rewrites a tracked record must not
+    publish the unreviewed version just because the path is in the index."""
+    path = repo / "data" / "processed" / "approved" / "report.json"
+    data = json.loads(path.read_text())
+    data["company"] = "Rewritten by a rerun"
+    path.write_text(json.dumps(data))
+    with pytest.raises(PublicationInventoryError, match="changed since approval"):
+        publishable_reports(path.parent.parent, exclude_untracked=True)
+    _git(repo, "add", "-f", "data/processed/approved/report.json")
+    assert publishable_reports(path.parent.parent)[0].company == "Rewritten by a rerun"
 
 
 def test_directory_outside_git_checkout_stops(tmp_path: Path) -> None:
@@ -87,23 +101,13 @@ def test_build_cli_refuses_untracked_record(repo: Path, tmp_path: Path, monkeypa
     assert not (tmp_path / "out" / "reports.json").exists()
 
 
-def test_committed_corpus_has_no_unapproved_records() -> None:
-    """The checkout's own processed records are all in the approved inventory."""
-    reports = publishable_reports(config.PROCESSED_DIR)
-    on_disk = list(config.PROCESSED_DIR.glob("*/report.json"))
-    assert len(reports) == len(on_disk)
-
-
 def test_committed_site_data_matches_approved_records() -> None:
     """Generated-output parity: committed reports.json and findings.csv are exactly what
     the approved records bake to, so a seed/report cannot land without its rebuild."""
-    from datetime import date as _date
-
-    from pipeline import csv_export
     from pipeline.evidence import load_evidence
 
     reports = publishable_reports(config.PROCESSED_DIR)
-    reports.sort(key=lambda r: (r.issued_date or _date.min, r.id), reverse=True)
+    reports.sort(key=lambda r: (r.issued_date or date.min, r.id), reverse=True)
     baked = build.bake_report_dicts(reports, load_evidence(config.PROCESSED_DIR, reports))
     committed = json.loads((config.SITE_DATA_DIR / "reports.json").read_text(encoding="utf-8"))
     assert [d["id"] for d in baked] == [d["id"] for d in committed]

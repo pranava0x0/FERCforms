@@ -17,7 +17,7 @@ from typing import Optional
 # "FERC Form No." (PA24-7 page 32), not a form. Plural "549Ds" counts as 549D.
 _FORM_NUM = r"(\d+(?:-?[A-Z])?)"
 _FORM_RE = re.compile(
-    r"FERC Form No\.?(?:[ \t]*" + _FORM_NUM + r"|[ \t]*\n[ \t]*" + _FORM_NUM + r"(?![ \t]*(?:\n|$)))(?=s?\b)"
+    r"FERC Form No\.?(?:[ \t]*" + _FORM_NUM + r"|[ \t]*\r?\n[ \t]*" + _FORM_NUM + r"(?![ \t]*(?:\r?\n|$)))(?=s?\b)"
 )
 FORM_TO_INDUSTRY: dict[str, str] = {"1": "electric", "2": "gas", "6": "oil", "549D": "gas"}
 # FERC's own terms (ferc.gov/audits): 'FA' = Financial Audit, 'PA' = Non-Financial
