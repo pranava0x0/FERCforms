@@ -396,7 +396,26 @@ def process_seed(
     identity_changed: list[str] = []
     for i, seed in enumerate(seeds, 1):
         logger.info("[%d/%d] %s — %s", i, len(seeds), seed.id, seed.company)
+        existing = processed_dir / seed.id / "report.json"
+        prior: dict = {}
+        if existing.exists():
+            try:
+                prior = json.loads(existing.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001 — unreadable prior: fall through and overwrite
+                prior = {}
+        prior_findings = prior.get("finding_count", 0) if isinstance(prior, dict) else 0
+        prior_url = prior.get("pdf_download_url") if isinstance(prior, dict) else None
+        if prior_findings > 0 and prior_url and prior_url != seed.pdf_url:
+            # Reviewed findings belong to another document. Stop before downloading,
+            # so neither the raw cache nor text.json is replaced under the old record.
+            logger.error(
+                "%s: seed URL changed (%s -> %s); not touching %d reviewed findings",
+                seed.id, prior_url, seed.pdf_url, prior_findings,
+            )
+            identity_changed.append(seed.id)
+            continue
         page_count, scanned, pages = 0, [], []  # type: ignore[var-annotated]
+        text_json: str | None = None  # written only once the source identity checks pass
         pdf_path = None
         html_path = None
         try:
@@ -445,15 +464,12 @@ def process_seed(
                 parse_pages = pages  # Already extracted HTML pages
             else:
                 parse_pages = pymupdf_pages(pdf_path)
-            (out_dir / "text.json").write_text(
-                ReportText(
-                    id=seed.id, accession_number=seed.accession or seed.id,
-                    page_count=len(parse_pages), ocr_used=False,
-                    scanned_pages=[p.page for p in parse_pages if p.is_image_only],
-                    pages=parse_pages,
-                ).model_dump_json(indent=2),
-                encoding="utf-8",
-            )
+            text_json = ReportText(
+                id=seed.id, accession_number=seed.accession or seed.id,
+                page_count=len(parse_pages), ocr_used=False,
+                scanned_pages=[p.page for p in parse_pages if p.is_image_only],
+                pages=parse_pages,
+            ).model_dump_json(indent=2)
             try:
                 if seed.jurisdiction == "TX":
                     report = structure_tx_audit(seed, parse_pages, scanned)
@@ -498,14 +514,6 @@ def process_seed(
         # writing metadata-only over a richer report — clobbered ComEd, BGE (17 findings),
         # PSE&G, etc.). If THIS run produced no findings but an existing report.json has
         # some, the existing one was structured by another stage — preserve it.
-        existing = out_dir / "report.json"
-        prior: dict = {}
-        if existing.exists():
-            try:
-                prior = json.loads(existing.read_text(encoding="utf-8"))
-            except Exception:  # noqa: BLE001 — unreadable prior: fall through and overwrite
-                prior = {}
-        prior_findings = prior.get("finding_count", 0) if isinstance(prior, dict) else 0
         if prior_findings > 0 and _source_identity_changed(prior, report):
             # Reviewed findings belong to a different document than this run read —
             # neither keep them nor overwrite them with a fresh parse; stop for a curator.
@@ -517,6 +525,8 @@ def process_seed(
             )
             identity_changed.append(seed.id)
             continue
+        if text_json is not None:
+            (out_dir / "text.json").write_text(text_json, encoding="utf-8")
         if report.finding_count == 0 and prior_findings > 0:
             logger.warning(
                 "%s: keeping existing %d-finding report.json — this metadata-only "
@@ -531,8 +541,8 @@ def process_seed(
     if identity_changed:
         raise SourceIdentityError(
             f"{len(identity_changed)} reviewed record(s) now point at a different source document: "
-            f"{', '.join(identity_changed)}. Review the new document and re-structure with "
-            "--ids ... --overwrite, or restore the original seed URL."
+            f"{', '.join(identity_changed)}. Restore the original seed URL, or, after reviewing the "
+            "new document, move the old record out of data/processed and rerun this seed."
         )
     return written, no_pdf
 
