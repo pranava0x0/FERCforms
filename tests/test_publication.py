@@ -84,6 +84,30 @@ def test_approved_record_rewritten_since_staging_stops(repo: Path) -> None:
     assert publishable_reports(path.parent.parent)[0].company == "Rewritten by a rerun"
 
 
+def test_unstaged_deletion_of_approved_record_stops(repo: Path) -> None:
+    processed = repo / "data" / "processed"
+    (processed / "approved" / "report.json").unlink()
+    with pytest.raises(PublicationInventoryError, match="missing from disk: approved"):
+        publishable_reports(processed, exclude_untracked=True)
+    _git(repo, "rm", "-q", "--cached", "data/processed/approved/report.json")
+    assert publishable_reports(processed) == []
+
+
+def test_rejected_csv_export_keeps_existing_file(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from pipeline import csv_export
+
+    processed = repo / "data" / "processed"
+    _write(processed, "unapproved")
+    monkeypatch.setattr(config, "PROCESSED_DIR", processed)
+    out = tmp_path / "findings.csv"
+    out.write_text("previous valid export\n", encoding="utf-8")
+    with pytest.raises(PublicationInventoryError):
+        csv_export.export_findings_csv(output_path=out)
+    assert out.read_text(encoding="utf-8") == "previous valid export\n"
+
+
 def test_directory_outside_git_checkout_stops(tmp_path: Path) -> None:
     outside = tmp_path / "processed"
     _write(outside, "loose")
