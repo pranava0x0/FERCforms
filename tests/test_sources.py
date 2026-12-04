@@ -803,3 +803,24 @@ def test_cached_pdf_is_refetched_when_seed_url_changes(tmp_path):
     changed = _FakeSession(_FakeResp(200, new_pdf, "application/pdf"))
     assert sources.fetch_doc(changed, moved, tmp_path).read_bytes() == new_pdf
     assert changed.calls == 1
+
+
+def test_changed_seed_url_stops_before_replacing_cache_or_text(tmp_path, monkeypatch):
+    """A changed URL on a reviewed record stops before any download, so the old
+    record is never paired with the new document's raw PDF or text.json."""
+    seed = _seed(id="2024-01-01_x_text", collection="state_rate_case", parse=True, fetch=True,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/OLD.pdf")
+    (out / "text.json").write_text("old text", encoding="utf-8")
+
+    def no_fetch(*a, **k):
+        raise AssertionError("must not download a changed source for a reviewed record")
+
+    monkeypatch.setattr(sources, "fetch_doc", no_fetch)
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError, match=seed.id):
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "text.json").read_text(encoding="utf-8") == "old text"
