@@ -7,7 +7,7 @@ untracked records under ``data/processed/`` that a glob would otherwise bake int
 (committed or explicitly staged with ``git add -f``). Staging a reviewed record is
 therefore the deliberate approval step; nothing else can publish it.
 
-Public stages (build, patterns, evidence, llms.txt, case preparation) load reports
+Public stages (build, patterns, evidence, llms.txt, case preparation, large-load timeline) load reports
 through :func:`publishable_reports`. Untracked records stop the stage unless the
 caller explicitly asks to exclude them, and an approved record that fails schema
 validation, or was rewritten since it was staged, always stops it.
