@@ -5,12 +5,12 @@ const node = (tag, text, cls) => { const e=document.createElement(tag); if(text!
 const link = (label, href) => { const e=node('a',label); e.href=href; return e; };
 const svgNS='http://www.w3.org/2000/svg';
 function svg(tag, attrs, text) {const e=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!=null)e.textContent=text;return e;}
-let data, sources, spending, moneyLabel, moneyUnits, moneyApprox, shown=5;
+let data, sources, spending, moneyLabel, moneyUnits, moneyReal, shown=5;
 function chooseSpending() {
-  moneyApprox = $("spending-source").value === "eia";
-  moneyLabel = moneyApprox ? "Approximate EIA capital additions" : "Reported Form 1 plant additions";
-  moneyUnits = moneyApprox ? "2023 dollars" : "nominal dollars";
-  spending = Object.fromEntries((moneyApprox ? data.spending : data.plant_additions.years).map(r => [r.year, moneyApprox ? r.billion_2023_usd : r.billion_nominal_usd]));
+  moneyReal = $("spending-source").value === "real";
+  moneyLabel = moneyReal ? "Form 1 additions, EIA GDP-deflated" : "Reported Form 1 plant additions";
+  moneyUnits = moneyReal ? "2023 dollars" : "nominal dollars";
+  spending = Object.fromEntries((moneyReal ? data.real_additions.years : data.plant_additions.years).map(r => [r.year, moneyReal ? r.billion_2023_usd : r.billion_nominal_usd]));
 }
 function accountDetail(year) {
   const root = $("account-detail"), row = data.plant_additions.years.find(r => r.year === year);
@@ -47,14 +47,14 @@ function chart() {
  const rows=selectedRows(), active=chosenBands(), show=$('show-spending').checked;
  const s=$('chart');s.replaceChildren(svg('title',{id:'svg-title'},'Completed transmission miles and plant additions'),svg('desc',{id:'svg-desc'},`Latest held FERC observations from ${rows[0].year} to ${rows.at(-1).year}. Bars are reported completed line miles; the optional dashed line is ${moneyLabel} in billions of ${moneyUnits}. Exact displayed values and sources are in the table below.`));
  const left=65,right=920,top=42,bottom=360,w=right-left,h=bottom-top,step=w/rows.length;
- const ymax=Math.max(1000,Math.ceil(Math.max(...rows.map(miles))/1000)*1000), moneyMax=50;
+ const ymax=Math.max(1000,Math.ceil(Math.max(...rows.map(miles))/1000)*1000), moneyMax=Math.max(50,Math.ceil(Math.max(...rows.map(r=>spending[r.year]??0))/10)*10);
  const xy=(row,i)=>[left+step*(i+.5),bottom-miles(row)/ymax*h];
  const picked=rows.findIndex(r=>r.year===+$('inspect-year').value);
  s.append(svg('rect',{x:left+step*picked,y:top,width:step,height:h,class:'selected-year'}));
  for(let i=0;i<=5;i++) {const y=bottom-h*i/5;s.append(svg('line',{x1:left,x2:right,y1:y,y2:y,class:'grid'}),svg('text',{x:left-10,y:y+5,'text-anchor':'end'},fmt(ymax*i/5)));if(show)s.append(svg('text',{x:right+10,y:y+5},`$${moneyMax*i/5}B`));}
  s.append(svg('text',{x:left,y:22},'Reported miles'),svg('text',{x:right,y:22,'text-anchor':'end'},show?`Additions · ${moneyUnits}`:''));
  rows.forEach((row,i)=>{let base=bottom;active.forEach(b=>{const val=row.bands[b];if(val==null)return;const height=val/ymax*h;const rect=svg('rect',{x:left+step*i+step*.18,y:base-height,width:step*.64,height,class:`tx-band-${bands.indexOf(b)}`});rect.append(svg('title',{},`${row.year}, ${b}: ${fmt(val)} miles`));s.append(rect);base-=height;});s.append(svg('text',{x:xy(row,i)[0],y:bottom+25,'text-anchor':'middle'},String(row.year)));});
- if(show) {let segment=[];const flush=()=>{if(segment.length>1)s.append(svg('polyline',{points:segment.join(' '),class:'spending'}));segment=[];}; rows.forEach((r,i)=>{if(spending[r.year]==null){flush();return;}const x=xy(r,i)[0],y=bottom-spending[r.year]/moneyMax*h;segment.push(`${x},${y}`);const p=svg('circle',{cx:x,cy:y,r:3.5,class:'point'});p.append(svg('title',{},`${r.year}: ${moneyApprox?"approximately ":""}$${fmt(spending[r.year])}B (${moneyUnits})`));s.append(p);});flush();}
+ if(show) {let segment=[];const flush=()=>{if(segment.length>1)s.append(svg('polyline',{points:segment.join(' '),class:'spending'}));segment=[];}; rows.forEach((r,i)=>{if(spending[r.year]==null){flush();return;}const x=xy(r,i)[0],y=bottom-spending[r.year]/moneyMax*h;segment.push(`${x},${y}`);const p=svg('circle',{cx:x,cy:y,r:3.5,class:'point'});p.append(svg('title',{},`${r.year}: $${fmt(spending[r.year])}B (${moneyUnits})`));s.append(p);});flush();}
  $('legend').replaceChildren(...active.map(b=>{const span=node('span');span.append(node('i','',`tx-swatch tx-band-${bands.indexOf(b)}`),document.createTextNode(b));return span;}));
  if(show){const span=node('span');span.append(node('i','','tx-line-swatch'),document.createTextNode(moneyLabel));$('legend').append(span);}
  const avg=rows.reduce((n,r)=>n+miles(r),0)/rows.length;
@@ -64,7 +64,7 @@ function chart() {
 }
 function table() {
  const t=$('annual-table');const header=node('tr');['Year',...bands,'Total miles',`Additions ($B, ${moneyUnits})`,'Sources'].forEach(v=>{const th=node('th',v);th.scope='col';header.append(th);});t.querySelector('thead').replaceChildren(header);
- t.querySelector('tbody').replaceChildren(...selectedRows().map(r=>{const tr=node('tr');[r.year,...bands.map(b=>r.bands[b]==null?'—':fmt(r.bands[b])),fmt(r.total),spending[r.year]==null?'—':`${moneyApprox?"≈ ":""}${fmt(spending[r.year])}`].forEach(v=>tr.append(node('td',String(v))));const td=node('td');td.append(link('FERC',`${sources[r.source_id].url}#page=${r.pdf_page}`));if(spending[r.year]!=null)td.append(document.createTextNode(' · '),link(moneyApprox?'EIA':'Form 1',moneyApprox?sources['eia-capex'].url:data.plant_additions.source_url));tr.append(td);return tr;}));
+ t.querySelector('tbody').replaceChildren(...selectedRows().map(r=>{const tr=node('tr');[r.year,...bands.map(b=>r.bands[b]==null?'—':fmt(r.bands[b])),fmt(r.total),spending[r.year]==null?'—':`${fmt(spending[r.year])}`].forEach(v=>tr.append(node('td',String(v))));const td=node('td');td.append(link('FERC',`${sources[r.source_id].url}#page=${r.pdf_page}`));if(spending[r.year]!=null){td.append(document.createTextNode(' · '),link('Form 1',data.plant_additions.source_url));if(moneyReal)td.append(document.createTextNode(' · '),link('EIA API values','data/eia_deflator.json'));}tr.append(td);return tr;}));
 }
 function update(changed) {chooseSpending();if(+$('from-year').value>+$('to-year').value){if(changed==='from-year')$('to-year').value=$('from-year').value;else $('from-year').value=$('to-year').value;}const years=selectedRows().map(r=>r.year);const old=+$('inspect-year').value;fillYears('inspect-year',years,years.includes(old)?old:years.at(-1));chart();table();const params=new URLSearchParams({from:$('from-year').value,to:$('to-year').value,voltage:$('voltage').value,spending:$('show-spending').checked?'1':'0',series:$('spending-source').value});history.replaceState(null,'',`?${params}`);}
 function evidence() {
@@ -76,10 +76,12 @@ function evidence() {
 }
 async function init() {
  try {const response=await fetch('data/transmission.json');if(!response.ok)throw new Error(`Data request failed (${response.status})`);data=await response.json();if(!data.miles?.length||!data.receipts?.length)throw new Error('Annual series is empty');
- sources=Object.fromEntries(data.sources.map(s=>[s.id,s]));spending=Object.fromEntries(data.spending.map(s=>[s.year,s.billion_2023_usd]));
- const years=data.miles.map(r=>r.year),params=new URLSearchParams(location.search);fillYears('from-year',years,years.includes(+params.get('from'))?+params.get('from'):years[0]);fillYears('to-year',years,years.includes(+params.get('to'))?+params.get('to'):years.at(-1));$('voltage').value=params.get('voltage')==='high'?'high':'all';$('show-spending').checked=params.get('spending')!=='0';$('spending-source').value=params.get('series')==='eia'?'eia':'ferc';
+ sources=Object.fromEntries(data.sources.map(s=>[s.id,s]));spending=Object.fromEntries(data.real_additions.years.map(s=>[s.year,s.billion_2023_usd]));
+ const years=data.miles.map(r=>r.year),params=new URLSearchParams(location.search);fillYears('from-year',years,years.includes(+params.get('from'))?+params.get('from'):years[0]);fillYears('to-year',years,years.includes(+params.get('to'))?+params.get('to'):years.at(-1));$('voltage').value=params.get('voltage')==='high'?'high':'all';$('show-spending').checked=params.get('spending')!=='0';$('spending-source').value=params.get('series')==='real'?'real':'ferc';
  ['from-year','to-year','voltage','show-spending','spending-source'].forEach(id=>$(id).addEventListener('change',()=>update(id)));$('inspect-year').addEventListener('change',chart);$('evidence-search').addEventListener('input',()=>{shown=5;evidence();});$('more-evidence').addEventListener('click',()=>{shown+=5;evidence();});
  $('receipts').replaceChildren(...data.receipts.map(r=>{const li=node('li');li.append(link(r.id,r.url),document.createTextNode(` · captured ${r.captured_at} · SHA-256 ${r.sha256}`));return li;}));
+ const validation=node('li');validation.append(link('Complete Form 1 JSON comparison','data/transmission_validation.json'),document.createTextNode(` · ${fmt(data.plant_additions.validation.facts_compared)} facts · checked ${data.plant_additions.validation.validated_at.slice(0,10)}`));$('receipts').append(validation);
+ const inflation=node('li');inflation.append(link('EIA GDPDIUS numeric API values and queries','data/eia_deflator.json'),document.createTextNode(` · captured ${data.real_additions.captured_at.slice(0,10)} · annual SHA-256 ${data.real_additions.annual_response_sha256}`));$('receipts').append(inflation);
  $('status').textContent=`Sources captured ${[...new Set(data.receipts.map(r=>r.captured_at))].join(', ')}. Mileage through ${years.at(-1)}; numeric Form 1 additions ${data.plant_additions.years[0].year}–${data.plant_additions.years.at(-1).year}. FERC dataset updated ${data.plant_additions.source_updated_at.slice(0,10)}.`;
  $('ideas').replaceChildren(...data.opportunities.map(o=>{const d=node('article');d.append(node('h3',o.title),node('p',`${o.documents} documents · ${o.passages} cited passages`,'tx-note'),node('p',o.next_step));if(o.title==='Who pays for large loads?')d.append(link('Open the VA / SC timeline','large-load.html'));return d;}));
  $('content').hidden=false;update();evidence();

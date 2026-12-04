@@ -20,7 +20,9 @@ def test_transmission_view(page_factory,width,scheme):
     p.get_by_text('Where do reported additions appear?',exact=True).click()
     expect(p.locator('#account-detail')).to_contain_text('190 utilities')
     expect(p.locator('#account-detail')).to_contain_text('26,461')
-    p.locator('#spending-source').select_option('eia')
+    p.locator('#spending-source').select_option('real')
+    expect(p.locator('#year-detail')).to_contain_text('33.8B (2023 dollars)')
+    p.locator('#inspect-year').select_option('2010')
     expect(p.locator('#year-detail')).to_contain_text('Spending: not available')
     p.locator('#show-spending').uncheck()
     expect(p.locator('.spending')).to_have_count(0)
@@ -33,7 +35,7 @@ def test_transmission_view(page_factory,width,scheme):
     p.reload()
     expect(p.locator('#from-year')).to_have_value('2020')
     expect(p.locator('#voltage')).to_have_value('high')
-    expect(p.locator('#spending-source')).to_have_value('eia')
+    expect(p.locator('#spending-source')).to_have_value('real')
     p.locator('#evidence-search').fill('zzzz-unmatched')
     expect(p.locator('#evidence')).to_contain_text('No matching cited passages')
     p.locator('#evidence-search').fill('')
@@ -41,7 +43,7 @@ def test_transmission_view(page_factory,width,scheme):
     p.locator('#more-evidence').click()
     expect(p.locator('.tx-evidence')).to_have_count(10)
     with p.expect_download() as d:p.get_by_role('link',name='Download CSV',exact=True).click()
-    assert 'approx_capex_billion_2023_usd' in Path(d.value.path()).read_text()
+    assert 'form1_additions_billion_2023_usd' in Path(d.value.path()).read_text()
     p.screenshot(path=f'/tmp/ferc-transmission-{width}-{scheme}.png',full_page=True)
 
 

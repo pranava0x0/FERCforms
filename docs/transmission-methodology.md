@@ -1,6 +1,6 @@
 # Transmission spending and completed lines
 
-Built December 1, 2026. Open [the interactive view](transmission.html).
+Built December 1, 2026; numeric API methodology updated December 4, 2026. Open [the interactive view](transmission.html).
 
 This is a public-source reconstruction of the question in the supplied Ryan Wiser image, not a reproduction of its underlying data. No values are read from the screenshot. The exact Yes Energy voltage breakdown and complete 2025-dollar spending series remain unavailable in this repository.
 
@@ -12,29 +12,40 @@ Every report also publishes the preceding year's cumulative values. We retain 31
 
 Published labels vary: some reports have `500`, others `≥500`, and 2010 additionally reports `765`. The chart groups those source rows into `≥500 kV`; the original `source_bands` remain available. The `≤230 kV` category is preserved exactly and cannot be subdivided into the image's 69, 115–161 and 230 kV bands. Source coverage is not equivalent to a comprehensive census of every completed line. Early PDFs explicitly exclude unconfirmed projects. Miles do not measure transfer capacity.
 
-**Numeric plant additions (default):** FERC’s [Form 1 Electric Plant in Service dataset 44](https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/) was updated November 24, 2026. Its public export supplies **18,670 facts, 2,638 filings and 2,444 latest utility-year records**, covering **2011–2025**. The measure is transmission **plant additions**, in nominal USD, not cash capital expenditure or the screenshot’s harmonized inflation-adjusted series. Footnotes are omitted by the publisher. The utility population changes; these totals are not a fixed-panel census or a project-cost estimate. No 2010 numeric value is present.
+**Numeric plant additions (default):** FERC’s [Form 1 Electric Plant in Service dataset 44](https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/) was updated December 4, 2026. Its public export supplies **18,670 facts, 2,638 filings and 2,444 latest utility-year records**, covering **2011–2025**. The measure is transmission **plant additions**, in nominal USD, not cash capital expenditure or the screenshot’s harmonized inflation-adjusted series. Footnotes are omitted by the publisher. The utility population changes; these totals are not a fixed-panel census or a project-cost estimate. No 2010 numeric value is present.
 
 The script filters exact element suffix `TransmissionPlantAdditions`, preserves source account names, and verifies Form 1 / Q4 / annual duration / USD / no dimensions / matching fiscal and report years. It retains all returned filings, then selects the latest accepted **whole filing** for each CID/year. An omitted revised account is never backfilled from an older filing. Tied latest timestamps and duplicate facts fail. Fifteen nil facts remain null. Six selected utility-years lack totals and are excluded from aggregation with counts shown. Negative corrections and cents are retained using Decimal arithmetic. These are the latest *matching filings in this dataset*; a revision with no matching transmission facts would not appear in the filtered export.
 
 The selected 2025 records report **$35,596,312,732 from 190 utilities**. The sum of available components differs by **$26,460**: Indianapolis Power & Light has a $26,461 difference, alongside three one-dollar differences. Each is disclosed by CID/filing; reported totals are never repaired. Component reporter counts distinguish absent values from confirmed zeros. These are account categories, not classifications of new lines versus rebuilds.
 
-**Deterministic access:** `pipeline.transmission_accounts` uses the public page’s own export request, with the project User-Agent and ordinary Origin/Referer headers. No key, browser cookie transfer or login is used. CSV exports terminated prematurely and large JSON grid requests returned HTTP 400; the public XLSX export works. The script reads its plain-value XML with the standard library, rejects changed headers, formulas and unsupported string layouts, bounds downloads/decompression, checks exported row count against the JSON grid, and compares sampled numeric values/timestamps across formats. Metadata must remain unchanged during capture. XLSX ZIP timestamps vary, so live replay compares normalized facts rather than requiring identical container bytes; each capture still gets a SHA-256 receipt.
+**Deterministic access:** `pipeline.transmission_accounts` uses the public page’s own export request, with the project User-Agent and ordinary Origin/Referer headers. No key, browser cookie transfer or login is used. CSV exports terminated prematurely and large JSON grid requests returned HTTP 400; the public XLSX export works. The script reads its plain-value XML with the standard library, rejects changed headers, formulas and unsupported string layouts, bounds downloads/decompression, checks exported row count against the JSON grid, and initially compares sampled values/timestamps across formats. The separate `pipeline.transmission_verify` run compares **every fact and all 26 columns** against paginated JSON responses, with a unique year/CID/filing/account sort, duplicate/missing-identity checks, source-vintage checks before and after, and resumable per-page SHA-256 receipts. The build rejects a verification report whose snapshot digest, export hash, vintage, fact count or annual aggregates differ from the canonical data. Metadata must remain unchanged during capture. Across the 18,670 rows, 104 original-value strings differ only in decimal formatting (for example `6530296` versus `6530296.00`). Numeric fields compare as exact Decimals, timestamps as UTC instants, and Properties objects independent of key order; no monetary tolerance or rounding is used. XLSX ZIP timestamps vary, so live replay compares normalized facts rather than requiring identical container bytes; each capture still gets a SHA-256 receipt.
 
 ```bash
 python -m pipeline.transmission_accounts refresh          # cached replay / initial fetch
 python -m pipeline.transmission_accounts validate         # offline integrity
 python -m pipeline.transmission_accounts validate --live  # fresh source comparison; no publication
 python -m pipeline.transmission_accounts refresh --force  # accept a reviewed source update
+python -m pipeline.transmission_verify                   # all JSON facts; resumes cached pages
+python -m pipeline.transmission_eia refresh --force       # numeric annual + quarterly API values
 python -m pipeline.build
 ```
 
-Canonical filings live in `data/transmission/plant_additions.json`; raw exports are cached under `data/raw/transmission/accounts/`. Both chart series remain independently labeled and selectable. Annual CSV includes both measures; `transmission_accounts.csv` carries utility, filing, account, exact nominal amount, footnote indicator and source link.
+Canonical filings live in `data/transmission/plant_additions.json`; raw exports are cached under `data/raw/transmission/accounts/`. `form1_validation.json` records the complete comparison and every annual reconciliation. Validation covers all held **transmission-addition facts in dataset 44**, not every schedule in Form 1. A newer filing with no matching facts is still outside the query's visibility. FERC's [historical conversion guidance](https://www.ferc.gov/filing-forms/eforms-refresh) and the energy-storage account changes effective in 2025 are comparability caveats, not evidence that missing accounts mean zero investment.
 
-**Alternate, approximate capital additions:** EIA's [November 18, 2024 analysis](https://www.eia.gov/todayinenergy/detail.php?id=63724), specifically its linked [capital additions SVG](https://www.eia.gov/todayinenergy/images/2024.11.18/chart2.svg). It derives from FERC financial reports accessed via Ventyx Velocity Suite, for major utilities. No linked raw numeric table was found during this bounded search.
+**Inflation adjustment from numeric EIA API values:** the alternate line uses the same Form 1 population and totals, multiplied by `GDPDIUS(2023) / GDPDIUS(year)`. GDPDIUS is EIA STEO's GDP implicit price deflator, in “Index, 2017 = 100” units. The [EIA API](https://api.eia.gov/v2/steo/) returns numeric values; the canonical snapshot contains 15 annual observations (2011–2025) and 60 quarterly observations. Every annual value is checked against the mean of its four quarters. Units, series ID, contiguous periods, count, positivity and response hashes must pass. The 2023 index is 122.452. Dollar calculations use Decimal and CSV values are derived from the underlying numeric observations. This is a broad economy-wide price adjustment, not a transmission construction-cost index. STEO history may be revised; capture dates and hashes identify the vintage.
 
-`parse_spending` extracts the vector path for transmission, validates the chart's labels, axis coordinates and 21 annual points (2003–2023), and maps its vertical coordinates to billions of **2023 US dollars**. The view uses 2010–2023. Calibration is $0 at y=904.5 and $60B at y=183.5: `(904.5 − y) × 60 / 721`, rounded to $0.1B. The 2023 result agrees with EIA's published $27.7B. These values are **approximate chart digitizations**, not exact reported financial observations; the approximation flag travels with JSON and CSV. Do not attach formal measurement precision to the displayed decimal. Changed chart geometry or labels fail the parser. 2024–2025 is missing from this EIA series, never interpolated or zero-filled. The separate numeric FERC series supplies those years in nominal dollars.
+This is **our GDP-deflated calculation, not EIA's published transmission-spending series**. EIA's [November 18, 2024 article](https://www.eia.gov/todayinenergy/detail.php?id=63724) attributes that series to FERC financial reports accessed via Ventyx Velocity Suite. The article's HTML has no linked numeric table; EIA's electricity API catalog does not expose that transmission-investment series. The article's stated 2023 $27.7B therefore does not validate our differently selected $27.126B aggregate. No replacement values are inferred from its graph.
 
-The two series have different populations and measurement scopes. Capital additions include more than new lines. Do not divide the series to infer construction cost per mile, treat chart co-movement as causation, or describe this as confirming the screenshot's doubling/halving claim.
+The old SVG digitizations are retired in `data/transmission/eia_chart_archive.json` for provenance and excluded from the active manifest, refresh, site JSON and CSV. Nominal and real-dollar options both cover 2011–2025; 2010 remains missing. `transmission_accounts.csv` retains exact nominal account amounts. The annual CSV names its derived real-dollar field `form1_additions_billion_2023_usd` and includes the deflator endpoint and formula.
+
+```bash
+python -m pipeline.transmission_eia validate         # offline numeric checks
+python -m pipeline.transmission_eia validate --live  # detect revised API values
+python -m pipeline.transmission_eia refresh --force  # accept and inspect a new numeric vintage
+python -m pipeline.transmission_verify --force      # re-download every JSON page
+```
+
+Use a locally configured `EIA_API_KEY`, or the documented public DEMO_KEY fallback. Receipts exclude keys and the API's echoed request block. No API call is made in the browser. See [REFRESH.md](../REFRESH.md) for the bounded playbook. Capital additions include more than new lines: do not divide national additions by these completion miles to infer construction cost per mile or treat co-movement as causation.
 
 ## Source discrepancy retained
 
@@ -72,7 +83,7 @@ After `pipeline.build`, review `data/transmission/series.json`, `docs/data/trans
 
 ## What else to build from the held documents
 
-The pipeline recomputes the following coverage inventory from **page-cited excerpts**, rather than descriptor tags. The view exposes these ideas and their counts. Counts reflect overlapping keyword matches, not a completeness claim or independent events. The full corpus currently contains 490 documents; the transmission reading panel has 35 excerpts in 24 documents.
+The pipeline recomputes the following coverage inventory from **page-cited excerpts**, rather than descriptor tags. The view exposes these ideas and their counts. Counts reflect overlapping keyword matches, not a completeness claim or independent events. Coverage counts below describe the December 1 checkpoint; the view recomputes them from the current published corpus on every build.
 
 | Priority and proposed view | Evidence already held | Smallest useful build | Data still needed |
 |---|---|---|---|
@@ -85,7 +96,7 @@ The first idea has the shortest path because an existing case-brief workflow alr
 
 ### To reproduce the supplied chart exactly
 
-Obtain a public government-hosted release of the underlying Yes Energy/LBNL analysis, or an authorized data export with documented reuse rights. Need project identity, completion year, voltage, route versus circuit miles, new line versus rebuild status and revision vintage; and the matching Form 1 spending population, accounting mapping and inflation deflator through 2025. Do not scrape a restricted commercial product or synthesize missing bands. A future official numeric release should replace the EIA approximation with a source-specific parser and regression fixtures.
+Obtain a public government-hosted release of the underlying Yes Energy/LBNL analysis, or an authorized data export with documented reuse rights. Need project identity, completion year, voltage, route versus circuit miles, new line versus rebuild status and revision vintage; and the matching Form 1 spending population, accounting mapping and inflation deflator through 2025. Do not scrape a restricted commercial product or synthesize missing bands. A future official numeric release could supply a separately labeled source-specific series; the current view has already retired chart digitization.
 
 The newer [Berkeley Lab price-trends page](https://emp.lbl.gov/retail-electricity-price-trends-and-drivers) and its July 2026 workbook were checked. Its total-IOU CapEx series is **not transmission-only** and was not substituted. EIA-411 planned transmission additions are also not interchangeable with completed miles. These seams should not be re-investigated without new evidence.
 
@@ -101,3 +112,9 @@ Numeric-data follow-up verification: 416 unit tests passed (10 optional-cache sk
 ## Follow-up #1 delivered
 
 [Who pays for large loads?](large-load.html) is a VA/SC chronology of 16 reviewed entries from eight documents. Three missing SC orders were added. Proposals, recommendations, agreements, commission determinations and procedural directions retain separate labels; adoption and scheduled-start evidence are linked explicitly. See [refresh and coverage method](large-load-methodology.md).
+
+## Numeric API verification on December 4, 2026
+
+All **18,670 held facts, 2,638 filings and 26 source columns** agree with the official JSON API after exact type normalization. The unique four-column sort removed the observed pagination ambiguity; all **187 pages** have receipts. Fifteen nil facts, six missing selected totals, 194 older matching filings and source reconciliation gaps remain explicit. No financial observations changed in the new export. EIA's **15 annual values** reconcile with **60 quarters**, and a fresh second API request matched the saved values. All 16 mileage PDFs and eight large-load PDFs also matched held hashes.
+
+Before integrating current main: **445 unit checks passed**, ten optional-cache checks skipped, and **15 transmission/large-load browser checks passed**. The full integrated suite and independent PR review are recorded in the pull request.
