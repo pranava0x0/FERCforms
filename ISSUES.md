@@ -2,7 +2,7 @@
 
 ## 2026-12-04 · independent review: quotation hashes
 
-PR #24 review found that transmission reading leads copied URL, page, quote and capture date but omitted the held PDF hash. Reproduced with a failing export regression, added `pdf_sha256` to every lead, and rebuilt the public JSON. The regression compares each hash with its original report evidence.
+PR #24 review found that transmission reading leads copied URL, page, quote and capture date but omitted the held PDF hash. Reproduced with a failing export regression, added `pdf_sha256` to every lead, and rebuilt the public JSON. The regression compares each hash with its original report evidence. A second review found missing per-citation capture dates in the large-load CSV. That omission was reproduced, `source_captured_at` was added beside each source hash, and a rendered export regression checks every row against its original annotation.
 
 ## 2026-12-04 · integrated timeline permalink
 
