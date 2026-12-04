@@ -24,7 +24,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from pipeline.publication import publishable_reports
+from pipeline.publication import add_publication_args, publishable_reports
 from pipeline import config, llmstxt
 from pipeline.evidence import load_evidence
 from pipeline.models import AuditReport, DocumentEvidence
@@ -202,8 +202,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(description="Bake docs/data/*.json for the static site")
     ap.add_argument("--out", type=Path, default=config.SITE_DATA_DIR)
-    ap.add_argument("--exclude-untracked", action="store_true",
-                    help="publish without processed records missing from the Git index (default: stop)")
+    add_publication_args(ap)
     args = ap.parse_args()
 
     reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked)

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Optional
 
 from pipeline import config
-from pipeline.publication import publishable_reports
+from pipeline.publication import add_publication_args, publishable_reports
 
 logger = logging.getLogger(__name__)
 
@@ -110,7 +110,6 @@ if __name__ == "__main__":
 
     logging.basicConfig(level=logging.INFO)
     ap = argparse.ArgumentParser(description="Export published findings to docs/data/findings.csv")
-    ap.add_argument("--exclude-untracked", action="store_true",
-                    help="export without processed records missing from the Git index (default: stop)")
+    add_publication_args(ap)
     output = export_findings_csv(exclude_untracked=ap.parse_args().exclude_untracked)
     print(f"✓ Exported to {output}")
