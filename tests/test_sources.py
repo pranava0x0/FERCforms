@@ -725,3 +725,42 @@ def test_process_seed_does_not_clobber_existing_findings(tmp_path):
     after = json.loads((out / "report.json").read_text())
     assert after["finding_count"] == 17        # findings preserved, not clobbered
     assert after["structured"] is True
+
+
+def _structured_prior(out: Path, rid: str, pdf_url: str, page_count: int = 0) -> None:
+    out.mkdir(parents=True)
+    prior = {"id": rid, "collection": "state_rate_case", "finding_count": 17,
+             "findings": [{"index": 1, "title": "t", "summary": None, "recommendations": []}],
+             "structured": True, "pdf_download_url": pdf_url, "page_count": page_count}
+    (out / "report.json").write_text(json.dumps(prior), encoding="utf-8")
+
+
+def test_process_seed_refuses_to_keep_findings_for_a_changed_source(tmp_path):
+    """BACKLOG P0: a reviewed record whose seed now names a different document must
+    not keep its old findings (they would be pinned to the wrong PDF), and must not be
+    silently overwritten either — the run stops and names the record."""
+    seed = _seed(id="2024-01-01_x_changed", collection="state_rate_case", parse=False, fetch=False,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/OLD.pdf")
+    before = (out / "report.json").read_text()
+
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError, match=seed.id):
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "report.json").read_text() == before
+
+
+def test_process_seed_same_source_still_preserves_findings(tmp_path):
+    seed = _seed(id="2024-01-01_x_same", collection="state_rate_case", parse=False, fetch=False,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/SAME.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/SAME.pdf", page_count=40)
+
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert json.loads((out / "report.json").read_text())["finding_count"] == 17

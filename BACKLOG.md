@@ -60,8 +60,9 @@ including the 2026 PECO MEI. Reusable discovery and review receipts shipped;
 
 1. **P0: publication and rerun safety.** ✅ 2026-12-03: approved-record inventory gate — public
    stages publish only Git-indexed records and stop on unapproved ones, so discovery candidates
-   cannot publish (`pipeline/publication.py`, `tests/test_publication.py`). Still open: unify `sources`/`structure` dispatch; reject changed source identity rather
-   than preserving stale findings. Keep original untracked records outside builds meanwhile.
+   cannot publish (`pipeline/publication.py`, `tests/test_publication.py`). ✅ 2026-12-03: a re-ingest whose seed now names a different document (URL, or page count
+   when both runs read the PDF) stops with `SourceIdentityError` instead of preserving stale
+   findings, and leaves the reviewed record untouched. Still open: unify `sources`/`structure` dispatch. Keep original untracked records outside builds meanwhile.
 2. **P1: extraction and provenance.** Snapshot-tested boundaries, `DAA’s` recommendation intros,
    correct Form 549D/scope classification; PDF hashes, parser versions and quote page ranges;
    distinct partial/unreadable/not-attempted states; ✅ generated CSV/JSON parity gate (2026-12-03). Preserve
