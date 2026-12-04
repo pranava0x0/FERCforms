@@ -764,3 +764,25 @@ def test_process_seed_same_source_still_preserves_findings(tmp_path):
     seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
     sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
     assert json.loads((out / "report.json").read_text())["finding_count"] == 17
+
+
+def test_process_seed_parse_of_a_changed_source_does_not_overwrite_reviewed_findings(tmp_path, monkeypatch):
+    """The identity stop also applies when the new run parses findings of its own."""
+    seed = _seed(id="2024-01-01_x_reparsed", collection="state_rate_case", parse=False, fetch=False,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/OLD.pdf")
+    before = (out / "report.json").read_text()
+    real = sources.structure_seed
+
+    def with_findings(*a, **k):
+        r = real(*a, **k)
+        return r.model_copy(update={"finding_count": 3})
+
+    monkeypatch.setattr(sources, "structure_seed", with_findings)
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError):
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "report.json").read_text() == before
