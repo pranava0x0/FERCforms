@@ -1,0 +1,87 @@
+.tx-shell { max-width: 1200px; margin: 0 auto; padding: 48px 32px; font-size: 16px; }
+.tx-home { font-weight: 700; text-decoration: none; color: var(--text); }
+.site-header nav { display:flex; align-items:center; gap:24px; }
+.site-header nav a { display:inline-flex; align-items:center; min-height:44px; }
+.tx-eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; color:var(--text-muted); }
+.tx-shell h1 { font-family:var(--font-serif); font-size:clamp(38px,5vw,64px); font-weight:500; line-height:1.06; letter-spacing:-.035em; margin:16px 0 20px; }
+.tx-deck { font-size:19px; max-width:680px; color:var(--text-muted); margin-bottom:32px; }
+.tx-shell h2 { font-family:var(--font-serif); font-weight:500; font-size:28px; line-height:1.2; margin:0 0 10px; }
+.tx-shell h3 { font-size:17px; margin:0 0 8px; }
+.tx-shell p { line-height:1.6; }
+.tx-kpis { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--rule); margin:24px 0 32px; }
+.tx-kpi { padding:20px 24px 20px 0; }
+.tx-kpi strong { display:block; font-family:var(--font-serif); font-size:32px; font-weight:500; }
+.tx-kpi span { display:block; font-size:14px; color:var(--text-muted); }
+.tx-panel { background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:28px; margin-bottom:40px; }
+.tx-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+.tx-panel-heading p { margin:0; color:var(--text-muted); font-size:14px; }
+.tx-controls { display:flex; flex-wrap:wrap; align-items:end; gap:18px; padding:24px 0; }
+.tx-shell label { display:flex; flex-direction:column; gap:6px; font-size:14px; }
+.tx-shell select,.tx-shell input[type=search] { background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:4px; font:inherit; min-height:44px; padding:8px 12px; }
+.tx-shell .tx-checkbox { flex-direction:row; min-height:44px; align-items:center; }
+.tx-checkbox input { width:20px; height:20px; accent-color:var(--accent); }
+.tx-legend { display:flex; flex-wrap:wrap; gap:12px 24px; font-size:14px; }
+.tx-legend span { display:flex; align-items:center; gap:8px; }
+.tx-swatch { width:14px; height:14px; display:inline-block; }
+.tx-band-0 { fill:var(--cat-2); background:var(--cat-2); }
+.tx-band-1 { fill:var(--cat-1); background:var(--cat-1); }
+.tx-band-2 { fill:var(--cat-4); background:var(--cat-4); }
+.tx-band-3 { fill:var(--cat-5); background:var(--cat-5); }
+.tx-line-swatch { width:24px; height:0; border-top:3px dashed var(--text); }
+.tx-chart-scroll,.tx-table-scroll { overflow-x:auto; }
+#chart { width:100%; min-width:650px; display:block; margin-top:12px; }
+#chart text { fill:var(--text-muted); font-family:var(--font-sans); font-size:14px; }
+#chart .grid { stroke:var(--rule); }
+#chart .spending { fill:none; stroke:var(--text); stroke-width:3; stroke-dasharray:6 3; }
+#chart .point { fill:var(--text); }
+#chart .selected-year { fill:var(--accent-weak); }
+.tx-note { font-size:14px; color:var(--text-muted); margin:12px 0 20px; }
+.tx-year-detail { display:flex; gap:28px; align-items:center; padding:20px; background:var(--surface-2); border-radius:4px; }
+#year-detail { font-size:15px; }
+#year-detail p { margin:0; }
+.tx-shell a { text-underline-offset:3px; }
+.tx-shell a:not(.btn-secondary) { display:inline-flex; align-items:center; min-height:44px; }
+.tx-shell .btn-secondary { min-height:44px; font-size:14px; display:inline-flex; align-items:center; white-space:nowrap; }
+.tx-disclosure { border-top:1px solid var(--rule); margin-top:24px; padding-top:12px; }
+.tx-disclosure summary { cursor:pointer; min-height:44px; padding:10px 0; }
+.tx-shell table { border-collapse:collapse; width:100%; font-size:14px; }
+.tx-shell td,.tx-shell th { text-align:right; padding:8px 12px; white-space:nowrap; border-bottom:1px solid var(--rule); }
+.tx-shell th { font-weight:600; color:var(--text-muted); }
+.tx-shell caption { text-align:left; white-space:normal; color:var(--text-muted); padding:16px 0; }
+.tx-reading { display:grid; grid-template-columns:1fr 1fr; gap:64px; margin:48px 0; }
+.tx-reading h2 { font-size:36px; margin-top:12px; }
+.tx-explainer { border-left:2px solid var(--rule); padding-left:28px; }
+.tx-explainer h3:not(:first-child) { margin-top:24px; }
+.tx-explainer p { margin-top:0; }
+.tx-evidence { padding:24px 0; border-top:1px solid var(--rule); }
+.tx-evidence h3 { font-family:var(--font-serif); font-size:22px; font-weight:500; }
+.tx-evidence .meta { font-size:13px; color:var(--text-muted); }
+.tx-evidence blockquote { border-left:2px solid var(--rule); padding-left:20px; margin:12px 0; line-height:1.65; }
+.tx-evidence .links { display:flex; flex-wrap:wrap; gap:24px; font-size:14px; }
+.tx-method-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:24px; }
+.tx-method-grid p { color:var(--text-muted); font-size:15px; }
+.tx-method ul { padding-left:20px; overflow-wrap:anywhere; font-size:14px; }
+.tx-footer { display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); margin-top:32px; padding-top:20px; font-size:14px; }
+[hidden] { display:none !important; }
+@media(max-width:700px) {
+  .tx-shell { padding:28px 16px; }
+  .site-header { flex-wrap:wrap; gap:4px; }
+  .site-header nav { gap:16px; }
+  .tx-panel { padding:20px 16px; }
+  .tx-panel-heading { flex-direction:column; gap:12px; }
+  .tx-kpi { padding:16px 8px 16px 0; }
+  .tx-kpi strong { font-size:24px; }
+  .tx-kpi span { font-size:12px; }
+  .tx-reading,.tx-method-grid { grid-template-columns:1fr; gap:24px; }
+  .tx-reading h2 { font-size:30px; }
+  .tx-year-detail { align-items:stretch; flex-direction:column; gap:12px; padding:16px; }
+  .tx-controls { gap:12px; }
+  .tx-controls select { font-size:16px; }
+  .tx-explainer { padding-left:20px; }
+}
+
+.tx-ideas { margin:40px 0 48px; }
+.tx-ideas h2 { margin-top:12px; }
+.tx-ideas .tx-method-grid { grid-template-columns:repeat(2,1fr); }
+.tx-ideas article { border-top:1px solid var(--rule); padding-top:20px; }
+@media(max-width:700px) { .tx-ideas .tx-method-grid { grid-template-columns:1fr; } }

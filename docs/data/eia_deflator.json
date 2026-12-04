@@ -1,0 +1,575 @@
+{
+  "version": 1,
+  "endpoint": "https://api.eia.gov/v2/steo/data/",
+  "base_year": 2023,
+  "start_year": 2011,
+  "end_year": 2025,
+  "captured_at": "2026-12-04T14:18:51.843237+00:00",
+  "annual": {
+    "query": {
+      "frequency": "annual",
+      "data[0]": "value",
+      "facets[seriesId][]": "GDPDIUS",
+      "start": "2011",
+      "end": "2025",
+      "sort[0][column]": "period",
+      "sort[0][direction]": "asc",
+      "length": 5000
+    },
+    "response": {
+      "total": "15",
+      "dateFormat": "YYYY",
+      "frequency": "annual",
+      "data": [
+        {
+          "period": "2011",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "91.466",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2012",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "93.176",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2013",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "94.786",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2014",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "96.43625",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2015",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "97.27675",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2016",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "98.208",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2017",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "99.99975",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2018",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "102.28975",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2019",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "103.9815",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2020",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "105.398",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2021",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "110.1565",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2022",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "118.03725",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2023",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "122.452",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2024",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "125.59075",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2025",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "128.90425",
+          "unit": "Index, 2017 = 100"
+        }
+      ],
+      "description": "Monthly short term (18 month) projections using STEO model.  \r\n        Report and interactive projection data browser:  STEO (www.eia.gov/steo/)"
+    },
+    "sha256": "d6c655b68a6bcb4afde07189f1c6c3435eaaa4bd9d4f5128cf8e31c746937585"
+  },
+  "quarterly": {
+    "query": {
+      "frequency": "quarterly",
+      "data[0]": "value",
+      "facets[seriesId][]": "GDPDIUS",
+      "start": "2011-Q1",
+      "end": "2025-Q4",
+      "sort[0][column]": "period",
+      "sort[0][direction]": "asc",
+      "length": 5000
+    },
+    "response": {
+      "total": "60",
+      "dateFormat": "YYYY-\"Q\"Q",
+      "frequency": "quarterly",
+      "data": [
+        {
+          "period": "2011-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "90.71",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2011-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "91.363",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2011-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "91.84",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2011-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "91.951",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2012-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "92.495",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2012-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "92.881",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2012-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "93.459",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2012-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "93.869",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2013-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "94.204",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2013-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "94.474",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2013-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "94.989",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2013-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "95.477",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2014-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "95.84",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2014-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "96.343",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2014-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "96.762",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2014-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "96.8",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2015-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "96.742",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2015-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "97.302",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2015-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "97.536",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2015-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "97.527",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2016-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "97.468",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2016-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "98.108",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2016-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "98.372",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2016-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "98.884",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2017-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "99.389",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2017-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "99.656",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2017-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "100.174",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2017-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "100.78",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2018-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "101.428",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2018-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "102.14",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2018-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "102.586",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2018-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "103.005",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2019-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "103.332",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2019-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "103.855",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2019-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "104.196",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2019-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "104.543",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2020-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "105.035",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2020-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "104.66",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2020-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "105.619",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2020-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "106.278",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2021-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "107.617",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2021-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "109.25",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2021-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "110.92",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2021-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "112.839",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2022-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "115.137",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2022-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "117.745",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2022-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "119.045",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2022-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "120.222",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2023-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "121.312",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2023-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "121.97",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2023-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "122.945",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2023-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "123.581",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2024-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "124.546",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2024-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "125.35",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2024-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "125.851",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2024-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "126.616",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2025-Q1",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "127.592",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2025-Q2",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "128.261",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2025-Q3",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "129.339",
+          "unit": "Index, 2017 = 100"
+        },
+        {
+          "period": "2025-Q4",
+          "seriesId": "GDPDIUS",
+          "seriesDescription": "GDP Implicit Price Deflator",
+          "value": "130.425",
+          "unit": "Index, 2017 = 100"
+        }
+      ],
+      "description": "Monthly short term (18 month) projections using STEO model.  \r\n        Report and interactive projection data browser:  STEO (www.eia.gov/steo/)"
+    },
+    "sha256": "6a26ea5ef0e4920974cb22ab4fef35324d9b2dd5f8a2faa81f0b2398905fe96b"
+  }
+}

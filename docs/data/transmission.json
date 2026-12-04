@@ -1,0 +1,2557 @@
+{
+  "version": 2,
+  "miles": [
+    {
+      "year": 2010,
+      "report_year": 2011,
+      "bands": {
+        "≤230 kV": 1461.6,
+        "345 kV": 948.3,
+        "≥500 kV": 112.0
+      },
+      "source_bands": {
+        "≤230 kV": 1461.6,
+        "345 kV": 948.3,
+        "500 kV": 112.0
+      },
+      "total": 2521.9,
+      "source_id": "ferc-2011",
+      "pdf_page": 5
+    },
+    {
+      "year": 2011,
+      "report_year": 2012,
+      "bands": {
+        "≤230 kV": 951.8,
+        "345 kV": 516.5,
+        "≥500 kV": 262.0
+      },
+      "source_bands": {
+        "≤230 kV": 951.8,
+        "345 kV": 516.5,
+        "500 kV": 262.0
+      },
+      "total": 1730.3,
+      "source_id": "ferc-2012",
+      "pdf_page": 6
+    },
+    {
+      "year": 2012,
+      "report_year": 2013,
+      "bands": {
+        "≤230 kV": 1074.8,
+        "345 kV": 1112.3,
+        "≥500 kV": 187.5
+      },
+      "source_bands": {
+        "≤230 kV": 1074.8,
+        "345 kV": 1112.3,
+        "500 kV": 187.5
+      },
+      "total": 2374.6,
+      "source_id": "ferc-2013",
+      "pdf_page": 5
+    },
+    {
+      "year": 2013,
+      "report_year": 2014,
+      "bands": {
+        "≤230 kV": 702.9,
+        "345 kV": 3663.5,
+        "≥500 kV": 531.0
+      },
+      "source_bands": {
+        "≤230 kV": 702.9,
+        "345 kV": 3663.5,
+        "≥500 kV": 531.0
+      },
+      "total": 4897.4,
+      "source_id": "ferc-2014",
+      "pdf_page": 5
+    },
+    {
+      "year": 2014,
+      "report_year": 2015,
+      "bands": {
+        "≤230 kV": 1202.5,
+        "345 kV": 1659.8,
+        "≥500 kV": 70.0
+      },
+      "source_bands": {
+        "≤230 kV": 1202.5,
+        "345 kV": 1659.8,
+        "500 kV": 70.0
+      },
+      "total": 2932.3,
+      "source_id": "ferc-2015",
+      "pdf_page": 7
+    },
+    {
+      "year": 2015,
+      "report_year": 2016,
+      "bands": {
+        "≤230 kV": 722.2,
+        "345 kV": 1230.5,
+        "≥500 kV": 355.0
+      },
+      "source_bands": {
+        "≤230 kV": 722.2,
+        "345 kV": 1230.5,
+        "500 kV": 355.0
+      },
+      "total": 2307.7,
+      "source_id": "ferc-2016",
+      "pdf_page": 8
+    },
+    {
+      "year": 2016,
+      "report_year": 2017,
+      "bands": {
+        "≤230 kV": 830.8,
+        "345 kV": 965.9,
+        "≥500 kV": 85.0
+      },
+      "source_bands": {
+        "≤230 kV": 830.8,
+        "345 kV": 965.9,
+        "500 kV": 85.0
+      },
+      "total": 1881.7,
+      "source_id": "ferc-2017",
+      "pdf_page": 7
+    },
+    {
+      "year": 2017,
+      "report_year": 2018,
+      "bands": {
+        "≤230 kV": 329.3,
+        "345 kV": 363.1,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 329.3,
+        "345 kV": 363.1,
+        "500 kV": 0.0
+      },
+      "total": 692.4,
+      "source_id": "ferc-2018",
+      "pdf_page": 6
+    },
+    {
+      "year": 2018,
+      "report_year": 2019,
+      "bands": {
+        "≤230 kV": 521.5,
+        "345 kV": 847.2,
+        "≥500 kV": 69.4
+      },
+      "source_bands": {
+        "≤230 kV": 521.5,
+        "345 kV": 847.2,
+        "500 kV": 69.4
+      },
+      "total": 1438.1,
+      "source_id": "ferc-2019",
+      "pdf_page": 6
+    },
+    {
+      "year": 2019,
+      "report_year": 2020,
+      "bands": {
+        "≤230 kV": 303.4,
+        "345 kV": 604.5,
+        "≥500 kV": 7.7
+      },
+      "source_bands": {
+        "≤230 kV": 303.4,
+        "345 kV": 604.5,
+        "500 kV": 7.7
+      },
+      "total": 915.6,
+      "source_id": "ferc-2020",
+      "pdf_page": 6
+    },
+    {
+      "year": 2020,
+      "report_year": 2021,
+      "bands": {
+        "≤230 kV": 229.1,
+        "345 kV": 652.8,
+        "≥500 kV": 251.4
+      },
+      "source_bands": {
+        "≤230 kV": 229.1,
+        "345 kV": 652.8,
+        "500 kV": 251.4
+      },
+      "total": 1133.3,
+      "source_id": "ferc-2021",
+      "pdf_page": 6
+    },
+    {
+      "year": 2021,
+      "report_year": 2022,
+      "bands": {
+        "≤230 kV": 801.0,
+        "345 kV": 566.6,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 801.0,
+        "345 kV": 566.6,
+        "500 kV": 0.0
+      },
+      "total": 1367.6,
+      "source_id": "ferc-2022",
+      "pdf_page": 7
+    },
+    {
+      "year": 2022,
+      "report_year": 2023,
+      "bands": {
+        "≤230 kV": 476.6,
+        "345 kV": 197.7,
+        "≥500 kV": 0.3
+      },
+      "source_bands": {
+        "≤230 kV": 476.6,
+        "345 kV": 197.7,
+        "≥500 kV": 0.3
+      },
+      "total": 674.6,
+      "source_id": "ferc-2023",
+      "pdf_page": 6
+    },
+    {
+      "year": 2023,
+      "report_year": 2024,
+      "bands": {
+        "≤230 kV": 260.2,
+        "345 kV": 59.5,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 260.2,
+        "345 kV": 59.5,
+        "500 kV": 0.0
+      },
+      "total": 319.7,
+      "source_id": "ferc-2024",
+      "pdf_page": 8
+    },
+    {
+      "year": 2024,
+      "report_year": 2025,
+      "bands": {
+        "≤230 kV": 791.3,
+        "345 kV": 352.1,
+        "≥500 kV": 554.0
+      },
+      "source_bands": {
+        "≤230 kV": 791.3,
+        "345 kV": 352.1,
+        "500 kV": 554.0
+      },
+      "total": 1697.4,
+      "source_id": "ferc-2025",
+      "pdf_page": 7
+    },
+    {
+      "year": 2025,
+      "report_year": 2025,
+      "bands": {
+        "≤230 kV": 380.3,
+        "345 kV": 400.8,
+        "≥500 kV": 1.8
+      },
+      "source_bands": {
+        "≤230 kV": 380.3,
+        "345 kV": 400.8,
+        "500 kV": 1.8
+      },
+      "total": 782.9,
+      "source_id": "ferc-2025",
+      "pdf_page": 7
+    }
+  ],
+  "observations": [
+    {
+      "year": 2010,
+      "report_year": 2010,
+      "bands": {
+        "≤230 kV": 699.8,
+        "345 kV": 628.5,
+        "≥500 kV": 112.0
+      },
+      "source_bands": {
+        "≤230 kV": 699.8,
+        "345 kV": 628.5,
+        "500 kV": 112.0,
+        "765 kV": 0.0
+      },
+      "total": 1440.3,
+      "source_id": "ferc-2010",
+      "pdf_page": 4
+    },
+    {
+      "year": 2011,
+      "report_year": 2011,
+      "bands": {
+        "≤230 kV": 524.7,
+        "345 kV": 254.2,
+        "≥500 kV": 236.0
+      },
+      "source_bands": {
+        "≤230 kV": 524.7,
+        "345 kV": 254.2,
+        "500 kV": 236.0
+      },
+      "total": 1014.9,
+      "source_id": "ferc-2011",
+      "pdf_page": 5
+    },
+    {
+      "year": 2010,
+      "report_year": 2011,
+      "bands": {
+        "≤230 kV": 1461.6,
+        "345 kV": 948.3,
+        "≥500 kV": 112.0
+      },
+      "source_bands": {
+        "≤230 kV": 1461.6,
+        "345 kV": 948.3,
+        "500 kV": 112.0
+      },
+      "total": 2521.9,
+      "source_id": "ferc-2011",
+      "pdf_page": 5
+    },
+    {
+      "year": 2012,
+      "report_year": 2012,
+      "bands": {
+        "≤230 kV": 603.1,
+        "345 kV": 792.8,
+        "≥500 kV": 170.1
+      },
+      "source_bands": {
+        "≤230 kV": 603.1,
+        "345 kV": 792.8,
+        "500 kV": 170.1
+      },
+      "total": 1566.0,
+      "source_id": "ferc-2012",
+      "pdf_page": 6
+    },
+    {
+      "year": 2011,
+      "report_year": 2012,
+      "bands": {
+        "≤230 kV": 951.8,
+        "345 kV": 516.5,
+        "≥500 kV": 262.0
+      },
+      "source_bands": {
+        "≤230 kV": 951.8,
+        "345 kV": 516.5,
+        "500 kV": 262.0
+      },
+      "total": 1730.3,
+      "source_id": "ferc-2012",
+      "pdf_page": 6
+    },
+    {
+      "year": 2013,
+      "report_year": 2013,
+      "bands": {
+        "≤230 kV": 319.4,
+        "345 kV": 2527.5,
+        "≥500 kV": 448.0
+      },
+      "source_bands": {
+        "≤230 kV": 319.4,
+        "345 kV": 2527.5,
+        "500 kV": 448.0
+      },
+      "total": 3294.9,
+      "source_id": "ferc-2013",
+      "pdf_page": 5
+    },
+    {
+      "year": 2012,
+      "report_year": 2013,
+      "bands": {
+        "≤230 kV": 1074.8,
+        "345 kV": 1112.3,
+        "≥500 kV": 187.5
+      },
+      "source_bands": {
+        "≤230 kV": 1074.8,
+        "345 kV": 1112.3,
+        "500 kV": 187.5
+      },
+      "total": 2374.6,
+      "source_id": "ferc-2013",
+      "pdf_page": 5
+    },
+    {
+      "year": 2014,
+      "report_year": 2014,
+      "bands": {
+        "≤230 kV": 597.6,
+        "345 kV": 1427.8,
+        "≥500 kV": 62.0
+      },
+      "source_bands": {
+        "≤230 kV": 597.6,
+        "345 kV": 1427.8,
+        "≥500 kV": 62.0
+      },
+      "total": 2087.4,
+      "source_id": "ferc-2014",
+      "pdf_page": 5
+    },
+    {
+      "year": 2013,
+      "report_year": 2014,
+      "bands": {
+        "≤230 kV": 702.9,
+        "345 kV": 3663.5,
+        "≥500 kV": 531.0
+      },
+      "source_bands": {
+        "≤230 kV": 702.9,
+        "345 kV": 3663.5,
+        "≥500 kV": 531.0
+      },
+      "total": 4897.4,
+      "source_id": "ferc-2014",
+      "pdf_page": 5
+    },
+    {
+      "year": 2015,
+      "report_year": 2015,
+      "bands": {
+        "≤230 kV": 198.3,
+        "345 kV": 903.3,
+        "≥500 kV": 294.0
+      },
+      "source_bands": {
+        "≤230 kV": 198.3,
+        "345 kV": 903.3,
+        "500 kV": 294.0
+      },
+      "total": 1395.6,
+      "source_id": "ferc-2015",
+      "pdf_page": 7
+    },
+    {
+      "year": 2014,
+      "report_year": 2015,
+      "bands": {
+        "≤230 kV": 1202.5,
+        "345 kV": 1659.8,
+        "≥500 kV": 70.0
+      },
+      "source_bands": {
+        "≤230 kV": 1202.5,
+        "345 kV": 1659.8,
+        "500 kV": 70.0
+      },
+      "total": 2932.3,
+      "source_id": "ferc-2015",
+      "pdf_page": 7
+    },
+    {
+      "year": 2016,
+      "report_year": 2016,
+      "bands": {
+        "≤230 kV": 329.8,
+        "345 kV": 326.9,
+        "≥500 kV": 43.0
+      },
+      "source_bands": {
+        "≤230 kV": 329.8,
+        "345 kV": 326.9,
+        "500 kV": 43.0
+      },
+      "total": 699.7,
+      "source_id": "ferc-2016",
+      "pdf_page": 8
+    },
+    {
+      "year": 2015,
+      "report_year": 2016,
+      "bands": {
+        "≤230 kV": 722.2,
+        "345 kV": 1230.5,
+        "≥500 kV": 355.0
+      },
+      "source_bands": {
+        "≤230 kV": 722.2,
+        "345 kV": 1230.5,
+        "500 kV": 355.0
+      },
+      "total": 2307.7,
+      "source_id": "ferc-2016",
+      "pdf_page": 8
+    },
+    {
+      "year": 2017,
+      "report_year": 2017,
+      "bands": {
+        "≤230 kV": 193.6,
+        "345 kV": 154.5,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 193.6,
+        "345 kV": 154.5,
+        "500 kV": 0.0
+      },
+      "total": 348.1,
+      "source_id": "ferc-2017",
+      "pdf_page": 7
+    },
+    {
+      "year": 2016,
+      "report_year": 2017,
+      "bands": {
+        "≤230 kV": 830.8,
+        "345 kV": 965.9,
+        "≥500 kV": 85.0
+      },
+      "source_bands": {
+        "≤230 kV": 830.8,
+        "345 kV": 965.9,
+        "500 kV": 85.0
+      },
+      "total": 1881.7,
+      "source_id": "ferc-2017",
+      "pdf_page": 7
+    },
+    {
+      "year": 2018,
+      "report_year": 2018,
+      "bands": {
+        "≤230 kV": 327.3,
+        "345 kV": 714.5,
+        "≥500 kV": 69.4
+      },
+      "source_bands": {
+        "≤230 kV": 327.3,
+        "345 kV": 714.5,
+        "500 kV": 69.4
+      },
+      "total": 1111.2,
+      "source_id": "ferc-2018",
+      "pdf_page": 6
+    },
+    {
+      "year": 2017,
+      "report_year": 2018,
+      "bands": {
+        "≤230 kV": 329.3,
+        "345 kV": 363.1,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 329.3,
+        "345 kV": 363.1,
+        "500 kV": 0.0
+      },
+      "total": 692.4,
+      "source_id": "ferc-2018",
+      "pdf_page": 6
+    },
+    {
+      "year": 2019,
+      "report_year": 2019,
+      "bands": {
+        "≤230 kV": 230.7,
+        "345 kV": 461.5,
+        "≥500 kV": 7.7
+      },
+      "source_bands": {
+        "≤230 kV": 230.7,
+        "345 kV": 461.5,
+        "500 kV": 7.7
+      },
+      "total": 699.9,
+      "source_id": "ferc-2019",
+      "pdf_page": 6
+    },
+    {
+      "year": 2018,
+      "report_year": 2019,
+      "bands": {
+        "≤230 kV": 521.5,
+        "345 kV": 847.2,
+        "≥500 kV": 69.4
+      },
+      "source_bands": {
+        "≤230 kV": 521.5,
+        "345 kV": 847.2,
+        "500 kV": 69.4
+      },
+      "total": 1438.1,
+      "source_id": "ferc-2019",
+      "pdf_page": 6
+    },
+    {
+      "year": 2020,
+      "report_year": 2020,
+      "bands": {
+        "≤230 kV": 99.0,
+        "345 kV": 546.2,
+        "≥500 kV": 251.4
+      },
+      "source_bands": {
+        "≤230 kV": 99.0,
+        "345 kV": 546.2,
+        "500 kV": 251.4
+      },
+      "total": 896.6,
+      "source_id": "ferc-2020",
+      "pdf_page": 6
+    },
+    {
+      "year": 2019,
+      "report_year": 2020,
+      "bands": {
+        "≤230 kV": 303.4,
+        "345 kV": 604.5,
+        "≥500 kV": 7.7
+      },
+      "source_bands": {
+        "≤230 kV": 303.4,
+        "345 kV": 604.5,
+        "500 kV": 7.7
+      },
+      "total": 915.6,
+      "source_id": "ferc-2020",
+      "pdf_page": 6
+    },
+    {
+      "year": 2021,
+      "report_year": 2021,
+      "bands": {
+        "≤230 kV": 100.9,
+        "345 kV": 92.1,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 100.9,
+        "345 kV": 92.1,
+        "500 kV": 0.0
+      },
+      "total": 193.0,
+      "source_id": "ferc-2021",
+      "pdf_page": 6
+    },
+    {
+      "year": 2020,
+      "report_year": 2021,
+      "bands": {
+        "≤230 kV": 229.1,
+        "345 kV": 652.8,
+        "≥500 kV": 251.4
+      },
+      "source_bands": {
+        "≤230 kV": 229.1,
+        "345 kV": 652.8,
+        "500 kV": 251.4
+      },
+      "total": 1133.3,
+      "source_id": "ferc-2021",
+      "pdf_page": 6
+    },
+    {
+      "year": 2022,
+      "report_year": 2022,
+      "bands": {
+        "≤230 kV": 476.6,
+        "345 kV": 197.7,
+        "≥500 kV": 0.3
+      },
+      "source_bands": {
+        "≤230 kV": 476.6,
+        "345 kV": 197.7,
+        "500 kV": 0.3
+      },
+      "total": 674.6,
+      "source_id": "ferc-2022",
+      "pdf_page": 7
+    },
+    {
+      "year": 2021,
+      "report_year": 2022,
+      "bands": {
+        "≤230 kV": 801.0,
+        "345 kV": 566.6,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 801.0,
+        "345 kV": 566.6,
+        "500 kV": 0.0
+      },
+      "total": 1367.6,
+      "source_id": "ferc-2022",
+      "pdf_page": 7
+    },
+    {
+      "year": 2023,
+      "report_year": 2023,
+      "bands": {
+        "≤230 kV": 196.4,
+        "345 kV": 55.5,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 196.4,
+        "345 kV": 55.5,
+        "≥500 kV": 0.0
+      },
+      "total": 251.4,
+      "source_id": "ferc-2023",
+      "pdf_page": 6
+    },
+    {
+      "year": 2022,
+      "report_year": 2023,
+      "bands": {
+        "≤230 kV": 476.6,
+        "345 kV": 197.7,
+        "≥500 kV": 0.3
+      },
+      "source_bands": {
+        "≤230 kV": 476.6,
+        "345 kV": 197.7,
+        "≥500 kV": 0.3
+      },
+      "total": 674.6,
+      "source_id": "ferc-2023",
+      "pdf_page": 6
+    },
+    {
+      "year": 2024,
+      "report_year": 2024,
+      "bands": {
+        "≤230 kV": 94.4,
+        "345 kV": 150.5,
+        "≥500 kV": 125.0
+      },
+      "source_bands": {
+        "≤230 kV": 94.4,
+        "345 kV": 150.5,
+        "500 kV": 125.0
+      },
+      "total": 369.9,
+      "source_id": "ferc-2024",
+      "pdf_page": 8
+    },
+    {
+      "year": 2023,
+      "report_year": 2024,
+      "bands": {
+        "≤230 kV": 260.2,
+        "345 kV": 59.5,
+        "≥500 kV": 0.0
+      },
+      "source_bands": {
+        "≤230 kV": 260.2,
+        "345 kV": 59.5,
+        "500 kV": 0.0
+      },
+      "total": 319.7,
+      "source_id": "ferc-2024",
+      "pdf_page": 8
+    },
+    {
+      "year": 2025,
+      "report_year": 2025,
+      "bands": {
+        "≤230 kV": 380.3,
+        "345 kV": 400.8,
+        "≥500 kV": 1.8
+      },
+      "source_bands": {
+        "≤230 kV": 380.3,
+        "345 kV": 400.8,
+        "500 kV": 1.8
+      },
+      "total": 782.9,
+      "source_id": "ferc-2025",
+      "pdf_page": 7
+    },
+    {
+      "year": 2024,
+      "report_year": 2025,
+      "bands": {
+        "≤230 kV": 791.3,
+        "345 kV": 352.1,
+        "≥500 kV": 554.0
+      },
+      "source_bands": {
+        "≤230 kV": 791.3,
+        "345 kV": 352.1,
+        "500 kV": 554.0
+      },
+      "total": 1697.4,
+      "source_id": "ferc-2025",
+      "pdf_page": 7
+    }
+  ],
+  "receipts": [
+    {
+      "id": "ferc-2010",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/12-10-energy-infrastructure.pdf",
+      "sha256": "4fe9c3e9a215f0baae626958227e34267e287672a9abf3d43f573a98e817326e",
+      "captured_at": "2026-12-01",
+      "bytes": 175905
+    },
+    {
+      "id": "ferc-2011",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/12-11-energy-infrastructure.pdf",
+      "sha256": "f48770565bcf527a0aef8e108974491a13380365243a226b851ebf4d476b7bf5",
+      "captured_at": "2026-12-01",
+      "bytes": 160578
+    },
+    {
+      "id": "ferc-2012",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-2012-energy-infrastructure.pdf",
+      "sha256": "a775a2eea7c28fdab8e9dbb689a41c1d524bb335dd4119b54de54ba0d320a41b",
+      "captured_at": "2026-12-01",
+      "bytes": 172367
+    },
+    {
+      "id": "ferc-2013",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_3.pdf",
+      "sha256": "2d3979c996526bb363f6aa6fba19c5d263f85fc95c4384df5c6498bcca6d6c64",
+      "captured_at": "2026-12-01",
+      "bytes": 172436
+    },
+    {
+      "id": "ferc-2014",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-infrastructure_0.pdf",
+      "sha256": "56ef582046547bb9c329d9687c1e0ba69e16cfbce002ca19198989a4ceb0327b",
+      "captured_at": "2026-12-01",
+      "bytes": 159327
+    },
+    {
+      "id": "ferc-2015",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-infrastructure.pdf",
+      "sha256": "6c20db036ee5f48a27e6548e1087d0c405381253a7ff690fc2b1d5e0effe479b",
+      "captured_at": "2026-12-01",
+      "bytes": 242542
+    },
+    {
+      "id": "ferc-2016",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_2.pdf",
+      "sha256": "42da815846b91f56c623e576580eafa6bd7e8240c175cdbe52367da4342468cd",
+      "captured_at": "2026-12-01",
+      "bytes": 218660
+    },
+    {
+      "id": "ferc-2017",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_1.pdf",
+      "sha256": "3c702fc075b910235d6eba8ecb2364614fea35f7bd1b618e193987c990aef03f",
+      "captured_at": "2026-12-01",
+      "bytes": 192553
+    },
+    {
+      "id": "ferc-2018",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_0.pdf",
+      "sha256": "dd6bcb791dd4424f7b51106aad07deaabc395b5c4a66ae897830571c94bf5c53",
+      "captured_at": "2026-12-01",
+      "bytes": 212933
+    },
+    {
+      "id": "ferc-2019",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure.pdf",
+      "sha256": "0cd1418654eef6064dce82de9c39be766e741b95f9fafb95314fe665e60562cc",
+      "captured_at": "2026-12-01",
+      "bytes": 358437
+    },
+    {
+      "id": "ferc-2020",
+      "url": "https://cms.ferc.gov/sites/default/files/2022-09/DecemberMIR%202020%20%28Revised%209-28-2022%29.pdf",
+      "sha256": "18718f970eec0ca863151564d2c3b7dbeac79079084f68ce0ab333b69eeaa5ee",
+      "captured_at": "2026-12-01",
+      "bytes": 536809
+    },
+    {
+      "id": "ferc-2021",
+      "url": "https://cms.ferc.gov/sites/default/files/2022-09/DecemberMIR%202021%20%28Revised%209-28-2022%29.pdf",
+      "sha256": "5c95cd445af5082eb1b18b0d5e6a0a1078cd4e4ffac1a4bf143867bc9b1cf1ee",
+      "captured_at": "2026-12-01",
+      "bytes": 323323
+    },
+    {
+      "id": "ferc-2022",
+      "url": "https://cms.ferc.gov/sites/default/files/2023-02/DecemberMIR%202022.pdf",
+      "sha256": "44c6f0b151b017121a3220de818f8cd069d0bf61485cb879731f158203170071",
+      "captured_at": "2026-12-01",
+      "bytes": 324868
+    },
+    {
+      "id": "ferc-2023",
+      "url": "https://cms.ferc.gov/sites/default/files/2024-05/December%20MIR%202023%20%28Revised%205-16-2024%29.pdf",
+      "sha256": "3b083acdcebf405b58390a109c7fffef465233efdc8e65a3aab374044bafd412",
+      "captured_at": "2026-12-01",
+      "bytes": 349915
+    },
+    {
+      "id": "ferc-2024",
+      "url": "https://cms.ferc.gov/sites/default/files/2025-04/DecemberMIR2024Revised-4-22-2025.pdf",
+      "sha256": "a442865cd6fb235fe81efa09cab27c4291eac719387f0ca01cf418cb7f4a783c",
+      "captured_at": "2026-12-01",
+      "bytes": 345594
+    },
+    {
+      "id": "ferc-2025",
+      "url": "https://cms.ferc.gov/sites/default/files/2026-04/December%20MIR%202025%20%28Revised%204-8-2026%29.pdf",
+      "sha256": "4ac282ee157fdbf7f8ee5cd8b3a58cddcaced0f959a4fc9553161f79c4812ec8",
+      "captured_at": "2026-12-01",
+      "bytes": 429079
+    }
+  ],
+  "sources": [
+    {
+      "id": "ferc-2010",
+      "year": 2010,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/12-10-energy-infrastructure.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2011",
+      "year": 2011,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/12-11-energy-infrastructure.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2012",
+      "year": 2012,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-2012-energy-infrastructure.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2013",
+      "year": 2013,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_3.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2014",
+      "year": 2014,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-infrastructure_0.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2015",
+      "year": 2015,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-infrastructure.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2016",
+      "year": 2016,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_2.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2017",
+      "year": 2017,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_1.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2018",
+      "year": 2018,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure_0.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2019",
+      "year": 2019,
+      "kind": "ferc_pdf",
+      "url": "https://www.ferc.gov/sites/default/files/2020-05/dec-energy-infrastructure.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2020",
+      "year": 2020,
+      "kind": "ferc_pdf",
+      "url": "https://cms.ferc.gov/sites/default/files/2022-09/DecemberMIR%202020%20%28Revised%209-28-2022%29.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2021",
+      "year": 2021,
+      "kind": "ferc_pdf",
+      "url": "https://cms.ferc.gov/sites/default/files/2022-09/DecemberMIR%202021%20%28Revised%209-28-2022%29.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2022",
+      "year": 2022,
+      "kind": "ferc_pdf",
+      "url": "https://cms.ferc.gov/sites/default/files/2023-02/DecemberMIR%202022.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2023",
+      "year": 2023,
+      "kind": "ferc_pdf",
+      "url": "https://cms.ferc.gov/sites/default/files/2024-05/December%20MIR%202023%20%28Revised%205-16-2024%29.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2024",
+      "year": 2024,
+      "kind": "ferc_pdf",
+      "url": "https://cms.ferc.gov/sites/default/files/2025-04/DecemberMIR2024Revised-4-22-2025.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    },
+    {
+      "id": "ferc-2025",
+      "year": 2025,
+      "kind": "ferc_pdf",
+      "url": "https://cms.ferc.gov/sites/default/files/2026-04/December%20MIR%202025%20%28Revised%204-8-2026%29.pdf",
+      "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "2026-11-24_dominion-energy-virginia_va-pur-2026-00131-large-load-line-extension-notice",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "docket": "PUR-2026-00131",
+      "collection": "state_rate_case",
+      "doc_type": "order for notice and comment on proposed large-load transmission cost allocation",
+      "issued_date": "2026-11-24",
+      "quote": "Lastly, the Company states that it would reduce a customer’s required CLOA Collateral by the same percentage as the actual amount paid of the estimated capital cost to develop, permit. and construct the Direct Connect Transmission Facilities.’^",
+      "pdf_page": 3,
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8fy601%21.PDF",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "2791d79f268ebda5ec9248964d3f7d98feed9a27636bd8ebcc08f9e45b01a147"
+    },
+    {
+      "id": "2026-07-31_dominion-energy-virginia_va-pur-2026-00056-rider-t1-final-order",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "docket": "PUR-2026-00056",
+      "collection": "state_rate_case",
+      "doc_type": "transmission rate adjustment final order",
+      "issued_date": "2026-07-31",
+      "quote": "The amended 12-CP allocation methodology includes two key changes. First, the amended 12-CP allocation methodology includes a forecast adjustment to align the customer class level allocation determinants with the expected customer billing units for the Rate Year.21 As explained by the Company, with rapid year-over-year expected growth in large-load customers, this adjustment results in comparably lower rates for non-large-load customer classes.22 Second, the amended 12-CP allocation methodology includes a minimum demand adjustment to the allocation factor used for this proceeding.23 This adjustment applies the newly adopted minimum demand charges for large-load customers, with a minimum charge for transmission of 85% of a large-load customer’s contract demand (for any customers whose actual usage does not exceed that threshold) beginning January 1, 2027.24",
+      "pdf_page": 6,
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dt001%21.PDF",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "1480ccf57ff10fd76dfe936bede2d6e32934e8a18ebefc81328cbcdecaff71e3"
+    },
+    {
+      "id": "2025-12-18_ameren-illinois_icc-25-0382-final-order",
+      "company": "Ameren Illinois Company",
+      "docket": "25-0382",
+      "collection": "state_rate_case",
+      "doc_type": "final order",
+      "issued_date": "2025-12-18",
+      "quote": "More importantly, the AG notes, the IRS has made it clear that “a PLR may not be \nrelied on as precedent by other taxpayers or IRS personnel.”  AG Ex. 1.00 at 14.  In other \nwords, the AG argues that Ameren cannot rely on a PLR issued to other taxpayers as a \nbasis for a change in the ratemaking treatment of ADIT balances.  The AG highlights that \nthe PLRs that Ameren relies upon did not include Ameren or any of its affiliates; rather \nAmeren argues that the situation described in the PLRs is analogous to Ameren and its \naffiliated companies.  AIC Ex.  27.0 at 2.  Even if there are some similarities, under IRS \nrules, the AG argues that a PLR does not control another taxpayer’s return and more \ngenerally the IRS does not authorize Ameren to use an unrelated PLR as precedent.  The \nIRS imposes several conditions related to PLRs.  For example, the PLR must be \nrequested before the relevant transaction is completed, and a PLR is only binding on the \nIRS if the taxpayer fully and accurately described the proposed transaction in the request \nand carries out the transaction as described.  Further, as FERC has acknowledged, the \nIRS, not FERC (or implicitly a state regulator), should be the party interpreting the Internal \nRevenue Code.  See AEP Okla. Transmission Co., 191 FERC ¶ 61,239 at P 45 (2025).",
+      "pdf_page": 34,
+      "source_url": "https://www.icc.illinois.gov/docket/P2025-0382/documents/374217/files/655909.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "e3a9ec54852c582cfb0c51c7ff2ba40c0d04daa30dcb46d66770c48250f3f6d9"
+    },
+    {
+      "id": "2025-10-02_duke-energy-kentucky_ky-2024-00354",
+      "company": "Duke Energy Kentucky, Inc.",
+      "docket": "2024-00354",
+      "collection": "state_rate_case",
+      "doc_type": "base-rate case order",
+      "issued_date": "2025-10-02",
+      "quote": "Operating Income Adjustments\nReduce Uncollectible Expense by Utilizing More Current 2024 Electric-Only Historic Data\n(2,108,581)\n   \n- \n(2,108,581)\n   \nCorrect Error to Reflect Amortization of DEBS EDIT\n(16,508)\n        \n- \n(16,508)\n        \nIncrease Revenues by Using Unbilled Revenues \n(332,816)\n      \n- \n- \nReduce Projection of PJM NITS Transmission Fees Expense\n(2,291,688)\n   \n- \n(2,291,688)\n   \nRemove 50% of Directors and Officers Insurance Expense to Share with Shareholders  \n(92,227)\n        \n- \n- \nRemove 50% of Board of Directors Compensation Expense to Share with Shareholders  \n(11,734)\n        \n- \n- \nRemove 50% of Investor Relations Expense to Share with Shareholders  \n(29,674)\n        \n- \n- \nReject Proposed Socialization of Credit Card Processsing Fees\n(321,272)\n      \n- \n- \nReduce Depreciation Expense to Reflect 2041 Retirement Date for East Bend\n(5,405,858)\n   \n- \n(5,405,858)\n   \nReduce Depreciation Expense to Remove Terminal Net Salvage Component of Depreciation Rates\n(5,502,383)\n   \n- \n(5,344,295)\n   \nReflect Actual Rate Case Expense\n- \n- \n(13,442)",
+      "pdf_page": 93,
+      "source_url": "https://psc.ky.gov/pscscf/2024%20Cases/2024-00354/20251002_PSC_ORDER.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "4f6d0d58f4254d52ee4164de1662ad41f0c85cf67fd0dc79e5e6ab5d8bebb8cb"
+    },
+    {
+      "id": "2025-09-18_iso-new-england_er20-2054",
+      "company": "ISO New England Inc. et al.",
+      "docket": "ER20-2054",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2025-09-18",
+      "quote": "6 “Asset condition” projects are not defined in the ISO-NE Tariff.  Identified \nNETOs state that: “‘Asset condition’ projects generally involve replacement, \nreconstruction, modification, or incidental upgrade of existing transmission facilities \nbased on the physical condition of the assets or the need to meet updated electrical safety \ncodes or reliability standards such as those adopted by the North American Electric \nReliability Corporation and/or the Northeast Power Coordinating Council, Inc.”  \nIdentified NETOs February 21 Answer at 2 n.6.",
+      "pdf_page": 2,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20250918-3062",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "b34c09e907822d848c2ddfa3a4e0879f4e63cc3d2301e1a31023edcc4834f0d9"
+    },
+    {
+      "id": "2025-09-18_iso-new-england_er20-2054",
+      "company": "ISO New England Inc. et al.",
+      "docket": "ER20-2054",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2025-09-18",
+      "quote": "4 ISO-NE OATT refers to the Open Access Transmission Tariff of ISO-NE, which \nis Part II of the ISO-NE Tariff.  ISO-NE Tariff refers to the ISO-NE Transmission, \nMarkets, and Services Tariff. Capitalized terms used but not defined herein have the \nmeanings ascribed to them in the OATT.",
+      "pdf_page": 2,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20250918-3062",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "b34c09e907822d848c2ddfa3a4e0879f4e63cc3d2301e1a31023edcc4834f0d9"
+    },
+    {
+      "id": "2025-09-18_iso-new-england_er20-2054",
+      "company": "ISO New England Inc. et al.",
+      "docket": "ER20-2054",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2025-09-18",
+      "quote": "71 Identified NETOs February 21 Response at attach. C (“The decision of when to \nconstruct such [asset condition] projects and the scope of such projects vis-à-vis more \nefficient regional projects is directly relevant to whether the construction of those projects \nat this time or at the scope constructed was reasonable and prudent.  Without specific \ninformation pertaining to the manner in which project[s] are planned and investments \nprioritized, it is reasonable to infer that some meaningful portion of the asset condition \ninvestment reflected in the formula rate filing is imprudent.  Further, without the relevant \ninformation, the Participating Transmission Owners cannot sustain their burden . . . to \ndemonstrate that projects added to rate base during the relevant period for the calculation \nof rates was prudent.”).",
+      "pdf_page": 17,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20250918-3062",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "b34c09e907822d848c2ddfa3a4e0879f4e63cc3d2301e1a31023edcc4834f0d9"
+    },
+    {
+      "id": "2025-09-18_iso-new-england_er20-2054",
+      "company": "ISO New England Inc. et al.",
+      "docket": "ER20-2054",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2025-09-18",
+      "quote": "6 “Asset condition” projects are not defined in the ISO-NE Tariff.  Identified \nNETOs state that: “‘Asset condition’ projects generally involve replacement, \nreconstruction, modification, or incidental upgrade of existing transmission facilities \nbased on the physical condition of the assets or the need to meet updated electrical safety \ncodes or reliability standards such as those adopted by the North American Electric \nReliability Corporation and/or the Northeast Power Coordinating Council, Inc.”  \nIdentified NETOs February 21 Answer at 2 n.6.",
+      "pdf_page": 2,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20250918-3062",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "b34c09e907822d848c2ddfa3a4e0879f4e63cc3d2301e1a31023edcc4834f0d9"
+    },
+    {
+      "id": "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "docket": "PUR-2025-00059",
+      "collection": "prudence_review",
+      "doc_type": "public prefiled staff testimony, combined fuel and biennial review",
+      "issued_date": "2025-07-30",
+      "quote": "3) Proposals for numerous changes to its cost allocation, rate design, tariff offerings, and terms and conditions of service applicable to generation, transmission, and distribution services, many focused on large load, high load factor customers.",
+      "pdf_page": 5,
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/871201%21.PDF",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "3e67885373b54cea8a8a400edd51b2b5a793679fb2ecf2bf0282fa42311d4f01"
+    },
+    {
+      "id": "2025-07-25_appalachian-power_va-pur-2025-00057-large-load-staff-report",
+      "company": "Appalachian Power Company",
+      "docket": "PUR-2025-00057",
+      "collection": "state_rate_case",
+      "doc_type": "staff report on large-load tariff safeguards",
+      "issued_date": "2025-07-25",
+      "quote": "12 It is important to note that there are a multitude of factors that would ultimately influence whether there are rate \nimpacts, as well as the amount and timing of any rate impacts resulting from Large Load Customer ceasing or \ncurtailing service. These factors include (i) the impact on APCo’s average cost of fuel, and resulting fuel factor \nrates, due to the loss of the new customer's load, (ii) changes in APCo’s wholesale transmission costs and revenues \nresulting from both the loss of the new customer’s load and any additional transmission facilities constructed by \nAPCo to serve the customer, and (lii) whether any additional new customers would be available to utilize the \ncustomer’s unused capacity, thus offsetting the revenue shortfall.",
+      "pdf_page": 6,
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/86xf01%21.PDF",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "405883b18d367509d3860a2526931cb7e5920203432fad795264c64631c4c7de"
+    },
+    {
+      "id": "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
+      "company": "Montana-Dakota Utilities Co.",
+      "docket": "PU-25-225",
+      "collection": "state_rate_case",
+      "doc_type": "rider update application",
+      "issued_date": "2025-07-15",
+      "quote": "MISO Schedule 10: \nCharges paid by Montana-Dakota for MISO \nSchedule 10 charges and direct FERC \nassessments. As transmission providers, both \nMISO, on behalf of Montana-Dakota, and Montana- \nDakota are assessed annual charges by the FERC \nin accordance with FERC regulations. \nMISO Schedule 26: \nReflects MISO's 2023 and 2025 indicative charges \nfor Pricing Zone for Approved Baseline Reliability \nProjects, Generation Interconnection Projects, and \nMarket Efficiency Projects. The Schedule 26 \ncharges reflect Montana-Dakota's share of costs for \nprojects that qualify for regional cost allocation \nunder the MISO tariff.",
+      "pdf_page": 47,
+      "source_url": "https://www.psc.nd.gov/webdocs/case/25-0225/001-010.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "38aef806c24091f92309e3f198655a603fcd83d950bdfdd2105a54bd2b5667c9"
+    },
+    {
+      "id": "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
+      "company": "Montana-Dakota Utilities Co.",
+      "docket": "PU-25-225",
+      "collection": "state_rate_case",
+      "doc_type": "rider update application",
+      "issued_date": "2025-07-15",
+      "quote": "MISO Schedule 10: \nCharges paid by Montana-Dakota for MISO \nSchedule 10 charges and direct FERC \nassessments. As transmission providers, both \nMISO, on behalf of Montana-Dakota, and Montana- \nDakota are assessed annual charges by the FERC \nin accordance with FERC regulations. \nMISO Schedule 26: \nReflects MISO's 2023 and 2025 indicative charges \nfor Pricing Zone for Approved Baseline Reliability \nProjects, Generation Interconnection Projects, and \nMarket Efficiency Projects. The Schedule 26 \ncharges reflect Montana-Dakota's share of costs for \nprojects that qualify for regional cost allocation \nunder the MISO tariff.",
+      "pdf_page": 47,
+      "source_url": "https://www.psc.nd.gov/webdocs/case/25-0225/001-010.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "38aef806c24091f92309e3f198655a603fcd83d950bdfdd2105a54bd2b5667c9"
+    },
+    {
+      "id": "2025-04-25_niagara-mohawk-national-grid_ny-24-e-0322-joint-proposal",
+      "company": "Niagara Mohawk Power Corporation d/b/a National Grid",
+      "docket": "24-E-0322",
+      "collection": "state_rate_case",
+      "doc_type": "rate case joint proposal",
+      "issued_date": "2025-04-25",
+      "quote": "10  See FERC Docket Nos. 6 ER23-973-001, ER23-974-001, “Order on Tariff Filings, and Establishing \nHearing and Settlement Judge Proceedings,” issued July 28, 2023 (authorizing cost recovery for the \nSmart Path Connect project, including use of the FERC-approved ROE); Case 20-E-0380, “Order \nAdopting Terms of Joint Proposal, Establishing Rate Plans and Reporting Requirements,” Joint \nProposal at Section IV.3.1.1 (permitting the Company to retain the FERC ROE for any New York \nPower Authority Priority Transmission projects, any Western New York Transmission projects, and \nany similar FERC-regulated transmission projects).",
+      "pdf_page": 22,
+      "source_url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B90E66D96-0000-CA12-A897-0A5E5C2B9F2B%7D",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "51d65a93d778c662aa7270dc0f290b1775a9237e984722b3e323e50cd6869f89"
+    },
+    {
+      "id": "2024-10-24_florida-iou_fl-20240010-ei-psc-2024-0459-fof-ei",
+      "company": "Florida investor-owned electric utilities (storm protection plan cost recovery)",
+      "docket": "20240010-EI",
+      "collection": "state_rate_case",
+      "doc_type": "final order on storm cost recovery",
+      "issued_date": "2024-10-24",
+      "quote": "ORDER NO. PSC-2024-0459-FOF-EI \nDOCKET NO. 20240010-EI \nPAGE 9 \n \n \nENERGY \n \n \n \n \nTotal Sales \n \n \n \n0.938401 \nNon-Stratified Sales  \n \n0.957062 \nIntermediate Strata Sales \n \n0.939405 \nPeaking Strata Sales  \n \n0.956020 \n \nGENERAL LABOR \n \nLabor  \n \n \n \n0.969425 \n \nISSUE 6B: \nWhat are the appropriate 2025 jurisdictional separation factors for TECO? \n \nThe appropriate jurisdictional separation factors are as follows: \n \nFPSC Jurisdictional Factor:   \n93.5213% \n \nFERC Jurisdictional Factor:  \n6.4787% \n \nISSUE 6C: \nWhat are the appropriate 2025 jurisdictional separation factors for FPUC? \n \nThere is no jurisdictional separation applicable to FPUC. \n \nISSUE 6D: \nWhat are the appropriate 2025 jurisdictional separation factors for DEF? \n \nAs shown in updated Exhibit CAM-3, DEF’s retail jurisdictional separation factors for the period \nJanuary 2025 through December 2025 are: \n \nDEMAND \n \nTransmission  \n \n \n0.703692 \nDistribution \n \n \n \n1.000000 \n \nISSUE 7A: \nWhat are the appropriate 2025 Storm Protection Plan Cost Recovery Clause \nfactors for each rate class for FPL? \n \nAs shown on Form SP of Exhibit RLH-3, p. 15, the appropriate FPL 2025 SPPCRC factors for \neach rate class are as follows:",
+      "pdf_page": 9,
+      "source_url": "https://www.psc.state.fl.us/library/Orders/2024/09666-2024.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "b48da420f1660c56cc5f29c96c7f1bb275368328d8593553549366b68f3f440f"
+    },
+    {
+      "id": "2024-09-04_virginia-electric-power_pur-2024-00137",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "docket": "PUR-2024-00137",
+      "collection": "state_rate_case",
+      "doc_type": "order for notice and hearing (Rider DIST proceeding)",
+      "issued_date": "2024-09-04",
+      "quote": "With respect to Request 1, Dominion seeks approval of a \nnew RAC, designated Rider DIST, to recover the costs associated \nwith certain GT Projects and the Company's SUP. Specifically, \nDominion seeks cost recovery for a total of 18 GT Projects across \nall three Phases, including: (1) mainfeeder hardening, (2) targeted \ncorridor improvement, (3) voltage island mitigation, (4) hosting \ncapacity analysis, (5) the Locks Campus Microgrid, (6) physical \nsecurity, (7) the Smart Charging Infrastructure Pilot Program, (8) \ntelecommunications, (9) cyber security, (10) customer education, \n(11) intelligent grid devices, (12) fault, location, isolation, and \nservice restoration (\"FLISR\"), (13) Distributed Energy Resources \nManagement System, (14) Enterprise Asset Management System, \n(15) voltage optimization enablement, (16) substation technology \ndeployment, (17) Outage Management System, and (18) the Non­\nWires Alternatives Pilot Program. The Company represents that \nthe Commission approved these Phases I, II, and III projects as \nreasonable and prudent up to the estimated capital and operations \nand maintenance costs for each project. The Company further \nrepresents that, should costs exceed the cost caps, those costs \nwould be incurred at the Company's risk, and it would be the \nCompany's burden to demonstrate the reasonableness and prudence \nfor any such incremental investment.",
+      "pdf_page": 12,
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/816l01!.PDF",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "4b25d0f0162f814de83d001eefa394736c03185a55fd46aed599ad1a58c35774"
+    },
+    {
+      "id": "2024-09-04_virginia-electric-power_pur-2024-00137",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "docket": "PUR-2024-00137",
+      "collection": "state_rate_case",
+      "doc_type": "order for notice and hearing (Rider DIST proceeding)",
+      "issued_date": "2024-09-04",
+      "quote": "With respect to Request 1, Dominion seeks approval of a \nnew RAC, designated Rider DIST, to recover the costs associated \nwith certain GT Projects and the Company's SUP. Specifically, \nDominion seeks cost recovery for a total of 18 GT Projects across \nall three Phases, including: (1) mainfeeder hardening, (2) targeted \ncorridor improvement, (3) voltage island mitigation, (4) hosting \ncapacity analysis, (5) the Locks Campus Microgrid, (6) physical \nsecurity, (7) the Smart Charging Infrastructure Pilot Program, (8) \ntelecommunications, (9) cyber security, (10) customer education, \n(11) intelligent grid devices, (12) fault, location, isolation, and \nservice restoration (\"FLISR\"), (13) Distributed Energy Resources \nManagement System, (14) Enterprise Asset Management System, \n(15) voltage optimization enablement, (16) substation technology \ndeployment, (17) Outage Management System, and (18) the Non­\nWires Alternatives Pilot Program. The Company represents that \nthe Commission approved these Phases I, II, and III projects as \nreasonable and prudent up to the estimated capital and operations \nand maintenance costs for each project. The Company further \nrepresents that, should costs exceed the cost caps, those costs \nwould be incurred at the Company's risk, and it would be the \nCompany's burden to demonstrate the reasonableness and prudence \nfor any such incremental investment.",
+      "pdf_page": 12,
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/816l01!.PDF",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "4b25d0f0162f814de83d001eefa394736c03185a55fd46aed599ad1a58c35774"
+    },
+    {
+      "id": "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
+      "company": "Mississippi Public Utilities Staff",
+      "docket": null,
+      "collection": "state_audit",
+      "doc_type": "utilities staff annual report",
+      "issued_date": "2024-06-30",
+      "quote": "APRIL 2024 \n \n2023-UA-88 Entergy Mississippi, LLC, CPCN Grenada County \nAuthorized EML to construct a new 115 kV substation and related facilities at the Grenada \nIndustrial Park to enhance service reliability for existing commercial and residential customers in \nGrenada County, Mississippi.  \n \n2006-UN-511 Mississippi Power Company, System Restoration Rider Schedule (SRR) \nApproval of annual System Restoration Rider Schedule (SRR).  This Rider is intended to collect \nfrom customers an amount sufficient to fund MPC’s Property Damage Reserve, which reserve is \nused to fund property damage caused by natural disasters such as hurricanes and other major \nweather events (the “Storm Reserve”). \n \n2012-UN-429 Mississippi Power Company, Small Business Redevelopment Rider (SBR) \nApproval of a one-year extension of the Small Business Redevelopment Rider (SBR) for qualified \ncustomers.",
+      "pdf_page": 6,
+      "source_url": "https://www.psc.ms.gov/sites/default/files/2024-MPUS-Annual-Report.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "ef6e97ec3dc78a33188a6ba9728f75e6523cd12090858007487a9d634c2c1d63"
+    },
+    {
+      "id": "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
+      "company": "Mississippi Public Utilities Staff",
+      "docket": null,
+      "collection": "state_audit",
+      "doc_type": "utilities staff annual report",
+      "issued_date": "2024-06-30",
+      "quote": "APRIL 2024 \n \n2023-UA-88 Entergy Mississippi, LLC, CPCN Grenada County \nAuthorized EML to construct a new 115 kV substation and related facilities at the Grenada \nIndustrial Park to enhance service reliability for existing commercial and residential customers in \nGrenada County, Mississippi.  \n \n2006-UN-511 Mississippi Power Company, System Restoration Rider Schedule (SRR) \nApproval of annual System Restoration Rider Schedule (SRR).  This Rider is intended to collect \nfrom customers an amount sufficient to fund MPC’s Property Damage Reserve, which reserve is \nused to fund property damage caused by natural disasters such as hurricanes and other major \nweather events (the “Storm Reserve”). \n \n2012-UN-429 Mississippi Power Company, Small Business Redevelopment Rider (SBR) \nApproval of a one-year extension of the Small Business Redevelopment Rider (SBR) for qualified \ncustomers.",
+      "pdf_page": 6,
+      "source_url": "https://www.psc.ms.gov/sites/default/files/2024-MPUS-Annual-Report.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "ef6e97ec3dc78a33188a6ba9728f75e6523cd12090858007487a9d634c2c1d63"
+    },
+    {
+      "id": "2024-06-11_basin-electric-power-cooperative_er20-2441",
+      "company": "Basin Electric Power Cooperative",
+      "docket": "ER20-2441",
+      "collection": "prudence_review",
+      "doc_type": "ALJ initial decision",
+      "issued_date": "2024-06-11",
+      "quote": "178. Example #8:  In Indiana & Michigan Municipal Distributors Ass’n v. Indiana \nMichigan Power Co.,194 I&M’s municipal wholesale customers alleged that the utility \noverpaid for coal, and incurred excessive transmission costs to an affiliate.  The \nCommission said that in arm’s-length transactions (such as the coal purchase), the \nCommission presumes prudence.  In those situations, “the complainants have the initial \nburden to come forward and present evidence casting serious doubt as to the prudence of \nthe utility’s conduct.”195  In a section 206 proceeding, referring to complainants as having \nan “initial burden to come forward” is incomplete.  They have not only an initial burden \nto come forward; they have the statutory burden of proof to show unjustness and \nunreasonableness—that burden of proof encompassing a burden of production.  Creating \nserious doubt is not enough to win.  And merely creating serious doubt shifts no burden \nto the utility because if under section 206 all that the complainants do is create serious \ndoubt, they haven’t proven unjustness and unreasonableness, so they lose.  As support for \nits mistaken proposition, the Commission cited Minnesota Power and Light Co.196  But \nthat case was a section 205 case, not a section 206 case.  The Commission thus mixed a \nsection 205 concept into a section 206 case.  What the Commission should have said is \nthat the complainants failed to carry their burden of presenting a prima facie case—which \nis necessary to reach the over-50% evidentiary weight that, if unrebutted, satisfies the \ncomplainant’s burden of proof—because they presented no evidence of imprudence.",
+      "pdf_page": 102,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20240611-3038",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "6a02a0118a59c64bbf76460939a29025d35a22a1b10f7f7e66851ee729d79895"
+    },
+    {
+      "id": "2024-02-14_jersey-central-power-light_nj-er23030144",
+      "company": "Jersey Central Power & Light Company",
+      "docket": "ER23030144",
+      "collection": "state_rate_case",
+      "doc_type": "base-rate case order",
+      "issued_date": "2024-02-14",
+      "quote": "(10) \nEnd User:  A person who receives, uses or consumes service. An end user may or may not be a \nCustomer as defined herein. \n \n(11) \nFull Service:  The provision of electric distribution and other services by the Company to \nCustomers under this Tariff who purchase their electric generation service from the Company. \n \n(12) \nLine Extension:  This term applies to those overhead or underground facilities for the distribution \nor transmission of electrical energy to serve new Customers or the enlarged load of existing Customers \nwhich are constructed by the Company as a specific project (a) on a public highway and/or (b) on a right-\nof-way over private or public land to serve one or more Customers.  Such an extension may be an addition \nto and/or upgrade of existing facilities or a new installation of facilities.  A line extension originates at the \npole or point at which it is connected to the existing facilities or where such upgraded facilities are required \nand it extends to and includes (a) the most remote pole or point from which a \"Service Drop\" or \n\"Underground Service Connection\" is installed, or (b) to the point at which a \"Service Lateral\" originates. \n \n(13) \nPoint of Delivery:  The point at which the Customer receives Service and from which point inward, \nwith respect to the premises served, the Customer assumes responsibility and liability for the presence or \nuse of electricity in the Customer's installation. \n \n(14) \nResidence:  A structure or portion of a structure intended for use as sleeping quarters by a person \nor persons, and containing cooking and sanitary facilities.",
+      "pdf_page": 65,
+      "source_url": "https://www.nj.gov/bpu/pdf/boardorders/2024/20240214/2B%20ORDER%20JCP&L%20Base%20Rate%20Case.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "d05e9e230c815ea0f65ec866efa21984b74975824613ec23ea775168a50573ff"
+    },
+    {
+      "id": "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
+      "company": "Public Service Company of Colorado",
+      "docket": "22AL-0530E",
+      "collection": "state_rate_case",
+      "doc_type": "rate case advice letter",
+      "issued_date": "2022-11-30",
+      "quote": "Public Utilities Commission \n of the State of Colorado \n \nAdvice No. 1906– Electric \n \nPage 3 \n \nA primary driver of the requested increase in base rate revenue consists of recovery of costs \nassociated with capital investments in the electric system since the Company’s last Phase I electric \nrate case (Proceeding No. 21AL-0317E) (“2021 Electric Phase I Rate Case”).  More specifically, \nthe requested increase in base rate revenue is driven by investments in the distribution and \ntransmission systems, and in information technology, which are in turn driven by the necessary \nreplacement of aging equipment, the need to support the safety and reliability of the system, \npopulation growth, new service requests, and capacity upgrades due to increasing demand.  The \nCompany’s base rate revenue increase also reflects changes to its authorized weighted average \ncost of capital, and to its O&M expenses due to inflationary pressures.   \n \nIn addition to the requested change in base rate revenue, including the components of this change, \nand transferring costs from the TCA and PCCA into base rates, the Company requests Commission \napproval of tariff revisions, including but not limited to, a proposed Earnings Sharing Adjustment \n(“ESA”) mechanism that will provide further customer protections, approval of requested trackers \nand deferrals and associated baselines as applicable, amortization of deferred costs, and to re-set \nthe baseline for the Revenue Decoupling Adjustment, as discussed in more detail in the direct \ntestimony supporting this advice letter.",
+      "pdf_page": 3,
+      "source_url": "https://www.dora.state.co.us/pls/efi/efi.show_document?p_dms_document_id=984848&p_session_id=",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "17a62eb4b23c3dbb1364f6cc5b97015ba1ef20bcdb15f03f712e468229b03e62"
+    },
+    {
+      "id": "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
+      "company": "Public Service Company of Colorado",
+      "docket": "22AL-0530E",
+      "collection": "state_rate_case",
+      "doc_type": "rate case advice letter",
+      "issued_date": "2022-11-30",
+      "quote": "Specifically, Public Service is seeking an overall increase in base rate revenue of $312,178,374 \nfor the TY when compared to the Company’s present base rate revenue of $2,140,548,050, using \nan overall rate of return of 7.45 percent and a rate of return on equity of 10.25 percent.  This \nproposed revenue change includes transferring into base rates the costs of projects previously \nrecovered through the Transmission Cost Adjustment (“TCA”) and the Purchased Capacity Cost \nAdjustment (“PCCA”).  The amount of these transfers is projected to be $40,838,550 for the TCA-\nrelated components and $9,058,666 for the PCCA-related components.  Since a transfer of costs \nbetween rate recovery mechanisms does not increase the net total revenue collected from \ncustomers, $262,281,158 represents the requested net base rate revenue increase to customers.",
+      "pdf_page": 2,
+      "source_url": "https://www.dora.state.co.us/pls/efi/efi.show_document?p_dms_document_id=984848&p_session_id=",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "17a62eb4b23c3dbb1364f6cc5b97015ba1ef20bcdb15f03f712e468229b03e62"
+    },
+    {
+      "id": "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
+      "company": "Public Service Company of Colorado",
+      "docket": "22AL-0530E",
+      "collection": "state_rate_case",
+      "doc_type": "rate case advice letter",
+      "issued_date": "2022-11-30",
+      "quote": "Public Utilities Commission \n of the State of Colorado \n \nAdvice No. 1906– Electric \n \nPage 3 \n \nA primary driver of the requested increase in base rate revenue consists of recovery of costs \nassociated with capital investments in the electric system since the Company’s last Phase I electric \nrate case (Proceeding No. 21AL-0317E) (“2021 Electric Phase I Rate Case”).  More specifically, \nthe requested increase in base rate revenue is driven by investments in the distribution and \ntransmission systems, and in information technology, which are in turn driven by the necessary \nreplacement of aging equipment, the need to support the safety and reliability of the system, \npopulation growth, new service requests, and capacity upgrades due to increasing demand.  The \nCompany’s base rate revenue increase also reflects changes to its authorized weighted average \ncost of capital, and to its O&M expenses due to inflationary pressures.   \n \nIn addition to the requested change in base rate revenue, including the components of this change, \nand transferring costs from the TCA and PCCA into base rates, the Company requests Commission \napproval of tariff revisions, including but not limited to, a proposed Earnings Sharing Adjustment \n(“ESA”) mechanism that will provide further customer protections, approval of requested trackers \nand deferrals and associated baselines as applicable, amortization of deferred costs, and to re-set \nthe baseline for the Revenue Decoupling Adjustment, as discussed in more detail in the direct \ntestimony supporting this advice letter.",
+      "pdf_page": 3,
+      "source_url": "https://www.dora.state.co.us/pls/efi/efi.show_document?p_dms_document_id=984848&p_session_id=",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "17a62eb4b23c3dbb1364f6cc5b97015ba1ef20bcdb15f03f712e468229b03e62"
+    },
+    {
+      "id": "2021-08-25_aes-indiana_in-38703-fac132",
+      "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+      "docket": "38703 FAC 132",
+      "collection": "state_rate_case",
+      "doc_type": "fuel cost adjustment order",
+      "issued_date": "2021-08-25",
+      "quote": "David Jackson, Director, Commercial Operations, AES US Services, LLC, explained \nApplicant’s participation in Midcontinent Independent System Operator (“MISO”) Open Access \nTransmission and Energy Markets Tariff, the projected fuel related MISO costs for the Forecast \nPeriod, and the true-up of fuel-related MISO costs and revenues during February 2021 through \nApril 2021 (the “Historical Period”). Mr. Jackson also testified about the benefits to customers of \nApplicant’s participation in MISO, where resources are centrally dispatched by MISO using \nsimultaneous co-optimization.",
+      "pdf_page": 2,
+      "source_url": "https://www.in.gov/iurc/files/ord_38703-FAC132_082521.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "67eb3d8abc5fa72a14e7ea2596b759d9f1d016959cb7c9ae4129bb535beda743"
+    },
+    {
+      "id": "2020-08-28_delmarva-power-light_er09-1158",
+      "company": "Delmarva Power & Light Company",
+      "docket": "ER09-1158",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2020-08-28",
+      "quote": "107 Id. ¶¶ 16 (citing Ex. JWA-1), 18 (citing Ex. JWA-2). Because we conclude \nthat Delmarva has sufficiently clarified Exelon’s funding policy and contribution \ndeterminations for the PHI affiliates, the Commission precedent which DEMEC cites \ninvolving insufficient cost allocation support is inapposite.  See Formal Challenge at \n18 n.30; S. Cent. MCN LLC, 153 FERC ¶ 61,099, at P 84 (2015) (finding that the \ntransmission company had not adequately described in its formula rate proposal the \ndetails of the allocation factors and how they are calculated), order on reh’g, 154 FERC \n¶ 61,271 (2016); PPL Wallingford Energy LLC, 104 FERC ¶ 61,199, order on reh’g, \n105 FERC ¶ 61,324 (2003), order on compliance filings, 109 FERC ¶ 61,073, at P 14 \n(2004) (explaining that PPL Wallingford Energy LLC failed to provide in its compliance \nfiling any analysis or support for the allocation factors it used in allocating corporate \ntermination costs).",
+      "pdf_page": 21,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20200828-3048",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "27c5f9cf04513f214b9ebc6123d0eb28d20140e4f043e5b3b4571957f100bebe"
+    },
+    {
+      "id": "2017-01-19_potomac-appalachian-transmission-highline_er12-2708-opinion-554",
+      "company": "Potomac-Appalachian Transmission Highline, LLC and PJM Interconnection, L.L.C.",
+      "docket": "ER12-2708",
+      "collection": "prudence_review",
+      "doc_type": "Commission opinion on initial decision",
+      "issued_date": "2017-01-19",
+      "quote": "6 Potomac-Appalachian Transmission Highline, L.L.C., 122 FERC ¶ 61,188, at P 3 \n(2008) (Incentives Order), on reh’g, Potomac-Appalachian Transmission Highline, \nL.L.C., 133 FERC ¶ 61,152 (granting rehearing, setting the base ROE of 12.3 percent for \nhearing and settlement judge procedures, and approving the 2009 Settlement Agreement \nfiled by PATH and several parties resolving formula rate issues, as set forth in \nAttachments H-19, H-19-A, and H-19-B of the PJM Tariff) (2010 Settlement Order).",
+      "pdf_page": 5,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20170119-3062",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "390c4cca46d19a9fe8e701207276c99e99b70ec826e0abfd8b0d158c56d6487c"
+    },
+    {
+      "id": "2016-03-11_itc-midwest_er15-1250",
+      "company": "ITC Midwest LLC",
+      "docket": "ER15-1250",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2016-03-11",
+      "quote": "1.\nOn March 13, 2015, as amended on March 27, 2015, ITC Midwest LLC \n(ITC Midwest) filed its annual informational formula rate update, as required by the \nformula rate protocols set forth in Attachment O of Midcontinent Independent System \nOperator, Inc.’s (MISO) Open Access Transmission, Energy and Operating \nReserve Markets Tariff (Tariff). On December 18, 2015, Interstate Power and Light \nCompany (Interstate Power) submitted a formal challenge pursuant to Rule 206 of the \nCommission’s Rules of Practice and Procedure1 and section IV.C of Attachment O-ITC \nMidwest to the MISO Tariff, challenging certain inputs of ITC Midwest’s formula rates.  \nSpecifically, Interstate Power challenges the amounts of accumulated deferred income \ntaxes (ADIT) in ITC Midwest’s Accounts 281-2832 that are used to calculate charges \nfor transmission services over facilities of ITC Midwest. Interstate Power alleges that \nITC Midwest unreasonably and imprudently opted out of using bonus depreciation for \ncalculation of its federal income tax expense, thereby understating the ADIT amounts\nand unduly increasing the transmission charges that Interstate Power must pay for \ntransmission service, adversely affecting consumers served by Interstate Power.  As \ndiscussed below, we grant in part and deny in part the formal challenge, and we require \nITC Midwest to recalculate its Attachment O transmission revenue requirements, \neffective January 1, 2015, to simulate the taking of bonus depreciation for eligible \nfacilities in calendar year 2015.",
+      "pdf_page": 1,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20160311-3026",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "c1bef338d4baabe9f34326e1f5fd00c075ab079d69d3e95c7ab1838e3b5644c8"
+    },
+    {
+      "id": "2016-03-11_itc-midwest_er15-1250",
+      "company": "ITC Midwest LLC",
+      "docket": "ER15-1250",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2016-03-11",
+      "quote": "1.\nOn March 13, 2015, as amended on March 27, 2015, ITC Midwest LLC \n(ITC Midwest) filed its annual informational formula rate update, as required by the \nformula rate protocols set forth in Attachment O of Midcontinent Independent System \nOperator, Inc.’s (MISO) Open Access Transmission, Energy and Operating \nReserve Markets Tariff (Tariff). On December 18, 2015, Interstate Power and Light \nCompany (Interstate Power) submitted a formal challenge pursuant to Rule 206 of the \nCommission’s Rules of Practice and Procedure1 and section IV.C of Attachment O-ITC \nMidwest to the MISO Tariff, challenging certain inputs of ITC Midwest’s formula rates.  \nSpecifically, Interstate Power challenges the amounts of accumulated deferred income \ntaxes (ADIT) in ITC Midwest’s Accounts 281-2832 that are used to calculate charges \nfor transmission services over facilities of ITC Midwest. Interstate Power alleges that \nITC Midwest unreasonably and imprudently opted out of using bonus depreciation for \ncalculation of its federal income tax expense, thereby understating the ADIT amounts\nand unduly increasing the transmission charges that Interstate Power must pay for \ntransmission service, adversely affecting consumers served by Interstate Power.  As \ndiscussed below, we grant in part and deny in part the formal challenge, and we require \nITC Midwest to recalculate its Attachment O transmission revenue requirements, \neffective January 1, 2015, to simulate the taking of bonus depreciation for eligible \nfacilities in calendar year 2015.",
+      "pdf_page": 1,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20160311-3026",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "c1bef338d4baabe9f34326e1f5fd00c075ab079d69d3e95c7ab1838e3b5644c8"
+    },
+    {
+      "id": "2016-03-11_itc-midwest_er15-1250",
+      "company": "ITC Midwest LLC",
+      "docket": "ER15-1250",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2016-03-11",
+      "quote": "7.\nInterstate Power states that ITC Midwest is a wholly owned subsidiary of ITC \nHoldings Corp. (ITC Holdings) that owns and operates transmission facilities in Iowa, \nMinnesota, Illinois, and Missouri.6  Interstate Power states that charges for transmission \nservice within the ITC Midwest zone of MISO are determined pursuant to a cost-of-\nservice formula rate set forth in Attachment O-ITC Midwest of the MISO Tariff. \nInterstate Power states that ITC Midwest is a single-member limited liability company of \nITC Holdings, which is taxed as a corporation for federal income tax purposes; ITC \nMidwest records federal and state income taxes and makes payments to ITC Holdings \nbased on its stand-alone company tax position in accordance with an intercompany tax \nsharing agreement with ITC Holdings.",
+      "pdf_page": 3,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20160311-3026",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "c1bef338d4baabe9f34326e1f5fd00c075ab079d69d3e95c7ab1838e3b5644c8"
+    },
+    {
+      "id": "2016-03-11_itc-midwest_er15-1250",
+      "company": "ITC Midwest LLC",
+      "docket": "ER15-1250",
+      "collection": "prudence_review",
+      "doc_type": "Commission order on formal challenge",
+      "issued_date": "2016-03-11",
+      "quote": "18.\nInterstate Power asserts that the formal challenge does not involve efforts at \nimpermissible retroactive ratemaking because the decisions made by ITC Holdings’ to \nopt out of bonus depreciation affect the transmission service charges being collected by \nITC Midwest currently and prospectively.31  Additionally, Interstate Power explains that \nit is not asking ITC Midwest to refund to its customers the rate reductions that would \nresult from a fictional taking of bonus depreciation, rather Interstate Power explains that \nit is simply asking ITC Midwest to file a request to the IRS for a private letter ruling that \nwill permit ITC Midwest to amend its prior federal income tax returns and reduce its \nactual federal income tax expense for such prior years based on use of bonus \ndepreciation, and to use the reduced rate base in calculating transmission service charges \nfor 2012 and subsequent years.32  Interstate Power contends that with the IRS’s\nauthorization through a private letter ruling that allows ITC Midwest to amend its      \nprior federal income tax returns, it would avoid an IRS normalization rule violation.",
+      "pdf_page": 8,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20160311-3026",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "c1bef338d4baabe9f34326e1f5fd00c075ab079d69d3e95c7ab1838e3b5644c8"
+    },
+    {
+      "id": "2015-09-14_potomac-appalachian-transmission-highline_er09-1256",
+      "company": "Potomac-Appalachian Transmission Highline, LLC et al.",
+      "docket": "ER09-1256",
+      "collection": "prudence_review",
+      "doc_type": "ALJ initial decision",
+      "issued_date": "2015-09-14",
+      "quote": "4.\nThe JCA challenged the purchase of certain property for the Kemptown Substation\nunder the presumption of prudence standard.  This Initial Decision finds that this \npurchase was prudent, as well as all of the land purchases that were not challenged in this \nproceeding.  However, this Initial Decision also finds that the losses that the PATH \nCompanies incurred on the past land sales are not recoverable from ratepayers.3  Further, \nany future land transactions (whether in the form of transfers to an affiliated entity or \nsales to third parties) must be accomplished by commercially reasonable procedures if \nany resulting losses are to be recovered from ratepayers.",
+      "pdf_page": 4,
+      "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20150914-4006",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "4fb2e4aef59e455688f482a94f7751882958f934eaba8e983b4c065c10cd3444"
+    },
+    {
+      "id": "otter-tail-power_sd-el25-026-phase-in-rider-petition",
+      "company": "Otter Tail Power Company",
+      "docket": "EL25-026",
+      "collection": "state_rate_case",
+      "doc_type": "rider petition",
+      "issued_date": null,
+      "quote": "B. \nMerricourt Project - Attachment 5 \nIn 2020, Otter Tail completed the construction of the Merricourt Project \nlocated near the town of Merricourt, North Dakota, approximately 15 miles south \nof Edgeley in McIntosh and Dickey Counties. The Merricourt Facility consists of \n75 Vll0-2.0 MW Vestas wind turbine generators with an aggregate nameplate \ncapacity of 150 MW. It includes real property interests, tower foundations, \noperational equipment, electric collection circuit lines, a collector system with an \non-site collector substation, and additional infrastructure such as communications \nsystems, \nmeteorological towers, \noperations and maintenance building, \nmonitoring, safety, lighting, and measuring systems. \nCommissioning of turbines began in October of 2020, with all 75 units fully \nin service by December 19, 2020. The Merricourt Facility's zero fuel cost energy \ngeneration contributes to a reduction in the cost of energy paid through the Energy \nAdjustment Rider in tariff rate schedule, 13.01.",
+      "pdf_page": 8,
+      "source_url": "https://puc.sd.gov/commission/dockets/electric/2025/EL25-026/ExhB.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "145efeb668e5f6bc1ae5fb280034bfc8ec84ca6c0afe4c202b22a5e090fd8e52"
+    },
+    {
+      "id": "montana-dakota-utilities_sd-el25-006-tcr-annual-update",
+      "company": "Montana-Dakota Utilities Co.",
+      "docket": "EL25-006",
+      "collection": "state_rate_case",
+      "doc_type": "cost-recovery application",
+      "issued_date": null,
+      "quote": "On February 28, 2025, the South Dakota Public Utilities Commission (Commission) \nreceived a filing from Montana-Dakota Utilities Co. (MDU) for approval of its annual update to the \nTransmission Cost Recovery (TCR) Rider. MDU states the proposed tariff change is necessary \nto reflect the projected 2025 charges assessed to MDU for transmission-related services provided \nby the Midcontinent Independent System Operator and Southwest Power Pool, along with the \nprojected revenues and/or credits received by MDU for transmission-related services, including \ntransmission revenues from a large customer taking service under MDU's Rate 45 tariff. MDU \nproposes a TCR Rider rate of negative $0.00127 per kWh to be effective May 1, 2025, which is \nan increase of $0.00089 per kWh from current rate authorized in the last TCR filing.",
+      "pdf_page": 1,
+      "source_url": "https://puc.sd.gov/commission/dockets/electric/2025/EL25-006/EL25-006TCR.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "5633dfd9f20d42973e09f537f35d312dbecfb6f823433074074f87ae1be34839"
+    },
+    {
+      "id": "midamerican-energy_sd-el25-004-tcr-reconciliation",
+      "company": "MidAmerican Energy Company",
+      "docket": "EL25-004",
+      "collection": "state_rate_case",
+      "doc_type": "cost-recovery application",
+      "issued_date": null,
+      "quote": "1 Presently tariffed as MISO FERC Transmission Rate Schedules 10 and 10-FERC. \n2 Presently tariffed as MISO FERC Transmission Rate Schedules 26 and 26-A.",
+      "pdf_page": 2,
+      "source_url": "https://puc.sd.gov/commission/dockets/electric/2025/EL25-004/Application.pdf",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "4d499b7a747738f73b54fe33839beebc17be4f0db8b6e69c8364bf06106ad894"
+    },
+    {
+      "id": "2025_empire-district-electric-liberty_mo-er-2024-0261-staff-lange",
+      "company": "The Empire District Electric Company d/b/a Liberty",
+      "docket": "ER-2024-0261",
+      "collection": "state_rate_case",
+      "doc_type": "direct testimony",
+      "issued_date": null,
+      "quote": "Applicability: \nAny customer taking service at 34 kV or greater except those served under the \nSmall Primary rate schedule, Large Power rate schedule, or the Transmission \nService rate schedule prior to January 1, 2026, or any customer with an \nexpected 15-minute customer Non-Coincident Peak (NCP) of 25 kW or greater \nat a contiguous site (whether served through one or multiple meters) shall be \nsubject to this Schedule LLCS. \n \nIn the event that a customer with a demand that did not exceed 25 MW prior \nto January 1, 2026, (1) increases its demand to 29 MW or greater, or \n(2) requires installation of facilities operating at transmission voltage to \naccommodate increases in its demand, Empire shall expeditiously work with \nsuch customer to execute a service agreement and fully comply with the \nprovisions of this Schedule LLCS within 6 months of (1) the customer’s notice \nthat such customer’s demand is expected to equal or exceed 29 MW or \n(2) Empire’s determination that transmission facilities are required. \n \nCustomers eligible for service on the LLCS rate schedule are required to \ntake service on this rate schedule.   \n \nOther Tariff Applicability: \nCustomers taking service under Schedule LLCS are not eligible for \nparticipation in: \n1. \nInterruptible Service, Rider IR \n2. \nOptional Time of Use Adjustment, Rider OTOU \n3. \nEconomic Development, Rider EDR \n4. \nLimited Large Customer Economic Development, Rider SBEDR \nCustomers taking service under Schedule LLCS are required to take \nservice under: \n1. \nFuel Adjustment Clause, Rider FAC \n2. \nSecuritized Utility Tariff Charge, Rider SUTC \n3. \nCharges pursuant to any authorized program under the authority of the \nMissouri Energy Efficiency Investment Act.",
+      "pdf_page": 16,
+      "source_url": "https://efis.psc.mo.gov/Document/Display/840218",
+      "captured_at": "2026-11-28",
+      "pdf_sha256": "7aee21a6ec45da2cec040e98182b304cf7cd20ae77f91ba885f5763c9a627e1d"
+    }
+  ],
+  "opportunities": [
+    {
+      "title": "Who pays for large loads?",
+      "pattern": "large.load|cost allocation|collateral|minimum demand",
+      "documents": 21,
+      "passages": 31,
+      "document_ids": [
+        "2015-09-14_potomac-appalachian-transmission-highline_er09-1256",
+        "2020-08-28_delmarva-power-light_er09-1158",
+        "2023-08-25_tucson-electric-power_az-e-01933a-22-0107-decision-79065",
+        "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
+        "2024-06-11_basin-electric-power-cooperative_er20-2441",
+        "2024-09_rhode-island-energy_ri-24-29-ng-gas-cost-recovery",
+        "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
+        "2025-07-25_appalachian-power_va-pur-2025-00057-large-load-staff-report",
+        "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
+        "2025-08-01_virginia-electric-power_pur-2025-00076",
+        "2025-09-17_appalachian-power_va-pur-2025-00098-grid-transformation-staff-testimony",
+        "2025-09-25_firstenergy-pennsylvania-electric_pa-mei",
+        "2025-11-25_virginia-electric-power_pur-2025-00058",
+        "2025-12-18_ameren-illinois_icc-25-0382-final-order",
+        "2025_empire-district-electric-liberty_mo-er-2024-0261-staff-lange",
+        "2026-01-15_appalachian-power_va-pur-2025-00098-grid-transformation-final-order",
+        "2026-06-01_appalachian-power_va-pur-2025-00057-large-load-final-order",
+        "2026-06-16_dominion-energy-virginia_va-pur-2026-00056-rider-t1-staff-testimony",
+        "2026-07-31_dominion-energy-virginia_va-pur-2026-00056-rider-t1-final-order",
+        "2026-11-24_dominion-energy-virginia_va-pur-2026-00131-large-load-line-extension-notice",
+        "wisconsin-electric-power_wi-very-large-customer-bespoke-tariffs-sc-fisher"
+      ],
+      "next_step": "Now available: a VA/SC timeline of collateral, minimum-demand, contract and allocation terms, with separate proposal and adoption evidence."
+    },
+    {
+      "title": "What enters the asset base?",
+      "pattern": "capitaliz|construction work|plant in service|AFUDC",
+      "documents": 19,
+      "passages": 26,
+      "document_ids": [
+        "2014-10-27_florida-nuclear_fl-140009-ei-psc-14-0617-fof-ei",
+        "2017-01-19_potomac-appalachian-transmission-highline_er12-2708-opinion-554",
+        "2023-08-25_tucson-electric-power_az-e-01933a-22-0107-decision-79065",
+        "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
+        "2024-04-18_delmarva-power-light_de-22-0897",
+        "2024-05-23_constellation-mystic-power_er18-1639",
+        "2024-09_rhode-island-energy_ri-24-29-ng-gas-cost-recovery",
+        "2024-11-26_potomac-electric-power_dc-fc1176",
+        "2025-03-26_dominion-energy-south-carolina_sc-2025-2-e-ors-corrected-fuel-review-testimony",
+        "2025-04-25_niagara-mohawk-national-grid_ny-24-e-0322-joint-proposal",
+        "2025-05-05_georgia-power-company_ga-56002-pias-smith-forsythe",
+        "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
+        "2025-09-18_iso-new-england_er20-2054",
+        "2025-10-02_duke-energy-kentucky_ky-2024-00354",
+        "2025-11-24_appalachian-power_va-pur-2025-00116-securitization-financing-order",
+        "2025-11-25_virginia-electric-power_pur-2025-00037",
+        "2025_empire-district-electric-liberty_mo-er-2024-0261-staff-giacone",
+        "2026-02-16_louisville-gas-electric_ky-2025-00114",
+        "wisconsin-electric-power_wi-very-large-customer-bespoke-tariffs-sc-fisher"
+      ],
+      "next_step": "Link plant-accounting passages to cited amounts. Add account, period and proposed/adopted status before comparing dollars."
+    },
+    {
+      "title": "What did reliability spending deliver?",
+      "pattern": "reliability|outage|storm|resilien",
+      "documents": 26,
+      "passages": 50,
+      "document_ids": [
+        "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
+        "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
+        "2023-12-14_baltimore-gas-electric_md-9692",
+        "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
+        "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
+        "2024-04-18_delmarva-power-light_de-22-0897",
+        "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
+        "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+        "2024-09-04_virginia-electric-power_pur-2024-00137",
+        "2024-10-09_public-service-electric-gas_nj-er23120924",
+        "2024-10-24_florida-iou_fl-20240010-ei-psc-2024-0459-fof-ei",
+        "2024-11-26_potomac-electric-power_dc-fc1176",
+        "2025-03-26_dominion-energy-south-carolina_sc-2025-2-e-ors-corrected-fuel-review-testimony",
+        "2025-04-30_dominion-energy-south-carolina_sc-2025-2-e-fuel-final-order",
+        "2025-05-27_duke-energy-progress_sc-2025-1-e-ors-fuel-review-testimony",
+        "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
+        "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
+        "2025-07_nyseg_ny-25-e-0375-rate-case-summary",
+        "2025-08_niagara-mohawk-national-grid_ny-24-e-0322-rate-case-summary",
+        "2025-09-18_iso-new-england_er20-2054",
+        "2025-09-25_firstenergy-pennsylvania-electric_pa-mei",
+        "2025-12-18_ameren-illinois_icc-25-0382-final-order",
+        "2026-02-16_louisville-gas-electric_ky-2025-00114",
+        "connecticut-edcs_ct-20-08-03-tropical-storm-isaias-decision",
+        "northern-states-power_mn-e002-aa-22-179-fuel-forecast-alj",
+        "otter-tail-power_sd-el25-026-phase-in-rider-petition"
+      ],
+      "next_step": "Compare stated projects and recommendations with later implementation reports. Add official reliability metrics before judging outcomes."
+    },
+    {
+      "title": "How are fuel costs passed through?",
+      "pattern": "fuel cost|fuel factor|hedg|purchased power",
+      "documents": 32,
+      "passages": 37,
+      "document_ids": [
+        "2012-12-21_florida-iou_fl-120001-ei-psc-12-0664-fof-ei",
+        "2021-08-25_aes-indiana_in-38703-fac132",
+        "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
+        "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
+        "2024-06-11_basin-electric-power-cooperative_er20-2441",
+        "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
+        "2024-07-31_entergy-louisiana_la-u-36959-global-settlement",
+        "2024-11-14_el-paso-electric_puct-57149-preliminary-order",
+        "2025-01-29_northern-indiana-public-service_in-38706-fac145",
+        "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
+        "2025-03-25_el-paso-electric_puct-57149-city-testimony",
+        "2025-03-25_el-paso-electric_puct-57149-opuc-testimony",
+        "2025-04-01_el-paso-electric_puct-57149-staff-testimony",
+        "2025-04-30_dominion-energy-south-carolina_sc-2025-2-e-fuel-final-order",
+        "2025-05-05_georgia-power-company_ga-56002-pias-smith-forsythe",
+        "2025-05-27_duke-energy-progress_sc-2025-1-e-ors-fuel-review-testimony",
+        "2025-07-07_entergy-arkansas_ar-16-036-fr-frp-application",
+        "2025-07-25_appalachian-power_va-pur-2025-00057-large-load-staff-report",
+        "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
+        "2025-07-30_duke-energy-progress_sc-2025-1-e-fuel-final-order",
+        "2025-08-26_duke-energy-carolinas_sc-2025-3-e-ors-fuel-review-testimony",
+        "2025-09-04_appalachian-wheeling-power_wv-25-0413-e-enec",
+        "2025-11-03_duke-energy-carolinas_sc-2025-3-e-fuel-final-order",
+        "2025-11-24_appalachian-power_va-pur-2025-00116-securitization-financing-order",
+        "2025-11-25_virginia-electric-power_pur-2025-00058",
+        "2026-02-03_dominion-energy-virginia_va-pur-2025-00059-fuel-factor-order",
+        "2026-04-08_duke-energy-indiana_in-38707-fac147",
+        "arizona-public-service_az-e-01345a-03-0437-rate-case-order",
+        "connecticut-edcs_ct-20-08-03-tropical-storm-isaias-decision",
+        "eo-2024-0053_union-electric-ameren-missouri_mo-staff-tenth-fac-prudence-review",
+        "otter-tail-power_sd-el25-026-phase-in-rider-petition",
+        "wisconsin-electric-power_wi-very-large-customer-bespoke-tariffs-sc-fisher"
+      ],
+      "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
+    }
+  ],
+  "corpus_documents": 497,
+  "plant_additions": {
+    "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
+    "source_updated_at": "2026-12-04T10:16:17.711Z",
+    "captured_at": "2026-12-04",
+    "export_sha256": "567fa5d2c2895fb8040e90a435171b6da26de7129d51a4c1ddc739aaf39cc4cd",
+    "measure": "Transmission plant additions; nominal USD; latest matching filing per CID/year",
+    "accounts": {
+      "Total": "Total transmission plant additions",
+      "LandAndLandRights": "Land and land rights",
+      "StructuresAndImprovements": "Structures and improvements",
+      "StationEquipment": "Station equipment",
+      "TowersAndFixtures": "Towers and fixtures",
+      "PolesAndFixtures": "Poles and fixtures",
+      "OverheadConductorsAndDevices": "Overhead conductors and devices",
+      "UndergroundConduit": "Underground conduit",
+      "UndergroundConductorsAndDevices": "Underground conductors and devices",
+      "RoadsAndTrails": "Roads and trails",
+      "AssetRetirementCostsForTransmissionPlant": "Asset retirement costs",
+      "ComputerHardware": "Computer hardware",
+      "ComputerSoftware": "Computer software",
+      "CommunicationEquipment": "Communication equipment",
+      "EnergyStorageEquipment": "Energy storage equipment"
+    },
+    "years": [
+      {
+        "year": 2011,
+        "total_usd": "10398871546",
+        "billion_nominal_usd": 10.398871546,
+        "respondents": 155,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "342500106",
+          "StructuresAndImprovements": "452212541",
+          "StationEquipment": "4628028903",
+          "TowersAndFixtures": "667932892",
+          "PolesAndFixtures": "2062912426",
+          "OverheadConductorsAndDevices": "1776782235",
+          "UndergroundConduit": "114067238",
+          "UndergroundConductorsAndDevices": "313057999",
+          "RoadsAndTrails": "41630304",
+          "AssetRetirementCostsForTransmissionPlant": "-253098",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 106,
+          "StructuresAndImprovements": 116,
+          "StationEquipment": 148,
+          "TowersAndFixtures": 82,
+          "PolesAndFixtures": 135,
+          "OverheadConductorsAndDevices": 134,
+          "UndergroundConduit": 44,
+          "UndergroundConductorsAndDevices": 64,
+          "RoadsAndTrails": 28,
+          "AssetRetirementCostsForTransmissionPlant": 9,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2012,
+        "total_usd": "13839862956",
+        "billion_nominal_usd": 13.839862956,
+        "respondents": 155,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "584360129",
+          "StructuresAndImprovements": "598062392",
+          "StationEquipment": "5754104189",
+          "TowersAndFixtures": "1480027142",
+          "PolesAndFixtures": "2435004129",
+          "OverheadConductorsAndDevices": "1871997401",
+          "UndergroundConduit": "239035113",
+          "UndergroundConductorsAndDevices": "604864247",
+          "RoadsAndTrails": "267665198",
+          "AssetRetirementCostsForTransmissionPlant": "4743016",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 106,
+          "StructuresAndImprovements": 118,
+          "StationEquipment": 150,
+          "TowersAndFixtures": 91,
+          "PolesAndFixtures": 137,
+          "OverheadConductorsAndDevices": 138,
+          "UndergroundConduit": 50,
+          "UndergroundConductorsAndDevices": 63,
+          "RoadsAndTrails": 32,
+          "AssetRetirementCostsForTransmissionPlant": 11,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2013,
+        "total_usd": "17028916060",
+        "billion_nominal_usd": 17.02891606,
+        "respondents": 154,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "662265167",
+          "StructuresAndImprovements": "633068306",
+          "StationEquipment": "6847652540",
+          "TowersAndFixtures": "2081174792",
+          "PolesAndFixtures": "3356503865",
+          "OverheadConductorsAndDevices": "2992966342",
+          "UndergroundConduit": "82809647",
+          "UndergroundConductorsAndDevices": "294220460",
+          "RoadsAndTrails": "69511915",
+          "AssetRetirementCostsForTransmissionPlant": "8743026",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 112,
+          "StructuresAndImprovements": 117,
+          "StationEquipment": 150,
+          "TowersAndFixtures": 88,
+          "PolesAndFixtures": 134,
+          "OverheadConductorsAndDevices": 141,
+          "UndergroundConduit": 48,
+          "UndergroundConductorsAndDevices": 66,
+          "RoadsAndTrails": 27,
+          "AssetRetirementCostsForTransmissionPlant": 14,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2014,
+        "total_usd": "19167279163",
+        "billion_nominal_usd": 19.167279163,
+        "respondents": 151,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "499643196",
+          "StructuresAndImprovements": "726997739",
+          "StationEquipment": "7285726242",
+          "TowersAndFixtures": "1678919291",
+          "PolesAndFixtures": "4303035384",
+          "OverheadConductorsAndDevices": "3804558313",
+          "UndergroundConduit": "217859494",
+          "UndergroundConductorsAndDevices": "573688007",
+          "RoadsAndTrails": "62415598",
+          "AssetRetirementCostsForTransmissionPlant": "14435899",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 108,
+          "StructuresAndImprovements": 112,
+          "StationEquipment": 142,
+          "TowersAndFixtures": 87,
+          "PolesAndFixtures": 135,
+          "OverheadConductorsAndDevices": 134,
+          "UndergroundConduit": 42,
+          "UndergroundConductorsAndDevices": 63,
+          "RoadsAndTrails": 23,
+          "AssetRetirementCostsForTransmissionPlant": 9,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2015,
+        "total_usd": "19630516177",
+        "billion_nominal_usd": 19.630516177,
+        "respondents": 157,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "343397055",
+          "StructuresAndImprovements": "724613776",
+          "StationEquipment": "7778958158",
+          "TowersAndFixtures": "1810356865",
+          "PolesAndFixtures": "4516145037",
+          "OverheadConductorsAndDevices": "3426908963",
+          "UndergroundConduit": "92866855",
+          "UndergroundConductorsAndDevices": "781082312",
+          "RoadsAndTrails": "155974086",
+          "AssetRetirementCostsForTransmissionPlant": "213070",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 113,
+          "StructuresAndImprovements": 111,
+          "StationEquipment": 149,
+          "TowersAndFixtures": 98,
+          "PolesAndFixtures": 134,
+          "OverheadConductorsAndDevices": 143,
+          "UndergroundConduit": 44,
+          "UndergroundConductorsAndDevices": 65,
+          "RoadsAndTrails": 23,
+          "AssetRetirementCostsForTransmissionPlant": 6,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2016,
+        "total_usd": "20759507533",
+        "billion_nominal_usd": 20.759507533,
+        "respondents": 157,
+        "missing_totals": 2,
+        "components_usd": {
+          "LandAndLandRights": "640824153",
+          "StructuresAndImprovements": "1197673932",
+          "StationEquipment": "9102710738",
+          "TowersAndFixtures": "883122964",
+          "PolesAndFixtures": "4493003283",
+          "OverheadConductorsAndDevices": "3263435996",
+          "UndergroundConduit": "560813065",
+          "UndergroundConductorsAndDevices": "577627233",
+          "RoadsAndTrails": "40514612",
+          "AssetRetirementCostsForTransmissionPlant": "-218443",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 112,
+          "StructuresAndImprovements": 122,
+          "StationEquipment": 152,
+          "TowersAndFixtures": 95,
+          "PolesAndFixtures": 139,
+          "OverheadConductorsAndDevices": 139,
+          "UndergroundConduit": 51,
+          "UndergroundConductorsAndDevices": 67,
+          "RoadsAndTrails": 31,
+          "AssetRetirementCostsForTransmissionPlant": 12,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2017,
+        "total_usd": "19042316054",
+        "billion_nominal_usd": 19.042316054,
+        "respondents": 155,
+        "missing_totals": 2,
+        "components_usd": {
+          "LandAndLandRights": "578154755",
+          "StructuresAndImprovements": "809833546",
+          "StationEquipment": "8318898518",
+          "TowersAndFixtures": "782121998",
+          "PolesAndFixtures": "4839885261",
+          "OverheadConductorsAndDevices": "3114543381",
+          "UndergroundConduit": "164783596",
+          "UndergroundConductorsAndDevices": "360599837",
+          "RoadsAndTrails": "67834957",
+          "AssetRetirementCostsForTransmissionPlant": "5660205",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 106,
+          "StructuresAndImprovements": 118,
+          "StationEquipment": 148,
+          "TowersAndFixtures": 93,
+          "PolesAndFixtures": 138,
+          "OverheadConductorsAndDevices": 143,
+          "UndergroundConduit": 54,
+          "UndergroundConductorsAndDevices": 72,
+          "RoadsAndTrails": 32,
+          "AssetRetirementCostsForTransmissionPlant": 7,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2018,
+        "total_usd": "22174119307",
+        "billion_nominal_usd": 22.174119307,
+        "respondents": 159,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "719821696",
+          "StructuresAndImprovements": "1089726372",
+          "StationEquipment": "8457643400",
+          "TowersAndFixtures": "924312736",
+          "PolesAndFixtures": "6320576633",
+          "OverheadConductorsAndDevices": "3384568508",
+          "UndergroundConduit": "354768445",
+          "UndergroundConductorsAndDevices": "887547268",
+          "RoadsAndTrails": "45760434",
+          "AssetRetirementCostsForTransmissionPlant": "-10606185",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 110,
+          "StructuresAndImprovements": 121,
+          "StationEquipment": 155,
+          "TowersAndFixtures": 93,
+          "PolesAndFixtures": 138,
+          "OverheadConductorsAndDevices": 143,
+          "UndergroundConduit": 58,
+          "UndergroundConductorsAndDevices": 73,
+          "RoadsAndTrails": 33,
+          "AssetRetirementCostsForTransmissionPlant": 7,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2019,
+        "total_usd": "22874611631",
+        "billion_nominal_usd": 22.874611631,
+        "respondents": 160,
+        "missing_totals": 1,
+        "components_usd": {
+          "LandAndLandRights": "495414632",
+          "StructuresAndImprovements": "1299194618",
+          "StationEquipment": "8621331723",
+          "TowersAndFixtures": "1212825172",
+          "PolesAndFixtures": "6237935321",
+          "OverheadConductorsAndDevices": "4273840639",
+          "UndergroundConduit": "275564718",
+          "UndergroundConductorsAndDevices": "304339046",
+          "RoadsAndTrails": "153340618",
+          "AssetRetirementCostsForTransmissionPlant": "825144",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 109,
+          "StructuresAndImprovements": 120,
+          "StationEquipment": 155,
+          "TowersAndFixtures": 90,
+          "PolesAndFixtures": 144,
+          "OverheadConductorsAndDevices": 145,
+          "UndergroundConduit": 57,
+          "UndergroundConductorsAndDevices": 74,
+          "RoadsAndTrails": 35,
+          "AssetRetirementCostsForTransmissionPlant": 12,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2020,
+        "total_usd": "25872000821",
+        "billion_nominal_usd": 25.872000821,
+        "respondents": 164,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "587045391",
+          "StructuresAndImprovements": "1119631822",
+          "StationEquipment": "9626208843",
+          "TowersAndFixtures": "1436737099",
+          "PolesAndFixtures": "7311604935",
+          "OverheadConductorsAndDevices": "4661997166",
+          "UndergroundConduit": "473903400",
+          "UndergroundConductorsAndDevices": "486754636",
+          "RoadsAndTrails": "154383107",
+          "AssetRetirementCostsForTransmissionPlant": "13734422",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 125,
+          "StructuresAndImprovements": 125,
+          "StationEquipment": 159,
+          "TowersAndFixtures": 90,
+          "PolesAndFixtures": 146,
+          "OverheadConductorsAndDevices": 149,
+          "UndergroundConduit": 63,
+          "UndergroundConductorsAndDevices": 76,
+          "RoadsAndTrails": 34,
+          "AssetRetirementCostsForTransmissionPlant": 14,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "0",
+        "reconciliation_gaps": []
+      },
+      {
+        "year": 2021,
+        "total_usd": "25132789178",
+        "billion_nominal_usd": 25.132789178,
+        "respondents": 173,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "654635405",
+          "StructuresAndImprovements": "1714888032",
+          "StationEquipment": "8801304070",
+          "TowersAndFixtures": "1926484065",
+          "PolesAndFixtures": "6364519589",
+          "OverheadConductorsAndDevices": "4341654435",
+          "UndergroundConduit": "232241992",
+          "UndergroundConductorsAndDevices": "672672208",
+          "RoadsAndTrails": "359589685",
+          "AssetRetirementCostsForTransmissionPlant": "64781924",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "17769"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 130,
+          "StructuresAndImprovements": 137,
+          "StationEquipment": 158,
+          "TowersAndFixtures": 102,
+          "PolesAndFixtures": 150,
+          "OverheadConductorsAndDevices": 154,
+          "UndergroundConduit": 71,
+          "UndergroundConductorsAndDevices": 87,
+          "RoadsAndTrails": 39,
+          "AssetRetirementCostsForTransmissionPlant": 12,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 6
+        },
+        "component_difference_usd": "4",
+        "reconciliation_gaps": [
+          {
+            "cid": "C000045",
+            "company": "Wabash Valley Power Association, Inc.",
+            "report_id": "32767",
+            "difference_usd": "-2"
+          },
+          {
+            "cid": "C000522",
+            "company": "AEP Indiana Michigan Transmission Company, Inc.",
+            "report_id": "33377",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000523",
+            "company": "AEP Kentucky Transmission Company, Inc.",
+            "report_id": "33376",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000524",
+            "company": "AEP Ohio Transmission Company, Inc.",
+            "report_id": "33375",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000530",
+            "company": "Appalachian Power Company",
+            "report_id": "33365",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000533",
+            "company": "Kentucky Power Company",
+            "report_id": "33385",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C000534",
+            "company": "Kingsport Power Company",
+            "report_id": "33366",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000535",
+            "company": "Ohio Power Company",
+            "report_id": "33367",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000538",
+            "company": "Wheeling Power Company",
+            "report_id": "33368",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "33012",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001552",
+            "company": "ALABAMA POWER COMPANY",
+            "report_id": "33177",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001702",
+            "company": "AEP Appalachian Transmission Company, Inc.",
+            "report_id": "33372",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C009068",
+            "company": "GridLiance Heartland LLC",
+            "report_id": "33158",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "total_usd": "24082327040",
+        "billion_nominal_usd": 24.08232704,
+        "respondents": 167,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "667051136",
+          "StructuresAndImprovements": "1126492957",
+          "StationEquipment": "8013793361",
+          "TowersAndFixtures": "1805670837",
+          "PolesAndFixtures": "6234285834",
+          "OverheadConductorsAndDevices": "4832755588",
+          "UndergroundConduit": "325683764",
+          "UndergroundConductorsAndDevices": "813497206",
+          "RoadsAndTrails": "249167120",
+          "AssetRetirementCostsForTransmissionPlant": "11552710",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "2376532"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 125,
+          "StructuresAndImprovements": 137,
+          "StationEquipment": 160,
+          "TowersAndFixtures": 105,
+          "PolesAndFixtures": 148,
+          "OverheadConductorsAndDevices": 152,
+          "UndergroundConduit": 68,
+          "UndergroundConductorsAndDevices": 87,
+          "RoadsAndTrails": 49,
+          "AssetRetirementCostsForTransmissionPlant": 14,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 10
+        },
+        "component_difference_usd": "-5",
+        "reconciliation_gaps": [
+          {
+            "cid": "C000134",
+            "company": "Consolidated Edison Company of New York, Inc.",
+            "report_id": "37085",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C000602",
+            "company": "The Dayton Power and Light Company",
+            "report_id": "38985",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "37064",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001454",
+            "company": "Cheyenne Light Fuel and Power Company",
+            "report_id": "35640",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001555",
+            "company": "Mississippi Power Company",
+            "report_id": "35673",
+            "difference_usd": "-2"
+          },
+          {
+            "cid": "C001559",
+            "company": "SOUTHERN ELECTRIC GENERATING COMPANY",
+            "report_id": "36957",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "total_usd": "27126376149.25",
+        "billion_nominal_usd": 27.12637614925,
+        "respondents": 170,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "828009614",
+          "StructuresAndImprovements": "1518769035",
+          "StationEquipment": "9311857789.25",
+          "TowersAndFixtures": "1515924815",
+          "PolesAndFixtures": "7608547578",
+          "OverheadConductorsAndDevices": "5092503029",
+          "UndergroundConduit": "590700187",
+          "UndergroundConductorsAndDevices": "347920884",
+          "RoadsAndTrails": "290675038",
+          "AssetRetirementCostsForTransmissionPlant": "20763898",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "704282"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 121,
+          "StructuresAndImprovements": 134,
+          "StationEquipment": 163,
+          "TowersAndFixtures": 101,
+          "PolesAndFixtures": 148,
+          "OverheadConductorsAndDevices": 154,
+          "UndergroundConduit": 72,
+          "UndergroundConductorsAndDevices": 94,
+          "RoadsAndTrails": 49,
+          "AssetRetirementCostsForTransmissionPlant": 18,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 9
+        },
+        "component_difference_usd": "0.00",
+        "reconciliation_gaps": [
+          {
+            "cid": "C001009",
+            "company": "Southern Indiana Gas and Electric Company",
+            "report_id": "46061",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "41753",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C001552",
+            "company": "ALABAMA POWER COMPANY",
+            "report_id": "41983",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001555",
+            "company": "Mississippi Power Company",
+            "report_id": "46668",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "total_usd": "32611808994",
+        "billion_nominal_usd": 32.611808994,
+        "respondents": 171,
+        "missing_totals": 1,
+        "components_usd": {
+          "LandAndLandRights": "1187626614",
+          "StructuresAndImprovements": "1981161538",
+          "StationEquipment": "11581640128",
+          "TowersAndFixtures": "2824640258",
+          "PolesAndFixtures": "8189121827",
+          "OverheadConductorsAndDevices": "5125252537",
+          "UndergroundConduit": "839638338",
+          "UndergroundConductorsAndDevices": "582950997",
+          "RoadsAndTrails": "273991769",
+          "AssetRetirementCostsForTransmissionPlant": "26909955",
+          "ComputerHardware": "0",
+          "ComputerSoftware": "0",
+          "CommunicationEquipment": "0",
+          "EnergyStorageEquipment": "-1124968"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 132,
+          "StructuresAndImprovements": 141,
+          "StationEquipment": 163,
+          "TowersAndFixtures": 111,
+          "PolesAndFixtures": 151,
+          "OverheadConductorsAndDevices": 158,
+          "UndergroundConduit": 71,
+          "UndergroundConductorsAndDevices": 92,
+          "RoadsAndTrails": 49,
+          "AssetRetirementCostsForTransmissionPlant": 20,
+          "ComputerHardware": 0,
+          "ComputerSoftware": 0,
+          "CommunicationEquipment": 0,
+          "EnergyStorageEquipment": 13
+        },
+        "component_difference_usd": "1",
+        "reconciliation_gaps": [
+          {
+            "cid": "C001181",
+            "company": "Evergy Metro, Inc.",
+            "report_id": "47314",
+            "difference_usd": "1"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "total_usd": "35596312732",
+        "billion_nominal_usd": 35.596312732,
+        "respondents": 190,
+        "missing_totals": 0,
+        "components_usd": {
+          "LandAndLandRights": "1435897780",
+          "StructuresAndImprovements": "2183992814",
+          "StationEquipment": "12477048042",
+          "TowersAndFixtures": "1762250241",
+          "PolesAndFixtures": "8921736645",
+          "OverheadConductorsAndDevices": "5874192800",
+          "UndergroundConduit": "835491371",
+          "UndergroundConductorsAndDevices": "467800309",
+          "RoadsAndTrails": "174854072",
+          "AssetRetirementCostsForTransmissionPlant": "42551752",
+          "ComputerHardware": "119236699",
+          "ComputerSoftware": "437320178",
+          "CommunicationEquipment": "863913569",
+          "EnergyStorageEquipment": "0"
+        },
+        "component_reporters": {
+          "LandAndLandRights": 124,
+          "StructuresAndImprovements": 137,
+          "StationEquipment": 160,
+          "TowersAndFixtures": 108,
+          "PolesAndFixtures": 149,
+          "OverheadConductorsAndDevices": 148,
+          "UndergroundConduit": 72,
+          "UndergroundConductorsAndDevices": 87,
+          "RoadsAndTrails": 52,
+          "AssetRetirementCostsForTransmissionPlant": 23,
+          "ComputerHardware": 80,
+          "ComputerSoftware": 103,
+          "CommunicationEquipment": 107,
+          "EnergyStorageEquipment": 0
+        },
+        "component_difference_usd": "26460",
+        "reconciliation_gaps": [
+          {
+            "cid": "C001182",
+            "company": "Evergy Missouri West, Inc.",
+            "report_id": "50063",
+            "difference_usd": "-1"
+          },
+          {
+            "cid": "C001315",
+            "company": "Indianapolis Power & Light Company",
+            "report_id": "49966",
+            "difference_usd": "26461"
+          },
+          {
+            "cid": "C005423",
+            "company": "NextEra Energy Transmission New York, Inc.",
+            "report_id": "49891",
+            "difference_usd": "1"
+          },
+          {
+            "cid": "C011963",
+            "company": "NorthWestern Energy Public Service Corporation",
+            "report_id": "49514",
+            "difference_usd": "-1"
+          }
+        ]
+      }
+    ],
+    "filings_held": 2638,
+    "validation": {
+      "validated_at": "2026-12-04T14:37:40.658065+00:00",
+      "facts_compared": 18670,
+      "snapshot_sha256": "6e9b738fdc902dfee54d2e696bf323f3e7cb9f16a67819e9c53a9f7b9497a3a4",
+      "scope": "All held dataset-44 transmission-addition facts, all columns, all matching filing versions. Not all Form 1 schedules.",
+      "limitations": [
+        "Latest matching filing, not a full submission inventory: a newer filing without any matching facts cannot be detected.",
+        "Publisher reconciliation differences are disclosed, not corrected. Public dataset omits footnotes.",
+        "Historical VFP-to-XBRL conversion and 2025 energy-storage account changes require comparability review."
+      ]
+    }
+  },
+  "real_additions": {
+    "endpoint": "https://api.eia.gov/v2/steo/data/",
+    "series": "GDPDIUS",
+    "unit": "Index, 2017 = 100",
+    "base_year": 2023,
+    "captured_at": "2026-12-04T14:18:51.843237+00:00",
+    "annual_response_sha256": "d6c655b68a6bcb4afde07189f1c6c3435eaaa4bd9d4f5128cf8e31c746937585",
+    "quarterly_response_sha256": "6a26ea5ef0e4920974cb22ab4fef35324d9b2dd5f8a2faa81f0b2398905fe96b",
+    "method": "Derived Form 1 additions × GDPDIUS(2023) / GDPDIUS(year); not EIA’s published transmission-spending series.",
+    "years": [
+      {
+        "year": 2011,
+        "deflator": "91.466",
+        "billion_2023_usd": 13.92170444264308,
+        "additions_2023_usd": "13921704442.64"
+      },
+      {
+        "year": 2012,
+        "deflator": "93.176",
+        "billion_2023_usd": 18.188362869066196,
+        "additions_2023_usd": "18188362869.07"
+      },
+      {
+        "year": 2013,
+        "deflator": "94.786",
+        "billion_2023_usd": 21.99929134449307,
+        "additions_2023_usd": "21999291344.49"
+      },
+      {
+        "year": 2014,
+        "deflator": "96.43625",
+        "billion_2023_usd": 24.338064452606524,
+        "additions_2023_usd": "24338064452.61"
+      },
+      {
+        "year": 2015,
+        "deflator": "97.27675",
+        "billion_2023_usd": 24.71089923240655,
+        "additions_2023_usd": "24710899232.41"
+      },
+      {
+        "year": 2016,
+        "deflator": "98.208",
+        "billion_2023_usd": 25.884278433843637,
+        "additions_2023_usd": "25884278433.84"
+      },
+      {
+        "year": 2017,
+        "deflator": "99.99975",
+        "billion_2023_usd": 23.317755148831953,
+        "additions_2023_usd": "23317755148.83"
+      },
+      {
+        "year": 2018,
+        "deflator": "102.28975",
+        "billion_2023_usd": 26.54484205290133,
+        "additions_2023_usd": "26544842052.90"
+      },
+      {
+        "year": 2019,
+        "deflator": "103.9815",
+        "billion_2023_usd": 26.93788744573998,
+        "additions_2023_usd": "26937887445.74"
+      },
+      {
+        "year": 2020,
+        "deflator": "105.398",
+        "billion_2023_usd": 30.058238719264995,
+        "additions_2023_usd": "30058238719.26"
+      },
+      {
+        "year": 2021,
+        "deflator": "110.1565",
+        "billion_2023_usd": 27.938072655035846,
+        "additions_2023_usd": "27938072655.04"
+      },
+      {
+        "year": 2022,
+        "deflator": "118.03725",
+        "billion_2023_usd": 24.98303807232107,
+        "additions_2023_usd": "24983038072.32"
+      },
+      {
+        "year": 2023,
+        "deflator": "122.452",
+        "billion_2023_usd": 27.12637614925,
+        "additions_2023_usd": "27126376149.25"
+      },
+      {
+        "year": 2024,
+        "deflator": "125.59075",
+        "billion_2023_usd": 31.796778305195947,
+        "additions_2023_usd": "31796778305.20"
+      },
+      {
+        "year": 2025,
+        "deflator": "128.90425",
+        "billion_2023_usd": 33.81455372230833,
+        "additions_2023_usd": "33814553722.31"
+      }
+    ]
+  }
+}
