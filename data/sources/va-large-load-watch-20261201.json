@@ -1,0 +1,23 @@
+{
+  "jurisdiction": "VA",
+  "captured_at": "2026-12-01T17:39:04.226381+00:00",
+  "target": "PUR-2026-00131",
+  "match": "Order for Notice|Final Order",
+  "search_text": "Order",
+  "scope": "One index page; GA at most 50 matching filings. Not a completeness claim.",
+  "indexes": [
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CASES_ESTABDATE/GetCasesEstDate?%24filter=Case_Number+eq+%27PUR-2026-00131%27&%24select=MATTER_NO%2CCase_Number",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/cases_estabdate/getcasesestdate?%24filter=Case_Number+eq+%27PUR-2026-00131%27&%24select=MATTER_NO%2CCase_Number",
+      "sha256": "5488941b642d54276f3a235654db4e1147f3e54ff168695efea3ace834b8399f"
+    },
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/casedetails/getdocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "sha256": "8e3dceb45514a36237d3b96c85c8339921272330ea14204e8843bff5a158df55"
+    }
+  ],
+  "candidates": [],
+  "failures": [],
+  "already_held": 1
+}
