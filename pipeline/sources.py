@@ -137,14 +137,22 @@ def fetch_doc(
 ) -> Path:
     """Download one source PDF to raw_dir/<id>.pdf. Raises SourceFetchError."""
     dest = raw_dir / f"{seed.id}.pdf"
+    # The cache is keyed by seed id, so record which URL filled it: a seed edited to
+    # point at a different document must not silently reuse the old bytes. A cache
+    # without this sidecar predates it and is trusted as before.
+    url_marker = dest.with_suffix(".pdf.url")
     if not force and dest.exists() and dest.stat().st_size > _MIN_PDF_BYTES:
-        return _return_cached(dest)
+        cached_url = url_marker.read_text(encoding="utf-8").strip() if url_marker.exists() else None
+        if cached_url is None or cached_url == seed.pdf_url:
+            return _return_cached(dest)
+        logger.info("%s: seed URL changed since the cached download — re-downloading", seed.id)
 
     def _save(content: bytes) -> Path:
         n = len(content)
         tmp = dest.with_suffix(".pdf.part")
         tmp.write_bytes(content)
         tmp.replace(dest)
+        url_marker.write_text(seed.pdf_url + "\n", encoding="utf-8")
         if n < _SUSPICIOUS_PDF_BYTES:
             logger.warning(
                 "downloaded %s but only %d bytes — possible placeholder/cover page; verify page 1",

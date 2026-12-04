@@ -786,3 +786,20 @@ def test_process_seed_parse_of_a_changed_source_does_not_overwrite_reviewed_find
     with pytest.raises(sources.SourceIdentityError):
         sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
     assert (out / "report.json").read_text() == before
+
+
+def test_cached_pdf_is_refetched_when_seed_url_changes(tmp_path):
+    """BACKLOG P0 follow-up: the raw cache is keyed by seed id, so a seed edited to a
+    new document must re-download instead of reusing (and relabeling) the old bytes."""
+    old_pdf, new_pdf = b"%PDF-" + b"o" * 20000, b"%PDF-" + b"n" * 20000
+    first = sources.fetch_doc(_FakeSession(_FakeResp(200, old_pdf, "application/pdf")), _seed(), tmp_path)
+    assert first.read_bytes() == old_pdf
+
+    same = _FakeSession(_FakeResp(200, new_pdf, "application/pdf"))
+    assert sources.fetch_doc(same, _seed(), tmp_path).read_bytes() == old_pdf  # same URL: cache hit
+    assert same.calls == 0
+
+    moved = _seed(pdf_url=_seed().pdf_url.replace(".pdf", "-v2.pdf"))
+    changed = _FakeSession(_FakeResp(200, new_pdf, "application/pdf"))
+    assert sources.fetch_doc(changed, moved, tmp_path).read_bytes() == new_pdf
+    assert changed.calls == 1
