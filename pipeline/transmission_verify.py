@@ -18,15 +18,15 @@ from pipeline import config
 from pipeline import transmission_accounts as a
 
 
-def canonical(filings):
+def canonical(filings: list[a.Filing]) -> list[dict]:
     return [f.model_dump(mode='json') for f in sorted(filings, key=lambda f:(f.year,f.cid,f.report_id))]
 
 
-def fingerprint(filings):
+def fingerprint(filings: list[a.Filing]) -> str:
     return a.digest(json.dumps(canonical(filings),sort_keys=True,separators=(',',':')).encode())
 
 
-def normalize(row):
+def normalize(row: dict) -> dict:
     result = {}
     for key,value in row.items():
         if value is None:
@@ -42,7 +42,7 @@ def normalize(row):
     return result
 
 
-def compare_rows(export, api):
+def compare_rows(export: list[dict], api: list[dict]) -> None:
     def indexed(rows):
         result = {}
         for raw in rows:
@@ -61,7 +61,7 @@ def compare_rows(export, api):
             raise ValueError(f'API/export mismatch {key}: {fields}')
 
 
-def verify(force=False):
+def verify(force: bool = False) -> None:
     path = config.TRANSMISSION_DIR/'plant_additions.json'
     snapshot = json.loads(path.read_text())
     held = a.validate_snapshot(snapshot)
@@ -95,7 +95,7 @@ def verify(force=False):
                 last_request[0] = time.monotonic()
             return super().request(*args, **kwargs)
 
-    def page_at(offset):
+    def page_at(offset: int) -> tuple[list[dict], dict]:
         query = {'startRow':offset,'endRow':offset+100,'columns':receipt['columns'],'castData':[],
                  'search':'','filterModel':receipt['filter'],
                  'sortModel':[{'colId':column,'sort':'asc'} for column in
@@ -164,7 +164,7 @@ def verify(force=False):
     print(f'PASS: all {len(rows)} facts and {len(receipt["columns"])} columns match the JSON API',flush=True)
 
 
-def validate_report(snapshot, report):
+def validate_report(snapshot: dict, report: dict) -> None:
     filings = a.validate_snapshot(snapshot)
     pages = report['pages']
     count = snapshot['receipt']['row_count']
