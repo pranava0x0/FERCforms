@@ -1,0 +1,203 @@
+[
+  {
+    "annotation_id": "ll-dominion-gs5-eligibility",
+    "title": "GS-5 eligibility",
+    "categories": [
+      "eligibility"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-dominion-gs5-start"
+    ],
+    "effective_date": "2027-01-01",
+    "effective_basis_id": "ll-dominion-gs5-start"
+  },
+  {
+    "annotation_id": "ll-dominion-contract",
+    "title": "Contract length, ramp period and exit fee",
+    "categories": [
+      "contract",
+      "exit"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-dominion-gs5-eligibility"
+    ],
+    "effective_date": "2027-01-01",
+    "effective_basis_id": "ll-dominion-contract"
+  },
+  {
+    "annotation_id": "ll-dominion-collateral",
+    "title": "Collateral amount and credit provisions",
+    "categories": [
+      "collateral"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-dominion-collateral-start",
+      "ll-dominion-gs5-eligibility"
+    ],
+    "effective_date": "2027-01-01",
+    "effective_basis_id": "ll-dominion-collateral-start"
+  },
+  {
+    "annotation_id": "ll-dominion-minimum-demand",
+    "title": "Minimum distribution, transmission and generation charges",
+    "categories": [
+      "minimum_demand"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-dominion-gs5-eligibility",
+      "ll-dominion-exemptions"
+    ],
+    "effective_date": "2027-01-01",
+    "effective_basis_id": "ll-dominion-gs5-start"
+  },
+  {
+    "annotation_id": "ll-dominion-capacity-reduction",
+    "title": "Capacity reduction and reassignment",
+    "categories": [
+      "exit"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-dominion-gs5-eligibility"
+    ],
+    "effective_date": "2027-01-01",
+    "effective_basis_id": "ll-dominion-gs5-start"
+  },
+  {
+    "annotation_id": "ll-apco-minimum-demand",
+    "title": "Minimum monthly billing demand",
+    "categories": [
+      "minimum_demand"
+    ],
+    "adoption_id": "2026-06-01-appalachian-power-va-pur-2025-00057-large-load-final-order-a2",
+    "context_ids": [
+      "ll-apco-eligibility"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-apco-contract",
+    "title": "Contract length and ramp period",
+    "categories": [
+      "contract"
+    ],
+    "adoption_id": "2026-06-01-appalachian-power-va-pur-2025-00057-large-load-final-order-a2",
+    "context_ids": [
+      "ll-apco-eligibility"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-apco-eligibility",
+    "title": "Large-load eligibility",
+    "categories": [
+      "eligibility"
+    ],
+    "adoption_id": "2026-06-01-appalachian-power-va-pur-2025-00057-large-load-final-order-a2",
+    "context_ids": [],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "2026-06-01-appalachian-power-va-pur-2025-00057-large-load-final-order-a1",
+    "title": "Collateral restrictions and interest",
+    "categories": [
+      "collateral"
+    ],
+    "adoption_id": "2026-06-01-appalachian-power-va-pur-2025-00057-large-load-final-order-a2",
+    "context_ids": [
+      "ll-apco-eligibility"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-apco-exit",
+    "title": "Exit fees, notice and mitigation",
+    "categories": [
+      "exit"
+    ],
+    "adoption_id": "2026-06-01-appalachian-power-va-pur-2025-00057-large-load-final-order-a2",
+    "context_ids": [
+      "ll-apco-exit-mitigation",
+      "ll-apco-eligibility"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-apco-collateral-proposal",
+    "title": "Proposed collateral formula",
+    "categories": [
+      "collateral"
+    ],
+    "adoption_id": null,
+    "context_ids": [],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-dep-generic-petition",
+    "title": "Agreement to seek a generic large-load proceeding",
+    "categories": [
+      "process"
+    ],
+    "adoption_id": "ll-dep-stipulation-approved",
+    "context_ids": [],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-dec-generic-petition",
+    "title": "Agreement to seek a generic large-load proceeding",
+    "categories": [
+      "process"
+    ],
+    "adoption_id": "ll-dec-stipulation-approved",
+    "context_ids": [],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-sc-workshop-schedule",
+    "title": "Generic large-load workshop schedule",
+    "categories": [
+      "process"
+    ],
+    "adoption_id": null,
+    "context_ids": [],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "2026-07-31-dominion-energy-virginia-va-pur-2026-00056-rider-t1-final-order-a3",
+    "title": "Transmission cost allocation",
+    "categories": [
+      "allocation"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "2026-07-31-dominion-energy-virginia-va-pur-2026-00056-rider-t1-final-order-a1"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "2026-11-24-dominion-energy-virginia-va-pur-2026-00131-large-load-line-extension-notice-a1",
+    "title": "Proposed direct-connect collateral offset",
+    "categories": [
+      "allocation",
+      "collateral"
+    ],
+    "adoption_id": null,
+    "context_ids": [],
+    "effective_date": null,
+    "effective_basis_id": null
+  }
+]

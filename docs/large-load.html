@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who pays for large loads? | FERC Document Analysis</title>
+  <meta name="description" content="A source-linked Virginia and South Carolina chronology of large-load allocation, collateral, minimum demand, contract and exit provisions.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/case-preparation.css"><link rel="stylesheet" href="css/large-load.css">
+  <script>try {const t=localStorage.getItem('ferc-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <script type="module" src="js/large-load.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#timeline">Skip to timeline</a>
+  <header class="site-header"><a class="brief-home" href="index.html">FERC Document Analysis</a><nav aria-label="Tools"><a href="transmission.html">Transmission</a><a href="case-preparation.html">Case brief</a><button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">◐</button></nav></header>
+  <main class="brief-shell ll-shell">
+    <p class="ll-eyebrow">Infrastructure notebook · VA / SC</p>
+    <h1>Who pays for large loads?</h1>
+    <p class="ll-intro">Follow the terms from proposal to decision. Compare collateral, minimum demand, contract length and exit provisions in the public record.</p>
+    <p class="citation-note">Selected passages from held documents, not complete dockets or a statement of current tariffs. The date cutoff uses document issuance. A scheduled start can be later; subsequent amendments may be outside this library.</p>
+    <form id="timeline-filters" class="brief-controls">
+      <div><label for="ll-company">Utility / proceeding</label><select id="ll-company" disabled><option value="">All held examples</option></select></div>
+      <div><label for="ll-category">Term</label><select id="ll-category" disabled><option value="">All terms</option></select></div>
+      <div><label for="ll-role">Original statement role</label><select id="ll-role" disabled><option value="">All roles</option></select></div>
+      <div><label for="ll-date">Documents issued through</label><input id="ll-date" type="date" required disabled></div>
+      <button class="btn-secondary" type="submit" disabled>Apply filters</button><button class="btn-secondary" id="ll-reset" type="button" disabled>Reset filters</button>
+    </form>
+    <p id="ll-status" role="status">Loading source-checked terms…</p><p id="ll-error" role="alert" hidden></p>
+    <div class="brief-actions"><button id="ll-export" class="btn-secondary" disabled>Export selected evidence CSV</button><a class="btn-secondary" href="large-load-methodology.md">Coverage and refresh method</a></div>
+    <p class="citation-note">Entries retain their original speaker and role. An adopted recommendation includes a separate commission passage. “Procedural direction” concerns the proceeding, not adoption of a tariff amount.</p>
+    <ol id="timeline" aria-label="Large-load terms in document-date order"></ol>
+    <noscript>Read <a href="data/large_load.json">the source-linked timeline data</a> or <a href="large-load-methodology.md">the research note</a>.</noscript>
+    <footer><a href="data/large_load.json">Download all timeline evidence</a> · <a href="index.html">Explore the document library</a></footer>
+  </main>
+</body>
+</html>
