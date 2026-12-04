@@ -46,14 +46,15 @@ def export_findings_csv(output_path: Optional[Path] = None, exclude_untracked: b
         "captured_at",
     ]
 
+    # Same approved inventory as the site build (on-disk id order). Load it before
+    # opening the output so a rejected publication leaves the existing CSV intact.
+    reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=exclude_untracked)
     count = 0
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
 
-        # Same approved inventory as the site build; publishable_reports returns
-        # reports in on-disk id order and stops on unapproved/invalid records.
-        for report in publishable_reports(config.PROCESSED_DIR, exclude_untracked=exclude_untracked):
+        for report in reports:
             if not report.findings:
                 continue
 
