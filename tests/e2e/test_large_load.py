@@ -45,6 +45,13 @@ def test_filters_csv_and_empty_reset(page_factory,site_url):
     assert any(r['citation_kind']=='scheduled_start_basis' for r in rows)
     assert all(r['term_filter']=='collateral' for r in rows)
     assert all(r['attribution_quote'] and '#page=' in r['attribution_source'] for r in rows)
+    held=json.loads((Path(__file__).resolve().parents[2]/'docs/data/large_load.json').read_text())
+    events={e['id']:e for e in held['events']}
+    for row in rows:
+        e=events[row['entry_id']]
+        citations=[e['passage'],*e['context'],e['adoption'],e['effective_basis']]
+        assert any(a and a['quote']==row['quote'] and a['captured_at']==row['source_captured_at']
+                   and a['pdf_sha256']==row['source_sha256'] for a in citations)
     p.get_by_label('Documents issued through').fill('2020-01-01');p.get_by_role('button',name='Apply filters').click()
     expect(p.locator('#timeline')).to_contain_text('does not establish that no policy exists')
     expect(p.locator('#ll-export')).to_be_disabled()

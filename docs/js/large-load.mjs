@@ -15,10 +15,10 @@ export function scheduledLabel(e,through) {
 }
 const cell=v=>`"${String(v??'').replace(/^[=+@\-\t\r]/,m=>"'"+m).replace(/"/g,'""')}"`;
 export function evidenceCsv(data,events,filters) {
-  const rows=[['cutoff','company_filter','term_filter','role_filter','entry_id','document_date','utility','jurisdiction','docket','title','categories','scheduled_start','date_status','citation_kind','speaker','role','outcome_for_entry','quote','source_page','source_sha256','attribution_quote','attribution_source']];
+  const rows=[['cutoff','company_filter','term_filter','role_filter','entry_id','document_date','utility','jurisdiction','docket','title','categories','scheduled_start','date_status','citation_kind','speaker','role','outcome_for_entry','quote','source_page','source_sha256','source_captured_at','attribution_quote','attribution_source']];
   for(const e of events){
     const citations=[['term',e.passage],...e.context.map(a=>['context',a]),...(e.adoption?[['adoption',e.adoption]]:[]),...(e.effective_basis?[['scheduled_start_basis',e.effective_basis]]:[])];
-    for(const [kind,a] of citations) rows.push([filters.through,filters.company||'',filters.category||'',filters.role||'',e.id,e.issued_date,e.company,e.jurisdiction,e.docket,e.title,e.categories.map(c=>data.categories[c]).join('; '),e.effective_date||'',scheduledLabel(e,filters.through),kind,a.speaker,data.roles[a.statement_role],data.outcomes[e.outcome],a.quote,source(a),a.pdf_sha256,a.attribution_quote,`${a.source_url.split('#')[0]}#page=${a.attribution_page}`]);
+    for(const [kind,a] of citations) rows.push([filters.through,filters.company||'',filters.category||'',filters.role||'',e.id,e.issued_date,e.company,e.jurisdiction,e.docket,e.title,e.categories.map(c=>data.categories[c]).join('; '),e.effective_date||'',scheduledLabel(e,filters.through),kind,a.speaker,data.roles[a.statement_role],data.outcomes[e.outcome],a.quote,source(a),a.pdf_sha256,a.captured_at,a.attribution_quote,`${a.source_url.split('#')[0]}#page=${a.attribution_page}`]);
   }
   return rows.map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
 }
