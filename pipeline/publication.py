@@ -14,6 +14,7 @@ validation, or was rewritten since it was staged, always stops it.
 """
 from __future__ import annotations
 
+import argparse
 import logging
 import subprocess
 from pathlib import Path
@@ -24,6 +25,14 @@ from pipeline.models import AuditReport
 logger = logging.getLogger(__name__)
 
 REPORT_NAME = "report.json"
+
+
+def add_publication_args(parser: argparse.ArgumentParser) -> None:
+    """Add the shared ``--exclude-untracked`` flag to a public stage's CLI."""
+    parser.add_argument(
+        "--exclude-untracked", action="store_true",
+        help="publish without processed records missing from the Git index (default: stop)",
+    )
 
 
 class PublicationInventoryError(RuntimeError):

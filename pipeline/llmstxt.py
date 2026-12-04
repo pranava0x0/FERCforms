@@ -23,7 +23,7 @@ from pathlib import Path
 
 from collections import Counter
 
-from pipeline.publication import publishable_reports
+from pipeline.publication import add_publication_args, publishable_reports
 from pipeline import config
 from pipeline.models import AuditReport, DocumentEvidence, PatternsSummary
 from pipeline.patterns import summarize
@@ -350,8 +350,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(description="Generate llms.txt + llms-full.txt")
     ap.add_argument("--out", type=Path, default=config.DOCS_DIR)
-    ap.add_argument("--exclude-untracked", action="store_true",
-                    help="publish without processed records missing from the Git index (default: stop)")
+    add_publication_args(ap)
     args = ap.parse_args()
 
     reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked)

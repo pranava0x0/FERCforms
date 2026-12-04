@@ -16,7 +16,7 @@ from typing import Literal, Optional
 import fitz
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from pipeline.publication import publishable_reports
+from pipeline.publication import add_publication_args, publishable_reports
 from pipeline import config
 from pipeline.evidence import normalize, pdf_for
 from pipeline.models import AuditReport
@@ -177,8 +177,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
-    parser.add_argument("--exclude-untracked", action="store_true",
-                        help="publish without processed records missing from the Git index (default: stop)")
+    add_publication_args(parser)
     args = parser.parse_args()
     reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked)
     payload = build_index(reports, config.DATA_DIR / "case_annotations.json", config.DATA_DIR / "case_document_receipts.json",
