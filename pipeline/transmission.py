@@ -297,7 +297,7 @@ def evidence_leads(reports: list[dict]) -> list[dict]:
         ev = report.get('topic_evidence') or {}
         for excerpt in ev.get('excerpts',[]):
             if re.search(r'\b(transmission|substation|reconductoring)\b', excerpt['quote'],re.I):
-                leads.append({'id':report['id'], 'company':report['company'], 'docket':report['docket'], 'collection':report['collection'], 'doc_type':report.get('doc_type'), 'issued_date':report['issued_date'], 'quote':excerpt['quote'], 'pdf_page':excerpt['pdf_page'], 'source_url':ev['source_url'], 'captured_at':ev['captured_at']})
+                leads.append({'id':report['id'], 'company':report['company'], 'docket':report['docket'], 'collection':report['collection'], 'doc_type':report.get('doc_type'), 'issued_date':report['issued_date'], 'quote':excerpt['quote'], 'pdf_page':excerpt['pdf_page'], 'source_url':ev['source_url'], 'captured_at':ev['captured_at'], 'pdf_sha256':ev['pdf_sha256']})
     return leads
 
 

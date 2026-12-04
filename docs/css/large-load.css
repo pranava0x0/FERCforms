@@ -4,7 +4,7 @@
 .ll-eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:var(--text-muted); }
 .ll-intro { font-size:20px; max-width:760px; }
 #timeline { list-style:none; padding:0; }
-.ll-event { scroll-margin-top:120px; position:relative; border-left:2px solid var(--rule); padding:0 0 20px 24px; margin:0; }
+.ll-event { scroll-margin-top:var(--ll-header-offset,140px); position:relative; border-left:2px solid var(--rule); padding:0 0 20px 24px; margin:0; }
 .ll-event::before { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:var(--accent); left:-6px; top:28px; }
 .ll-event article { margin:0; border-radius:0; border-width:0 0 1px; background:transparent; padding:20px 0; }
 .ll-event h2 { font-size:25px; margin:8px 0; font-weight:500; }

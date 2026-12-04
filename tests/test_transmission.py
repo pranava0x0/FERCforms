@@ -62,6 +62,7 @@ def test_bake_parity_and_evidence(tmp_path):
     for e in data['evidence']:
         report=next(r for r in reports if r['id']==e['id'])
         assert any(x['quote']==e['quote'] and x['pdf_page']==e['pdf_page'] for x in report['topic_evidence']['excerpts'])
+        assert e['pdf_sha256']==report['topic_evidence']['pdf_sha256']
     rows=list(csv.DictReader((tmp_path/'transmission.csv').open()))
     assert not rows[0]['form1_additions_billion_2023_usd']
     assert all(r['form1_additions_billion_2023_usd'] for r in rows[1:])

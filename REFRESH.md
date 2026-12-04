@@ -34,3 +34,7 @@ cannot detect a newer filing containing no transmission-addition facts.
 
 For the session's separate VA/SC timeline, use the bounded discovery and
 validation commands in [large-load methodology](docs/large-load-methodology.md).
+
+If browser tests use a separate Python ≥3.10 environment, set
+`PREFLIGHT_PYTHON=/absolute/path/to/the/pipeline/.venv/bin/python` so the existing
+private-tool browser tests use the environment with the runtime dependencies.

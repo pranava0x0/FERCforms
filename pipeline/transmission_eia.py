@@ -7,6 +7,8 @@ from decimal import Decimal
 import hashlib
 import json
 import os
+from pathlib import Path
+from typing import Optional
 import time
 
 import requests
@@ -18,18 +20,18 @@ UNIT = 'Index, 2017 = 100'
 BASE_YEAR = 2023
 
 
-def digest(value):
+def digest(value: object) -> str:
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
-def query(frequency, start, end):
+def query(frequency: str, start: int, end: int) -> dict:
     return {'frequency':frequency,'data[0]':'value','facets[seriesId][]':SERIES,
             'start':str(start) + ('-Q1' if frequency=='quarterly' else ''),
             'end':str(end) + ('-Q4' if frequency=='quarterly' else ''),
             'sort[0][column]':'period','sort[0][direction]':'asc','length':5000}
 
 
-def fetch(params):
+def fetch(params: dict) -> dict:
     # Never persist EIA's top-level `request`: it echoes the API key.
     for attempt in range(3):
         time.sleep(config.REQUEST_DELAY_SECONDS)
@@ -58,7 +60,7 @@ def fetch(params):
     raise ValueError('EIA retry budget exhausted')
 
 
-def validate(data):
+def validate(data: dict) -> dict[int, Decimal]:
     if data['version'] != 1 or data['endpoint'] != ENDPOINT or data['base_year'] != BASE_YEAR:
         raise ValueError('Wrong EIA provenance or base year')
     start,end = data['start_year'],data['end_year']
@@ -91,7 +93,7 @@ def validate(data):
     return {int(y):v for y,v in parsed['annual'].items()}
 
 
-def adjusted(annual, out=None):
+def adjusted(annual: list[dict], out: Optional[Path] = None) -> dict:
     data = json.loads((config.TRANSMISSION_DIR/'eia_deflator.json').read_text())
     values = validate(data)
     if out is not None:
@@ -112,7 +114,7 @@ def adjusted(annual, out=None):
             'years':rows}
 
 
-def refresh(force=False, live=False):
+def refresh(force: bool = False, live: bool = False) -> None:
     target = config.TRANSMISSION_DIR/'eia_deflator.json'
     if target.exists() and not (force or live):
         validate(json.loads(target.read_text()))

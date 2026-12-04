@@ -29,6 +29,9 @@ function eventCard(e,data,through){
 }
 async function boot(){
   const $=id=>document.getElementById(id), form=$('timeline-filters');let data,current=[],filters;
+  const header=document.querySelector('.site-header');
+  const measureHeader=()=>document.documentElement.style.setProperty('--ll-header-offset',`${header.getBoundingClientRect().height+16}px`);
+  measureHeader();new ResizeObserver(measureHeader).observe(header);
   const controls={company:$('ll-company'),category:$('ll-category'),role:$('ll-role'),through:$('ll-date')};
   const read=()=>Object.fromEntries(Object.entries(controls).map(([k,e])=>[k,e.value]));
   function render(push=true){

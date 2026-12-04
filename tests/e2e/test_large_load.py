@@ -83,8 +83,9 @@ def test_source_text_is_escaped_and_csv_formula_is_inert(page_factory,site_url):
     assert rows[0]['quote'].startswith("'=HYPERLINK")
 
 
-def test_entry_permalink_preserves_filters_and_clears_sticky_header(page_factory,site_url):
-    p=open_timeline(page_factory,site_url,'?category=exit&through=2026-12-01',width=375)
+@pytest.mark.parametrize('width',[375,768,1280])
+def test_entry_permalink_preserves_filters_and_clears_sticky_header(page_factory,site_url,width):
+    p=open_timeline(page_factory,site_url,'?category=exit&through=2026-12-01',width=width)
     card=p.locator('#ll-dominion-capacity-reduction')
     card.get_by_role('link',name='Link to entry',exact=True).click()
     assert 'category=exit' in p.url and p.url.endswith('#ll-dominion-capacity-reduction')
