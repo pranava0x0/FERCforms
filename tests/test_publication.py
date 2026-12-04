@@ -108,6 +108,23 @@ def test_rejected_csv_export_keeps_existing_file(
     assert out.read_text(encoding="utf-8") == "previous valid export\n"
 
 
+def test_large_load_publisher_refuses_unapproved_edit(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The standalone large-load timeline publishes report fields too; it must not
+    bypass approval when an approved record was edited without staging."""
+    from pipeline import large_load
+
+    path = repo / "data" / "processed" / "approved" / "report.json"
+    data = json.loads(path.read_text())
+    data["company"] = "Unreviewed company"
+    path.write_text(json.dumps(data))
+    monkeypatch.setattr(config, "PROCESSED_DIR", path.parent.parent)
+    with pytest.raises(PublicationInventoryError, match="changed since approval"):
+        large_load.bake(tmp_path)
+    assert not (tmp_path / "large_load.json").exists()
+
+
 def test_directory_outside_git_checkout_stops(tmp_path: Path) -> None:
     outside = tmp_path / "processed"
     _write(outside, "loose")
