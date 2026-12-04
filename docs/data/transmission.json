@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "miles": [
     {
       "year": 2010,
@@ -804,134 +804,6 @@
       "pdf_page": 7
     }
   ],
-  "spending": [
-    {
-      "year": 2003,
-      "billion_2023_usd": 6.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2004,
-      "billion_2023_usd": 6.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2005,
-      "billion_2023_usd": 6.9,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2006,
-      "billion_2023_usd": 10.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2007,
-      "billion_2023_usd": 9.9,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2008,
-      "billion_2023_usd": 12.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2009,
-      "billion_2023_usd": 12.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2010,
-      "billion_2023_usd": 14.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2011,
-      "billion_2023_usd": 14.5,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2012,
-      "billion_2023_usd": 18.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2013,
-      "billion_2023_usd": 22.5,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2014,
-      "billion_2023_usd": 25.1,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2015,
-      "billion_2023_usd": 25.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2016,
-      "billion_2023_usd": 26.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2017,
-      "billion_2023_usd": 24.0,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2018,
-      "billion_2023_usd": 27.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2019,
-      "billion_2023_usd": 27.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2020,
-      "billion_2023_usd": 30.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2021,
-      "billion_2023_usd": 28.0,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2022,
-      "billion_2023_usd": 25.0,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2023,
-      "billion_2023_usd": 27.7,
-      "approximate": true,
-      "source_id": "eia-capex"
-    }
-  ],
   "receipts": [
     {
       "id": "ferc-2010",
@@ -1044,13 +916,6 @@
       "sha256": "4ac282ee157fdbf7f8ee5cd8b3a58cddcaced0f959a4fc9553161f79c4812ec8",
       "captured_at": "2026-12-01",
       "bytes": 429079
-    },
-    {
-      "id": "eia-capex",
-      "url": "https://www.eia.gov/todayinenergy/images/2024.11.18/chart2.svg",
-      "sha256": "fb91d0d6705d33474b5d2d9fd8ce62b9e0aa58b19e0f45adf538aa46e1db0fb3",
-      "captured_at": "2026-12-01",
-      "bytes": 10949
     }
   ],
   "sources": [
@@ -1165,12 +1030,6 @@
       "kind": "ferc_pdf",
       "url": "https://cms.ferc.gov/sites/default/files/2026-04/December%20MIR%202025%20%28Revised%204-8-2026%29.pdf",
       "discovered_at": "https://www.ferc.gov/staff-reports-and-papers"
-    },
-    {
-      "id": "eia-capex",
-      "kind": "eia_svg",
-      "url": "https://www.eia.gov/todayinenergy/images/2024.11.18/chart2.svg",
-      "discovered_at": "https://www.eia.gov/todayinenergy/detail.php?id=63724"
     }
   ],
   "evidence": [
@@ -1732,9 +1591,9 @@
   "corpus_documents": 493,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
-    "source_updated_at": "2026-11-24T17:29:42.041Z",
-    "captured_at": "2026-12-01",
-    "export_sha256": "d4d676c2f430d13874ede1d66cda0c98ba35fbb4f3fa673ba23535dbfdbb3800",
+    "source_updated_at": "2026-12-04T10:16:17.711Z",
+    "captured_at": "2026-12-04",
+    "export_sha256": "567fa5d2c2895fb8040e90a435171b6da26de7129d51a4c1ddc739aaf39cc4cd",
     "measure": "Transmission plant additions; nominal USD; latest matching filing per CID/year",
     "accounts": {
       "Total": "Total transmission plant additions",
@@ -2543,6 +2402,119 @@
         ]
       }
     ],
-    "filings_held": 2638
+    "filings_held": 2638,
+    "validation": {
+      "validated_at": "2026-12-04T14:37:40.658065+00:00",
+      "facts_compared": 18670,
+      "snapshot_sha256": "6e9b738fdc902dfee54d2e696bf323f3e7cb9f16a67819e9c53a9f7b9497a3a4",
+      "scope": "All held dataset-44 transmission-addition facts, all columns, all matching filing versions. Not all Form 1 schedules.",
+      "limitations": [
+        "Latest matching filing, not a full submission inventory: a newer filing without any matching facts cannot be detected.",
+        "Publisher reconciliation differences are disclosed, not corrected. Public dataset omits footnotes.",
+        "Historical VFP-to-XBRL conversion and 2025 energy-storage account changes require comparability review."
+      ]
+    }
+  },
+  "real_additions": {
+    "endpoint": "https://api.eia.gov/v2/steo/data/",
+    "series": "GDPDIUS",
+    "unit": "Index, 2017 = 100",
+    "base_year": 2023,
+    "captured_at": "2026-12-04T14:18:51.843237+00:00",
+    "annual_response_sha256": "d6c655b68a6bcb4afde07189f1c6c3435eaaa4bd9d4f5128cf8e31c746937585",
+    "quarterly_response_sha256": "6a26ea5ef0e4920974cb22ab4fef35324d9b2dd5f8a2faa81f0b2398905fe96b",
+    "method": "Derived Form 1 additions × GDPDIUS(2023) / GDPDIUS(year); not EIA’s published transmission-spending series.",
+    "years": [
+      {
+        "year": 2011,
+        "deflator": "91.466",
+        "billion_2023_usd": 13.92170444264308,
+        "additions_2023_usd": "13921704442.64"
+      },
+      {
+        "year": 2012,
+        "deflator": "93.176",
+        "billion_2023_usd": 18.188362869066196,
+        "additions_2023_usd": "18188362869.07"
+      },
+      {
+        "year": 2013,
+        "deflator": "94.786",
+        "billion_2023_usd": 21.99929134449307,
+        "additions_2023_usd": "21999291344.49"
+      },
+      {
+        "year": 2014,
+        "deflator": "96.43625",
+        "billion_2023_usd": 24.338064452606524,
+        "additions_2023_usd": "24338064452.61"
+      },
+      {
+        "year": 2015,
+        "deflator": "97.27675",
+        "billion_2023_usd": 24.71089923240655,
+        "additions_2023_usd": "24710899232.41"
+      },
+      {
+        "year": 2016,
+        "deflator": "98.208",
+        "billion_2023_usd": 25.884278433843637,
+        "additions_2023_usd": "25884278433.84"
+      },
+      {
+        "year": 2017,
+        "deflator": "99.99975",
+        "billion_2023_usd": 23.317755148831953,
+        "additions_2023_usd": "23317755148.83"
+      },
+      {
+        "year": 2018,
+        "deflator": "102.28975",
+        "billion_2023_usd": 26.54484205290133,
+        "additions_2023_usd": "26544842052.90"
+      },
+      {
+        "year": 2019,
+        "deflator": "103.9815",
+        "billion_2023_usd": 26.93788744573998,
+        "additions_2023_usd": "26937887445.74"
+      },
+      {
+        "year": 2020,
+        "deflator": "105.398",
+        "billion_2023_usd": 30.058238719264995,
+        "additions_2023_usd": "30058238719.26"
+      },
+      {
+        "year": 2021,
+        "deflator": "110.1565",
+        "billion_2023_usd": 27.938072655035846,
+        "additions_2023_usd": "27938072655.04"
+      },
+      {
+        "year": 2022,
+        "deflator": "118.03725",
+        "billion_2023_usd": 24.98303807232107,
+        "additions_2023_usd": "24983038072.32"
+      },
+      {
+        "year": 2023,
+        "deflator": "122.452",
+        "billion_2023_usd": 27.12637614925,
+        "additions_2023_usd": "27126376149.25"
+      },
+      {
+        "year": 2024,
+        "deflator": "125.59075",
+        "billion_2023_usd": 31.796778305195947,
+        "additions_2023_usd": "31796778305.20"
+      },
+      {
+        "year": 2025,
+        "deflator": "128.90425",
+        "billion_2023_usd": 33.81455372230833,
+        "additions_2023_usd": "33814553722.31"
+      }
+    ]
   }
 }

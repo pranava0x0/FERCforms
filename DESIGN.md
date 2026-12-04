@@ -425,9 +425,9 @@ The dedicated VA/SC brief page reuses the palette, system fonts and native contr
 
 ### 15.9 Transmission view (2026-12-01)
 
-Separate analytical page with stacked voltage-band bars and an ink spending line. Every axis states units; approximate digitized spending is labeled next to the chart. Missing years are gaps, never zero. Native controls, an accessible data table, source links and CSV provide alternatives to the SVG. Selected year details are available by keyboard and touch. Document matches are reading leads, not causal attribution. Reuse the existing category palette, serif headings and both themes.
+Separate analytical page with stacked voltage-band bars and an ink spending line. Every axis states units. The nominal Form 1 line and the same population adjusted to 2023 dollars using the numeric EIA GDP deflator are separately labeled. Chart digitizations are retired; the derived line must never be labeled EIA’s published spending series. Missing years are gaps, never zero. Native controls, an accessible data table, source links and CSV provide alternatives to the SVG. Selected year details are available by keyboard and touch. Document matches are reading leads, not causal attribution. Reuse the existing category palette, serif headings and both themes.
 
-The numeric Form 1 option uses nominal-dollar labels and visible respondent counts; EIA stays a separate approximate 2023-dollar option. Account details disclose missing totals, per-account coverage and reconciliation differences by utility. Never splice these populations or dollar bases into one line.
+Both additions options use the same Form 1 population with visible respondent counts; the dollar basis is explicit. Account details disclose missing totals, per-account coverage and reconciliation differences by utility. Never splice nominal and real dollar bases into one line.
 
 ### Large-load chronology (2026-12-01)
 

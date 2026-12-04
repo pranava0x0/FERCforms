@@ -16,7 +16,6 @@ import logging
 import math
 import re
 import time
-import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
@@ -67,19 +66,11 @@ class Miles(BaseModel):
         return self
 
 
-class Spending(BaseModel):
-    model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
-    year: int = Field(ge=2003, le=2023)
-    billion_2023_usd: float = Field(ge=0, le=60)
-    approximate: Literal[True] = True
-    source_id: Literal['eia-capex'] = 'eia-capex'
-
-
 class Source(BaseModel):
     model_config = ConfigDict(extra='forbid')
     id: str = Field(pattern=r'^[a-z0-9-]+$')
     year: Optional[int] = None
-    kind: Literal['ferc_pdf', 'eia_svg']
+    kind: Literal['ferc_pdf']
     url: str
     discovered_at: str
 
@@ -87,8 +78,6 @@ class Source(BaseModel):
     def check_kind(self) -> 'Source':
         if self.kind == 'ferc_pdf' and (self.year is None or not 2010 <= self.year <= 2100):
             raise ValueError('Annual PDF requires a reporting year')
-        if self.kind == 'eia_svg' and self.id != 'eia-capex':
-            raise ValueError('Unexpected EIA source identity')
         return self
 
 
@@ -212,37 +201,8 @@ def parse_miles(content: bytes, year: int, source_id: str, prior: bool = False) 
     raise ValueError('No completed transmission table')
 
 
-def parse_spending(content: bytes) -> list[Spending]:
-    """Digitize published SVG coordinates, not guessed screen pixels.
-
-    Source calibration: $0 at y=904.5, $60 at y=183.5; 21 equally spaced
-    observations, 2003–2023. Output rounded to $0.1B; it remains approximate.
-    Strict geometry/text gates reject a changed chart rather than silently drift.
-    """
-    root = ET.fromstring(content)
-    texts = [''.join(e.itertext()) for e in root.iter() if e.tag.endswith('}text')]
-    for required in ['billions of 2023 U.S. dollars', 'transmission', '2003', '2023', '$0', '$60']:
-        if required not in texts:
-            raise ValueError('EIA chart labels changed')
-    paths = [e for e in root.iter() if e.tag.endswith('}path')]
-    lines = [e for e in paths if e.get('stroke') == '#5D9732']
-    if len(lines) != 1 or not any('131.5 183.5 131.5 904.5' in e.get('d','') for e in paths):
-        raise ValueError('EIA transmission series/axis geometry changed')
-    d = lines[0].get('d','')
-    if not re.fullmatch(r'M[\d. ]+', d):
-        raise ValueError('Unsupported chart path commands')
-    xy = [float(x) for x in re.findall(r'[\d.]+',d)]
-    points = list(zip(xy[::2],xy[1::2]))
-    if len(points) != 21 or any(abs(x - (132 + j*(1659-132)/20)) > 1 for j,(x,_) in enumerate(points)):
-        raise ValueError('EIA year geometry changed')
-    result = [Spending(year=2003+j, billion_2023_usd=round((904.5-y)*60/721,1)) for j,(_,y) in enumerate(points)]
-    if abs(result[-1].billion_2023_usd - 27.7) > 0.1:
-        raise ValueError('Digitization disagrees with published 2023 figure')
-    return result
-
-
 def refresh(force: bool = False, verify: bool = False) -> None:
-    miles, spending, receipts, failures = [], [], [], []
+    miles, receipts, failures = [], [], []
     log_path = config.TRANSMISSION_DIR / 'ingest_log.jsonl'
     last_status = {}
     if log_path.exists():
@@ -256,8 +216,6 @@ def refresh(force: bool = False, verify: bool = False) -> None:
                 miles.append(parse_miles(content, s['year'], s['id']).model_dump())
                 if s['year']>2010:
                     miles.append(parse_miles(content,s['year'],s['id'],prior=True).model_dump())
-            elif s['kind'] == 'eia_svg':
-                spending = [r.model_dump() for r in parse_spending(content)]
             else:
                 raise ValueError('Unknown source kind')
             receipts.append(receipt)
@@ -281,24 +239,24 @@ def refresh(force: bool = False, verify: bool = False) -> None:
     latest = {}
     for r in sorted(miles,key=lambda r:r['report_year']):
         latest[r['year']] = r
-    result = {'version':1, 'miles':[latest[y] for y in sorted(latest)],
-              'observations':miles, 'spending':spending, 'receipts':receipts}
+    result = {'version':2, 'miles':[latest[y] for y in sorted(latest)],
+              'observations':miles, 'receipts':receipts}
     validate_series(result)
     path = config.TRANSMISSION_DIR / 'series.json'
     if verify:
         old = json.loads(path.read_text())
-        if any(old[k] != result[k] for k in ('miles','observations','spending')) or [r['sha256'] for r in old['receipts']] != [r['sha256'] for r in receipts]:
+        if any(old[k] != result[k] for k in ('miles','observations')) or [r['sha256'] for r in old['receipts']] != [r['sha256'] for r in receipts]:
             raise ValueError('Source revision detected; run refresh and review diff')
         log.info('Live source replay matches published series')
     else:
         tmp = path.with_suffix('.tmp')
         tmp.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
         tmp.replace(path)
-        log.info('Saved %d annual mileage rows and %d spending estimates',len(miles),len(spending))
+        log.info('Saved %d mileage observations',len(miles))
 
 
 def validate_series(data: dict) -> None:
-    if set(data) != {'version','miles','observations','spending','receipts'} or data['version'] != 1:
+    if set(data) != {'version','miles','observations','receipts'} or data['version'] != 2:
         raise ValueError('Unexpected series schema/version')
     miles = [Miles.model_validate(r) for r in data['miles']]
     observations = [Miles.model_validate(r) for r in data['observations']]
@@ -308,10 +266,7 @@ def validate_series(data: dict) -> None:
         choices=[o for o in observations if o.year==r.year]
         if not choices or r!=max(choices,key=lambda o:o.report_year):
             raise ValueError('Series does not select latest held observation')
-    spending = [Spending.model_validate(r) for r in data['spending']]
-    if [r.year for r in spending] != list(range(2003,2024)):
-        raise ValueError('EIA source coverage changed')
-    for rows in (miles, spending):
+    for rows in (miles,):
         years = [r.year for r in rows]
         if not years or years != list(range(min(years),max(years)+1)):
             raise ValueError('Duplicate, missing or unordered years')
@@ -382,6 +337,8 @@ def bake(out: Path, reports: list[dict]) -> None:
     out.mkdir(parents=True, exist_ok=True)
     from pipeline.transmission_accounts import bake as bake_accounts
     data['plant_additions'] = bake_accounts(out)
+    from pipeline.transmission_eia import adjusted
+    data['real_additions'] = adjusted(data['plant_additions']['years'],out)
     # Keep long table receipts in the canonical input, not the first-paint payload.
     for row in data['miles']:
         row.pop('table_text')
@@ -389,15 +346,15 @@ def bake(out: Path, reports: list[dict]) -> None:
         row.pop('table_text')
     out.mkdir(parents=True,exist_ok=True)
     (out/'transmission.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-    spending = {r['year']:r for r in data['spending']}
+    spending = {r['year']:r for r in data['real_additions']['years']}
     urls = {s['id']:s['url'] for s in data['sources']}
     with (out/'transmission.csv').open('w',newline='') as f:
         w = csv.writer(f, lineterminator='\n')
-        w.writerow(['year',*BANDS,'total_miles','approx_capex_billion_2023_usd','miles_source','report_year','pdf_page','capex_source','capex_method','form1_additions_nominal_usd','form1_respondents','form1_missing_totals','form1_source'])
+        w.writerow(['year',*BANDS,'total_miles','form1_additions_billion_2023_usd','miles_source','report_year','pdf_page','deflator_source','inflation_method','form1_additions_nominal_usd','form1_respondents','form1_missing_totals','form1_source'])
         accounts = {r['year']:r for r in data['plant_additions']['years']}
         for r in data['miles']:
             a = accounts.get(r['year'],{})
-            w.writerow([r['year'],*[r['bands'].get(b,'') for b in BANDS],r['total'],spending.get(r['year'],{}).get('billion_2023_usd',''),urls[r['source_id']],r['report_year'],r['pdf_page'],urls['eia-capex'] if r['year'] in spending else '', 'SVG digitization; approximate' if r['year'] in spending else 'Not available',a.get('total_usd',''),a.get('respondents',''),a.get('missing_totals',''),data['plant_additions']['source_url'] if a else ''])
+            w.writerow([r['year'],*[r['bands'].get(b,'') for b in BANDS],r['total'],spending.get(r['year'],{}).get('billion_2023_usd',''),urls[r['source_id']],r['report_year'],r['pdf_page'],data['real_additions']['endpoint'] if r['year'] in spending else '', 'Form 1 nominal additions * EIA GDPDIUS(2023) / GDPDIUS(year)' if r['year'] in spending else 'Not available',a.get('total_usd',''),a.get('respondents',''),a.get('missing_totals',''),data['plant_additions']['source_url'] if a else ''])
     log.info('Baked transmission series and %d cited reading leads',len(data['evidence']))
 
 

@@ -32,17 +32,7 @@ def test_source_layouts(monkeypatch,year,total,high):
         assert prior.bands == held['bands']
 
 
-def test_svg_digitization_and_format_change():
-    content=(FIX/'eia-capex.svg').read_bytes()
-    rows=tx.parse_spending(content)
-    assert len(rows)==21 and rows[-1].billion_2023_usd==27.7
-    assert all(r.approximate for r in rows)
-    assert [r.model_dump() for r in rows]==SERIES['spending']
-    for old,new in [(b'2023 U.S. dollars',b'2025 U.S. dollars'),(b'#5D9732',b'#123456'),(b'131.5 183.5 131.5 904.5',b'131.5 100 131.5 904.5')]:
-        with pytest.raises(ValueError):tx.parse_spending(content.replace(old,new))
-
-
-@pytest.mark.parametrize('mutation', ['missing_year','duplicate_year','wrong_total','wrong_band','missing_receipt','wrong_url','exact_spending','wrong_year','missing_last_year','missing_observation','stale_selection'])
+@pytest.mark.parametrize('mutation', ['missing_year','duplicate_year','wrong_total','wrong_band','missing_receipt','wrong_url','wrong_year','missing_last_year','missing_observation','stale_selection'])
 def test_reject_corruption(mutation):
     d=copy.deepcopy(SERIES)
     if mutation=='missing_year':d['miles'].pop(3)
@@ -51,7 +41,6 @@ def test_reject_corruption(mutation):
     if mutation=='wrong_band':d['miles'][0]['source_bands']['500 kV']+=1
     if mutation=='missing_receipt':d['receipts'].pop()
     if mutation=='wrong_url':d['receipts'][0]['url']='https://example.com/a.pdf'
-    if mutation=='exact_spending':d['spending'][0]['approximate']=False
     if mutation=='wrong_year':d['miles'][0]['year']=2009
     if mutation=='missing_last_year':d['miles'].pop()
     if mutation=='missing_observation':d['observations'].pop(0)
@@ -74,7 +63,9 @@ def test_bake_parity_and_evidence(tmp_path):
         report=next(r for r in reports if r['id']==e['id'])
         assert any(x['quote']==e['quote'] and x['pdf_page']==e['pdf_page'] for x in report['topic_evidence']['excerpts'])
     rows=list(csv.DictReader((tmp_path/'transmission.csv').open()))
-    assert all(not r['approx_capex_billion_2023_usd'] for r in rows if int(r['year'])>2023)
+    assert not rows[0]['form1_additions_billion_2023_usd']
+    assert all(r['form1_additions_billion_2023_usd'] for r in rows[1:])
+    assert 'spending' not in data and not any(s['kind']=='eia_svg' for s in data['sources'])
     assert rows[2]['total_miles']=='2374.6'
     js=(config.DOCS_DIR/'js/transmission.mjs').read_text()
     assert f"const bands = {tx.BANDS};" in js

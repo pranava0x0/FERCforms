@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "miles": [
     {
       "year": 2010,
@@ -851,134 +851,6 @@
       "table_text": "Transmission Projects Completed\nIn-Service by May 2028\nDecember December January – December January – December High Probability\nVoltage 2025 2024 2025 Cumulative 2024 Cumulative of Completion All\n(kV)\nLine Length (miles)\n≤230 277.9 46.2 380.3 791.3 839.0 1,039.0\n345 30.0 0.0 400.8 352.1 727.7 891.7\n500 0.0 0.0 1.8 554.0 271.7 271.7\nTotal\n307.9 46.2 782.9 1,697.4 1,838.4 2,202.4\nU.S.\nSources: North American Electric Reliability Corporation (NERC) Electricity Supply & Demand (ES&D) and U.S. Electric Transmission Projects © Yes\nEnergy The C Three Group, LLC.\nAll Transmission Projects with a Proposed Transmission Projects with a High Probability of\nIn-Service Date by May 2028 being completed by May 2028\nPage 7 of 8"
     }
   ],
-  "spending": [
-    {
-      "year": 2003,
-      "billion_2023_usd": 6.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2004,
-      "billion_2023_usd": 6.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2005,
-      "billion_2023_usd": 6.9,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2006,
-      "billion_2023_usd": 10.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2007,
-      "billion_2023_usd": 9.9,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2008,
-      "billion_2023_usd": 12.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2009,
-      "billion_2023_usd": 12.4,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2010,
-      "billion_2023_usd": 14.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2011,
-      "billion_2023_usd": 14.5,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2012,
-      "billion_2023_usd": 18.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2013,
-      "billion_2023_usd": 22.5,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2014,
-      "billion_2023_usd": 25.1,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2015,
-      "billion_2023_usd": 25.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2016,
-      "billion_2023_usd": 26.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2017,
-      "billion_2023_usd": 24.0,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2018,
-      "billion_2023_usd": 27.3,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2019,
-      "billion_2023_usd": 27.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2020,
-      "billion_2023_usd": 30.6,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2021,
-      "billion_2023_usd": 28.0,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2022,
-      "billion_2023_usd": 25.0,
-      "approximate": true,
-      "source_id": "eia-capex"
-    },
-    {
-      "year": 2023,
-      "billion_2023_usd": 27.7,
-      "approximate": true,
-      "source_id": "eia-capex"
-    }
-  ],
   "receipts": [
     {
       "id": "ferc-2010",
@@ -1091,13 +963,6 @@
       "sha256": "4ac282ee157fdbf7f8ee5cd8b3a58cddcaced0f959a4fc9553161f79c4812ec8",
       "captured_at": "2026-12-01",
       "bytes": 429079
-    },
-    {
-      "id": "eia-capex",
-      "url": "https://www.eia.gov/todayinenergy/images/2024.11.18/chart2.svg",
-      "sha256": "fb91d0d6705d33474b5d2d9fd8ce62b9e0aa58b19e0f45adf538aa46e1db0fb3",
-      "captured_at": "2026-12-01",
-      "bytes": 10949
     }
   ]
 }

@@ -4,9 +4,9 @@
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "endpoint": "https://data.ferc.gov/api/v1/dataset/44/",
     "dataset_id": 44,
-    "source_updated_at": "2026-11-24T17:29:42.041Z",
-    "captured_at": "2026-12-01",
-    "metadata_sha256": "2ea850cffeee86d463906146f8997c3139d3908bb5a29775ce9dd83c7982b38f",
+    "source_updated_at": "2026-12-04T10:16:17.711Z",
+    "captured_at": "2026-12-04",
+    "metadata_sha256": "4c45dc6b51bd5c7dcd48ac5aac5704a2bd1d387c3b35644f5f3ad722a7c38f17",
     "filter": {
       "Element_Local_Name": {
         "filterType": "text",
@@ -42,7 +42,7 @@
       "Submission_Type",
       "Has_Footnote"
     ],
-    "export_sha256": "d4d676c2f430d13874ede1d66cda0c98ba35fbb4f3fa673ba23535dbfdbb3800",
+    "export_sha256": "567fa5d2c2895fb8040e90a435171b6da26de7129d51a4c1ddc739aaf39cc4cd",
     "export_query": {
       "columns": "[\"CID\", \"Entity_Name\", \"Element_Local_Name\", \"Unit_Local_Name\", \"Fiscal_Year\", \"Fact_Numerical_Value\", \"Accepted_Timestamp\", \"Report_Id\", \"Dts_Name\", \"Form_Type\", \"Report_Year\", \"Report_Period\", \"Description\", \"Tree_Sequence\", \"Tree_Depth\", \"Reln_Order\", \"Dimension_Local_Name\", \"Member_Local_Name\", \"Fiscal_Period\", \"Period_Start\", \"Period_End\", \"Period_Instant\", \"Fact_Value\", \"Properties\", \"Submission_Type\", \"Has_Footnote\"]",
       "filterModel": "{\"Element_Local_Name\": {\"filterType\": \"text\", \"type\": \"endsWith\", \"filter\": \"TransmissionPlantAdditions\"}}",

@@ -4,6 +4,31 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Screenshot follow-ups — filed 2026-12-04
+
+The Ryan Wiser screenshot asks where growing transmission investment goes as new line miles decline. These are bounded follow-ups; none establishes the screenshot's national claim from our current data.
+
+| Priority / idea | Held evidence | Missing data and acceptance gate |
+| --- | --- | --- |
+| **High: station equipment versus line assets** | Dataset 44 already has transmission additions by account and utility, plus cited plant-accounting passages | Extend the account table into annual shares and utility drilldowns. Preserve missing-account counts and disclosed reconciliation gaps; do not label station additions as new substations without project evidence. |
+| **High: comparable utility panel and revision explorer** | All 2,638 matching filings and accepted timestamps are retained | Obtain an official complete filing inventory to catch revised submissions with no matching facts. Show entrants/exits, a fixed respondent panel, and revision effects separately. Gate latest-filing claims on full-inventory reconciliation. |
+| **High: replacement versus expansion project ledger** | Cited replacement, construction, capitalization and AFUDC passages | Acquire regulator-hosted project workpapers/rate-case exhibits with stable project IDs, spend periods, new/rebuild/reconductoring status and explicit adopted/proposed roles. Start with one utility; no national dollars-per-new-mile ratio. |
+| **Medium: voltage mix and delivered capacity** | December FERC reports supply ≤230 / 345 / ≥500 kV completions and revisions | Need an official released project table with voltage, circuit versus route miles, completion dates and capacity. Do not split ≤230 kV by inference or substitute EIA-411 planned miles. Separate capacity upgrades without new route miles. |
+| **Medium: inflation and construction-cost drivers** | Exact nominal additions plus EIA GDPDIUS annual/quarterly API values | Compare economy-wide inflation with an official transmission-relevant equipment/labor index and cited ROW/undergrounding/project-delay evidence. Disclose index scope and avoid attributing the residual to a single driver. |
+| **Medium: storage/accounting comparability breaks** | Account names, filing vintages and 2025 absence of transmission storage facts | Capture the official 2025 accounting crosswalk and affected storage schedules. Distinguish reclassification from investment change; validate overlap before joining old/new accounts. |
+| **Medium: spending to reliability outcomes** | Existing cited reliability recommendations and implementation leads | Pair one utility's projects with follow-up orders and official SAIDI/SAIFI data, preserving major-event-day definitions and reporting periods. Observational comparison only. |
+
+Each new source gets a deterministic collector, pinned query or manifest, cached source bytes,
+SHA-256 receipts, change detection and tests before it enters a published view. The existing
+large-load allocation timeline is follow-up #1 and is already built; its next data gap is
+amendments and implementation tariffs, not re-labeling adopted passages as current tariffs.
+
+**Closed source seam:** EIA's 2024 transmission-spending article has no linked numeric table;
+the electricity API catalog does not expose its Ventyx-derived series. Chart-derived estimates
+are retired. The current real-dollar option uses numeric EIA GDPDIUS values to adjust our
+Form 1 population and is labeled as our calculation. Revisit only if an official numeric
+release or authorized export becomes available.
+
 ## Done 2026-12-01 — numeric transmission data and large-load timeline
 
 Data checkpoint complete: official numeric data now cover 2011–2025 with 18,670 source facts and 2,444 selected utility-years. Both source series, account details and utility/account CSV are available. Verification: 416 unit tests (10 optional-cache skips), six browser checks, and live source replay passed.
@@ -14,7 +39,7 @@ Completed user-authorized scope: replace the approximation gap with independentl
 
 ## Done 2026-12-01 — transmission spending and construction
 
-Built a separate static transmission view: annual FERC completed line miles by published voltage band, EIA capital additions, source receipts and a document-evidence bridge. Preserve the source categories, dollar year and missing periods. Public EIA SVG values are approximate digitizations, not raw Form 1 data. The screenshot's detailed Yes Energy series is not held. Use deterministic cached fetch/parse/validate commands; no new audit collection or changes to existing findings. The view retains 31 source observations, selects the latest held annual mileage for 2010–2025, and links 35 cited passages in 24 existing documents. See [methodology](docs/transmission-methodology.md) for scope, refresh commands and follow-on ideas.
+Built a separate static transmission view: annual FERC completed line miles by published voltage band, EIA capital additions, source receipts and a document-evidence bridge. Preserve the source categories, dollar year and missing periods. At that checkpoint, EIA SVG values were approximate digitizations; these were retired from the active view on December 4 in favor of numeric API inputs. The screenshot's detailed Yes Energy series is not held. Use deterministic cached fetch/parse/validate commands; no new audit collection or changes to existing findings. The view retains 31 source observations, selects the latest held annual mileage for 2010–2025, and links 35 cited passages in 24 existing documents. See [methodology](docs/transmission-methodology.md) for scope, refresh commands and follow-on ideas.
 
 **Validation:** 401 Python tests passed (10 optional-cache skips); 113 existing browser checks and six new view checks passed. All 17 pinned sources passed a fresh-download comparison.
 

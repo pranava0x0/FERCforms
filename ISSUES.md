@@ -1,5 +1,15 @@
 # Issues
 
+## 2026-12-04 · transmission API validation and data provenance
+
+- Retired SVG-digitized EIA financial values from the active pipeline and view. EIA's article has no linked numeric table, and its electricity API catalog does not expose the Ventyx-derived transmission-spending series. The replacement option is explicitly our Form 1 population adjusted with numeric EIA GDPDIUS, checked against quarterly values; original approximations remain in a retired archive.
+- **Pagination defect caught:** a year/CID-only sort repeated 241 identities and omitted 241 other facts across 187 pages. Publication failed on duplicate identity. The request now sorts by year, CID, report ID and element name; cached pages are keyed by the full query, so the bad capture cannot be reused.
+- Cross-format check found 104 monetary strings where XLSX omits the JSON value’s trailing `.00`. Exact Decimal comparison preserves equality without rounding; every source value remains in its hashed capture.
+- Added complete JSON-API comparison for all held dataset-44 transmission facts and columns. Cache pointers can move during live checks, so verification uses the canonical export's recorded hash. A changed publisher vintage stops verification until a reviewed refresh.
+- December 4 FERC export: publication metadata changed, all 18,670 held facts unchanged. Matching-filing coverage, nil totals, component gaps and footnote omissions remain disclosed; validating source agreement does not validate utilities' accounting or every Form 1 schedule.
+- All 16 mileage PDFs and all eight large-load source PDFs matched fresh downloads. One Virginia download timed out on the first pass; retry succeeded and the failure/recovery remain logged.
+
+
 ## 2026-12-01 · numeric Form 1 additions
 
 - **Added:** official dataset 44 supplies numeric 2011–2025 plant additions; the EIA approximation remains a separate real-dollar series. Whole-filing revision selection avoids double-counting 194 older matching filing versions.
