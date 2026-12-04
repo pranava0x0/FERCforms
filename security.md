@@ -1,6 +1,6 @@
 # Security & Supply-Chain Log
 
-Per [CLAUDE.md](CLAUDE.md), check advisories before package changes.
+Per [AGENTS.md](AGENTS.md), check advisories before package changes.
 
 ## Advisory sweeps
 
@@ -15,6 +15,8 @@ Per [CLAUDE.md](CLAUDE.md), check advisories before package changes.
 
 **Last updated:** 2026-12-04.
 
+Private preflight follow-up (PR #21): refreshed the same 131,797-byte advisory index (SHA256 `15733228a70f2a3bf2b665b323761d4b8cd89aeeaa78473a27d7f788c5e59462`), with no applicable listed package advisory and no new runtime dependency. Checked loopback Host/Origin/session controls, bounded disposable PDF parsing, text-only rendering, explicit atomic owner-only export and blocked Git publication paths. Nine feature/test files had no credential-pattern matches. Additional regressions cover FIFO inputs, deeply nested/invalid UTF-8 JSON, oversized length headers, session readiness and edits during export. [Validation and limits](docs/private-preflight-validation-2026-11-28.md); receipt `data/sources/private-preflight-security-20261128.json`.
+
 ## Dependency and application posture
 
 - Python pipeline dependencies remain in `requirements.txt`; no new runtime package or backend was added for the brief. Optional browser tests use `requirements-dev.txt` and Python >=3.10. Playwright 1.65.2 was installed in an isolated test environment after the advisory review.
@@ -28,3 +30,5 @@ Detailed review: [security-review-2026-11-28.md](docs/security-review-2026-11-28
 ## Notes
 
 FERC's challenge-protected audit index remains browser-captured; no challenge-solving or authentication bypass was introduced. Refresh the advisory index before future dependency changes. The index review is an applicability check against that feed, not a comprehensive vulnerability or penetration test.
+
+State/navigation follow-up: no package or service was added. Return-navigation tests check that the public request has no draft data or referrer and that browser history cannot restore a review. A valid public PDF reproduced the 30-second CPU ceiling; its allowance is now 40 seconds within the existing 45-second outer deadline. Stopped workers reveal only a safe reason/exit status and never save partial output. Source, input, memory, local-export and no-storage boundaries remain enforced. See `data/sources/preflight-parser-limit-20261128.json`.

@@ -1,0 +1,77 @@
+{
+  "scope": "Only verified public Southern California Edison input; no private filing",
+  "input_report_id": "2022-06-30_southern-california-edison_ca-a19-08-013-track-3-decision",
+  "before_cli": {
+    "report_id": "2022-06-30_southern-california-edison_ca-a19-08-013-track-3-decision",
+    "returncode": 2,
+    "seconds": 31.696,
+    "output_created": false,
+    "error": "Preflight: PDF parsing reached the local CPU time limit; no review was saved"
+  },
+  "worker_only_success": {
+    "report_id": "2022-06-30_southern-california-edison_ca-a19-08-013-track-3-decision",
+    "result_keys": [
+      "pages"
+    ],
+    "pages": 114,
+    "response_bytes": 213179,
+    "exitcode": 0,
+    "seconds": 25.318,
+    "cpu_seconds": 24.803,
+    "peak_rss": 113557504,
+    "peak_rss_unit": "bytes on macOS"
+  },
+  "change": {
+    "cpu_seconds_before": 30,
+    "cpu_seconds_after": 40,
+    "wall_seconds": 45,
+    "maximum_pages": 500,
+    "maximum_input_mib": 50,
+    "posix_data_segment_gib": 1
+  },
+  "decision": "Allow the valid document more CPU within the existing wall-clock deadline. Do not retry failed parses or save partial reviews.",
+  "after_pinned_cases": [
+    {
+      "input_report_id": "2025-06-12_pacific-gas-and-electric_ca-a24-02-012-d25-06-007-erra",
+      "same_question_fingerprint": true,
+      "same_draft_fingerprint": true,
+      "current_seconds": 11.072,
+      "pinned_seconds": 5.848
+    },
+    {
+      "input_report_id": "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
+      "same_question_fingerprint": true,
+      "same_draft_fingerprint": true,
+      "current_seconds": 6.832,
+      "pinned_seconds": 4.282
+    },
+    {
+      "input_report_id": "2022-06-17_vermont-electric-utilities_vt-22-0334-inv-net-metering-order",
+      "same_question_fingerprint": true,
+      "same_draft_fingerprint": true,
+      "current_seconds": 2.712,
+      "pinned_seconds": 1.277
+    },
+    {
+      "input_report_id": "2020-11-12_vermont-electric-utilities_vt-20-0097-inv-net-metering-order",
+      "same_question_fingerprint": true,
+      "same_draft_fingerprint": true,
+      "current_seconds": 4.405,
+      "pinned_seconds": 1.243
+    },
+    {
+      "input_report_id": "2022-06-30_southern-california-edison_ca-a19-08-013-track-3-decision",
+      "same_question_fingerprint": true,
+      "same_draft_fingerprint": true,
+      "current_seconds": 26.999,
+      "pinned_seconds": 25.205
+    }
+  ],
+  "oversized_public_input": {
+    "report_id": "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
+    "pages": 507,
+    "maximum_private_input_pages": 500,
+    "status": "rejected_before_text_extraction",
+    "output_created": false
+  }
+}

@@ -25,6 +25,13 @@
 - **Checked, unsuitable sources:** Berkeley Lab’s July 2026 price-trends workbook reports total-IOU CapEx, not transmission-only spending; EIA-411 planned additions do not measure completed miles. Revisit only with new source evidence.
 - [Methods, source receipts, commands and next ideas](docs/transmission-methodology.md). The existing 490-document audit/reference corpus is unchanged.
 
+## 2026-11-28 · private filing preflight
+
+- **Fixed · asynchronous reviewer state:** clearing invalidates delayed imports; Python code-point citations convert to JavaScript UTF-16 offsets; session readiness enables an already-selected packet; an export of an earlier revision cannot mark newer edits as saved. Each has a browser regression. Private text fields disable browser helpers, page exit clears state before history restoration, and deep draft jumps retain visible navigation without private URL state.
+- **Fixed · local input/export boundaries:** descriptor-level checks reject pipes; malformed/deep JSON and oversized length headers fail cleanly; disposable PDF parsing has bounded resources; archive installs can export privately without a Git registry. Output remains exclusive, owner-only and outside Git roots. Stopping the server does not clear an open browser tab.
+- **Fixed in the private catalog · source quality:** generic citation lists, witness biographies and exhibit inventories no longer drive questions. Caption receipts distinguish adoption/issuance, service/filing and printed document dates. The held SWEPCO application URL actually contains March 6, 2026 supplemental testimony; Rhode Island's transmittal is August 30, 2024; Dickens testimony has only a verified cover month and stays undated. Shared seed/report corrections remain for the concurrent corpus session; this PR preserves its files.
+- **Deferred · access and evaluation:** MI returned 403, OH returned non-PDF content, and Kansas live rechecks timed out (held copies remain available). Nevada's notice date is image-only. No alternate URL, challenge bypass or new OCR dependency was used. Human relevance and time-saving evaluation remain open. [Coverage, tests and receipts](docs/private-preflight-validation-2026-11-28.md).
+
 ## 2026-11-28 · VA/SC brief, integration and browser security
 
 - **Fixed · GitHub #20:** optional Playwright updated to 1.65.2; maintained Chrome launches with explicit sandboxing. A live command-line regression checks version and rejects sandbox-disabling flags. [Security review](docs/security-review-2026-11-28.md).
@@ -248,3 +255,11 @@ Living audit trail. Each bug: date · area · description · root cause (**code 
 ## 2026-12-01 — SC order-number matches can select compliance cover sheets
 
 SC docket tables mix filings and Orders. A regex over row text mentioning 2025-757 initially selected a later compliance filing's cover sheet. Corrected the SC discovery adapter to accept `/Attachments/Order/<uuid>` only, with the row's order metadata. Regression test excludes `/Attachments/Matter/` even when it mentions the same order number. No cover sheet was seeded. The timeline preserves the distinction between the approved agreement to seek generic review and adoption of particular tariff amounts.
+
+## 2026-11-28 — reports buried below summaries; tool return paths
+
+Fixed the first-page report depth by closing optional corpus summaries behind one disclosure. Twenty rendered collection/viewport checks now keep the first report inside the first screen. Added closed-card source actions and explicit tool return links. A reproduced return-link failure after editing a deep private note led to a sticky Explorer action; returning clears private state without sending draft data or a referrer. Measurements: `docs/navigation-uat-2026-11-28.json`.
+
+## 2026-11-28 - valid PDF reached the worker CPU limit
+
+The 114-page Southern California Edison Track 3 decision intermittently failed under both tested extractors. An isolated CLI replay identified the 30-second CPU limit (31.696 seconds wall time), rather than an invalid PDF. No partial review was saved. The CPU allowance is now 40 seconds within the existing 45-second wall-clock deadline; file, page, text, memory and export limits are retained. CPU-limit exits have a specific error, and other stopped workers expose only their exit status. A simulated limit-exit regression checks cleanup. Public before/after evidence is in `data/sources/preflight-parser-limit-20261128.json`; no automatic retry was added.

@@ -1279,3 +1279,27 @@ a:hover { color: var(--accent-hover); }
 .topic-evidence h3 { font-size: 14px; overflow-wrap: anywhere; }
 
 #jurisdiction { width: 100%; min-height: 44px; padding: 8px; font: inherit; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface); }
+
+/* Reports come before optional collection summaries. */
+.site-tools { display:flex; align-items:center; gap:12px; }
+.tool-link,.card-source { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 12px; flex:none; }
+.collection-note { max-width:1180px; margin:8px auto 0; padding:0 16px; color:var(--text-muted); font-size:13px; }
+.corpus-overview { max-width:1148px; margin:8px auto 0; border-block:1px solid var(--border); }
+.corpus-overview > summary { min-height:44px; padding:10px 12px; cursor:pointer; font-weight:600; }
+.corpus-overview .intro { margin-top:8px; }
+.corpus-overview[open] { padding-bottom:16px; }
+.card-source { font-size:13px; border:1px solid var(--border); border-radius:6px; background:var(--surface); }
+@media(max-width:1023px) {
+  .tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; }
+  .tab { min-width:0; white-space:normal; justify-content:space-between; text-align:left; padding:8px 10px; border-radius:6px; }
+}
+@media(max-width:639px) {
+  .tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .brand-mark { display:none; }
+  .brand-text strong { font-size:16px; }
+  .site-tools { gap:6px; }
+  .tool-link { padding-inline:6px; }
+  .hero { margin-top:12px; }
+  .hero-title { font-size:24px; }
+  .corpus-overview { margin-inline:16px; }
+}

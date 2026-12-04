@@ -1516,8 +1516,8 @@
     {
       "title": "What did reliability spending deliver?",
       "pattern": "reliability|outage|storm|resilien",
-      "documents": 25,
-      "passages": 49,
+      "documents": 26,
+      "passages": 50,
       "document_ids": [
         "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
         "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
@@ -1526,6 +1526,7 @@
         "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
         "2024-04-18_delmarva-power-light_de-22-0897",
         "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
+        "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
         "2024-09-04_virginia-electric-power_pur-2024-00137",
         "2024-10-09_public-service-electric-gas_nj-er23120924",
         "2024-10-24_florida-iou_fl-20240010-ei-psc-2024-0459-fof-ei",
@@ -1550,8 +1551,8 @@
     {
       "title": "How are fuel costs passed through?",
       "pattern": "fuel cost|fuel factor|hedg|purchased power",
-      "documents": 31,
-      "passages": 36,
+      "documents": 32,
+      "passages": 37,
       "document_ids": [
         "2012-12-21_florida-iou_fl-120001-ei-psc-12-0664-fof-ei",
         "2021-08-25_aes-indiana_in-38703-fac132",
@@ -1562,6 +1563,7 @@
         "2024-07-31_entergy-louisiana_la-u-36959-global-settlement",
         "2024-11-14_el-paso-electric_puct-57149-preliminary-order",
         "2025-01-29_northern-indiana-public-service_in-38706-fac145",
+        "2025-02-28_massachusetts-program-administrators_ma-24-140-24-149-efficiency-order",
         "2025-03-25_el-paso-electric_puct-57149-city-testimony",
         "2025-03-25_el-paso-electric_puct-57149-opuc-testimony",
         "2025-04-01_el-paso-electric_puct-57149-staff-testimony",
@@ -1588,7 +1590,7 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 493,
+  "corpus_documents": 497,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "source_updated_at": "2026-12-04T10:16:17.711Z",

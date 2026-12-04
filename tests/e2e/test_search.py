@@ -59,6 +59,7 @@ def test_back_cancels_a_queued_search(page_factory):
     stays on the same tab."""
     p = page_factory()
     p.route("**/findings_*.json", lambda route: (p.wait_for_timeout(1500), route.continue_()))
+    p.click('#corpus-overview > summary')
     p.click('.pattern-card[data-value="Depreciation"]')
     p.wait_for_timeout(500)
     p.fill(".hero .search-input", "gas")
