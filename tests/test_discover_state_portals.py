@@ -63,3 +63,26 @@ def test_reviewed_ingestion_is_idempotent_and_refuses_mutation(tmp_path, monkeyp
     pdf.write_bytes(b'changed')
     with pytest.raises(ValueError, match='hash differs'):
         portals.ingest(seeds,receipt)
+
+
+def test_sc_orders_table_excludes_compliance_and_proposed_filings():
+    html='''<table><tr><td>2025-757 Final Order</td><td><a href="/Attachments/Order/57f7c237-b3d5-49ed-8535-ea2fdbee50d5">PDF</a></td></tr>
+    <tr><td>Compliance with 2025-757</td><td><a href="/Attachments/Matter/5dfc0e6b-0234-41be-82f6-231b6637a47d">Cover sheet</a></td></tr></table>'''
+    rows=portals.document_links(html,'https://dms.psc.sc.gov/Web/Dockets/Detail/119377','SC')
+    assert len(rows)==1 and '2025-757 Final Order' in rows[0]['label']
+    with pytest.raises(ValueError):portals.validate('SC','https://example.gov/Attachments/Order/a')
+
+
+def test_va_returned_names_only_and_sensitive_versions_excluded():
+    docs=[dict(Document_Name='Final Order',FileName='8fy601!.PDF',Date_Filed='2026-11-24',DocID=1),
+          dict(Document_Name='Confidential testimony',FileName='private.PDF',Date_Filed='2026-11-24',DocID=2)]
+    rows=portals.va_links(docs,'https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments')
+    assert len(rows)==1 and rows[0]['url'].endswith('8fy601%21.PDF')
+    docs[0]['FileName']='../../unrelated.PDF'
+    with pytest.raises(ValueError):portals.va_links(docs,'https://www.scc.virginia.gov/')
+
+
+def test_va_requires_exact_case_identity(monkeypatch):
+    monkeypatch.setattr(portals,'fetch_index',lambda *args: ('[{"Case_Number":"PUR-2025-00001","MATTER_NO":1}]','url'))
+    with pytest.raises(ValueError,match='identity'):portals.va_index(None,'PUR-2026-00131',{})
+    with pytest.raises(ValueError,match='exact PUR'):portals.va_index(None,"PUR-2026-00131' or 1 eq 1",{})

@@ -66,3 +66,10 @@ BACKOFF_BASE_SECONDS: int = 10         # exponential backoff start on 429/5xx
 # Below this many extractable characters per page, treat the page as image-only
 # (scanned) and flag the report for OCR rather than emitting blank text.
 MIN_TEXT_CHARS_PER_PAGE: int = 50
+
+# Separate transmission series; does not mutate the audit-report schema.
+TRANSMISSION_DIR: Path = DATA_DIR / "transmission"
+TRANSMISSION_CACHE: Path = RAW_DIR / "transmission"
+TRANSMISSION_INDEX: str = "https://www.ferc.gov/staff-reports-and-papers"
+PLANT_PAGE: str = "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/"
+PLANT_ENDPOINT: str = "https://data.ferc.gov/api/v1/dataset/44/"

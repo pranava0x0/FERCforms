@@ -1,0 +1,1782 @@
+{
+  "version": 1,
+  "validated_at": "2026-12-04T14:37:40.658065+00:00",
+  "endpoint": "https://data.ferc.gov/api/v1/dataset/44/",
+  "source_updated_at": "2026-12-04T10:16:17.711Z",
+  "snapshot_sha256": "6e9b738fdc902dfee54d2e696bf323f3e7cb9f16a67819e9c53a9f7b9497a3a4",
+  "export_sha256": "567fa5d2c2895fb8040e90a435171b6da26de7129d51a4c1ddc739aaf39cc4cd",
+  "facts_compared": 18670,
+  "columns_compared": [
+    "CID",
+    "Entity_Name",
+    "Element_Local_Name",
+    "Unit_Local_Name",
+    "Fiscal_Year",
+    "Fact_Numerical_Value",
+    "Accepted_Timestamp",
+    "Report_Id",
+    "Dts_Name",
+    "Form_Type",
+    "Report_Year",
+    "Report_Period",
+    "Description",
+    "Tree_Sequence",
+    "Tree_Depth",
+    "Reln_Order",
+    "Dimension_Local_Name",
+    "Member_Local_Name",
+    "Fiscal_Period",
+    "Period_Start",
+    "Period_End",
+    "Period_Instant",
+    "Fact_Value",
+    "Properties",
+    "Submission_Type",
+    "Has_Footnote"
+  ],
+  "pages": [
+    {
+      "offset": 0,
+      "rows": 100,
+      "sha256": "331e52c050eacfe865c5d69abb66b5eb0e510f80af1b3c822faccd6332c53140"
+    },
+    {
+      "offset": 100,
+      "rows": 100,
+      "sha256": "2eff59f830894e89e1fefb10d978807ee2fd3bd09ff3762ce48cf77ba8a76d60"
+    },
+    {
+      "offset": 200,
+      "rows": 100,
+      "sha256": "5f67dc29504896d8cd7d714b99aa2e67fdfd30848c9500d7bda518ec5e95fc95"
+    },
+    {
+      "offset": 300,
+      "rows": 100,
+      "sha256": "6cbc8440af51eb79d0423227f0cd88ed5e03e7dd9d5c3a24c7ad0ab12b464359"
+    },
+    {
+      "offset": 400,
+      "rows": 100,
+      "sha256": "8753809bd314dea219a5a3ea086e04b0393a6db9d76c9d104a05e13b8c37de62"
+    },
+    {
+      "offset": 500,
+      "rows": 100,
+      "sha256": "8fbc675196953d3ad93ac9899c32d06956729edc670ec9ce9954d13b2412ac30"
+    },
+    {
+      "offset": 600,
+      "rows": 100,
+      "sha256": "3048dd5bd88fc638260bfde8eff64b5e421c2cfb6b65d72e688613c1bd186ba5"
+    },
+    {
+      "offset": 700,
+      "rows": 100,
+      "sha256": "c8414d1e1742803eecd9f21499b451a5a64d42f1dadd19ae1901e5505b389118"
+    },
+    {
+      "offset": 800,
+      "rows": 100,
+      "sha256": "76b9cf1fa0b5051de692ada723ed85e888149e621b777041127b6a9e73eab79c"
+    },
+    {
+      "offset": 900,
+      "rows": 100,
+      "sha256": "3c93ff79d292b72b27177372b75c36fb103b1509013a5c0011686851d6abfbe1"
+    },
+    {
+      "offset": 1000,
+      "rows": 100,
+      "sha256": "e407304a28025400579dd32f190dba54429754b7842bed6cd18bcece4eebe6fd"
+    },
+    {
+      "offset": 1100,
+      "rows": 100,
+      "sha256": "183bc5818a617022223a74ca2521005e027a015a3882efa49eb510d8cb92481c"
+    },
+    {
+      "offset": 1200,
+      "rows": 100,
+      "sha256": "1d43a0bcbb19e1d78ad476234e7ff7ea5713f0770065ad8e7f3a936c805f9b68"
+    },
+    {
+      "offset": 1300,
+      "rows": 100,
+      "sha256": "840a0a27d79df56d911efbb0b68e1786f2636a5ab4c5598c8d4cb0d988eacd68"
+    },
+    {
+      "offset": 1400,
+      "rows": 100,
+      "sha256": "fdcadb0735a80bca5e7e3920b891f1785278aa1faf886018e49d3d9e6aa10b33"
+    },
+    {
+      "offset": 1500,
+      "rows": 100,
+      "sha256": "d774ae63b0c0177eb67fb284b35d778e940b7b697fc0a3324355a1e680c48fa2"
+    },
+    {
+      "offset": 1600,
+      "rows": 100,
+      "sha256": "cba10528b150c5f406c542bb77fe70eb394561b00a15aa1f7a9ec1a16abadb40"
+    },
+    {
+      "offset": 1700,
+      "rows": 100,
+      "sha256": "11bcfdac6a663fe1a76b33ca30fddc66b8ba014ce8c9525b7eb9e0cd695f84fc"
+    },
+    {
+      "offset": 1800,
+      "rows": 100,
+      "sha256": "1b92db2fa8afa0fa2c347293890e11a6604c315dfd898142d0b2e6bb5a3c1885"
+    },
+    {
+      "offset": 1900,
+      "rows": 100,
+      "sha256": "8c4712355a38d2421c5d5fc03070d4532d2ce7780712cfefa3ede4e920788530"
+    },
+    {
+      "offset": 2000,
+      "rows": 100,
+      "sha256": "06b3d25467be6a4aeb86bc537bf59aba58623eb2ad0e5e3ea58778a5c84df055"
+    },
+    {
+      "offset": 2100,
+      "rows": 100,
+      "sha256": "f56efa7930382a84bfcf51db85d4f0096b9eab66a653b71ee0661954a53a8046"
+    },
+    {
+      "offset": 2200,
+      "rows": 100,
+      "sha256": "708b96016a6f81b4edb408f342d58898468fffbddc3eeac2f7d2fc7e7c0b019d"
+    },
+    {
+      "offset": 2300,
+      "rows": 100,
+      "sha256": "16935bdbcc134fa988656452d9b28f0ba5abb891ed89e8c45a481cb6836ddb0c"
+    },
+    {
+      "offset": 2400,
+      "rows": 100,
+      "sha256": "3a9a92897892766302dfe952418f08e6afec888d4e6d491abb64209b1690484f"
+    },
+    {
+      "offset": 2500,
+      "rows": 100,
+      "sha256": "4beb27f9e1f6cb6f25005321c85cc458ab9b3f151d14e3aae2bf9cc8da2248f1"
+    },
+    {
+      "offset": 2600,
+      "rows": 100,
+      "sha256": "73a3e698721628d316c08571babd0dbbbf4de117d6513096c81f14d51963299d"
+    },
+    {
+      "offset": 2700,
+      "rows": 100,
+      "sha256": "81867e426205203d35eab54a32597d66660c72a224e1295787ba3750ddac21ec"
+    },
+    {
+      "offset": 2800,
+      "rows": 100,
+      "sha256": "ef585715bda0794333c8d8ee54039ee67c094342ecea05af114c3e60206f2341"
+    },
+    {
+      "offset": 2900,
+      "rows": 100,
+      "sha256": "3c54e574fe61bb52d9cfa1e13739eb77cffc8115c2b4e6b19db0f0558bc2cf3c"
+    },
+    {
+      "offset": 3000,
+      "rows": 100,
+      "sha256": "e867be475fdebf665d6058bb71d7a2dae2c72b8333e691e90d6facd7dd39f4cb"
+    },
+    {
+      "offset": 3100,
+      "rows": 100,
+      "sha256": "3e5ec321a0f6542be492a3ea92c18296f015cac092dfabedaf399b3959a467ba"
+    },
+    {
+      "offset": 3200,
+      "rows": 100,
+      "sha256": "d8f2ba771eb4e451bf11101c55961e7d689fdac3bbaad7dc7ad2ea2779ac5ecc"
+    },
+    {
+      "offset": 3300,
+      "rows": 100,
+      "sha256": "824af120e46a2475227a4af4f9cc0fa8badc1d37f701d3af72f38324587f24fb"
+    },
+    {
+      "offset": 3400,
+      "rows": 100,
+      "sha256": "9ad61c8dfe0e9bb9a68ac4b4a1a248636488df0ffd2651fe3bcdb15e3f760dfd"
+    },
+    {
+      "offset": 3500,
+      "rows": 100,
+      "sha256": "db6c68b09056f63aa36ec6a37e703652c8658509f83c4c26bed520a444d5920c"
+    },
+    {
+      "offset": 3600,
+      "rows": 100,
+      "sha256": "0b6a84aadb2e03933a6a82b8c0f7a5c442ca667136ee0a42c20f39995e56f580"
+    },
+    {
+      "offset": 3700,
+      "rows": 100,
+      "sha256": "9c0815c49d429e6203b8d6446a5d3ad2c1161e9bfcca0214f00ea81629aa6346"
+    },
+    {
+      "offset": 3800,
+      "rows": 100,
+      "sha256": "406453e313a817d8299b57a9410c91d93bfb556e888dae2f3c412ebce7ae9a58"
+    },
+    {
+      "offset": 3900,
+      "rows": 100,
+      "sha256": "c2bf352b8a883473e776fd9fd9cb2e999465d4d387d93e6080de7b2ce961e175"
+    },
+    {
+      "offset": 4000,
+      "rows": 100,
+      "sha256": "8681dec6f3f70541a4a6f81ebd0741d4eb9cd8d5628acb8310b76d8963cc1a59"
+    },
+    {
+      "offset": 4100,
+      "rows": 100,
+      "sha256": "0e9df18e7609cc0707108074c4b2fa5961239b987619e6f134265f873e643632"
+    },
+    {
+      "offset": 4200,
+      "rows": 100,
+      "sha256": "3be4b99fa47389a4d44a195ad596af556aa496b618fb2456e2b37588d4a10f60"
+    },
+    {
+      "offset": 4300,
+      "rows": 100,
+      "sha256": "5e5e00526a5fd2f55580ce3fc3293525c4f9fdb5df14e09f6503e9c816356129"
+    },
+    {
+      "offset": 4400,
+      "rows": 100,
+      "sha256": "8737160082c9e53fb2d56ac6f1d827d597960d8bbc35b3d56f1c5336bfdaf859"
+    },
+    {
+      "offset": 4500,
+      "rows": 100,
+      "sha256": "3e3b56d1f62da1f7a9acdab51cacab7b5713af429783a6ec63464aff8abfb397"
+    },
+    {
+      "offset": 4600,
+      "rows": 100,
+      "sha256": "2a53e83efe1e828ecf31eb60fb8f9009454fa004ad2f8541ba14eaaa02e9aab4"
+    },
+    {
+      "offset": 4700,
+      "rows": 100,
+      "sha256": "e23fa9b0d8298164c359e15062fba2f4fedcfa4da8cfbd7f702ad69ae5a0f033"
+    },
+    {
+      "offset": 4800,
+      "rows": 100,
+      "sha256": "3dd0e351f654f3164ec44d64ddfb774945e85bd3ab3d933fb541c85e792982cc"
+    },
+    {
+      "offset": 4900,
+      "rows": 100,
+      "sha256": "2a80bf79586a7c9cb18f47f2c09ab3722aaa5797e4ba3898327f304e24a7ad05"
+    },
+    {
+      "offset": 5000,
+      "rows": 100,
+      "sha256": "85fb13d24d7fcb5c1de6ae9f3019cc3188af53b9dd220ab55c808a2882479a5c"
+    },
+    {
+      "offset": 5100,
+      "rows": 100,
+      "sha256": "a52a1d574c332fb78d3afdfb3de3e804efe5751f55bbf9203a4a135d5842855e"
+    },
+    {
+      "offset": 5200,
+      "rows": 100,
+      "sha256": "8e770aec502c55364469e5c74ff8e6e037850f202ec096edb78760244da113e8"
+    },
+    {
+      "offset": 5300,
+      "rows": 100,
+      "sha256": "22f14847fcd39434bee57c3b4253b409ede315dba472442537bc2373b05cfede"
+    },
+    {
+      "offset": 5400,
+      "rows": 100,
+      "sha256": "16a2634ffed7d664099b4171a4ddd350127680b5b5bcd9d28b8c9c91f37fae04"
+    },
+    {
+      "offset": 5500,
+      "rows": 100,
+      "sha256": "1b1d56eacee82dcef5b94273ad3c5c55c65a9223e18f38cd093e9f89777c0b61"
+    },
+    {
+      "offset": 5600,
+      "rows": 100,
+      "sha256": "09f768e4e8bd622a42ba5361284a31bb52536571fd670f467a0723d61238e2cd"
+    },
+    {
+      "offset": 5700,
+      "rows": 100,
+      "sha256": "6479258344a7cb4188e18507e1641f5cebc4f374ab5fc56b8c3debc0e3e0998d"
+    },
+    {
+      "offset": 5800,
+      "rows": 100,
+      "sha256": "62a2ba3da6476f159e5a960ee1a81662edc2ae6a910dabce525382b2ffed5ca9"
+    },
+    {
+      "offset": 5900,
+      "rows": 100,
+      "sha256": "c24a3e27e233afcad813f386ab582d5721ec885ba353345428d840f2a6389c98"
+    },
+    {
+      "offset": 6000,
+      "rows": 100,
+      "sha256": "e1100f4b462567355ec656745d4ba493ba6631956c41d24a7bb7516d500b27d1"
+    },
+    {
+      "offset": 6100,
+      "rows": 100,
+      "sha256": "808ac65b0b11fa7755bcc1d8845d1c858d9d7910094ab4460f456864eec7b28f"
+    },
+    {
+      "offset": 6200,
+      "rows": 100,
+      "sha256": "1e31ebed15dfd91d388acdc8e783331180b059ff7f2037dc27092b1748b35165"
+    },
+    {
+      "offset": 6300,
+      "rows": 100,
+      "sha256": "e87bd1ac4675c7593aca917078ea9c514e062b5a0415ec3b51b303180c599464"
+    },
+    {
+      "offset": 6400,
+      "rows": 100,
+      "sha256": "cb0533b1dabf55ea9f776ace8934a76e6eb2a05941d15803732c27e1873a4cc2"
+    },
+    {
+      "offset": 6500,
+      "rows": 100,
+      "sha256": "1099ff995613e7e84983aae080e7acc5aa6136be5d63d382d4eb02f28d1e76d4"
+    },
+    {
+      "offset": 6600,
+      "rows": 100,
+      "sha256": "b842dae88814d4bd21d8da51a7a91eae07b678e43292f8a63fa84d9cd1a594c0"
+    },
+    {
+      "offset": 6700,
+      "rows": 100,
+      "sha256": "2a6990f36d2fd879b4f3a005db04713a55d49b835203cbe8e6a96813cb834479"
+    },
+    {
+      "offset": 6800,
+      "rows": 100,
+      "sha256": "4d6c0bfa029bec27359a89fb0cfc4dbbb9ffee2a5016737da711b4c64facb62a"
+    },
+    {
+      "offset": 6900,
+      "rows": 100,
+      "sha256": "e6b44e2b7ac245f180c6d517c8a67569763e6e5ec1b69ac37fac9ec159d12fa2"
+    },
+    {
+      "offset": 7000,
+      "rows": 100,
+      "sha256": "07d16a68061ce3db07357400eb2b6d43396495ae821330bc6ec087d394466534"
+    },
+    {
+      "offset": 7100,
+      "rows": 100,
+      "sha256": "7095be9f48ca4f6d0924974a7667aafbb7bb36ae1d02809455e3af8d0ca69b07"
+    },
+    {
+      "offset": 7200,
+      "rows": 100,
+      "sha256": "7ddd6114311029bfbce90354c65ce54779e528a6b8ec75d12591b5e1675c0971"
+    },
+    {
+      "offset": 7300,
+      "rows": 100,
+      "sha256": "69b451dd3e435e36a4590b72862caf9da0b7af69314f4d09a1ce37ef71b9fd8c"
+    },
+    {
+      "offset": 7400,
+      "rows": 100,
+      "sha256": "16b286ebff698bafcbd1b497e7a35bbaffdd26b82e3eebedab04437216b8faa6"
+    },
+    {
+      "offset": 7500,
+      "rows": 100,
+      "sha256": "358ca128e4a0db832ced12eb32b8edc324aadc2d37425eaa8b1067c08eb47f03"
+    },
+    {
+      "offset": 7600,
+      "rows": 100,
+      "sha256": "a58e5b92d9fa9e47dba9c65770d95f136b282c5b47a7acd2e7144bd6bd00e97b"
+    },
+    {
+      "offset": 7700,
+      "rows": 100,
+      "sha256": "56c73a9612dbe284e10054f656065367cea808d18f955eb4cd18c16c72d418da"
+    },
+    {
+      "offset": 7800,
+      "rows": 100,
+      "sha256": "4259894ea0cad3834c2ff885dc3698b6ac2f622c05715a8eb452e7e6bcc9b967"
+    },
+    {
+      "offset": 7900,
+      "rows": 100,
+      "sha256": "c24e765cba4337a91ddf48035e9484aab1f34d5fe0f71e4513d86c76a8d6404b"
+    },
+    {
+      "offset": 8000,
+      "rows": 100,
+      "sha256": "ab8b0b6e1e7b232f73a9feb0dd7f5b887a9e63c37a9909a39ca69c878c48497a"
+    },
+    {
+      "offset": 8100,
+      "rows": 100,
+      "sha256": "e984e4befea945bf947e5912f1d96c2677362783fcb427cec777394879b65dd5"
+    },
+    {
+      "offset": 8200,
+      "rows": 100,
+      "sha256": "8a12d249f81f6930833238630aee4f24e7d5f4f42532d5eb48957673cff5420a"
+    },
+    {
+      "offset": 8300,
+      "rows": 100,
+      "sha256": "fabfb87f59e0a730a07858ce4c4c2c76f5e5682a89b6b913ce9f54267c16b9e2"
+    },
+    {
+      "offset": 8400,
+      "rows": 100,
+      "sha256": "737920dcdcb774eb1ccd327e088ffefa7ef6f453362dc19f72634e0d3f8198cf"
+    },
+    {
+      "offset": 8500,
+      "rows": 100,
+      "sha256": "7e75aade761951892184f7101e1e0af66f3da6842b00d66805a97d77beb8035c"
+    },
+    {
+      "offset": 8600,
+      "rows": 100,
+      "sha256": "2548fd32226e9efcef98fcb1116225f25a4152218db5d03852512c422e5c659c"
+    },
+    {
+      "offset": 8700,
+      "rows": 100,
+      "sha256": "06aa6495e68cefc32cf751fd83d90c0065a80b367d5a4b18eec9609d72e74d08"
+    },
+    {
+      "offset": 8800,
+      "rows": 100,
+      "sha256": "eb3a0b3b6ee76a6e9e6740d6e6e4404e18964fdc30f3272feac2db643172a742"
+    },
+    {
+      "offset": 8900,
+      "rows": 100,
+      "sha256": "848bbe486408a00fd6d576121b0ed138e34cd5da254e41107426bfcc946a8622"
+    },
+    {
+      "offset": 9000,
+      "rows": 100,
+      "sha256": "6fc299358a50dd00d079b92c0d156b257a164fc05dcec2e4527aa667856c9ca1"
+    },
+    {
+      "offset": 9100,
+      "rows": 100,
+      "sha256": "58934d0abf3d914e30565bbd2fee42b776c4862ffc76d5657373a917a87edd15"
+    },
+    {
+      "offset": 9200,
+      "rows": 100,
+      "sha256": "f14c5442ba580dab0216e8711de0246d25c31fcc76ed0c2d6b1de657f8c6a066"
+    },
+    {
+      "offset": 9300,
+      "rows": 100,
+      "sha256": "baa0ca865294c47468b953d6b0d40edbc8b5265c748240023ad85a16324a2ff6"
+    },
+    {
+      "offset": 9400,
+      "rows": 100,
+      "sha256": "7b36331a59a40eff354fc8fcf48773b8910c04f8d6c7981900f85494a52e4568"
+    },
+    {
+      "offset": 9500,
+      "rows": 100,
+      "sha256": "799f2e48ebd3c1f77016199822277863c3ce2760bcbde508a350d3edb963e5f9"
+    },
+    {
+      "offset": 9600,
+      "rows": 100,
+      "sha256": "b0ef1924c2ce464c836027ab7548fcbdedcbf184fe20c2947a5d9b541493d3a6"
+    },
+    {
+      "offset": 9700,
+      "rows": 100,
+      "sha256": "9c38f53660114fabfd7d4176d02813e6494aaec19e2da7b60045e8a2cd725223"
+    },
+    {
+      "offset": 9800,
+      "rows": 100,
+      "sha256": "58c01a82ea162467d8faba9435acde22650ce350e4ebbc0b9faa6198e75b9f01"
+    },
+    {
+      "offset": 9900,
+      "rows": 100,
+      "sha256": "4907d7c8ad47fede28e5da1fe543ee59782f816f3617d02e90a315a45074ffe5"
+    },
+    {
+      "offset": 10000,
+      "rows": 100,
+      "sha256": "80fbd728aa051cea5ca10812a65fbafcb858cd73c1aa9c5209a0c780e00897e5"
+    },
+    {
+      "offset": 10100,
+      "rows": 100,
+      "sha256": "66ecd8151e3c7386052fb9f7fba1f8ad6396a9e4129fe423714f2eb82e457640"
+    },
+    {
+      "offset": 10200,
+      "rows": 100,
+      "sha256": "e5c7e9d401c16b3fdf19c8c87535b10811181a4e08ad085e4a663103df9f8b59"
+    },
+    {
+      "offset": 10300,
+      "rows": 100,
+      "sha256": "ce6964e0f019fa0ca4e27cf1901e08f4d5167414a657990041956fc3193bdeca"
+    },
+    {
+      "offset": 10400,
+      "rows": 100,
+      "sha256": "21abc5051a7df754b39072f9cf8fdc506839c9a10ec3d10625e5fc415df90c98"
+    },
+    {
+      "offset": 10500,
+      "rows": 100,
+      "sha256": "a8e8b9ac18909e4d9d09e42f1ba668a59419fd1a411bfa8eb173d4478b73a6b0"
+    },
+    {
+      "offset": 10600,
+      "rows": 100,
+      "sha256": "485f83df22c1ba23f3c070398c810bb15ac4655753d3d29d68dd2b567c794e90"
+    },
+    {
+      "offset": 10700,
+      "rows": 100,
+      "sha256": "88e8a3d2130d6b5025450447db180c7dc377fe53aee035b7aca6ab1f1156678c"
+    },
+    {
+      "offset": 10800,
+      "rows": 100,
+      "sha256": "6f9cecd10d85731841650de2422b409f68cdcf3ab70b332f375da9baa8444fde"
+    },
+    {
+      "offset": 10900,
+      "rows": 100,
+      "sha256": "0758d98ab23ea54566e82e9f72ba4d3289682b96fbb0fa571129f4cd352d698a"
+    },
+    {
+      "offset": 11000,
+      "rows": 100,
+      "sha256": "a04d41215add7db45cfe9f377b21eadfd0d5d132cb3dcb72d333c7c755a3e8d1"
+    },
+    {
+      "offset": 11100,
+      "rows": 100,
+      "sha256": "039e6021181dc80904ecc819e2c97932b2cca75e77022f6866b93e71f0c26ca9"
+    },
+    {
+      "offset": 11200,
+      "rows": 100,
+      "sha256": "42ad6e868b95ebf1b3d6eb25e4eb65901dae3e24f0b2ad8bd0259a8ea6be918e"
+    },
+    {
+      "offset": 11300,
+      "rows": 100,
+      "sha256": "4c986ac5ae24fdd99f0c1f272b6c96e2152959214505e6fe718ec059206a19d2"
+    },
+    {
+      "offset": 11400,
+      "rows": 100,
+      "sha256": "66250ae41ca2c148e1eb892cf350ef763a1d3e6d5ffbcd8d09c03d8593bcd42b"
+    },
+    {
+      "offset": 11500,
+      "rows": 100,
+      "sha256": "372559ed6b80112bd6fa805a37a5e99282b46ee8b8612e93f34e1c2c62e7c05e"
+    },
+    {
+      "offset": 11600,
+      "rows": 100,
+      "sha256": "41c2aa7b7e756044971be349e10d2a14d4495a58af9d828885471f6401659db7"
+    },
+    {
+      "offset": 11700,
+      "rows": 100,
+      "sha256": "dc97d544044743217f5eba3e586e4da1c538aaa97310cb8f7e567aefad5ecfdb"
+    },
+    {
+      "offset": 11800,
+      "rows": 100,
+      "sha256": "833abd159cd8da27a217b7de7c19698e500758c020faca0765b1f672685506e0"
+    },
+    {
+      "offset": 11900,
+      "rows": 100,
+      "sha256": "a67e087efa44c4b9ab273e6b94aca5045133618cb11e840a85599cf0e6a2f415"
+    },
+    {
+      "offset": 12000,
+      "rows": 100,
+      "sha256": "21a0cf0662367270940db90c9b401c5809ab64e9e68473e2f22e1a5d16c638b2"
+    },
+    {
+      "offset": 12100,
+      "rows": 100,
+      "sha256": "5401c86713a6b7ba62840255972186372adef92a34d0e743ca38ada2e1a2fb79"
+    },
+    {
+      "offset": 12200,
+      "rows": 100,
+      "sha256": "de5c7e853b124509d0945354c801df0e72f01408c99e0390ce9a2c82b812912a"
+    },
+    {
+      "offset": 12300,
+      "rows": 100,
+      "sha256": "5c1e5928f4d57d8c2223d8804ad41524c5ce5ae91206e33ab14ac07af7f6c51e"
+    },
+    {
+      "offset": 12400,
+      "rows": 100,
+      "sha256": "fdce3c4cde29f67a0c1e06ac7c811c19bd917c6e3811fe0240e5a3d92c2112b1"
+    },
+    {
+      "offset": 12500,
+      "rows": 100,
+      "sha256": "319b6bdb6c25b014845314e328054b4c10d72f771d1ffa42682b6eb42863f305"
+    },
+    {
+      "offset": 12600,
+      "rows": 100,
+      "sha256": "11a9bd036b93b2411e7d1bf5fae6fce7e40808ff9b194c586411e4653c8ab26a"
+    },
+    {
+      "offset": 12700,
+      "rows": 100,
+      "sha256": "b13aad834ff16fb922cb7901e092f8e150dc8316a2de39f0ab31ef1d57e4f2de"
+    },
+    {
+      "offset": 12800,
+      "rows": 100,
+      "sha256": "a6392aea19113e78704ca8adbf7ed0d5d9ff6cb7a8b61d42e7167d0c977359cf"
+    },
+    {
+      "offset": 12900,
+      "rows": 100,
+      "sha256": "848d92d85040cc2b7c3fe87fe6cb9bf826bcb57aa691c1760ed839c2936629dd"
+    },
+    {
+      "offset": 13000,
+      "rows": 100,
+      "sha256": "7e874f915768e43e9043711489bc75b55e5b521d43db5b05ffad09ef4c79df2d"
+    },
+    {
+      "offset": 13100,
+      "rows": 100,
+      "sha256": "b1646e10c74563925311c4b91a03aac309517e4e668644a4914bc14ee54b0c9a"
+    },
+    {
+      "offset": 13200,
+      "rows": 100,
+      "sha256": "07528e0869719f4dc369c0fe85814f3050f033b593e91767181193c503a51068"
+    },
+    {
+      "offset": 13300,
+      "rows": 100,
+      "sha256": "bf41c744d1a842bc0fc8228162cbcbf457ba858c0b139eafbb6396ca8e5b7b29"
+    },
+    {
+      "offset": 13400,
+      "rows": 100,
+      "sha256": "ef5690644a0cf202a69714864e9b8e5c70cab17d6464175a2126b9245eaeb217"
+    },
+    {
+      "offset": 13500,
+      "rows": 100,
+      "sha256": "331c12d6e2004b229ae2fa6e19cdc6f0db35977a33d0f08f554964f276f459cd"
+    },
+    {
+      "offset": 13600,
+      "rows": 100,
+      "sha256": "cc0a26d37ba47d18c073e77d56b1647dfcec8c6a78046cd34e7fa50ccebb50e5"
+    },
+    {
+      "offset": 13700,
+      "rows": 100,
+      "sha256": "6a0b0eb41f0b34b6811e892bf3e5c4ec9ba750a1202a93246adc0b2df3652759"
+    },
+    {
+      "offset": 13800,
+      "rows": 100,
+      "sha256": "b1f573e992595323d6e840c17f781647bd2237c0a08fde71a1526249edfcd396"
+    },
+    {
+      "offset": 13900,
+      "rows": 100,
+      "sha256": "01b63150509541c422306ae0da991924fb57b4a3ee8b998e474d37edd469fc1b"
+    },
+    {
+      "offset": 14000,
+      "rows": 100,
+      "sha256": "aaa40367aa3baf2fc7bc4c65b75103bfdbfd2201bdbb351cd1a7cb837d67b553"
+    },
+    {
+      "offset": 14100,
+      "rows": 100,
+      "sha256": "34ebedba0a450ba359ee4b5b4def4918bca3f1786628986d0e7c7257f8570748"
+    },
+    {
+      "offset": 14200,
+      "rows": 100,
+      "sha256": "a7d55b10f2af0ebb5bf79ff464ee083fb1ea16051c4f0f27ddced14eac564716"
+    },
+    {
+      "offset": 14300,
+      "rows": 100,
+      "sha256": "4bb1ccfff05974e5e4c60ce99d6952670e719d4754d0ac3eba22e008fdd231c6"
+    },
+    {
+      "offset": 14400,
+      "rows": 100,
+      "sha256": "1bf8b515a2ad153e613c2fab6956f46176a68e2dedcae637ea071007a7f28b3e"
+    },
+    {
+      "offset": 14500,
+      "rows": 100,
+      "sha256": "92bec37b0a889d6fd528c9afef9479ab193f0072eb843e7d4314e0026e8c284e"
+    },
+    {
+      "offset": 14600,
+      "rows": 100,
+      "sha256": "66b96fa73178780cc21004604160090c1e1fe2a46a6a03e48089760ebacb605d"
+    },
+    {
+      "offset": 14700,
+      "rows": 100,
+      "sha256": "ea8766e886722b5489dd5bc5770bd2a7b199b3191f8896fe6bc978d3fbce3535"
+    },
+    {
+      "offset": 14800,
+      "rows": 100,
+      "sha256": "cf06f4914606d1a365d1e784b757185a752a9a5cfd583df69c0455994a1c89dd"
+    },
+    {
+      "offset": 14900,
+      "rows": 100,
+      "sha256": "e84ecc5de2d8999e67d9b98350d9c62fe00f99d614b9cbdfdb3a8e6d5ed05236"
+    },
+    {
+      "offset": 15000,
+      "rows": 100,
+      "sha256": "0a588d3a9cf8f30a8f963cfc0e41c4cb20ec41aa223a9dc31d7365c830abd1a4"
+    },
+    {
+      "offset": 15100,
+      "rows": 100,
+      "sha256": "1b31bd4962fccbc9d203765a2f27bead187b7800752546cc15cea795786bb979"
+    },
+    {
+      "offset": 15200,
+      "rows": 100,
+      "sha256": "ee71c09bdf07b987ab522b0f456aff35352a67e7192477bd4dd4be1ed0cb5ce6"
+    },
+    {
+      "offset": 15300,
+      "rows": 100,
+      "sha256": "bf70b3006090b885f8f63c99439a0b163f955b9390abc147774458dbdb049434"
+    },
+    {
+      "offset": 15400,
+      "rows": 100,
+      "sha256": "917076a02f5dc20ea04ccb3aca714e877d511192cc6ff9f70422148b2449fced"
+    },
+    {
+      "offset": 15500,
+      "rows": 100,
+      "sha256": "ff66fa20368f831177e82f1cc71b00d7877cb1fa736a61e93bddb311c45c3a5c"
+    },
+    {
+      "offset": 15600,
+      "rows": 100,
+      "sha256": "2a76b17136c406c1986987333e5ee6e4f716d9e70509db8e508cdd1404141afd"
+    },
+    {
+      "offset": 15700,
+      "rows": 100,
+      "sha256": "0797c8194c63e396e1b4072013584ca2696a7166e069cf757c242799c74ae163"
+    },
+    {
+      "offset": 15800,
+      "rows": 100,
+      "sha256": "4550e388faea642604a652b12e269a6abeebed30db3c637f5c76cee4d4009d72"
+    },
+    {
+      "offset": 15900,
+      "rows": 100,
+      "sha256": "b0a3e199e7fa38b82504664c8c882163bef02a6867e00f371073c929e4839ed6"
+    },
+    {
+      "offset": 16000,
+      "rows": 100,
+      "sha256": "7754cc877036f6a9bdc86d1ebffe46c449bba321cb32a59829367d909338454a"
+    },
+    {
+      "offset": 16100,
+      "rows": 100,
+      "sha256": "b4a84c63c4850369953bfcd96b9e185aa143df66162af066ee6c177ba88db35e"
+    },
+    {
+      "offset": 16200,
+      "rows": 100,
+      "sha256": "1635ab88334ea3e7e7a306c5ae69da7170dc52fbeb700203a317c9a91ccb0f13"
+    },
+    {
+      "offset": 16300,
+      "rows": 100,
+      "sha256": "20ef3481ff589a021e51d38999edfddaaad8a34c1fedffef093d63b896c3bacd"
+    },
+    {
+      "offset": 16400,
+      "rows": 100,
+      "sha256": "8da44588c6a473836d3490c47eb2a7538c577d972b4ed121a637a969e86b13b2"
+    },
+    {
+      "offset": 16500,
+      "rows": 100,
+      "sha256": "0b7fa0d6eabf3ae3ef149e0252bc3b80df6a3640bc055e5ab1bd1915f736e41b"
+    },
+    {
+      "offset": 16600,
+      "rows": 100,
+      "sha256": "2f4f8aa6828230259bc977f504e1a6025ed74235c4b5b4c343bce9309056b626"
+    },
+    {
+      "offset": 16700,
+      "rows": 100,
+      "sha256": "9519458db3d02a2c2f1889b61085fa9fbd45af6a6205747cd9620890c29480b1"
+    },
+    {
+      "offset": 16800,
+      "rows": 100,
+      "sha256": "59253c98e4a86f119639ae77da0c30081773a8cf950e726359bdf16d626290ce"
+    },
+    {
+      "offset": 16900,
+      "rows": 100,
+      "sha256": "d9e00e753eb9617a9eda58ae01cda8f3e165e949218b39ef19214dc75c8fadc7"
+    },
+    {
+      "offset": 17000,
+      "rows": 100,
+      "sha256": "09e06d2f510c62ce11b3fb7a26391884f87043ad6a83a2bfaddc3c0dcb315f46"
+    },
+    {
+      "offset": 17100,
+      "rows": 100,
+      "sha256": "22b8151647da3703c71d2d35ab8ca2d9bbadc75cf5e0ffdbddb34a31d6434c7e"
+    },
+    {
+      "offset": 17200,
+      "rows": 100,
+      "sha256": "f2b93851d63ca5a9fe4332e134454c9a96db0538fde482f0a6b6bf09e6bfc2c7"
+    },
+    {
+      "offset": 17300,
+      "rows": 100,
+      "sha256": "2508b33ae42703fc82d3c2a56c01f6605bb1bcca3834f9e85b01b9d043ccd185"
+    },
+    {
+      "offset": 17400,
+      "rows": 100,
+      "sha256": "95eac1b8b36e8e4ad155c8b93051b74306f423284208eff166ead5bcbc1e3931"
+    },
+    {
+      "offset": 17500,
+      "rows": 100,
+      "sha256": "1877a52b60cbe6904c3eee0156e5cd80768ae2405aa3a7aa6db5aff5ea8a7716"
+    },
+    {
+      "offset": 17600,
+      "rows": 100,
+      "sha256": "f42a7cb1e720ddec287ce9f040baa6d8a24de7daecf2875986a35a581e028f3d"
+    },
+    {
+      "offset": 17700,
+      "rows": 100,
+      "sha256": "136c4c940cb6aa7fa09d77d5c7184203db3df7b6380fcdd37d8d79b7923b1e69"
+    },
+    {
+      "offset": 17800,
+      "rows": 100,
+      "sha256": "01dabb6609ab3eb7c37af93aeece24623174a9c3ebc2d55089ce4bc27fcf965e"
+    },
+    {
+      "offset": 17900,
+      "rows": 100,
+      "sha256": "9e9624178b513e8e1d1009860547526633184cb9450725215107182a9f51dcf6"
+    },
+    {
+      "offset": 18000,
+      "rows": 100,
+      "sha256": "3d625c144d94d9631d1d34ff392d12d1b64fbf2a4bc4b78ff450de4ec2228cdd"
+    },
+    {
+      "offset": 18100,
+      "rows": 100,
+      "sha256": "4884f7696079191c11cc748e80d549c393d91cd0723af6c49cf3123365bc0787"
+    },
+    {
+      "offset": 18200,
+      "rows": 100,
+      "sha256": "42f680eee8bed9d66a3a82e8a805901747c1f267f50205375a7ca9850a9139f4"
+    },
+    {
+      "offset": 18300,
+      "rows": 100,
+      "sha256": "34251828b54a6620b8d4e0fd76c2c6f5e235cf8d379c70bfb71494528fa916ad"
+    },
+    {
+      "offset": 18400,
+      "rows": 100,
+      "sha256": "e9f40a30e5bbdcfeb893e623bc24b1699866bc8a39cc410a98a1835244a1d7be"
+    },
+    {
+      "offset": 18500,
+      "rows": 100,
+      "sha256": "4c6ea4d3c1ffd776f64a01c0e2cedd1006ab35d2d1f938318a05d28f02987e05"
+    },
+    {
+      "offset": 18600,
+      "rows": 70,
+      "sha256": "85fde55316090d53de852ad0ddf39955207b1d0d98df740a4c4fc59e382ab20a"
+    }
+  ],
+  "sort_columns": [
+    "Fiscal_Year",
+    "CID",
+    "Report_Id",
+    "Element_Local_Name"
+  ],
+  "numeric_text_formatting_differences": 104,
+  "normalization": "Exact Decimal equality for numeric fields (including Fact_Value); UTC timestamps; JSON object key order. No rounding or tolerance.",
+  "filings": 2638,
+  "selected_utility_years": 2444,
+  "superseded_matching_filings": 194,
+  "nil_facts": 15,
+  "annual_checks": [
+    {
+      "year": 2011,
+      "total_usd": "10398871546",
+      "billion_nominal_usd": 10.398871546,
+      "respondents": 155,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "342500106",
+        "StructuresAndImprovements": "452212541",
+        "StationEquipment": "4628028903",
+        "TowersAndFixtures": "667932892",
+        "PolesAndFixtures": "2062912426",
+        "OverheadConductorsAndDevices": "1776782235",
+        "UndergroundConduit": "114067238",
+        "UndergroundConductorsAndDevices": "313057999",
+        "RoadsAndTrails": "41630304",
+        "AssetRetirementCostsForTransmissionPlant": "-253098",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 106,
+        "StructuresAndImprovements": 116,
+        "StationEquipment": 148,
+        "TowersAndFixtures": 82,
+        "PolesAndFixtures": 135,
+        "OverheadConductorsAndDevices": 134,
+        "UndergroundConduit": 44,
+        "UndergroundConductorsAndDevices": 64,
+        "RoadsAndTrails": 28,
+        "AssetRetirementCostsForTransmissionPlant": 9,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2012,
+      "total_usd": "13839862956",
+      "billion_nominal_usd": 13.839862956,
+      "respondents": 155,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "584360129",
+        "StructuresAndImprovements": "598062392",
+        "StationEquipment": "5754104189",
+        "TowersAndFixtures": "1480027142",
+        "PolesAndFixtures": "2435004129",
+        "OverheadConductorsAndDevices": "1871997401",
+        "UndergroundConduit": "239035113",
+        "UndergroundConductorsAndDevices": "604864247",
+        "RoadsAndTrails": "267665198",
+        "AssetRetirementCostsForTransmissionPlant": "4743016",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 106,
+        "StructuresAndImprovements": 118,
+        "StationEquipment": 150,
+        "TowersAndFixtures": 91,
+        "PolesAndFixtures": 137,
+        "OverheadConductorsAndDevices": 138,
+        "UndergroundConduit": 50,
+        "UndergroundConductorsAndDevices": 63,
+        "RoadsAndTrails": 32,
+        "AssetRetirementCostsForTransmissionPlant": 11,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2013,
+      "total_usd": "17028916060",
+      "billion_nominal_usd": 17.02891606,
+      "respondents": 154,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "662265167",
+        "StructuresAndImprovements": "633068306",
+        "StationEquipment": "6847652540",
+        "TowersAndFixtures": "2081174792",
+        "PolesAndFixtures": "3356503865",
+        "OverheadConductorsAndDevices": "2992966342",
+        "UndergroundConduit": "82809647",
+        "UndergroundConductorsAndDevices": "294220460",
+        "RoadsAndTrails": "69511915",
+        "AssetRetirementCostsForTransmissionPlant": "8743026",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 112,
+        "StructuresAndImprovements": 117,
+        "StationEquipment": 150,
+        "TowersAndFixtures": 88,
+        "PolesAndFixtures": 134,
+        "OverheadConductorsAndDevices": 141,
+        "UndergroundConduit": 48,
+        "UndergroundConductorsAndDevices": 66,
+        "RoadsAndTrails": 27,
+        "AssetRetirementCostsForTransmissionPlant": 14,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2014,
+      "total_usd": "19167279163",
+      "billion_nominal_usd": 19.167279163,
+      "respondents": 151,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "499643196",
+        "StructuresAndImprovements": "726997739",
+        "StationEquipment": "7285726242",
+        "TowersAndFixtures": "1678919291",
+        "PolesAndFixtures": "4303035384",
+        "OverheadConductorsAndDevices": "3804558313",
+        "UndergroundConduit": "217859494",
+        "UndergroundConductorsAndDevices": "573688007",
+        "RoadsAndTrails": "62415598",
+        "AssetRetirementCostsForTransmissionPlant": "14435899",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 108,
+        "StructuresAndImprovements": 112,
+        "StationEquipment": 142,
+        "TowersAndFixtures": 87,
+        "PolesAndFixtures": 135,
+        "OverheadConductorsAndDevices": 134,
+        "UndergroundConduit": 42,
+        "UndergroundConductorsAndDevices": 63,
+        "RoadsAndTrails": 23,
+        "AssetRetirementCostsForTransmissionPlant": 9,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2015,
+      "total_usd": "19630516177",
+      "billion_nominal_usd": 19.630516177,
+      "respondents": 157,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "343397055",
+        "StructuresAndImprovements": "724613776",
+        "StationEquipment": "7778958158",
+        "TowersAndFixtures": "1810356865",
+        "PolesAndFixtures": "4516145037",
+        "OverheadConductorsAndDevices": "3426908963",
+        "UndergroundConduit": "92866855",
+        "UndergroundConductorsAndDevices": "781082312",
+        "RoadsAndTrails": "155974086",
+        "AssetRetirementCostsForTransmissionPlant": "213070",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 113,
+        "StructuresAndImprovements": 111,
+        "StationEquipment": 149,
+        "TowersAndFixtures": 98,
+        "PolesAndFixtures": 134,
+        "OverheadConductorsAndDevices": 143,
+        "UndergroundConduit": 44,
+        "UndergroundConductorsAndDevices": 65,
+        "RoadsAndTrails": 23,
+        "AssetRetirementCostsForTransmissionPlant": 6,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2016,
+      "total_usd": "20759507533",
+      "billion_nominal_usd": 20.759507533,
+      "respondents": 157,
+      "missing_totals": 2,
+      "components_usd": {
+        "LandAndLandRights": "640824153",
+        "StructuresAndImprovements": "1197673932",
+        "StationEquipment": "9102710738",
+        "TowersAndFixtures": "883122964",
+        "PolesAndFixtures": "4493003283",
+        "OverheadConductorsAndDevices": "3263435996",
+        "UndergroundConduit": "560813065",
+        "UndergroundConductorsAndDevices": "577627233",
+        "RoadsAndTrails": "40514612",
+        "AssetRetirementCostsForTransmissionPlant": "-218443",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 112,
+        "StructuresAndImprovements": 122,
+        "StationEquipment": 152,
+        "TowersAndFixtures": 95,
+        "PolesAndFixtures": 139,
+        "OverheadConductorsAndDevices": 139,
+        "UndergroundConduit": 51,
+        "UndergroundConductorsAndDevices": 67,
+        "RoadsAndTrails": 31,
+        "AssetRetirementCostsForTransmissionPlant": 12,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2017,
+      "total_usd": "19042316054",
+      "billion_nominal_usd": 19.042316054,
+      "respondents": 155,
+      "missing_totals": 2,
+      "components_usd": {
+        "LandAndLandRights": "578154755",
+        "StructuresAndImprovements": "809833546",
+        "StationEquipment": "8318898518",
+        "TowersAndFixtures": "782121998",
+        "PolesAndFixtures": "4839885261",
+        "OverheadConductorsAndDevices": "3114543381",
+        "UndergroundConduit": "164783596",
+        "UndergroundConductorsAndDevices": "360599837",
+        "RoadsAndTrails": "67834957",
+        "AssetRetirementCostsForTransmissionPlant": "5660205",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 106,
+        "StructuresAndImprovements": 118,
+        "StationEquipment": 148,
+        "TowersAndFixtures": 93,
+        "PolesAndFixtures": 138,
+        "OverheadConductorsAndDevices": 143,
+        "UndergroundConduit": 54,
+        "UndergroundConductorsAndDevices": 72,
+        "RoadsAndTrails": 32,
+        "AssetRetirementCostsForTransmissionPlant": 7,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2018,
+      "total_usd": "22174119307",
+      "billion_nominal_usd": 22.174119307,
+      "respondents": 159,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "719821696",
+        "StructuresAndImprovements": "1089726372",
+        "StationEquipment": "8457643400",
+        "TowersAndFixtures": "924312736",
+        "PolesAndFixtures": "6320576633",
+        "OverheadConductorsAndDevices": "3384568508",
+        "UndergroundConduit": "354768445",
+        "UndergroundConductorsAndDevices": "887547268",
+        "RoadsAndTrails": "45760434",
+        "AssetRetirementCostsForTransmissionPlant": "-10606185",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 110,
+        "StructuresAndImprovements": 121,
+        "StationEquipment": 155,
+        "TowersAndFixtures": 93,
+        "PolesAndFixtures": 138,
+        "OverheadConductorsAndDevices": 143,
+        "UndergroundConduit": 58,
+        "UndergroundConductorsAndDevices": 73,
+        "RoadsAndTrails": 33,
+        "AssetRetirementCostsForTransmissionPlant": 7,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2019,
+      "total_usd": "22874611631",
+      "billion_nominal_usd": 22.874611631,
+      "respondents": 160,
+      "missing_totals": 1,
+      "components_usd": {
+        "LandAndLandRights": "495414632",
+        "StructuresAndImprovements": "1299194618",
+        "StationEquipment": "8621331723",
+        "TowersAndFixtures": "1212825172",
+        "PolesAndFixtures": "6237935321",
+        "OverheadConductorsAndDevices": "4273840639",
+        "UndergroundConduit": "275564718",
+        "UndergroundConductorsAndDevices": "304339046",
+        "RoadsAndTrails": "153340618",
+        "AssetRetirementCostsForTransmissionPlant": "825144",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 109,
+        "StructuresAndImprovements": 120,
+        "StationEquipment": 155,
+        "TowersAndFixtures": 90,
+        "PolesAndFixtures": 144,
+        "OverheadConductorsAndDevices": 145,
+        "UndergroundConduit": 57,
+        "UndergroundConductorsAndDevices": 74,
+        "RoadsAndTrails": 35,
+        "AssetRetirementCostsForTransmissionPlant": 12,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2020,
+      "total_usd": "25872000821",
+      "billion_nominal_usd": 25.872000821,
+      "respondents": 164,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "587045391",
+        "StructuresAndImprovements": "1119631822",
+        "StationEquipment": "9626208843",
+        "TowersAndFixtures": "1436737099",
+        "PolesAndFixtures": "7311604935",
+        "OverheadConductorsAndDevices": "4661997166",
+        "UndergroundConduit": "473903400",
+        "UndergroundConductorsAndDevices": "486754636",
+        "RoadsAndTrails": "154383107",
+        "AssetRetirementCostsForTransmissionPlant": "13734422",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 125,
+        "StructuresAndImprovements": 125,
+        "StationEquipment": 159,
+        "TowersAndFixtures": 90,
+        "PolesAndFixtures": 146,
+        "OverheadConductorsAndDevices": 149,
+        "UndergroundConduit": 63,
+        "UndergroundConductorsAndDevices": 76,
+        "RoadsAndTrails": 34,
+        "AssetRetirementCostsForTransmissionPlant": 14,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "0",
+      "reconciliation_gaps": []
+    },
+    {
+      "year": 2021,
+      "total_usd": "25132789178",
+      "billion_nominal_usd": 25.132789178,
+      "respondents": 173,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "654635405",
+        "StructuresAndImprovements": "1714888032",
+        "StationEquipment": "8801304070",
+        "TowersAndFixtures": "1926484065",
+        "PolesAndFixtures": "6364519589",
+        "OverheadConductorsAndDevices": "4341654435",
+        "UndergroundConduit": "232241992",
+        "UndergroundConductorsAndDevices": "672672208",
+        "RoadsAndTrails": "359589685",
+        "AssetRetirementCostsForTransmissionPlant": "64781924",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "17769"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 130,
+        "StructuresAndImprovements": 137,
+        "StationEquipment": 158,
+        "TowersAndFixtures": 102,
+        "PolesAndFixtures": 150,
+        "OverheadConductorsAndDevices": 154,
+        "UndergroundConduit": 71,
+        "UndergroundConductorsAndDevices": 87,
+        "RoadsAndTrails": 39,
+        "AssetRetirementCostsForTransmissionPlant": 12,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 6
+      },
+      "component_difference_usd": "4",
+      "reconciliation_gaps": [
+        {
+          "cid": "C000045",
+          "company": "Wabash Valley Power Association, Inc.",
+          "report_id": "32767",
+          "difference_usd": "-2"
+        },
+        {
+          "cid": "C000522",
+          "company": "AEP Indiana Michigan Transmission Company, Inc.",
+          "report_id": "33377",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C000523",
+          "company": "AEP Kentucky Transmission Company, Inc.",
+          "report_id": "33376",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C000524",
+          "company": "AEP Ohio Transmission Company, Inc.",
+          "report_id": "33375",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C000530",
+          "company": "Appalachian Power Company",
+          "report_id": "33365",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C000533",
+          "company": "Kentucky Power Company",
+          "report_id": "33385",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C000534",
+          "company": "Kingsport Power Company",
+          "report_id": "33366",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C000535",
+          "company": "Ohio Power Company",
+          "report_id": "33367",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C000538",
+          "company": "Wheeling Power Company",
+          "report_id": "33368",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C001315",
+          "company": "Indianapolis Power & Light Company",
+          "report_id": "33012",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C001552",
+          "company": "ALABAMA POWER COMPANY",
+          "report_id": "33177",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C001702",
+          "company": "AEP Appalachian Transmission Company, Inc.",
+          "report_id": "33372",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C009068",
+          "company": "GridLiance Heartland LLC",
+          "report_id": "33158",
+          "difference_usd": "1"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "total_usd": "24082327040",
+      "billion_nominal_usd": 24.08232704,
+      "respondents": 167,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "667051136",
+        "StructuresAndImprovements": "1126492957",
+        "StationEquipment": "8013793361",
+        "TowersAndFixtures": "1805670837",
+        "PolesAndFixtures": "6234285834",
+        "OverheadConductorsAndDevices": "4832755588",
+        "UndergroundConduit": "325683764",
+        "UndergroundConductorsAndDevices": "813497206",
+        "RoadsAndTrails": "249167120",
+        "AssetRetirementCostsForTransmissionPlant": "11552710",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "2376532"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 125,
+        "StructuresAndImprovements": 137,
+        "StationEquipment": 160,
+        "TowersAndFixtures": 105,
+        "PolesAndFixtures": 148,
+        "OverheadConductorsAndDevices": 152,
+        "UndergroundConduit": 68,
+        "UndergroundConductorsAndDevices": 87,
+        "RoadsAndTrails": 49,
+        "AssetRetirementCostsForTransmissionPlant": 14,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 10
+      },
+      "component_difference_usd": "-5",
+      "reconciliation_gaps": [
+        {
+          "cid": "C000134",
+          "company": "Consolidated Edison Company of New York, Inc.",
+          "report_id": "37085",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C000602",
+          "company": "The Dayton Power and Light Company",
+          "report_id": "38985",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C001315",
+          "company": "Indianapolis Power & Light Company",
+          "report_id": "37064",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C001454",
+          "company": "Cheyenne Light Fuel and Power Company",
+          "report_id": "35640",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C001555",
+          "company": "Mississippi Power Company",
+          "report_id": "35673",
+          "difference_usd": "-2"
+        },
+        {
+          "cid": "C001559",
+          "company": "SOUTHERN ELECTRIC GENERATING COMPANY",
+          "report_id": "36957",
+          "difference_usd": "1"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "total_usd": "27126376149.25",
+      "billion_nominal_usd": 27.12637614925,
+      "respondents": 170,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "828009614",
+        "StructuresAndImprovements": "1518769035",
+        "StationEquipment": "9311857789.25",
+        "TowersAndFixtures": "1515924815",
+        "PolesAndFixtures": "7608547578",
+        "OverheadConductorsAndDevices": "5092503029",
+        "UndergroundConduit": "590700187",
+        "UndergroundConductorsAndDevices": "347920884",
+        "RoadsAndTrails": "290675038",
+        "AssetRetirementCostsForTransmissionPlant": "20763898",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "704282"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 121,
+        "StructuresAndImprovements": 134,
+        "StationEquipment": 163,
+        "TowersAndFixtures": 101,
+        "PolesAndFixtures": 148,
+        "OverheadConductorsAndDevices": 154,
+        "UndergroundConduit": 72,
+        "UndergroundConductorsAndDevices": 94,
+        "RoadsAndTrails": 49,
+        "AssetRetirementCostsForTransmissionPlant": 18,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 9
+      },
+      "component_difference_usd": "0.00",
+      "reconciliation_gaps": [
+        {
+          "cid": "C001009",
+          "company": "Southern Indiana Gas and Electric Company",
+          "report_id": "46061",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C001315",
+          "company": "Indianapolis Power & Light Company",
+          "report_id": "41753",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C001552",
+          "company": "ALABAMA POWER COMPANY",
+          "report_id": "41983",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C001555",
+          "company": "Mississippi Power Company",
+          "report_id": "46668",
+          "difference_usd": "1"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "total_usd": "32611808994",
+      "billion_nominal_usd": 32.611808994,
+      "respondents": 171,
+      "missing_totals": 1,
+      "components_usd": {
+        "LandAndLandRights": "1187626614",
+        "StructuresAndImprovements": "1981161538",
+        "StationEquipment": "11581640128",
+        "TowersAndFixtures": "2824640258",
+        "PolesAndFixtures": "8189121827",
+        "OverheadConductorsAndDevices": "5125252537",
+        "UndergroundConduit": "839638338",
+        "UndergroundConductorsAndDevices": "582950997",
+        "RoadsAndTrails": "273991769",
+        "AssetRetirementCostsForTransmissionPlant": "26909955",
+        "ComputerHardware": "0",
+        "ComputerSoftware": "0",
+        "CommunicationEquipment": "0",
+        "EnergyStorageEquipment": "-1124968"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 132,
+        "StructuresAndImprovements": 141,
+        "StationEquipment": 163,
+        "TowersAndFixtures": 111,
+        "PolesAndFixtures": 151,
+        "OverheadConductorsAndDevices": 158,
+        "UndergroundConduit": 71,
+        "UndergroundConductorsAndDevices": 92,
+        "RoadsAndTrails": 49,
+        "AssetRetirementCostsForTransmissionPlant": 20,
+        "ComputerHardware": 0,
+        "ComputerSoftware": 0,
+        "CommunicationEquipment": 0,
+        "EnergyStorageEquipment": 13
+      },
+      "component_difference_usd": "1",
+      "reconciliation_gaps": [
+        {
+          "cid": "C001181",
+          "company": "Evergy Metro, Inc.",
+          "report_id": "47314",
+          "difference_usd": "1"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "total_usd": "35596312732",
+      "billion_nominal_usd": 35.596312732,
+      "respondents": 190,
+      "missing_totals": 0,
+      "components_usd": {
+        "LandAndLandRights": "1435897780",
+        "StructuresAndImprovements": "2183992814",
+        "StationEquipment": "12477048042",
+        "TowersAndFixtures": "1762250241",
+        "PolesAndFixtures": "8921736645",
+        "OverheadConductorsAndDevices": "5874192800",
+        "UndergroundConduit": "835491371",
+        "UndergroundConductorsAndDevices": "467800309",
+        "RoadsAndTrails": "174854072",
+        "AssetRetirementCostsForTransmissionPlant": "42551752",
+        "ComputerHardware": "119236699",
+        "ComputerSoftware": "437320178",
+        "CommunicationEquipment": "863913569",
+        "EnergyStorageEquipment": "0"
+      },
+      "component_reporters": {
+        "LandAndLandRights": 124,
+        "StructuresAndImprovements": 137,
+        "StationEquipment": 160,
+        "TowersAndFixtures": 108,
+        "PolesAndFixtures": 149,
+        "OverheadConductorsAndDevices": 148,
+        "UndergroundConduit": 72,
+        "UndergroundConductorsAndDevices": 87,
+        "RoadsAndTrails": 52,
+        "AssetRetirementCostsForTransmissionPlant": 23,
+        "ComputerHardware": 80,
+        "ComputerSoftware": 103,
+        "CommunicationEquipment": 107,
+        "EnergyStorageEquipment": 0
+      },
+      "component_difference_usd": "26460",
+      "reconciliation_gaps": [
+        {
+          "cid": "C001182",
+          "company": "Evergy Missouri West, Inc.",
+          "report_id": "50063",
+          "difference_usd": "-1"
+        },
+        {
+          "cid": "C001315",
+          "company": "Indianapolis Power & Light Company",
+          "report_id": "49966",
+          "difference_usd": "26461"
+        },
+        {
+          "cid": "C005423",
+          "company": "NextEra Energy Transmission New York, Inc.",
+          "report_id": "49891",
+          "difference_usd": "1"
+        },
+        {
+          "cid": "C011963",
+          "company": "NorthWestern Energy Public Service Corporation",
+          "report_id": "49514",
+          "difference_usd": "-1"
+        }
+      ]
+    }
+  ],
+  "scope": "All held dataset-44 transmission-addition facts, all columns, all matching filing versions. Not all Form 1 schedules.",
+  "limitations": [
+    "Latest matching filing, not a full submission inventory: a newer filing without any matching facts cannot be detected.",
+    "Publisher reconciliation differences are disclosed, not corrected. Public dataset omits footnotes.",
+    "Historical VFP-to-XBRL conversion and 2025 energy-storage account changes require comparability review."
+  ]
+}

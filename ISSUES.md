@@ -1,5 +1,38 @@
 # Issues
 
+## 2026-12-04 · independent review: quotation hashes
+
+PR #24 review found that transmission reading leads copied URL, page, quote and capture date but omitted the held PDF hash. Reproduced with a failing export regression, added `pdf_sha256` to every lead, and rebuilt the public JSON. The regression compares each hash with its original report evidence. A second review found missing per-citation capture dates in the large-load CSV. That omission was reproduced, `source_captured_at` was added beside each source hash, and a rendered export regression checks every row against its original annotation.
+
+## 2026-12-04 · integrated timeline permalink
+
+The newer main header measures 121px on a 375px viewport, exceeding the timeline’s fixed 120px scroll margin. The existing permalink browser test reproduced an obscured entry after reload. A ResizeObserver now sets the offset from the measured header plus 16px; the regression covers 375/768/1280px. Existing main records and the private filing-review tool are preserved in the integration.
+
+## 2026-12-04 · transmission API validation and data provenance
+
+- Retired SVG-digitized EIA financial values from the active pipeline and view. EIA's article has no linked numeric table, and its electricity API catalog does not expose the Ventyx-derived transmission-spending series. The replacement option is explicitly our Form 1 population adjusted with numeric EIA GDPDIUS, checked against quarterly values; original approximations remain in a retired archive.
+- **Pagination defect caught:** a year/CID-only sort repeated 241 identities and omitted 241 other facts across 187 pages. Publication failed on duplicate identity. The request now sorts by year, CID, report ID and element name; cached pages are keyed by the full query, so the bad capture cannot be reused.
+- Cross-format check found 104 monetary strings where XLSX omits the JSON value’s trailing `.00`. Exact Decimal comparison preserves equality without rounding; every source value remains in its hashed capture.
+- Added complete JSON-API comparison for all held dataset-44 transmission facts and columns. Cache pointers can move during live checks, so verification uses the canonical export's recorded hash. A changed publisher vintage stops verification until a reviewed refresh.
+- December 4 FERC export: publication metadata changed, all 18,670 held facts unchanged. Matching-filing coverage, nil totals, component gaps and footnote omissions remain disclosed; validating source agreement does not validate utilities' accounting or every Form 1 schedule.
+- All 16 mileage PDFs and all eight large-load source PDFs matched fresh downloads. One Virginia download timed out on the first pass; retry succeeded and the failure/recovery remain logged.
+
+
+## 2026-12-01 · numeric Form 1 additions
+
+- **Added:** official dataset 44 supplies numeric 2011–2025 plant additions; the EIA approximation remains a separate real-dollar series. Whole-filing revision selection avoids double-counting 194 older matching filing versions.
+- **Preserved source gaps:** 15 nil facts; six latest utility-years without totals; available components differ from reported totals for some filings. In 2025 the aggregate difference is $26,460, primarily Indianapolis Power & Light’s $26,461. Each discrepancy stays visible.
+- **Access:** public CSV export terminates early; large grid requests fail HTTP 400. The ordinary public XLSX export works unattended with Origin/Referer headers and the informative project UA. Source row counts and sampled JSON values cross-check the export.
+
+## 2026-12-01 · transmission source coverage and revisions
+
+- **Bounded public reconstruction:** official FERC December reports provide broader voltage bands than the reference chart. EIA’s 2003–2023 capital-additions SVG is approximately digitized in real 2023 dollars; no 2024–2025 spending is inferred. The chart does not establish construction cost per mile.
+- **Revisions matter:** the view selects the newest reporting-year observation among 31 captured annual/prior-year rows. For example, 2024 changes from 369.9 to 1,697.4 miles in the following December report. It is still a set of report vintages, not a harmonized project census.
+- **Publisher discrepancy retained:** December 2023 (May 2024 revision), PDF page 6, prints 251.4 total versus 251.9 summed voltage rows. Visually verified; a narrowly scoped reconciliation exception retains it in the archive. Selected 2023 comes from the next report (319.7 miles).
+- **Access boundary:** the FERC staff index returned scripted HTTP 403. Annual-link discovery accepts a real-browser HTML snapshot; pinned official PDFs refresh unattended. No challenge bypass.
+- **Checked, unsuitable sources:** Berkeley Lab’s July 2026 price-trends workbook reports total-IOU CapEx, not transmission-only spending; EIA-411 planned additions do not measure completed miles. Revisit only with new source evidence.
+- [Methods, source receipts, commands and next ideas](docs/transmission-methodology.md). The existing 490-document audit/reference corpus is unchanged.
+
 ## 2026-11-28 · private filing preflight
 
 - **Fixed · asynchronous reviewer state:** clearing invalidates delayed imports; Python code-point citations convert to JavaScript UTF-16 offsets; session readiness enables an already-selected packet; an export of an earlier revision cannot mark newer edits as saved. Each has a browser regression. Private text fields disable browser helpers, page exit clears state before history restoration, and deep draft jumps retain visible navigation without private URL state.
@@ -227,6 +260,10 @@ Living audit trail. Each bug: date · area · description · root cause (**code 
 - **2026-07-16 · ui · Reset filters left the company facet showing ZERO companies (Codex bot).** Reset cleared `state.filters.company` but not the facet's own "Find a company…" box, so `renderCompanyFacet()` kept hiding every company that didn't match the stale query — measured: 0 chips after a reset. **Root cause: code bug.** First fix was half a fix (clearing the input alone changed nothing, because the chip list is rebuilt by `renderCompanyFacet()`, which `applyFilters()` doesn't call) — caught by the regression test, which is the point of writing it before believing the fix. **Fix:** clear the box *and* re-render the facet. Status: **Fixed.**
 - **2026-07-16 · ui · resizing into the ledger left an unrepresentable `open=` in the URL (Codex bot).** Crossing the 640px breakpoint is a **third** way into the ledger, and it lacked the cleanup the toggle and `applyUrlState` already had: a `view=ledger` link opened on a phone renders the stream (where a card legitimately can be opened), and resizing up then showed the ledger with `open=` still in the URL — reopening unexpectedly on the way back down. **Root cause: code bug** (an invariant enforced at two of its three entry points). Lesson: when state must hold for a *condition* (`useLedger()`), enumerate every path that can make that condition true. Status: **Fixed.**
 - **2026-07-16 · a11y · "Skip to results" pointed at a hidden element in Ledger view (Codex bot).** The skip link targeted `#stream`, which is `display:none` whenever the ledger renders, so a keyboard user skipping to results landed on nothing. **Fix:** target `#main` — the stable results container whichever renderer is live — and give it `tabindex="-1"`, without which `<main>` can't take focus and the link would scroll while leaving focus in the header (with `#main:focus { outline: none }`, since it's only focused programmatically). Status: **Fixed.**
+
+## 2026-12-01 — SC order-number matches can select compliance cover sheets
+
+SC docket tables mix filings and Orders. A regex over row text mentioning 2025-757 initially selected a later compliance filing's cover sheet. Corrected the SC discovery adapter to accept `/Attachments/Order/<uuid>` only, with the row's order metadata. Regression test excludes `/Attachments/Matter/` even when it mentions the same order number. No cover sheet was seeded. The timeline preserves the distinction between the approved agreement to seek generic review and adoption of particular tariff amounts.
 
 ## 2026-11-28 — reports buried below summaries; tool return paths
 
