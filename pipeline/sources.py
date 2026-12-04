@@ -351,6 +351,23 @@ def load_seed(path: Path) -> list[SourceSeed]:
     return seeds
 
 
+class SourceIdentityError(RuntimeError):
+    """A reviewed record's source document changed; its findings must not be preserved."""
+
+
+def _source_identity_changed(prior: dict, report: AuditReport) -> bool:
+    """True when the prior record names a different document than this run produced.
+
+    Compares the download URL, and the page count when both runs actually read a PDF
+    (a metadata-only pass without a fetch has page_count 0 and proves nothing).
+    """
+    prior_url = prior.get("pdf_download_url")
+    if prior_url and prior_url != report.pdf_download_url:
+        return True
+    prior_pages = prior.get("page_count") or 0
+    return bool(prior_pages and report.page_count and prior_pages != report.page_count)
+
+
 def process_seed(
     path: Path, *, raw_dir: Path, processed_dir: Path, force: bool = False
 ) -> tuple[int, list[str]]:
@@ -368,6 +385,7 @@ def process_seed(
     logger.info("processing %d document(s) from %s", len(seeds), path.name)
     written = 0
     no_pdf: list[str] = []
+    identity_changed: list[str] = []
     for i, seed in enumerate(seeds, 1):
         logger.info("[%d/%d] %s — %s", i, len(seeds), seed.id, seed.company)
         page_count, scanned, pages = 0, [], []  # type: ignore[var-annotated]
@@ -478,6 +496,17 @@ def process_seed(
                 prior = json.loads(existing.read_text(encoding="utf-8"))
             except Exception:  # noqa: BLE001 — unreadable prior: fall through and overwrite
                 prior = {}
+            if prior.get("finding_count", 0) > 0 and _source_identity_changed(prior, report):
+                # Preserving these findings would pin them to a different document.
+                # Leave the reviewed record untouched and stop for a curator.
+                logger.error(
+                    "%s: source identity changed (url %s -> %s, pages %s -> %s); "
+                    "not preserving %d stale findings",
+                    seed.id, prior.get("pdf_download_url"), report.pdf_download_url,
+                    prior.get("page_count"), report.page_count, prior["finding_count"],
+                )
+                identity_changed.append(seed.id)
+                continue
             if prior.get("finding_count", 0) > 0:
                 logger.warning(
                     "%s: keeping existing %d-finding report.json — this metadata-only "
@@ -489,6 +518,12 @@ def process_seed(
         existing.write_text(report.model_dump_json(indent=2), encoding="utf-8")
         logger.info("ingested %s (%d pages, %s)", seed.id, page_count, kind)
         written += 1
+    if identity_changed:
+        raise SourceIdentityError(
+            f"{len(identity_changed)} reviewed record(s) now point at a different source document: "
+            f"{', '.join(identity_changed)}. Review the new document and re-structure with "
+            "--ids ... --overwrite, or restore the original seed URL."
+        )
     return written, no_pdf
 
 
