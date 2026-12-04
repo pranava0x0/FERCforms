@@ -62,7 +62,7 @@ including the 2026 PECO MEI. Reusable discovery and review receipts shipped;
    stages publish only Git-indexed records and stop on unapproved ones, so discovery candidates
    cannot publish (`pipeline/publication.py`, `tests/test_publication.py`). ✅ 2026-12-03: a re-ingest whose seed now names a different document (URL, or page count
    when both runs read the PDF) stops with `SourceIdentityError` instead of preserving stale
-   findings (or overwriting them with a fresh parse), and leaves the reviewed record untouched; public stages also stop when an approved record was rewritten since staging. Still open: unify `sources`/`structure` dispatch; key the raw PDF cache by URL + hash, not seed id (a changed URL reuses old bytes without `--force`); one shared `--exclude-untracked` CLI helper. Keep original untracked records outside builds meanwhile.
+   findings (or overwriting them with a fresh parse), and leaves the reviewed record untouched; public stages also stop when an approved record was rewritten since staging. ✅ The raw PDF cache records the URL that filled it and re-downloads when a seed's URL changes; public stages share one `--exclude-untracked` flag. Still open: unify `sources`/`structure` dispatch. Keep original untracked records outside builds meanwhile.
 2. **P1: extraction and provenance.** Snapshot-tested boundaries, `DAA’s` recommendation intros,
    correct Form 549D/scope classification; PDF hashes, parser versions and quote page ranges;
    distinct partial/unreadable/not-attempted states; ✅ generated CSV/JSON parity gate (2026-12-03). Preserve
