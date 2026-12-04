@@ -60,6 +60,8 @@ class Filing(BaseModel):
             raise ValueError('Unrecognized transmission account')
         if set(self.footnoted_accounts)-set(self.additions_usd):
             raise ValueError('Unknown footnoted account')
+        if len(set(self.footnoted_accounts)) != len(self.footnoted_accounts):
+            raise ValueError('Duplicate footnote indicator')
         for value in self.additions_usd.values():
             if value is not None and (not value.is_finite() or value*100 != (value*100).to_integral_value()):
                 raise ValueError('Invalid monetary precision')
@@ -72,6 +74,11 @@ def parse_facts(rows: list[dict]) -> list[Filing]:
     groups = {}
     for row in rows:
         year = int(row['Fiscal_Year'])
+        properties = json.loads(row['Properties'])
+        expected = {'cid':row['CID'],'form_type':row['Form_Type'],'report_year':str(year),
+                    'report_period':row['Report_Period'],'submission_type':row['Submission_Type']}
+        if any(str(properties.get(k)) != v for k,v in expected.items()):
+            raise ValueError('Filing properties disagree with fact identity')
         if year != int(row['Report_Year']) or (row['Form_Type'],row['Report_Period'],row['Fiscal_Period']) != ('1','Q4','Y'):
             raise ValueError('Not a current-year annual Form 1 observation')
         if (row['Dimension_Local_Name'],row['Member_Local_Name'],row['Unit_Local_Name']) != ('None','None','USD'):
@@ -149,6 +156,8 @@ def validate_snapshot(data: dict) -> list[Filing]:
     receipt = data['receipt']
     if receipt['source_url'] != config.PLANT_PAGE or receipt['endpoint'] != config.PLANT_ENDPOINT or receipt['dataset_id'] != 44:
         raise ValueError('Wrong dataset provenance')
+    if receipt['filter'] != {'Element_Local_Name':{'filterType':'text','type':'endsWith','filter':SUFFIX}}:
+        raise ValueError('Unexpected transmission filter')
     for key in ('export_sha256','metadata_sha256'):
         if not re.fullmatch('[a-f0-9]{64}',receipt[key]):
             raise ValueError('Invalid source hash')
@@ -162,6 +171,10 @@ def validate_snapshot(data: dict) -> list[Filing]:
 def bake(out: Path) -> dict:
     data = json.loads((config.TRANSMISSION_DIR/'plant_additions.json').read_text())
     filings = validate_snapshot(data)
+    from pipeline.transmission_verify import validate_report
+    validation = json.loads((config.TRANSMISSION_DIR/'form1_validation.json').read_text())
+    validate_report(data,validation)
+    (out/'transmission_validation.json').write_text(json.dumps(validation,indent=2)+'\n')
     with (out/'transmission_accounts.csv').open('w',newline='') as stream:
         writer = csv.writer(stream,lineterminator='\n')
         writer.writerow(['year','cid','company','report_id','accepted_at','account','additions_nominal_usd','footnote_present','source'])
@@ -173,7 +186,8 @@ def bake(out: Path) -> dict:
     return {'source_url':config.PLANT_PAGE,'source_updated_at':data['receipt']['source_updated_at'],
             'captured_at':data['receipt']['captured_at'],'export_sha256':data['receipt']['export_sha256'],
             'measure':'Transmission plant additions; nominal USD; latest matching filing per CID/year',
-            'accounts':ACCOUNTS,'years':summarize(filings), 'filings_held':len(filings)}
+            'accounts':ACCOUNTS,'years':summarize(filings), 'filings_held':len(filings),
+            'validation':{k:validation[k] for k in ('validated_at','facts_compared','snapshot_sha256','scope','limitations')}}
 
 
 def digest(content: bytes) -> str:
@@ -194,11 +208,11 @@ def request(session: requests.Session, url: str, payload: dict | None = None, fo
             response.raise_for_status()
             if response.is_redirect:
                 raise ValueError('Dataset redirect requires review')
-            parts, size = [], 0
+            parts, size, started = [], 0, time.monotonic()
             for chunk in response.iter_content(65536):
                 size += len(chunk)
-                if size > 25_000_000:
-                    raise ValueError('Dataset response exceeds 25 MB')
+                if size > 25_000_000 or time.monotonic()-started > 180:
+                    raise ValueError('Dataset response exceeds byte/time limit')
                 parts.append(chunk)
             return b''.join(parts)
     raise ValueError('Dataset request retry budget exhausted')
