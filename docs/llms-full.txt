@@ -1,6 +1,6 @@
 # FERC Audit Explorer — full structured corpus
 
-> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 500 records, 872 findings, 2158 recommendations. Generated 2026-12-04.
+> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 506 records, 872 findings, 2158 recommendations. Generated 2026-12-07.
 
 Primary source: https://www.ferc.gov/audits. Findings and recommendations are quoted verbatim; metadata-only documents (legal orders, testimony, settlements) carry their source note instead. Generated from the same data as data/reports.json.
 
@@ -10974,6 +10974,49 @@ negotiation or execution of such contracts or agreements;
 
 ---
 
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Utah
+- Docket: 24-035-04 | Audit type: n/a
+- Issued: 2025-07-03 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.utah.gov/electric/orders-notices/electric-2025/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order Denying Request for Review of the Public Service Commission of Utah (issued July 3, 2025), Docket Nos. 24-035-04, 23-035-40 and 23-035-44 — on Rocky Mountain Power's May 27, 2025 request for review or rehearing of the April 25, 2025 rate-case order (76 pp). Listed for reference (metadata-only). Source: Utah PSC electric orders and notices, 2025.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 64 | source: https://pscdocs.utah.gov/electric/24docs/2403504/3405532403504,2303540,and2303544odrfr7-3-2025.pdf
+207 Application of Dominion to Increase Distribution Rates and Charges and Make Tariff
+Modifications, Docket No. 22-057-03, Order issued Dec. 23, 2022, at 21-22.
+
+- Cost of service & rates | keyword: cost allocation | PDF p. 57 | source: https://pscdocs.utah.gov/electric/24docs/2403504/3405532403504,2303540,and2303544odrfr7-3-2025.pdf
+188 Order at 47-48 (quoting RMP’s Application for Approval of the 2024 Energy
+Balancing Account, Docket No. 24-035-01, Order issued Feb. 25, 2025, at 23-24).
+189 Application of RMP for Approval of the 2020 Inter-Jurisdictional Cost Allocation
+Agreement, Docket No. 19-035-42, RMP’s Application filed Dec. 3, 2019, at Ex.
+RMP_(JRS-1)(2020 Protocol).
+
+- Fuel & purchased-power cost recovery | keyword: energy balancing account | PDF p. 57 | source: https://pscdocs.utah.gov/electric/24docs/2403504/3405532403504,2303540,and2303544odrfr7-3-2025.pdf
+188 Order at 47-48 (quoting RMP’s Application for Approval of the 2024 Energy
+Balancing Account, Docket No. 24-035-01, Order issued Feb. 25, 2025, at 23-24).
+189 Application of RMP for Approval of the 2020 Inter-Jurisdictional Cost Allocation
+Agreement, Docket No. 19-035-42, RMP’s Application filed Dec. 3, 2019, at Ex.
+RMP_(JRS-1)(2020 Protocol).
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Utah
+- Docket: 24-035-04 | Audit type: n/a
+- Issued: 2025-06-24 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.utah.gov/electric/orders-notices/electric-2025/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order Memorializing Decision of the Public Service Commission of Utah (issued June 24, 2025), Docket No. 24-035-04 — records approval of the December 10, 2024 partial settlement stipulation between Rocky Mountain Power and the Utah Large Customer Group in the rate case (6 pp). Listed for reference (metadata-only). Source: Utah PSC electric orders and notices, 2025.
+
+---
+
 ## Atlantic City Electric Company
 - Collection: State Rate Cases (Reference) | Source: New Jersey Board of Public Utilities
 - Docket: n/a | Audit type: n/a
@@ -10990,6 +11033,28 @@ Topic matches are reading leads; a passage may describe a party's position witho
 The undersigned is Assistant General Counsel to Atlantic City Electric Company.  Attached
 for filing please find an executed Stipulation of Settlement and Draft Tariff in the above-referenced
 docket.
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-25-05 | Audit type: n/a
+- Issued: 2025-06-03 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2505/OrdNotc/20250603Final_Order_No_36628.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36628 (service date June 3, 2025), Case No. PAC-E-25-05 — on Rocky Mountain Power's application for an accounting order to record a regulatory asset for about $2.33 million of 2024 ECAM-period Washington Climate Commitment Act compliance costs while its appeal of Order Nos. 36207 and 36367 is pending (4 pp). Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-25-04 | Audit type: n/a
+- Issued: 2025-05-30 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2504/OrdNotc/20250530Final_Order_No_36621.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36621 (service date May 30, 2025), Case No. PAC-E-25-04, "In the Matter of Rocky Mountain Power's Application for Approval of $66.7 Million ECAM Deferral" — the annual ECAM true-up of 2024 net power costs (11 pp). Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
 
 ---
 
@@ -12141,6 +12206,17 @@ each rate class are as follows:
 
 ---
 
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-24-05 | Audit type: n/a
+- Issued: 2024-10-18 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2405/OrdNotc/20241018Reconsideration_Order_No_36367.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36367 (service date October 18, 2024), Case No. PAC-E-24-05 — order on reconsideration of Order No. 36207 in Rocky Mountain Power's 2024 ECAM deferral case (14 pp). Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
+
+---
+
 ## Public Service Electric and Gas Company
 - Collection: State Rate Cases (Reference) | Source: New Jersey Board of Public Utilities
 - Docket: ER23120924 / GR23120925 | Audit type: n/a
@@ -12634,6 +12710,17 @@ Order No. 2024-500 Approving Adjustment in Fuel Cost Recovery Factors in Duke En
 - Status: listed for reference (not machine-parsed into findings)
 
 Office of Regulatory Staff proposed order on fuel-cost reasonableness in Duke Energy Progress, LLC's Annual Review of Base Rates for Fuel Costs, before the Public Service Commission of South Carolina, Docket No. 2024-1-E, filed July 22, 2024; 25 pp. Listed for reference (metadata-only). Source: SC PSC Document Management System, Matter fb34c4b6-f079-4fa2-9b38-2befcd66e54e (docket landing: dms.psc.sc.gov/Web/Dockets/Detail/118761).
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-24-05 | Audit type: n/a
+- Issued: 2024-05-31 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2405/OrdNotc/20240531Final_Order_No_36207.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36207 (service date May 31, 2024), Case No. PAC-E-24-05, "In the Matter of Rocky Mountain Power's Application for Approval of $62.4 Million ECAM Deferral" — the annual Energy Cost Adjustment Mechanism true-up of net power costs (14 pp). A later order in the case (No. 36367) describes this order as disallowing the Washington Climate Commitment Act compliance costs. Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
 
 ---
 
