@@ -691,3 +691,15 @@ def test_structure_refuses_seed_whose_url_no_longer_matches_record(
     monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-moved", "--overwrite"])
     structure.main()
     assert report.read_bytes() == before
+
+
+def test_ferc_only_structure_run_does_not_load_seeds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    entry = _entry()
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path)
+    (tmp_path / entry.id).mkdir()
+    (tmp_path / entry.id / "text.json").write_text(_report_text().model_dump_json(), encoding="utf-8")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {entry.id: entry})
+    monkeypatch.setattr(structure, "_load_seeds_by_id", lambda: pytest.fail("FERC run loaded seeds"))
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", entry.id])
+    structure.main()
+    assert (tmp_path / entry.id / "report.json").exists()

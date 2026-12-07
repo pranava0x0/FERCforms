@@ -82,3 +82,10 @@ def test_wrapped_form_number_with_crlf_line_break():
 
     assert detect_forms("FERC Form No.\r\n1 annual report") == ["1"]
     assert detect_forms("FERC Form No.\r\n32\r\nnext page") == []
+
+
+def test_wrapped_lone_form_suffix_does_not_backtrack_to_bare_number():
+    from pipeline.forms import detect_forms
+
+    assert detect_forms("FERC Form No.\n1-F\nnext page") == []
+    assert detect_forms("FERC Form No.\n1-F annual report") == ["1-F"]

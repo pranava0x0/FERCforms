@@ -486,14 +486,14 @@ def seed_parser_name(seed: SourceSeed) -> Optional[str]:
 
     CA ERRA decisions use the Findings of Fact parser; any other CA document has
     no validated parser (the old marker parser garbled CPUC audit boilerplate, see
-    ISSUES.md 2026-08-09). Elsewhere, an audit document uses the management-audit
-    parser. Orders, rate cases and investigations have no structural anchor.
+    ISSUES.md 2026-08-09). Elsewhere, a management audit uses the management-audit
+    parser. Other audits, orders, rate cases and investigations have no validated parser.
     """
     if not seed.parse:
         return None
     doc_type = (seed.doc_type or "").lower()
     if seed.jurisdiction == "CA":
         return "cpuc_findings_of_fact" if "erra" in doc_type else None
-    if "audit" in doc_type:
+    if "management" in doc_type and "audit" in doc_type:
         return "management_audit"
     return None

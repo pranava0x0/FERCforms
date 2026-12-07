@@ -14,10 +14,11 @@ from typing import Optional
 
 # A form number on the same line, or wrapped onto the next line with trailing text.
 # A bare number alone on the following line is a PDF page number after a wrapped
-# "FERC Form No." (PA24-7 page 32), not a form. Plural "549Ds" counts as 549D.
+# "FERC Form No." (PA24-7 page 32), not a form; the number may not backtrack off a
+# suffix ("1-F" alone on a line is not form "1"). Plural "549Ds" counts as 549D.
 _FORM_NUM = r"(\d+(?:-?[A-Z])?)"
 _FORM_RE = re.compile(
-    r"FERC Form No\.?(?:[ \t]*" + _FORM_NUM + r"|[ \t]*\r?\n[ \t]*" + _FORM_NUM + r"(?![ \t]*(?:\r?\n|$)))(?=s?\b)"
+    r"FERC Form No\.?(?:[ \t]*" + _FORM_NUM + r"|[ \t]*\r?\n[ \t]*" + _FORM_NUM + r"(?![-A-Z\d])(?![ \t]*(?:\r?\n|$)))(?=s?\b)"
 )
 FORM_TO_INDUSTRY: dict[str, str] = {"1": "electric", "2": "gas", "6": "oil", "549D": "gas"}
 # FERC's own terms (ferc.gov/audits): 'FA' = Financial Audit, 'PA' = Non-Financial

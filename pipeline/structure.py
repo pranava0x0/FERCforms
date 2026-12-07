@@ -712,7 +712,6 @@ def main() -> None:
 
     listing = load_listing(args.listing)
     listing_ids = set(listing.keys())
-    seeds = _load_seeds_by_id()
 
     # Also include seed documents from processed directory (state audits, rate cases, etc.)
     # These have text.json but aren't in listing.json
@@ -748,6 +747,9 @@ def main() -> None:
     ]
     if args.limit is not None:
         ids = ids[: args.limit]
+    # Seeds are needed only for state/legal records (ids outside the FERC listing),
+    # so a FERC-only run never depends on the seed files.
+    seeds = _load_seeds_by_id() if any(rid not in listing_ids for rid in ids) else {}
 
     ok = 0
     for rid in ids:
