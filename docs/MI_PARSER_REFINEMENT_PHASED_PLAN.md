@@ -1,5 +1,7 @@
 # MI Liberty Findings Parser Refinement — Phased Plan
 
+> **Retired 2026-12-07.** `parse_mi_findings`/`structure_mi_audit` were removed and the MI seeds are metadata-only. Kept as background for a future anchored MI parser; see ISSUES.md.
+
 **Effort:** 3–4 hours (one session)  
 **Expected outcome:** Extract true audit findings (not chapter headers), +10–20 high-quality findings  
 **Priority:** MEDIUM-LOW (quality improvement; low volume impact, high correctness impact)

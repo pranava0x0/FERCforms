@@ -103,7 +103,7 @@ including the 2026 PECO MEI. Reusable discovery and review receipts shipped;
    stages publish only Git-indexed records and stop on unapproved ones, so discovery candidates
    cannot publish (`pipeline/publication.py`, `tests/test_publication.py`). ✅ 2026-12-03: a re-ingest whose seed now names a different document (URL, or page count
    when both runs read the PDF) stops with `SourceIdentityError` instead of preserving stale
-   findings (or overwriting them with a fresh parse), and leaves the reviewed record untouched; public stages also stop when an approved record was rewritten since staging. ✅ The raw PDF cache records the URL that filled it and re-downloads when a seed's URL changes; public stages share one `--exclude-untracked` flag. ✅ 2026-12-07: one parser dispatch — `structure --ids … --overwrite` re-parses a seed record with `sources.parse_seed_document`, the parser ingestion used, and leaves the record unchanged when that parser finds nothing (8/8 cached PA/MI/TX/CA records reproduce their committed counts). Follow-up: retire `structure.py`'s separate state parsers (`structure_state_pa_audit`, `structure_regulatory_order`, `structure_state_rate_case`), now unreachable because every non-FERC record has a seed. Keep original untracked records outside builds meanwhile.
+   findings (or overwriting them with a fresh parse), and leaves the reviewed record untouched; public stages also stop when an approved record was rewritten since staging. ✅ The raw PDF cache records the URL that filled it and re-downloads when a seed's URL changes; public stages share one `--exclude-untracked` flag. ✅ 2026-12-07: one parser dispatch — `structure --ids … --overwrite` re-parses a seed record with `sources.parse_seed_document`, the parser ingestion used, and leaves the record unchanged when that parser finds nothing (8/8 cached PA/MI/TX/CA records reproduce their committed counts). ✅ 2026-12-07: parser set consolidated — every seed routes through `state_structure.SEED_PARSERS` (`management_audit`, `cpuc_findings_of_fact`) or stays metadata-only; the unreachable `structure.py` state parsers and the unused TX/MI parsers are removed, `parse=true` now marks exactly the 15 seeds whose records carry parsed findings, and `tests/test_seed_parsers.py` holds that mapping. Keep original untracked records outside builds meanwhile.
 2. **P1: extraction and provenance.** Snapshot-tested boundaries, `DAA’s` recommendation intros,
    correct Form 549D/scope classification; PDF hashes, parser versions and quote page ranges;
    distinct partial/unreadable/not-attempted states; ✅ generated CSV/JSON parity gate (2026-12-03). Preserve
@@ -455,24 +455,9 @@ See detailed plan: `docs/SCALE_THREE_STATES_PHASED_PLAN.md`
 
 ---
 
-### 4. MI Liberty Findings Parser Refinement (3.5 hours, MEDIUM-LOW priority)
+### 4. ~~MI Liberty Findings Parser Refinement~~ (retired 2026-12-07)
 
-**[MEDIUM-LOW] Scope: Extract true audit findings instead of chapter headers. Quality improvement +10–20 findings.**
-
-See detailed plan: `docs/MI_PARSER_REFINEMENT_PHASED_PLAN.md`
-
-Current: 4 MI audits extract 22 findings (mostly chapter/section headers, not audit findings).  
-Root cause: Regex patterns capture structural markers instead of true audit findings.  
-Goal: Identify real "Finding N:" markers in text; extract substantive findings ("The utility did not..." style).
-
-**Phases:**
-1. Document Analysis (45 min): Understand MI audit structure, find true-finding markers
-2. Regex Refinement (1.5 hours): Update parse_mi_findings(); add unit test
-3. Re-extraction (1 hour): Run updated parser on all 4 MI audits
-4. Testing (30 min): Full pipeline + test suite validation
-5. Commit (15 min): Clean commit with improved data quality
-
-**Success:** MI findings now extract meaningful audit content, finding_count reasonable (5–10 per audit), zero regressions, 1 commit.
+The MI parser harvested chapter and table-of-contents lines, and no committed MI record used it; it was removed and the 4 MI seeds are metadata-only. A future MI parser should start from a structural anchor in the Liberty reports (see `docs/MI_PARSER_REFINEMENT_PHASED_PLAN.md` for the earlier analysis) and register in `state_structure.SEED_PARSERS`.
 
 **Optional expansion:** Apply same method to NJ Liberty audits (4 docs, currently metadata-only) → additional 50–100 findings.
 
