@@ -701,3 +701,26 @@ def test_structure_leaves_seed_record_unchanged_when_parser_finds_nothing(
     monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-empty", "--overwrite"])
     structure.main()
     assert (tmp_path / "processed" / "pa-empty" / "report.json").read_bytes() == reviewed
+
+
+def test_structure_refuses_seed_whose_url_no_longer_matches_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A changed seed URL with the old document's cached text must not be re-parsed:
+    the parser copies the seed URL, so old quotations would be credited to the new PDF."""
+    from pipeline import sources
+
+    _seed_record(tmp_path, "pa-moved", parse=True)
+    report = tmp_path / "processed" / "pa-moved" / "report.json"
+    prior = json.loads(report.read_text())
+    prior["pdf_download_url"] = "https://www.puc.pa.gov/pcdocs/OLD.pdf"
+    report.write_text(json.dumps(prior), encoding="utf-8")
+    before = report.read_bytes()
+    monkeypatch.setattr(config, "SEEDS_DIR", tmp_path / "seeds")
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {})
+    monkeypatch.setattr(sources, "parse_seed_document",
+                        lambda *a: pytest.fail("parsed stale text under a changed seed URL"))
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-moved", "--overwrite"])
+    structure.main()
+    assert report.read_bytes() == before
