@@ -923,14 +923,30 @@ def _load_seeds_by_id() -> dict[str, SourceSeed]:
     return seeds
 
 
-def _restructure_seed(seed: SourceSeed, text: ReportText) -> Optional[AuditReport]:
+def _restructure_seed(seed: SourceSeed, text: ReportText, prior: dict) -> Optional[AuditReport]:
     """Re-parse a seed document with ingestion's own dispatch, or leave it unchanged.
 
     A metadata-only seed, or a parse that finds nothing, never replaces the existing
-    record: that would silently discard reviewed findings.
+    record: that would silently discard reviewed findings. Nor does a seed whose source
+    no longer matches the record and its cached text (the parser copies the seed URL, so
+    old quotations would be attributed to the new document); re-ingest it instead.
     """
     from pipeline.sources import parse_seed_document
 
+    prior_url = prior.get("pdf_download_url")
+    if prior_url and prior_url != seed.pdf_url:
+        logger.error(
+            "%s: seed URL (%s) differs from the record and its cached text (%s); "
+            "record left unchanged — re-ingest with pipeline.sources", seed.id, seed.pdf_url, prior_url,
+        )
+        return None
+    prior_pages = prior.get("page_count") or 0
+    if prior_pages and text.page_count and prior_pages != text.page_count:
+        logger.error(
+            "%s: cached text has %d pages but the record has %d; record left unchanged",
+            seed.id, text.page_count, prior_pages,
+        )
+        return None
     if not seed.parse:
         logger.warning("%s: metadata-only seed (parse=false); record left unchanged", seed.id)
         return None
@@ -1029,7 +1045,9 @@ def main() -> None:
             seed = seeds.get(rid)
             if seed is not None:
                 # State/legal seed documents use the same parser ingestion used.
-                report = _restructure_seed(seed, text)
+                report_path = config.PROCESSED_DIR / rid / "report.json"
+                prior = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+                report = _restructure_seed(seed, text, prior if isinstance(prior, dict) else {})
                 if report is None:
                     continue
             else:
