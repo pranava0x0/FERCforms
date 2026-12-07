@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Optional
 
 from pipeline import config, forms
-from pipeline.models import AuditReport, Finding, ListingEntry, Recommendation, ReportText
+from pipeline.models import AuditReport, Finding, ListingEntry, Recommendation, ReportText, SourceSeed
 
 logger = logging.getLogger(__name__)
 
@@ -912,6 +912,34 @@ def load_listing(path: Path) -> dict[str, ListingEntry]:
     return {d["id"]: ListingEntry.model_validate(d) for d in data}
 
 
+def _load_seeds_by_id() -> dict[str, SourceSeed]:
+    """Every committed seed, keyed by id (validated, official-source checked)."""
+    from pipeline.sources import load_seed
+
+    seeds: dict[str, SourceSeed] = {}
+    for path in sorted(config.SEEDS_DIR.glob("*.json")):
+        for seed in load_seed(path):
+            seeds[seed.id] = seed
+    return seeds
+
+
+def _restructure_seed(seed: SourceSeed, text: ReportText) -> Optional[AuditReport]:
+    """Re-parse a seed document with ingestion's own dispatch, or leave it unchanged.
+
+    A metadata-only seed, or a parse that finds nothing, never replaces the existing
+    record: that would silently discard reviewed findings.
+    """
+    from pipeline.sources import parse_seed_document
+
+    if not seed.parse:
+        logger.warning("%s: metadata-only seed (parse=false); record left unchanged", seed.id)
+        return None
+    report = parse_seed_document(seed, text.pages, text.scanned_pages)
+    if report is None:
+        logger.warning("%s: seed parser found no findings; record left unchanged", seed.id)
+    return report
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(description="Structure extracted report text into findings")
@@ -933,6 +961,7 @@ def main() -> None:
 
     listing = load_listing(args.listing)
     listing_ids = set(listing.keys())
+    seeds = _load_seeds_by_id()
 
     # Also include seed documents from processed directory (state audits, rate cases, etc.)
     # These have text.json but aren't in listing.json
@@ -997,7 +1026,14 @@ def main() -> None:
                     )
                 else:
                     continue
-            report = structure_report(entry, text)
+            seed = seeds.get(rid)
+            if seed is not None:
+                # State/legal seed documents use the same parser ingestion used.
+                report = _restructure_seed(seed, text)
+                if report is None:
+                    continue
+            else:
+                report = structure_report(entry, text)
             (config.PROCESSED_DIR / rid / "report.json").write_text(
                 report.model_dump_json(indent=2), encoding="utf-8"
             )

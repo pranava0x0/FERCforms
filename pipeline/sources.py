@@ -359,6 +359,45 @@ def load_seed(path: Path) -> list[SourceSeed]:
     return seeds
 
 
+def parse_seed_document(seed: SourceSeed, pages: list, scanned: list[int]) -> AuditReport | None:
+    """The one parser dispatch for a ``parse=True`` seed document.
+
+    Ingestion (:func:`process_seed`) and targeted re-structuring
+    (``pipeline.structure --ids ... --overwrite``) both call this, so a reviewed
+    record is always re-parsed by the parser that produced it. Returns None when
+    the parser finds nothing or fails; the caller then keeps the record metadata-only.
+    """
+    try:
+        if seed.jurisdiction == "TX":
+            return structure_tx_audit(seed, pages, scanned)
+        elif seed.jurisdiction == "PA":
+            return structure_mo_audit(seed, pages, scanned)
+        elif seed.jurisdiction == "MI":
+            return structure_mi_audit(seed, pages, scanned)
+        elif seed.jurisdiction == "CA" and "erra" in (seed.doc_type or "").lower():
+            # structure_ca_audit's marker-based parser (parse_ca_erra_findings)
+            # is built for ERRA reasonableness-decision prose ("We find that...",
+            # "is ordered") and garbles when pointed at other CA doc types — it
+            # matched CPUC boilerplate ("This audit report is intended solely for
+            # the information and use of...") as a "finding" on 2 Utility Audits
+            # Branch balancing-accounts audits that had parse=True left on by
+            # mistake. Gate on doc_type so a stray parse=True on a non-ERRA CA
+            # seed can't reproduce this. See ISSUES.md 2026-08-09.
+            return structure_ca_audit(seed, pages, scanned)
+        else:
+            # NJ included here: its M&O/affiliate audits use the Overland
+            # "Comprehensive Listing" (PSE&G) or no consolidated list at all
+            # (Liberty: JCP&L/ACE/NJNG) — structure_mo_audit parses the former
+            # verbatim and returns None for the latter so they fall back to
+            # metadata-only. (The old marker-based structure_nj_audit harvested
+            # TOC dotted-leader lines as hundreds of garbled "findings" — see
+            # ISSUES.md 2026-06-23.)
+            return structure_mo_audit(seed, pages, scanned)
+    except Exception as exc:  # noqa: BLE001 — parser miss falls back to metadata-only
+        logger.warning("parse failed for %s (%s) — metadata-only", seed.id, exc)
+        return None
+
+
 class SourceIdentityError(RuntimeError):
     """A reviewed record's source document changed; its findings must not be preserved."""
 
@@ -470,34 +509,7 @@ def process_seed(
                 scanned_pages=[p.page for p in parse_pages if p.is_image_only],
                 pages=parse_pages,
             ).model_dump_json(indent=2)
-            try:
-                if seed.jurisdiction == "TX":
-                    report = structure_tx_audit(seed, parse_pages, scanned)
-                elif seed.jurisdiction == "PA":
-                    report = structure_mo_audit(seed, parse_pages, scanned)
-                elif seed.jurisdiction == "MI":
-                    report = structure_mi_audit(seed, parse_pages, scanned)
-                elif seed.jurisdiction == "CA" and "erra" in (seed.doc_type or "").lower():
-                    # structure_ca_audit's marker-based parser (parse_ca_erra_findings)
-                    # is built for ERRA reasonableness-decision prose ("We find that...",
-                    # "is ordered") and garbles when pointed at other CA doc types — it
-                    # matched CPUC boilerplate ("This audit report is intended solely for
-                    # the information and use of...") as a "finding" on 2 Utility Audits
-                    # Branch balancing-accounts audits that had parse=True left on by
-                    # mistake. Gate on doc_type so a stray parse=True on a non-ERRA CA
-                    # seed can't reproduce this. See ISSUES.md 2026-08-09.
-                    report = structure_ca_audit(seed, parse_pages, scanned)
-                else:
-                    # NJ included here: its M&O/affiliate audits use the Overland
-                    # "Comprehensive Listing" (PSE&G) or no consolidated list at all
-                    # (Liberty: JCP&L/ACE/NJNG) — structure_mo_audit parses the former
-                    # verbatim and returns None for the latter so they fall back to
-                    # metadata-only. (The old marker-based structure_nj_audit harvested
-                    # TOC dotted-leader lines as hundreds of garbled "findings" — see
-                    # ISSUES.md 2026-06-23.)
-                    report = structure_mo_audit(seed, parse_pages, scanned)
-            except Exception as exc:  # noqa: BLE001 — parser miss falls back to metadata-only
-                logger.warning("parse failed for %s (%s) — metadata-only", seed.id, exc)
+            report = parse_seed_document(seed, parse_pages, scanned)
             if report is None:
                 logger.info("%s: parse yielded no findings — metadata-only", seed.id)
 
