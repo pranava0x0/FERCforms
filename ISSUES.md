@@ -1,5 +1,9 @@
 # Issues
 
+## 2026-12-07 · state parser consolidation
+
+Every seed now maps through one registry, `state_structure.SEED_PARSERS`, to `management_audit` (PA Exhibit I-2/I-3, NJ Overland listing, NY NorthStar tables) or `cpuc_findings_of_fact` (CA ERRA decisions), or to metadata-only. Removed: `structure.py`'s `structure_state_pa_audit`, `structure_regulatory_order` and `structure_state_rate_case` (unreachable since every non-FERC record has a seed); the TX internal-audit parser (written for records later purged as fabricated, and no TX seed used it); and the MI parser (chapter/TOC lines as findings, no MI record used it). Sixteen `parse=true` seeds whose records hold no parsed findings were set to `parse=false`: 4 MI Liberty audits, 7 NJ documents (Liberty audits without a consolidated list, and rate/BGS orders), the PA management efficiency investigation, and 4 CA ERRA decisions whose stored text is a single page. No `report.json` or generated file changed. `structure_report` now refuses a non-FERC record that has no seed.
+
 ## 2026-12-04 · independent review: quotation hashes
 
 PR #24 review found that transmission reading leads copied URL, page, quote and capture date but omitted the held PDF hash. Reproduced with a failing export regression, added `pdf_sha256` to every lead, and rebuilt the public JSON. The regression compares each hash with its original report evidence. A second review found missing per-citation capture dates in the large-load CSV. That omission was reproduced, `source_captured_at` was added beside each source hash, and a rendered export regression checks every row against its original annotation.
