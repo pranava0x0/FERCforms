@@ -76,3 +76,7 @@ def test_every_non_ferc_record_has_a_seed() -> None:
         if record.get("collection", "ferc_audit") != "ferc_audit" and path.parent.name not in SEEDS:
             orphans.append(path.parent.name)
     assert orphans == []
+
+
+def test_non_management_audit_has_no_parser() -> None:
+    assert seed_parser_name(_seed(jurisdiction="TX", doc_type="internal audit")) is None
