@@ -37,10 +37,8 @@ from pipeline import config, fetch
 from pipeline.extract import extract_pages, extract_html, pymupdf_pages
 from pipeline.models import AuditReport, ListingEntry, ReportText, SourceSeed
 from pipeline.state_structure import (
-    structure_ca_audit,
-    structure_mi_audit,
-    structure_mo_audit,
-    structure_tx_audit,
+    SEED_PARSERS,
+    seed_parser_name,
 )
 
 logger = logging.getLogger(__name__)
@@ -364,37 +362,22 @@ def parse_seed_document(seed: SourceSeed, pages: list, scanned: list[int]) -> Au
 
     Ingestion (:func:`process_seed`) and targeted re-structuring
     (``pipeline.structure --ids ... --overwrite``) both call this, so a reviewed
-    record is always re-parsed by the parser that produced it. Returns None when
-    the parser finds nothing or fails; the caller then keeps the record metadata-only.
+    record is always re-parsed by the parser that produced it. The parser comes
+    from :func:`pipeline.state_structure.seed_parser_name`. Returns None when the
+    seed has no registered parser, or the parser finds nothing or fails; the
+    caller then keeps the record metadata-only.
     """
+    name = seed_parser_name(seed)
+    if name is None:
+        if seed.parse:
+            logger.warning(
+                "%s: no findings parser for %s %r; metadata-only", seed.id, seed.jurisdiction, seed.doc_type,
+            )
+        return None
     try:
-        if seed.jurisdiction == "TX":
-            return structure_tx_audit(seed, pages, scanned)
-        elif seed.jurisdiction == "PA":
-            return structure_mo_audit(seed, pages, scanned)
-        elif seed.jurisdiction == "MI":
-            return structure_mi_audit(seed, pages, scanned)
-        elif seed.jurisdiction == "CA" and "erra" in (seed.doc_type or "").lower():
-            # structure_ca_audit's marker-based parser (parse_ca_erra_findings)
-            # is built for ERRA reasonableness-decision prose ("We find that...",
-            # "is ordered") and garbles when pointed at other CA doc types — it
-            # matched CPUC boilerplate ("This audit report is intended solely for
-            # the information and use of...") as a "finding" on 2 Utility Audits
-            # Branch balancing-accounts audits that had parse=True left on by
-            # mistake. Gate on doc_type so a stray parse=True on a non-ERRA CA
-            # seed can't reproduce this. See ISSUES.md 2026-08-09.
-            return structure_ca_audit(seed, pages, scanned)
-        else:
-            # NJ included here: its M&O/affiliate audits use the Overland
-            # "Comprehensive Listing" (PSE&G) or no consolidated list at all
-            # (Liberty: JCP&L/ACE/NJNG) — structure_mo_audit parses the former
-            # verbatim and returns None for the latter so they fall back to
-            # metadata-only. (The old marker-based structure_nj_audit harvested
-            # TOC dotted-leader lines as hundreds of garbled "findings" — see
-            # ISSUES.md 2026-06-23.)
-            return structure_mo_audit(seed, pages, scanned)
+        return SEED_PARSERS[name](seed, pages, scanned)
     except Exception as exc:  # noqa: BLE001 — parser miss falls back to metadata-only
-        logger.warning("parse failed for %s (%s) — metadata-only", seed.id, exc)
+        logger.warning("%s parser failed for %s (%s) — metadata-only", name, seed.id, exc)
         return None
 
 

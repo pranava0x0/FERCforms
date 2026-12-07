@@ -202,7 +202,8 @@ throttling, warn on placeholder PDFs) — see *Access failure modes* above.
 - **PDFs:** plain GET `https://www.puc.pa.gov/pcdocs/{id}.pdf` (the pipeline `requests` UA works).
 - **Parsed:** Management & Operations audits carry an **Exhibit I-2 "Summary of Recommendations"** —
   chapter headers (functional areas) + numbered verbatim recommendations, "None" for clean chapters.
-  Parsed by `pipeline/state_structure.py` (Finding per chapter, Recommendation per row).
+  Parsed by the `management_audit` parser in `pipeline/state_structure.py` (Finding per chapter,
+  Recommendation per row). All seed parsers are listed in `state_structure.SEED_PARSERS`.
   **Use PyMuPDF text** (`extract.pymupdf_pages`) — pdfplumber interleaves the rec label/columns into
   the wrapped text; fitz linearizes the table cleanly.
 - **Metadata-only:** focused audits (messy multi-column tables) and the Management Efficiency

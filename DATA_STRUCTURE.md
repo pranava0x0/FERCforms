@@ -200,7 +200,7 @@ The explorer now spans **three collections**, one per UI tab, each with its own 
 | --- | --- | --- | --- |
 | `ferc_audit` | **FERC Audits** | `ferc.gov/audits` (the 120-report corpus above) | **Yes** — `pipeline/structure.py` |
 | `prudence_review` | **Prudence Reviews** | FERC eLibrary rate-case orders (formal challenges, fuel/cost prudence, ALJ decisions) | **No** — metadata-only |
-| `state_audit` | **State PUC Audits** | State PUC/PSC/SCC audits (VA, TX, IL, SC, OH, PA, MI) | **Partly** — PA M&O audits parsed (`pipeline/state_structure.py`); the rest metadata-only |
+| `state_audit` | **State PUC Audits** | State PUC/PSC/SCC audits (VA, TX, IL, SC, OH, PA, MI) | **Partly** — PA/NJ/NY management audits and CA ERRA Findings of Fact parsed (`state_structure.SEED_PARSERS`); the rest metadata-only |
 
 `collection`, `jurisdiction`, `source`, `doc_type`, and `structured` are fields on `AuditReport`, defaulted to the original FERC-audit identity so the 120 committed reports validate unmodified. Each record names its government issuer in `source` — FERC audits carry `"FERC Office of Enforcement, Division of Audits & Accounting"` (`structure.FERC_AUDIT_SOURCE`); state records carry their commission name. A corpus-wide test asserts every committed `report.json` has an official-`.gov` `source_page_url` + `pdf_download_url`.
 
