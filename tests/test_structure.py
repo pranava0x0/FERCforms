@@ -638,3 +638,66 @@ def test_september_refresh_matches_signed_transmittals(
             assert rec["source_page"] == citation["pdf_page_start"] - 4
         assert hashlib.sha256(quote.encode()).hexdigest() == citation["quote_sha256"]
         assert "Document Accession" not in quote
+
+
+def _seed_record(tmp_path: Path, rid: str, *, parse: bool) -> bytes:
+    from pipeline.models import SourceSeed
+
+    seeds = tmp_path / "seeds"
+    seeds.mkdir(exist_ok=True)
+    seed = SourceSeed(
+        id=rid, collection="state_audit", jurisdiction="PA", source="pa_puc",
+        company="X", doc_type="Management & Operations Audit", issued_date=date(2024, 1, 1),
+        source_page_url="https://www.puc.pa.gov/x", pdf_url=f"https://www.puc.pa.gov/pcdocs/{rid}.pdf",
+        captured_at=date(2026, 12, 7), parse=parse,
+    )
+    (seeds / f"{rid}.json").write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    processed = tmp_path / "processed" / rid
+    processed.mkdir(parents=True)
+    (processed / "text.json").write_text(
+        _report_text().model_copy(update={"id": rid}).model_dump_json(), encoding="utf-8")
+    reviewed = json.dumps({"id": rid, "collection": "state_audit", "finding_count": 9}).encode()
+    (processed / "report.json").write_bytes(reviewed)
+    return reviewed
+
+
+def test_structure_reparses_seed_records_with_the_ingestion_dispatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """BACKLOG P0: `structure --ids X --overwrite` on a state seed record must use the
+    same parser ingestion used (sources.parse_seed_document), not structure.py's
+    separate collection/doc_type parsers."""
+    from pipeline import sources
+
+    _seed_record(tmp_path, "pa-audit", parse=True)
+    monkeypatch.setattr(config, "SEEDS_DIR", tmp_path / "seeds")
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {})
+    calls = []
+
+    def fake_dispatch(seed, pages, scanned):
+        calls.append(seed.id)
+        return sources.structure_seed(seed, page_count=len(pages), scanned_pages=scanned)
+
+    monkeypatch.setattr(sources, "parse_seed_document", fake_dispatch)
+    monkeypatch.setattr(structure, "structure_report",
+                        lambda *a: pytest.fail("seed record routed to the FERC/collection parsers"))
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-audit", "--overwrite"])
+    structure.main()
+    assert calls == ["pa-audit"]
+
+
+@pytest.mark.parametrize("parse", [True, False])
+def test_structure_leaves_seed_record_unchanged_when_parser_finds_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, parse: bool,
+) -> None:
+    from pipeline import sources
+
+    reviewed = _seed_record(tmp_path, "pa-empty", parse=parse)
+    monkeypatch.setattr(config, "SEEDS_DIR", tmp_path / "seeds")
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {})
+    monkeypatch.setattr(sources, "parse_seed_document", lambda *a: None)
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-empty", "--overwrite"])
+    structure.main()
+    assert (tmp_path / "processed" / "pa-empty" / "report.json").read_bytes() == reviewed
