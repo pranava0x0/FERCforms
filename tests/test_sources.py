@@ -824,3 +824,64 @@ def test_changed_seed_url_stops_before_replacing_cache_or_text(tmp_path, monkeyp
     with pytest.raises(sources.SourceIdentityError, match=seed.id):
         sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
     assert (out / "text.json").read_text(encoding="utf-8") == "old text"
+
+
+def test_cached_html_is_refetched_when_seed_url_changes(tmp_path):
+    class _Html:
+        def __init__(self, text):
+            self.text, self.calls = text, 0
+
+        def get(self, url, timeout):
+            self.calls += 1
+            resp = _FakeResp(200, self.text.encode(), "text/html")
+            resp.text = self.text
+            resp.raise_for_status = lambda: None
+            return resp
+
+    seed = _seed(id="2024-01-01_x_html", fetch=False, parse=True)
+    first = _Html("<p>old</p>")
+    assert sources._fetch_html_once(first, seed, tmp_path).read_text() == "<p>old</p>"
+    same = _Html("<p>new</p>")
+    assert sources._fetch_html_once(same, seed, tmp_path).read_text() == "<p>old</p>"
+    assert same.calls == 0
+    moved = _seed(id=seed.id, fetch=False, parse=True, pdf_url=seed.pdf_url.replace(".pdf", "-v2.pdf"))
+    changed = _Html("<p>new</p>")
+    assert sources._fetch_html_once(changed, moved, tmp_path).read_text() == "<p>new</p>"
+    assert changed.calls == 1
+
+
+def test_legacy_cache_is_not_reused_when_the_record_names_another_url(tmp_path, monkeypatch):
+    """A cache from before the URL sidecar is trusted only when the record agrees with the seed."""
+    seed = _seed(id="2024-01-01_x_legacy", collection="state_rate_case", parse=False, fetch=True,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    out.mkdir(parents=True)
+    (out / "report.json").write_text(json.dumps({
+        "id": seed.id, "finding_count": 0, "pdf_download_url": "https://www.puc.state.pa.us/pcdocs/OLD.pdf",
+    }), encoding="utf-8")
+    forced = []
+
+    def fake_fetch(session, s, raw_dir, *, force=False):
+        forced.append(force)
+        raise sources.SourceFetchError("offline")
+
+    monkeypatch.setattr(sources, "fetch_doc", fake_fetch)
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert forced == [True]
+
+
+def test_unreadable_existing_record_is_left_untouched(tmp_path):
+    seed = _seed(id="2024-01-01_x_broken", collection="state_rate_case", parse=False, fetch=False)
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    out.mkdir(parents=True)
+    (out / "report.json").write_text("<<<<<<< HEAD\n{", encoding="utf-8")
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError, match="could not be read") as err:
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "report.json").read_text(encoding="utf-8") == "<<<<<<< HEAD\n{"
+    assert err.value.written == 0
