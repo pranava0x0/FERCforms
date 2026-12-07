@@ -330,18 +330,25 @@ def _fetch_elibrary_once(
     )
 
 
-def _fetch_html_once(session: requests.Session, seed: SourceSeed, raw_dir: Path) -> Path:
+def _fetch_html_once(
+    session: requests.Session, seed: SourceSeed, raw_dir: Path, *, force: bool = False
+) -> Path:
     """Fetch an HTML document from pdf_url and save it as .html file."""
     dest = raw_dir / f"{seed.id}.html"
-    if dest.exists():
-        logger.info("cached: %s", dest.name)
-        return dest
+    url_marker = dest.with_suffix(".html.url")  # same URL sidecar as fetch_doc's PDF cache
+    if not force and dest.exists():
+        cached_url = url_marker.read_text(encoding="utf-8").strip() if url_marker.exists() else None
+        if cached_url is None or cached_url == seed.pdf_url:
+            logger.info("cached: %s", dest.name)
+            return dest
+        logger.info("%s: seed URL changed since the cached download — re-downloading", seed.id)
 
     time.sleep(config.REQUEST_DELAY_SECONDS)
     resp = session.get(seed.pdf_url, timeout=30)
     resp.raise_for_status()
 
     dest.write_text(resp.text, encoding="utf-8")
+    url_marker.write_text(seed.pdf_url + "\n", encoding="utf-8")
     logger.info("downloaded %s (%d bytes)", dest.name, len(resp.text))
     return dest
 
@@ -382,7 +389,16 @@ def parse_seed_document(seed: SourceSeed, pages: list, scanned: list[int]) -> Au
 
 
 class SourceIdentityError(RuntimeError):
-    """A reviewed record's source document changed; its findings must not be preserved."""
+    """A reviewed record's source document changed, or could not be read; it is left untouched.
+
+    ``written`` and ``no_pdf`` carry the tallies for the rest of the seed file, which
+    was still processed.
+    """
+
+    def __init__(self, message: str, *, written: int = 0, no_pdf: list[str] | None = None) -> None:
+        super().__init__(message)
+        self.written = written
+        self.no_pdf = no_pdf or []
 
 
 def _source_identity_changed(prior: dict, report: AuditReport) -> bool:
@@ -416,6 +432,7 @@ def process_seed(
     written = 0
     no_pdf: list[str] = []
     identity_changed: list[str] = []
+    unreadable: list[str] = []
     for i, seed in enumerate(seeds, 1):
         logger.info("[%d/%d] %s — %s", i, len(seeds), seed.id, seed.company)
         existing = processed_dir / seed.id / "report.json"
@@ -423,10 +440,20 @@ def process_seed(
         if existing.exists():
             try:
                 prior = json.loads(existing.read_text(encoding="utf-8"))
-            except Exception:  # noqa: BLE001 — unreadable prior: fall through and overwrite
-                prior = {}
-        prior_findings = prior.get("finding_count", 0) if isinstance(prior, dict) else 0
-        prior_url = prior.get("pdf_download_url") if isinstance(prior, dict) else None
+            except (OSError, ValueError) as exc:
+                # A reviewed record we cannot read must not be overwritten unseen.
+                logger.error("%s: existing report.json is unreadable (%s); left untouched", seed.id, exc)
+                unreadable.append(seed.id)
+                continue
+            if not isinstance(prior, dict):
+                logger.error("%s: existing report.json is not an object; left untouched", seed.id)
+                unreadable.append(seed.id)
+                continue
+        prior_findings = prior.get("finding_count", 0) or 0
+        prior_url = prior.get("pdf_download_url")
+        # The record names another document than the seed: never reuse a cached copy
+        # (it may predate the cache's URL sidecar) for this seed.
+        source_moved = bool(prior_url and prior_url != seed.pdf_url)
         if prior_findings > 0 and prior_url and prior_url != seed.pdf_url:
             # Reviewed findings belong to another document. Stop before downloading,
             # so neither the raw cache nor text.json is replaced under the old record.
@@ -445,7 +472,7 @@ def process_seed(
                 # HTML documents (e.g., CPUC ERRA decisions) have fetch: false but parse: true.
                 # For these, fetch directly from the URL and extract as HTML.
                 if seed.parse:
-                    html_path = _fetch_html_once(session, seed, raw_dir)
+                    html_path = _fetch_html_once(session, seed, raw_dir, force=force or source_moved)
                     pages = extract_html(html_path)
                     page_count = len(pages)
                     scanned = []
@@ -459,7 +486,7 @@ def process_seed(
                         elib_session = fetch.make_session()
                     pdf_path = _fetch_elibrary_once(elib_session, seed, raw_dir, force=force)
                 else:
-                    pdf_path = fetch_doc(session, seed, raw_dir, force=force)
+                    pdf_path = fetch_doc(session, seed, raw_dir, force=force or source_moved)
                 pages = extract_pages(pdf_path)
                 page_count = len(pages)
                 scanned = [p.page for p in pages if p.is_image_only]
@@ -533,12 +560,20 @@ def process_seed(
         existing.write_text(report.model_dump_json(indent=2), encoding="utf-8")
         logger.info("ingested %s (%d pages, %s)", seed.id, page_count, kind)
         written += 1
+    problems = []
     if identity_changed:
-        raise SourceIdentityError(
+        problems.append(
             f"{len(identity_changed)} reviewed record(s) now point at a different source document: "
             f"{', '.join(identity_changed)}. Restore the original seed URL, or, after reviewing the "
             "new document, move the old record out of data/processed and rerun this seed."
         )
+    if unreadable:
+        problems.append(
+            f"{len(unreadable)} existing record(s) could not be read: {', '.join(unreadable)}. "
+            "Restore them from Git before rerunning."
+        )
+    if problems:
+        raise SourceIdentityError(" ".join(problems), written=written, no_pdf=no_pdf)
     return written, no_pdf
 
 
@@ -569,7 +604,7 @@ def main() -> None:
             )
         except SourceIdentityError as exc:
             identity_errors.append(f"{sp.name}: {exc}")
-            continue
+            written, no_pdf = exc.written, exc.no_pdf
         total_written += written
         total_no_pdf += no_pdf
 
