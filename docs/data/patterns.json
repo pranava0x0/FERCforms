@@ -1,10 +1,10 @@
 {
-  "report_count": 500,
+  "report_count": 506,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 335,
+    "electric": 341,
     "unknown": 94,
     "gas": 52,
     "oil": 18,
@@ -26,8 +26,8 @@
     "2021": 19,
     "2022": 25,
     "2023": 31,
-    "2024": 58,
-    "2025": 96,
+    "2024": 60,
+    "2025": 100,
     "2026": 40
   },
   "by_function": {
@@ -107,6 +107,11 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "ID",
+      "report_count": 9,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "MO",
       "report_count": 7,
       "finding_count": 0
@@ -142,7 +147,7 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "ID",
+      "jurisdiction": "UT",
       "report_count": 5,
       "finding_count": 0
     },
@@ -188,11 +193,6 @@
     },
     {
       "jurisdiction": "MD",
-      "report_count": 3,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "UT",
       "report_count": 3,
       "finding_count": 0
     },
@@ -290,15 +290,15 @@
         "rate design"
       ],
       "finding_count": 56,
-      "report_count": 97,
+      "report_count": 98,
       "example_titles": [
         "Zero Emission Credits and Renewable Energy Certificates",
         "Annual Membership Dues",
         "Annual Cost of Service Based Analysis Schedule",
         "Nonoperating and Operating Expenses"
       ],
-      "evidence_count": 67,
-      "evidence_report_count": 67,
+      "evidence_count": 68,
+      "evidence_report_count": 68,
       "by_year": {
         "2013": 1,
         "2014": 1,
@@ -312,7 +312,7 @@
         "2022": 5,
         "2023": 9,
         "2024": 13,
-        "2025": 25,
+        "2025": 26,
         "2026": 9
       },
       "top_companies": [
@@ -333,7 +333,7 @@
           "report_count": 2
         },
         {
-          "company": "Potomac Electric Power Company (Pepco)",
+          "company": "Rocky Mountain Power (PacifiCorp)",
           "report_count": 2
         }
       ]
@@ -345,15 +345,15 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 97,
+      "report_count": 98,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 63,
-      "evidence_report_count": 63,
+      "evidence_count": 64,
+      "evidence_report_count": 64,
       "by_year": {
         "2013": 1,
         "2016": 5,
@@ -365,7 +365,7 @@
         "2022": 6,
         "2023": 5,
         "2024": 16,
-        "2025": 26,
+        "2025": 27,
         "2026": 8
       },
       "top_companies": [
@@ -426,15 +426,15 @@
         "energy cost recovery"
       ],
       "finding_count": 13,
-      "report_count": 83,
+      "report_count": 86,
       "example_titles": [
         "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
         "Accounting for Fuel Storage and Handling",
         "Auxiliary Fuel Costs in Nuclear Power Generation"
       ],
-      "evidence_count": 48,
-      "evidence_report_count": 47,
+      "evidence_count": 49,
+      "evidence_report_count": 48,
       "by_year": {
         "2005": 2,
         "2012": 1,
@@ -445,11 +445,15 @@
         "2021": 3,
         "2022": 5,
         "2023": 1,
-        "2024": 16,
-        "2025": 33,
+        "2024": 17,
+        "2025": 35,
         "2026": 4
       },
       "top_companies": [
+        {
+          "company": "Rocky Mountain Power (PacifiCorp)",
+          "report_count": 6
+        },
         {
           "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
           "report_count": 5
@@ -464,10 +468,6 @@
         },
         {
           "company": "Dominion Energy South Carolina, Inc.",
-          "report_count": 4
-        },
-        {
-          "company": "El Paso Electric Company",
           "report_count": 4
         }
       ]
@@ -1727,5 +1727,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-04"
+  "generated_at": "2026-12-07"
 }

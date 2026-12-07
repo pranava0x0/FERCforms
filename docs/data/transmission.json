@@ -1493,8 +1493,8 @@
     {
       "title": "Who pays for large loads?",
       "pattern": "large.load|cost allocation|collateral|minimum demand",
-      "documents": 21,
-      "passages": 31,
+      "documents": 22,
+      "passages": 33,
       "document_ids": [
         "2015-09-14_potomac-appalachian-transmission-highline_er09-1256",
         "2020-08-28_delmarva-power-light_er09-1158",
@@ -1502,6 +1502,7 @@
         "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
         "2024-06-11_basin-electric-power-cooperative_er20-2441",
         "2024-09_rhode-island-energy_ri-24-29-ng-gas-cost-recovery",
+        "2025-07-03_rocky-mountain-power_ut-24-035-04-order-denying-review",
         "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
         "2025-07-25_appalachian-power_va-pur-2025-00057-large-load-staff-report",
         "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
@@ -1625,7 +1626,7 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 500,
+  "corpus_documents": 506,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "source_updated_at": "2026-12-04T10:16:17.711Z",

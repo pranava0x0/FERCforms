@@ -51,7 +51,9 @@ User asked to continue the backlog and add documents. Backlog P0/P1 items: publi
 
 Documents: **497 total; 48 jurisdictions.** Added first records for Iowa (IPL RPU-2023-0002 subsequent proceeding order, Aug 26, 2026), Alabama (Alabama Power Rate RSE refund order, Feb 5, 2019) and Hawaii (HECO 2008-0083 second interim decision, Feb 19, 2010), all metadata-only. Each was independently re-downloaded, hash-matched, caption-checked and live-verified. NC, NH and AK official hosts returned 403 to scripted clients; NV dockets need a browser session. Logged in `data/ingest_manifest.jsonl` with next targets.
 
-**Next (med):** browser-capture named NC/NH/AK/NV orders (`fetch:false`); IA INU-2026-0002 management-efficiency docket; HECO 2008-0083 final order and 2019-0085 management audit on a .gov host.
+2026-12-07: **506 documents.** +6 Rocky Mountain Power orders (Idaho ECAM PAC-E-24-05/25-04/25-05; Utah 24-035-04 review and settlement orders), each re-downloaded, hash-matched and caption-checked, metadata-only. Retried and still unavailable: HECO 2008-0083 final order, 2019-0085 management audit and ECRC D&O 40044 (`dms.puc.hawaii.gov` timed out; the new `hpuc.my.site.com` system is script-only inaccessible); IA INU-2026-0002 (JavaScript-only `efs.iowa.gov`, no document found); WY 20000-671-ER-24 (`dms.wyo.gov` needs interactive lookup; copies only on non-official hosts).
+
+**Next (med):** browser-capture named NC/NH/AK/NV orders (`fetch:false`); IA INU-2026-0002, HECO 2008-0083 final order / 2019-0085 audit / ECRC D&O 40044 and WY 20000-671-ER-24 — all need browser capture.
 
 ## Done 2026-11-28 — state coverage, shorter paths and slim agent rules
 
