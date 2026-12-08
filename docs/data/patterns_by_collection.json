@@ -3074,13 +3074,13 @@
     "generated_at": "2026-12-07"
   },
   "state_rate_case": {
-    "report_count": 173,
+    "report_count": 177,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 155,
-      "gas": 14,
+      "electric": 158,
+      "gas": 15,
       "unknown": 4
     },
     "by_year": {
@@ -3091,13 +3091,14 @@
       "2013": 3,
       "2014": 2,
       "2016": 1,
-      "2018": 2,
+      "2017": 1,
+      "2018": 3,
       "2019": 3,
       "2020": 2,
-      "2021": 5,
+      "2021": 6,
       "2022": 7,
       "2023": 9,
-      "2024": 30,
+      "2024": 31,
       "2025": 63,
       "2026": 14
     },
@@ -3145,6 +3146,11 @@
       },
       {
         "jurisdiction": "OR",
+        "report_count": 6,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "MD",
         "report_count": 6,
         "finding_count": 0
       },
@@ -3260,11 +3266,6 @@
       },
       {
         "jurisdiction": "RI",
-        "report_count": 2,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "MD",
         "report_count": 2,
         "finding_count": 0
       },
@@ -3392,6 +3393,60 @@
         ]
       },
       {
+        "theme": "Cost of service & rates",
+        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
+        "keywords": [
+          "cost of service",
+          "cost-of-service",
+          "rate base",
+          "rate of return",
+          "return on equity",
+          "rate design"
+        ],
+        "finding_count": 0,
+        "report_count": 62,
+        "example_titles": [],
+        "evidence_count": 61,
+        "evidence_report_count": 61,
+        "by_year": {
+          "2011": 1,
+          "2013": 1,
+          "2014": 1,
+          "2016": 1,
+          "2017": 1,
+          "2018": 1,
+          "2019": 1,
+          "2021": 1,
+          "2022": 1,
+          "2023": 5,
+          "2024": 10,
+          "2025": 20,
+          "2026": 8
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 5
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 4
+          },
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 3
+          },
+          {
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 3
+          },
+          {
+            "company": "Delmarva Power & Light Company",
+            "report_count": 3
+          }
+        ]
+      },
+      {
         "theme": "Tariff administration & oversight",
         "description": "Not following the utility's own FERC-approved tariff.",
         "keywords": [
@@ -3439,59 +3494,6 @@
         ]
       },
       {
-        "theme": "Cost of service & rates",
-        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
-        "keywords": [
-          "cost of service",
-          "cost-of-service",
-          "rate base",
-          "rate of return",
-          "return on equity",
-          "rate design"
-        ],
-        "finding_count": 0,
-        "report_count": 60,
-        "example_titles": [],
-        "evidence_count": 59,
-        "evidence_report_count": 59,
-        "by_year": {
-          "2011": 1,
-          "2013": 1,
-          "2014": 1,
-          "2016": 1,
-          "2018": 1,
-          "2019": 1,
-          "2021": 1,
-          "2022": 1,
-          "2023": 5,
-          "2024": 9,
-          "2025": 20,
-          "2026": 8
-        },
-        "top_companies": [
-          {
-            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 5
-          },
-          {
-            "company": "Appalachian Power Company",
-            "report_count": 4
-          },
-          {
-            "company": "Ameren Illinois Company",
-            "report_count": 3
-          },
-          {
-            "company": "Rocky Mountain Power (PacifiCorp)",
-            "report_count": 2
-          },
-          {
-            "company": "Potomac Electric Power Company (Pepco)",
-            "report_count": 2
-          }
-        ]
-      },
-      {
         "theme": "Service reliability & vegetation management",
         "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
         "keywords": [
@@ -3511,12 +3513,13 @@
           "outage response"
         ],
         "finding_count": 0,
-        "report_count": 17,
+        "report_count": 18,
         "example_titles": [],
-        "evidence_count": 16,
-        "evidence_report_count": 16,
+        "evidence_count": 17,
+        "evidence_report_count": 17,
         "by_year": {
           "2013": 1,
+          "2017": 1,
           "2024": 6,
           "2025": 5,
           "2026": 2
@@ -3524,6 +3527,10 @@
         "top_companies": [
           {
             "company": "Appalachian Power Company",
+            "report_count": 2
+          },
+          {
+            "company": "Delmarva Power & Light Company",
             "report_count": 2
           },
           {
@@ -3537,10 +3544,6 @@
           {
             "company": "Southwestern Electric Power Company (SWEPCO)",
             "report_count": 1
-          },
-          {
-            "company": "Rocky Mountain Power (PacifiCorp)",
-            "report_count": 1
           }
         ]
       },
@@ -3551,12 +3554,13 @@
           "depreciation"
         ],
         "finding_count": 0,
-        "report_count": 16,
+        "report_count": 17,
         "example_titles": [],
-        "evidence_count": 16,
-        "evidence_report_count": 16,
+        "evidence_count": 17,
+        "evidence_report_count": 17,
         "by_year": {
           "2013": 1,
+          "2017": 1,
           "2019": 1,
           "2023": 4,
           "2024": 2,
@@ -3603,11 +3607,12 @@
           "securitization"
         ],
         "finding_count": 0,
-        "report_count": 16,
+        "report_count": 17,
         "example_titles": [],
-        "evidence_count": 15,
-        "evidence_report_count": 14,
+        "evidence_count": 16,
+        "evidence_report_count": 15,
         "by_year": {
+          "2017": 1,
           "2022": 1,
           "2023": 3,
           "2024": 5,
@@ -3628,11 +3633,11 @@
             "report_count": 2
           },
           {
-            "company": "Georgia Power Company",
-            "report_count": 1
+            "company": "Delmarva Power & Light Company",
+            "report_count": 2
           },
           {
-            "company": "Louisville Gas and Electric Company",
+            "company": "Georgia Power Company",
             "report_count": 1
           }
         ]
@@ -3695,14 +3700,14 @@
           "customer experience"
         ],
         "finding_count": 0,
-        "report_count": 12,
+        "report_count": 13,
         "example_titles": [],
-        "evidence_count": 11,
-        "evidence_report_count": 11,
+        "evidence_count": 12,
+        "evidence_report_count": 12,
         "by_year": {
           "2013": 1,
           "2023": 1,
-          "2024": 2,
+          "2024": 3,
           "2025": 7
         },
         "top_companies": [

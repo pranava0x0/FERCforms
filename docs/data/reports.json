@@ -14180,6 +14180,61 @@
   },
   {
     "collection": "state_rate_case",
+    "jurisdiction": "MD",
+    "source": "Maryland Public Service Commission",
+    "doc_type": "multi-year rate plan order",
+    "id": "2024-06-10_pepco_md-9702-order-91181",
+    "company": "Potomac Electric Power Company (Pepco)",
+    "company_raw": "Potomac Electric Power Company (Pepco)",
+    "docket": "9702",
+    "docket_full": null,
+    "issued_date": "2024-06-10",
+    "source_page_url": "https://psc.maryland.gov/news/2024/order-on-pepcos-application-for-an-myp-9702/",
+    "pdf_download_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. 91181, \"Order on Application for a Multi-Year Rate Plan\", Case No. 9702, on Pepco's application for adjustments to its retail electric distribution rates (213 pp). Issued June 10, 2024; the Commission's news release links it. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 213,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2024-06-10_pepco_md-9702-order-91181",
+      "source_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf",
+      "pdf_sha256": "1cc919adf37f95e902c324500a1c60d0b3ba51ce85be9ad80cae312e98b96538",
+      "page_count": 213,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "rate design",
+          "quote": "547 Order No. 81517, In the Matter of the Application of Potomac Electric Power Company for Authority to \nRevise Rates and Charges for Electric Service and Certain Rate Design Changes, Case No. 9092, slip op. at 31 \n(July 19, 2007). \n548 Order No. 90948 at 53, Case No. 9692. \n549 Proposed Order at 32, Case No. 9695 (September 6, 2023).",
+          "pdf_page": 116
+        },
+        {
+          "theme": "Customer service & billing",
+          "keyword": "billing error",
+          "quote": "864 In Case No. 9706, Proposed Order at 24, Pepco witness Stewart that the Company did not intend to collect \nunder-billed because the error was Pepco’s. In the Proposed Order, the PULJ noted that “Pursuant to an \nagreement between Pepco and Staff, incremental costs associated with both resolving streetlight billing errors \nand automating connections between Pepco’s streetlight inventory database have been removed from Pepco’s \npending rate case, Case No. 9702”). Proposed Order. at 22. \n865 Patterson Direct at 4. \n866 Id.",
+          "pdf_page": 207
+        }
+      ]
+    },
+    "themes": [
+      "Cost of service & rates",
+      "Customer service & billing"
+    ],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
     "jurisdiction": "ID",
     "source": "Idaho Public Utilities Commission",
     "doc_type": "energy cost adjustment mechanism (ECAM) final order",
@@ -23792,6 +23847,36 @@
       "Fuel & purchased-power cost recovery",
       "Tariff administration & oversight"
     ],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "MD",
+    "source": "Maryland Public Service Commission",
+    "doc_type": "gas rate case order on appeal of proposed order",
+    "id": "2021-12-03_columbia-gas-of-maryland_md-9664-order-90001",
+    "company": "Columbia Gas of Maryland, Inc.",
+    "company_raw": "Columbia Gas of Maryland, Inc.",
+    "docket": "9664",
+    "docket_full": null,
+    "issued_date": "2021-12-03",
+    "source_page_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-90001-Case-No.-9664-Order-on-Appeal-of-Proposed-Order.pdf",
+    "pdf_download_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-90001-Case-No.-9664-Order-on-Appeal-of-Proposed-Order.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. 90001, \"Order on Appeal of Proposed Order\", Case No. 9664 (issue date December 3, 2021): the Office of People's Counsel's limited appeal is granted and the Proposed Order setting Columbia Gas of Maryland's rates is adopted with modifications (4 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 4,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [],
     "cost_to_customers": false
   },
   {
@@ -33496,6 +33581,36 @@
     "cost_to_customers": true
   },
   {
+    "collection": "state_rate_case",
+    "jurisdiction": "MD",
+    "source": "Maryland Public Service Commission",
+    "doc_type": "rate case settlement order",
+    "id": "2018-02-09_delmarva-power-light_md-9455-order-88567",
+    "company": "Delmarva Power & Light Company",
+    "company_raw": "Delmarva Power & Light Company",
+    "docket": "9455",
+    "docket_full": null,
+    "issued_date": "2018-02-09",
+    "source_page_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-88567-Case-No.-9455-Delmarva-Settlement-Order.pdf",
+    "pdf_download_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-88567-Case-No.-9455-Delmarva-Settlement-Order.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. 88567, Case No. 9455 (issue date February 9, 2018), approving a unanimous stipulation and settlement in Delmarva Power & Light Company's electric distribution rate case (12 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 12,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [],
+    "cost_to_customers": false
+  },
+  {
     "collection": "ferc_audit",
     "jurisdiction": "FERC",
     "source": "FERC Office of Enforcement, Division of Audits & Accounting",
@@ -35639,6 +35754,75 @@
     "findings": [],
     "structured": false,
     "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "MD",
+    "source": "Maryland Public Service Commission",
+    "doc_type": "rate case order on appeal of proposed order",
+    "id": "2017-02-15_delmarva-power-light_md-9424-order-88033",
+    "company": "Delmarva Power & Light Company",
+    "company_raw": "Delmarva Power & Light Company",
+    "docket": "9424",
+    "docket_full": null,
+    "issued_date": "2017-02-15",
+    "source_page_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf",
+    "pdf_download_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. 88033, Case No. 9424 (issue date February 15, 2017), deciding appeals of the Chief Public Utility Law Judge's Proposed Order in Delmarva Power & Light Company's electric distribution rate case (31 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 31,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2017-02-15_delmarva-power-light_md-9424-order-88033",
+      "source_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf",
+      "pdf_sha256": "884734e8f64f4c09ad098e1c31885a5f4bbdd6a698fe19f1071598985d55f4d9",
+      "page_count": 31,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Depreciation",
+          "keyword": "depreciation",
+          "quote": "50 See Delmarva Appeal, Attachment B. \n51 In finalizing the Order, we noted that a typographical error occurred in the exhibits in the record related \nto calculating the annualized depreciation expense.  In some instances, the net salvage value was not added \nto the plant accrual rate; thus, the revenue requirement in the Proposed Order was approximately $4 million \ntoo low, which we correct herein. \n52 See Delmarva Appeal at 3 (quoting Case No. 9299, In the Matter of the Application of Baltimore Gas & \nElectric Company for Adjustments to its Electric and Gas Base Rates, Order No. 85374, at 77 (Feb. 22, \n2013)).   \n53 Delmarva notes that the Federal Reserve increased its short-term interest rates on December 14, 2016.",
+          "pdf_page": 20
+        },
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "rate design",
+          "quote": "39 Proposed Order at 100. \n40 OPC argues in its Reply that Delmarva failed to reveal the SFAS 143 calculations themselves.  OPC \nReply Mem. at 5. \n41 See generally Case No. 9285, In the Matter of the Application of Delmarva Power & Light Company for \nAuthority to Increase its Rates and Charges for Electric Distribution Service, Order No. 85029 (July 20, \n2012). \n42 In Case No. 9093, the Commission addressed how future net salvage should be estimated for Delmarva, \nrejecting the Straight-Line Method in favor of the Present Value Method.  See Case No. 9093, In the Matter \nof the Application of Delmarva Power and Light Company for Authority to Revise its Rates and Charges \nfor Electric Service and for Certain Rate Design Changes, Order No. 81518, at 17 (July 19, 2007).",
+          "pdf_page": 17
+        },
+        {
+          "theme": "Service reliability & vegetation management",
+          "keyword": "reliability report",
+          "quote": "1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings, \nInc.’s merger with Exelon Corporation. \n2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency \nplan, storm costs, and reliability reporting.",
+          "pdf_page": 1
+        },
+        {
+          "theme": "Storm cost recovery & securitization",
+          "keyword": "storm cost",
+          "quote": "1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings, \nInc.’s merger with Exelon Corporation. \n2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency \nplan, storm costs, and reliability reporting.",
+          "pdf_page": 1
+        }
+      ]
+    },
+    "themes": [
+      "Cost of service & rates",
+      "Depreciation",
+      "Service reliability & vegetation management",
+      "Storm cost recovery & securitization"
+    ],
     "cost_to_customers": false
   },
   {

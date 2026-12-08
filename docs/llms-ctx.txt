@@ -1,4 +1,4 @@
-<project title="FERC Audit Explorer" summary="519 structured records (127 FERC audits, 37 prudence reviews, 93 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
+<project title="FERC Audit Explorer" summary="523 structured records (127 FERC audits, 37 prudence reviews, 93 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
 Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-07). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
 <docs>
 <doc title="Idaho Power Company" collection="FERC Audits" docket="PA25-5-000" issued="2026-09-24" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&amp;optimized=false">
@@ -8000,6 +8000,25 @@ Order No. 2024-500 Approving Adjustment in Fuel Cost Recovery Factors in Duke En
 Listed for reference (not machine-parsed into findings).
 Office of Regulatory Staff proposed order on fuel-cost reasonableness in Duke Energy Progress, LLC's Annual Review of Base Rates for Fuel Costs, before the Public Service Commission of South Carolina, Docket No. 2024-1-E, filed July 22, 2024; 25 pp. Listed for reference (metadata-only). Source: SC PSC Document Management System, Matter fb34c4b6-f079-4fa2-9b38-2befcd66e54e (docket landing: dms.psc.sc.gov/Web/Dockets/Detail/118761).
 </doc>
+<doc title="Potomac Electric Power Company (Pepco)" collection="State Rate Cases (Reference)" docket="9702" issued="2024-06-10" industry="electric" source="https://psc.maryland.gov/news/2024/order-on-pepcos-application-for-an-myp-9702/">
+Listed for reference (not machine-parsed into findings).
+Order No. 91181, "Order on Application for a Multi-Year Rate Plan", Case No. 9702, on Pepco's application for adjustments to its retail electric distribution rates (213 pp). Issued June 10, 2024; the Commission's news release links it. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Cost of service &amp; rates | keyword: rate design | PDF p. 116 | https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf
+547 Order No. 81517, In the Matter of the Application of Potomac Electric Power Company for Authority to
+Revise Rates and Charges for Electric Service and Certain Rate Design Changes, Case No. 9092, slip op. at 31
+(July 19, 2007).
+548 Order No. 90948 at 53, Case No. 9692.
+549 Proposed Order at 32, Case No. 9695 (September 6, 2023).
+Customer service &amp; billing | keyword: billing error | PDF p. 207 | https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf
+864 In Case No. 9706, Proposed Order at 24, Pepco witness Stewart that the Company did not intend to collect
+under-billed because the error was Pepco’s. In the Proposed Order, the PULJ noted that “Pursuant to an
+agreement between Pepco and Staff, incremental costs associated with both resolving streetlight billing errors
+and automating connections between Pepco’s streetlight inventory database have been removed from Pepco’s
+pending rate case, Case No. 9702”). Proposed Order. at 22.
+865 Patterson Direct at 4.
+866 Id.
+</doc>
 <doc title="Rocky Mountain Power (PacifiCorp)" collection="State Rate Cases (Reference)" docket="PAC-E-24-05" issued="2024-05-31" industry="electric" source="https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2405/OrdNotc/20240531Final_Order_No_36207.pdf">
 Listed for reference (not machine-parsed into findings).
 Idaho PUC Order No. 36207 (service date May 31, 2024), Case No. PAC-E-24-05, "In the Matter of Rocky Mountain Power's Application for Approval of $62.4 Million ECAM Deferral" — the annual Energy Cost Adjustment Mechanism true-up of net power costs (14 pp). A later order in the case (No. 36367) describes this order as disallowing the Washington Climate Commitment Act compliance costs. Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
@@ -8744,6 +8763,10 @@ based on Order No. 10-4 78 (Appendix D, page 3 of 11 ): $30 million for a positi
 annual variance; and $15 million for a negative annual variance. 2 These deadbands are
 also set forth in PGE's Schedule 126.
 </doc>
+<doc title="Columbia Gas of Maryland, Inc." collection="State Rate Cases (Reference)" docket="9664" issued="2021-12-03" industry="gas" source="https://psc.maryland.gov/wp-content/uploads/Order-No.-90001-Case-No.-9664-Order-on-Appeal-of-Proposed-Order.pdf">
+Listed for reference (not machine-parsed into findings).
+Order No. 90001, "Order on Appeal of Proposed Order", Case No. 9664 (issue date December 3, 2021): the Office of People's Counsel's limited appeal is granted and the Proposed Order setting Columbia Gas of Maryland's rates is adopted with modifications (4 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+</doc>
 <doc title="Indianapolis Power &amp; Light Company d/b/a AES Indiana" collection="State Rate Cases (Reference)" docket="38703 FAC 132" issued="2021-08-25" industry="electric" source="https://iurc.portal.in.gov/searchlegalcase/">
 Listed for reference (not machine-parsed into findings).
 Order of the Indiana Utility Regulatory Commission on the application of Indianapolis Power &amp; Light Company d/b/a AES Indiana for approval of a fuel cost factor for the September–November 2021 billing months under I.C. 8-1-2-42, IURC Cause No. 38703 FAC 132, issued August 25, 2021. Listed for reference (metadata-only). PDF at www.in.gov/iurc/files/; case search iurc.portal.in.gov.
@@ -8905,6 +8928,46 @@ in no rate change due to the deadband).
 <doc title="NorthWestern Energy" collection="State Rate Cases (Reference)" docket="D2016.9.68" issued="2018-02-28" industry="gas" source="https://psc.mt.gov/_docs/Docs/D2016968FinalOrderPhaseII.pdf">
 Listed for reference (not machine-parsed into findings).
 Order No. 7522h, Final Order in Docket No. D2016.9.68 on NorthWestern Energy's application to change natural gas delivery service and production rates (16 pp). Service date February 28, 2018; the order says it was done "this 19th day of February, 2018, by a vote of 5 to 0." No docket index page was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+</doc>
+<doc title="Delmarva Power &amp; Light Company" collection="State Rate Cases (Reference)" docket="9455" issued="2018-02-09" industry="electric" source="https://psc.maryland.gov/wp-content/uploads/Order-No.-88567-Case-No.-9455-Delmarva-Settlement-Order.pdf">
+Listed for reference (not machine-parsed into findings).
+Order No. 88567, Case No. 9455 (issue date February 9, 2018), approving a unanimous stipulation and settlement in Delmarva Power &amp; Light Company's electric distribution rate case (12 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+</doc>
+<doc title="Delmarva Power &amp; Light Company" collection="State Rate Cases (Reference)" docket="9424" issued="2017-02-15" industry="electric" source="https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf">
+Listed for reference (not machine-parsed into findings).
+Order No. 88033, Case No. 9424 (issue date February 15, 2017), deciding appeals of the Chief Public Utility Law Judge's Proposed Order in Delmarva Power &amp; Light Company's electric distribution rate case (31 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Depreciation | keyword: depreciation | PDF p. 20 | https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+50 See Delmarva Appeal, Attachment B.
+51 In finalizing the Order, we noted that a typographical error occurred in the exhibits in the record related
+to calculating the annualized depreciation expense.  In some instances, the net salvage value was not added
+to the plant accrual rate; thus, the revenue requirement in the Proposed Order was approximately $4 million
+too low, which we correct herein.
+52 See Delmarva Appeal at 3 (quoting Case No. 9299, In the Matter of the Application of Baltimore Gas &amp;
+Electric Company for Adjustments to its Electric and Gas Base Rates, Order No. 85374, at 77 (Feb. 22,
+2013)).
+53 Delmarva notes that the Federal Reserve increased its short-term interest rates on December 14, 2016.
+Cost of service &amp; rates | keyword: rate design | PDF p. 17 | https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+39 Proposed Order at 100.
+40 OPC argues in its Reply that Delmarva failed to reveal the SFAS 143 calculations themselves.  OPC
+Reply Mem. at 5.
+41 See generally Case No. 9285, In the Matter of the Application of Delmarva Power &amp; Light Company for
+Authority to Increase its Rates and Charges for Electric Distribution Service, Order No. 85029 (July 20,
+2012).
+42 In Case No. 9093, the Commission addressed how future net salvage should be estimated for Delmarva,
+rejecting the Straight-Line Method in favor of the Present Value Method.  See Case No. 9093, In the Matter
+of the Application of Delmarva Power and Light Company for Authority to Revise its Rates and Charges
+for Electric Service and for Certain Rate Design Changes, Order No. 81518, at 17 (July 19, 2007).
+Service reliability &amp; vegetation management | keyword: reliability report | PDF p. 1 | https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings,
+Inc.’s merger with Exelon Corporation.
+2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency
+plan, storm costs, and reliability reporting.
+Storm cost recovery &amp; securitization | keyword: storm cost | PDF p. 1 | https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings,
+Inc.’s merger with Exelon Corporation.
+2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency
+plan, storm costs, and reliability reporting.
 </doc>
 <doc title="UNS Electric, Inc." collection="State Rate Cases (Reference)" docket="E-04204A-15-0142" issued="2016-08-18" industry="electric" source="https://docket.images.azcc.gov/0000172763.pdf">
 Listed for reference (not machine-parsed into findings).

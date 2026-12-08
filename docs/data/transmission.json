@@ -1580,10 +1580,11 @@
     {
       "title": "What did reliability spending deliver?",
       "pattern": "reliability|outage|storm|resilien",
-      "documents": 29,
-      "passages": 54,
+      "documents": 30,
+      "passages": 56,
       "document_ids": [
         "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
+        "2017-02-15_delmarva-power-light_md-9424-order-88033",
         "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
         "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
         "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
@@ -1660,7 +1661,7 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 519,
+  "corpus_documents": 523,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "source_updated_at": "2026-12-04T10:16:17.711Z",

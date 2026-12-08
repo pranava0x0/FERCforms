@@ -1,12 +1,12 @@
 {
-  "report_count": 519,
+  "report_count": 523,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 348,
+    "electric": 351,
     "unknown": 94,
-    "gas": 58,
+    "gas": 59,
     "oil": 18,
     "other": 1
   },
@@ -19,14 +19,14 @@
     "2014": 6,
     "2015": 11,
     "2016": 16,
-    "2017": 12,
-    "2018": 20,
+    "2017": 13,
+    "2018": 21,
     "2019": 16,
     "2020": 17,
-    "2021": 21,
+    "2021": 22,
     "2022": 25,
     "2023": 33,
-    "2024": 60,
+    "2024": 61,
     "2025": 102,
     "2026": 41
   },
@@ -122,6 +122,11 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "MD",
+      "report_count": 7,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "MN",
       "report_count": 6,
       "finding_count": 0
@@ -212,11 +217,6 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "MD",
-      "report_count": 3,
-      "finding_count": 0
-    },
-    {
       "jurisdiction": "CT",
       "report_count": 3,
       "finding_count": 0
@@ -290,29 +290,29 @@
         "rate design"
       ],
       "finding_count": 56,
-      "report_count": 102,
+      "report_count": 104,
       "example_titles": [
         "Zero Emission Credits and Renewable Energy Certificates",
         "Annual Membership Dues",
         "Annual Cost of Service Based Analysis Schedule",
         "Nonoperating and Operating Expenses"
       ],
-      "evidence_count": 72,
-      "evidence_report_count": 72,
+      "evidence_count": 74,
+      "evidence_report_count": 74,
       "by_year": {
         "2011": 1,
         "2013": 2,
         "2014": 1,
         "2015": 2,
         "2016": 2,
-        "2017": 2,
+        "2017": 3,
         "2018": 4,
         "2019": 3,
         "2020": 4,
         "2021": 5,
         "2022": 5,
         "2023": 9,
-        "2024": 13,
+        "2024": 14,
         "2025": 27,
         "2026": 9
       },
@@ -326,16 +326,16 @@
           "report_count": 4
         },
         {
+          "company": "Delmarva Power & Light Company",
+          "report_count": 4
+        },
+        {
           "company": "Ameren Illinois Company",
           "report_count": 3
         },
         {
-          "company": "Delmarva Power & Light Company",
+          "company": "Potomac Electric Power Company (Pepco)",
           "report_count": 3
-        },
-        {
-          "company": "Commonwealth Edison Company",
-          "report_count": 2
         }
       ]
     },
@@ -652,19 +652,19 @@
         "depreciation"
       ],
       "finding_count": 63,
-      "report_count": 66,
+      "report_count": 67,
       "example_titles": [
         "Computation of Depreciation Rates",
         "Allowance for Funds Used During Construction",
         "Depreciation Rates and Study",
         "Allocation of Overhead Costs to CWIP"
       ],
-      "evidence_count": 20,
-      "evidence_report_count": 20,
+      "evidence_count": 21,
+      "evidence_report_count": 21,
       "by_year": {
         "2013": 1,
         "2016": 5,
-        "2017": 5,
+        "2017": 6,
         "2018": 4,
         "2019": 4,
         "2020": 6,
@@ -994,18 +994,18 @@
         "outage response"
       ],
       "finding_count": 10,
-      "report_count": 30,
+      "report_count": 31,
       "example_titles": [
         "Capitalization of Vegetation Management Costs",
         "Electric Operations",
         "Accounting for Vegetation Management Costs",
         "Accounting for Amortization of Regulatory Assets"
       ],
-      "evidence_count": 20,
-      "evidence_report_count": 20,
+      "evidence_count": 21,
+      "evidence_report_count": 21,
       "by_year": {
         "2013": 1,
-        "2017": 1,
+        "2017": 2,
         "2022": 3,
         "2024": 8,
         "2025": 8,
@@ -1014,6 +1014,10 @@
       "top_companies": [
         {
           "company": "Appalachian Power Company",
+          "report_count": 2
+        },
+        {
+          "company": "Delmarva Power & Light Company",
           "report_count": 2
         },
         {
@@ -1026,10 +1030,6 @@
         },
         {
           "company": "Ameren Illinois Company",
-          "report_count": 1
-        },
-        {
-          "company": "Southwestern Electric Power Company (SWEPCO)",
           "report_count": 1
         }
       ]
@@ -1051,17 +1051,17 @@
         "securitization"
       ],
       "finding_count": 9,
-      "report_count": 29,
+      "report_count": 30,
       "example_titles": [
         "Electric Operations",
         "Wholesale Storm Damage Revenues",
         "Other Special Funds Related To Storm Damages",
         "Regulatory Assets"
       ],
-      "evidence_count": 20,
-      "evidence_report_count": 19,
+      "evidence_count": 21,
+      "evidence_report_count": 20,
       "by_year": {
-        "2017": 5,
+        "2017": 6,
         "2022": 1,
         "2023": 3,
         "2024": 7,
@@ -1086,8 +1086,8 @@
           "report_count": 2
         },
         {
-          "company": "Louisville Gas and Electric Company",
-          "report_count": 1
+          "company": "Delmarva Power & Light Company",
+          "report_count": 2
         }
       ]
     },
@@ -1107,22 +1107,22 @@
         "customer experience"
       ],
       "finding_count": 17,
-      "report_count": 28,
+      "report_count": 29,
       "example_titles": [
         "Customer Service",
         "Customer Service (continued)",
         "Customer Operations",
         "Financial Management"
       ],
-      "evidence_count": 14,
-      "evidence_report_count": 14,
+      "evidence_count": 15,
+      "evidence_report_count": 15,
       "by_year": {
         "2013": 1,
         "2020": 1,
         "2021": 1,
         "2022": 2,
         "2023": 2,
-        "2024": 5,
+        "2024": 6,
         "2025": 11
       },
       "top_companies": [
