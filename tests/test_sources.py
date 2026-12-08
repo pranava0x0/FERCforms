@@ -725,3 +725,163 @@ def test_process_seed_does_not_clobber_existing_findings(tmp_path):
     after = json.loads((out / "report.json").read_text())
     assert after["finding_count"] == 17        # findings preserved, not clobbered
     assert after["structured"] is True
+
+
+def _structured_prior(out: Path, rid: str, pdf_url: str, page_count: int = 0) -> None:
+    out.mkdir(parents=True)
+    prior = {"id": rid, "collection": "state_rate_case", "finding_count": 17,
+             "findings": [{"index": 1, "title": "t", "summary": None, "recommendations": []}],
+             "structured": True, "pdf_download_url": pdf_url, "page_count": page_count}
+    (out / "report.json").write_text(json.dumps(prior), encoding="utf-8")
+
+
+def test_process_seed_refuses_to_keep_findings_for_a_changed_source(tmp_path):
+    """BACKLOG P0: a reviewed record whose seed now names a different document must
+    not keep its old findings (they would be pinned to the wrong PDF), and must not be
+    silently overwritten either — the run stops and names the record."""
+    seed = _seed(id="2024-01-01_x_changed", collection="state_rate_case", parse=False, fetch=False,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/OLD.pdf")
+    before = (out / "report.json").read_text()
+
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError, match=seed.id):
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "report.json").read_text() == before
+
+
+def test_process_seed_same_source_still_preserves_findings(tmp_path):
+    seed = _seed(id="2024-01-01_x_same", collection="state_rate_case", parse=False, fetch=False,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/SAME.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/SAME.pdf", page_count=40)
+
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert json.loads((out / "report.json").read_text())["finding_count"] == 17
+
+
+def test_process_seed_parse_of_a_changed_source_does_not_overwrite_reviewed_findings(tmp_path, monkeypatch):
+    """The identity stop also applies when the new run parses findings of its own."""
+    seed = _seed(id="2024-01-01_x_reparsed", collection="state_rate_case", parse=False, fetch=False,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/OLD.pdf")
+    before = (out / "report.json").read_text()
+    real = sources.structure_seed
+
+    def with_findings(*a, **k):
+        r = real(*a, **k)
+        return r.model_copy(update={"finding_count": 3})
+
+    monkeypatch.setattr(sources, "structure_seed", with_findings)
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError):
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "report.json").read_text() == before
+
+
+def test_cached_pdf_is_refetched_when_seed_url_changes(tmp_path):
+    """BACKLOG P0 follow-up: the raw cache is keyed by seed id, so a seed edited to a
+    new document must re-download instead of reusing (and relabeling) the old bytes."""
+    old_pdf, new_pdf = b"%PDF-" + b"o" * 20000, b"%PDF-" + b"n" * 20000
+    first = sources.fetch_doc(_FakeSession(_FakeResp(200, old_pdf, "application/pdf")), _seed(), tmp_path)
+    assert first.read_bytes() == old_pdf
+
+    same = _FakeSession(_FakeResp(200, new_pdf, "application/pdf"))
+    assert sources.fetch_doc(same, _seed(), tmp_path).read_bytes() == old_pdf  # same URL: cache hit
+    assert same.calls == 0
+
+    moved = _seed(pdf_url=_seed().pdf_url.replace(".pdf", "-v2.pdf"))
+    changed = _FakeSession(_FakeResp(200, new_pdf, "application/pdf"))
+    assert sources.fetch_doc(changed, moved, tmp_path).read_bytes() == new_pdf
+    assert changed.calls == 1
+
+
+def test_changed_seed_url_stops_before_replacing_cache_or_text(tmp_path, monkeypatch):
+    """A changed URL on a reviewed record stops before any download, so the old
+    record is never paired with the new document's raw PDF or text.json."""
+    seed = _seed(id="2024-01-01_x_text", collection="state_rate_case", parse=True, fetch=True,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    _structured_prior(out, seed.id, "https://www.puc.state.pa.us/pcdocs/OLD.pdf")
+    (out / "text.json").write_text("old text", encoding="utf-8")
+
+    def no_fetch(*a, **k):
+        raise AssertionError("must not download a changed source for a reviewed record")
+
+    monkeypatch.setattr(sources, "fetch_doc", no_fetch)
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError, match=seed.id):
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "text.json").read_text(encoding="utf-8") == "old text"
+
+
+def test_cached_html_is_refetched_when_seed_url_changes(tmp_path):
+    class _Html:
+        def __init__(self, text):
+            self.text, self.calls = text, 0
+
+        def get(self, url, timeout):
+            self.calls += 1
+            resp = _FakeResp(200, self.text.encode(), "text/html")
+            resp.text = self.text
+            resp.raise_for_status = lambda: None
+            return resp
+
+    seed = _seed(id="2024-01-01_x_html", fetch=False, parse=True)
+    first = _Html("<p>old</p>")
+    assert sources._fetch_html_once(first, seed, tmp_path).read_text() == "<p>old</p>"
+    same = _Html("<p>new</p>")
+    assert sources._fetch_html_once(same, seed, tmp_path).read_text() == "<p>old</p>"
+    assert same.calls == 0
+    moved = _seed(id=seed.id, fetch=False, parse=True, pdf_url=seed.pdf_url.replace(".pdf", "-v2.pdf"))
+    changed = _Html("<p>new</p>")
+    assert sources._fetch_html_once(changed, moved, tmp_path).read_text() == "<p>new</p>"
+    assert changed.calls == 1
+
+
+def test_legacy_cache_is_not_reused_when_the_record_names_another_url(tmp_path, monkeypatch):
+    """A cache from before the URL sidecar is trusted only when the record agrees with the seed."""
+    seed = _seed(id="2024-01-01_x_legacy", collection="state_rate_case", parse=False, fetch=True,
+                 pdf_url="https://www.puc.state.pa.us/pcdocs/NEW.pdf")
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    out.mkdir(parents=True)
+    (out / "report.json").write_text(json.dumps({
+        "id": seed.id, "finding_count": 0, "pdf_download_url": "https://www.puc.state.pa.us/pcdocs/OLD.pdf",
+    }), encoding="utf-8")
+    forced = []
+
+    def fake_fetch(session, s, raw_dir, *, force=False):
+        forced.append(force)
+        raise sources.SourceFetchError("offline")
+
+    monkeypatch.setattr(sources, "fetch_doc", fake_fetch)
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert forced == [True]
+
+
+def test_unreadable_existing_record_is_left_untouched(tmp_path):
+    seed = _seed(id="2024-01-01_x_broken", collection="state_rate_case", parse=False, fetch=False)
+    processed = tmp_path / "processed"
+    out = processed / seed.id
+    out.mkdir(parents=True)
+    (out / "report.json").write_text("<<<<<<< HEAD\n{", encoding="utf-8")
+    seed_file = tmp_path / "s.json"
+    seed_file.write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    with pytest.raises(sources.SourceIdentityError, match="could not be read") as err:
+        sources.process_seed(seed_file, raw_dir=tmp_path / "raw", processed_dir=processed)
+    assert (out / "report.json").read_text(encoding="utf-8") == "<<<<<<< HEAD\n{"
+    assert err.value.written == 0

@@ -550,51 +550,18 @@ def test_reviewed_cleco_recovery_keeps_all_twelve_topics_and_fifty_nine_recs() -
     assert all("Accounting Misclassifications" not in rec["text"] for rec in report["findings"][8]["recommendations"])
 
 
-@pytest.mark.parametrize(
-    "structure_fn",
-    [structure.structure_regulatory_order, structure.structure_state_rate_case],
-)
-def test_metadata_only_structurers_handle_existing_structured_key(structure_fn):
-    """Regression (2026-07-06 code review): both functions build their return value
-    via `AuditReport(**{k: v for k, v in existing_report.items() if k not in (...)},
-    ..., structured=False)`. Every committed report.json already has a `structured`
-    key, so if that key isn't excluded from the spread, this raises `TypeError: got
-    multiple values for keyword argument 'structured'` on every re-run against an
-    already-processed record — silently caught only by the outer per-record
-    try/except in pipeline.structure's main(), so a whole collection would fail to
-    re-structure without a loud error. Assert it doesn't."""
-    existing_report = {
-        "collection": "state_rate_case",
-        "jurisdiction": "CA",
-        "source": "State Regulatory Commission",
-        "doc_type": "rate case order",
-        "id": "2024-03-05_some-company_pa99-1",
-        "company": "Some Company",
-        "company_raw": "Some Company (PA99-1)",
-        "docket": "PA99-1",
-        "docket_full": None,
-        "issued_date": "2024-03-05",
-        "source_page_url": "https://example.gov/order.pdf",
-        "pdf_download_url": "https://example.gov/order.pdf",
-        "captured_at": "2026-02-03",
-        "source_note": "",
-        "archived_via": None,
-        "page_count": 2,
-        "scanned_pages": [],
-        "ocr_used": False,
-        "audit_period": None,
-        "industry": "electric",
-        "audit_type": None,
-        "functions": [],
-        "forms": [],
-        "finding_count": 3,  # a stale nonzero value the spread must not resurrect
-        "findings": [{"index": 1, "title": "Stale Finding", "summary": None, "recommendations": []}],
-        "structured": True,  # the collision-prone key
-    }
-    report = structure_fn(_entry(), _report_text(), existing_report)
-    assert report.structured is False
-    assert report.findings == []
-    assert report.finding_count == 0
+def test_structure_report_refuses_a_state_record_without_a_seed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """State/legal records are parsed only through their seed. Without one, the FERC
+    parser must not overwrite the record (it would mislabel collection and source)."""
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path)
+    entry = _entry()
+    (tmp_path / entry.id).mkdir()
+    (tmp_path / entry.id / "report.json").write_text(
+        json.dumps({"id": entry.id, "collection": "state_rate_case"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="has no seed"):
+        structure.structure_report(entry, _report_text())
 
 
 @pytest.mark.parametrize(
@@ -638,3 +605,101 @@ def test_september_refresh_matches_signed_transmittals(
             assert rec["source_page"] == citation["pdf_page_start"] - 4
         assert hashlib.sha256(quote.encode()).hexdigest() == citation["quote_sha256"]
         assert "Document Accession" not in quote
+
+
+def _seed_record(tmp_path: Path, rid: str, *, parse: bool) -> bytes:
+    from pipeline.models import SourceSeed
+
+    seeds = tmp_path / "seeds"
+    seeds.mkdir(exist_ok=True)
+    seed = SourceSeed(
+        id=rid, collection="state_audit", jurisdiction="PA", source="pa_puc",
+        company="X", doc_type="Management & Operations Audit", issued_date=date(2024, 1, 1),
+        source_page_url="https://www.puc.pa.gov/x", pdf_url=f"https://www.puc.pa.gov/pcdocs/{rid}.pdf",
+        captured_at=date(2026, 12, 7), parse=parse,
+    )
+    (seeds / f"{rid}.json").write_text(json.dumps([seed.model_dump(mode="json")]), encoding="utf-8")
+    processed = tmp_path / "processed" / rid
+    processed.mkdir(parents=True)
+    (processed / "text.json").write_text(
+        _report_text().model_copy(update={"id": rid}).model_dump_json(), encoding="utf-8")
+    reviewed = json.dumps({"id": rid, "collection": "state_audit", "finding_count": 9}).encode()
+    (processed / "report.json").write_bytes(reviewed)
+    return reviewed
+
+
+def test_structure_reparses_seed_records_with_the_ingestion_dispatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """BACKLOG P0: `structure --ids X --overwrite` on a state seed record must use the
+    same parser ingestion used (sources.parse_seed_document), not structure.py's
+    separate collection/doc_type parsers."""
+    from pipeline import sources
+
+    _seed_record(tmp_path, "pa-audit", parse=True)
+    monkeypatch.setattr(config, "SEEDS_DIR", tmp_path / "seeds")
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {})
+    calls = []
+
+    def fake_dispatch(seed, pages, scanned):
+        calls.append(seed.id)
+        return sources.structure_seed(seed, page_count=len(pages), scanned_pages=scanned)
+
+    monkeypatch.setattr(sources, "parse_seed_document", fake_dispatch)
+    monkeypatch.setattr(structure, "structure_report",
+                        lambda *a: pytest.fail("seed record routed to the FERC/collection parsers"))
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-audit", "--overwrite"])
+    structure.main()
+    assert calls == ["pa-audit"]
+
+
+@pytest.mark.parametrize("parse", [True, False])
+def test_structure_leaves_seed_record_unchanged_when_parser_finds_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, parse: bool,
+) -> None:
+    from pipeline import sources
+
+    reviewed = _seed_record(tmp_path, "pa-empty", parse=parse)
+    monkeypatch.setattr(config, "SEEDS_DIR", tmp_path / "seeds")
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {})
+    monkeypatch.setattr(sources, "parse_seed_document", lambda *a: None)
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-empty", "--overwrite"])
+    structure.main()
+    assert (tmp_path / "processed" / "pa-empty" / "report.json").read_bytes() == reviewed
+
+
+def test_structure_refuses_seed_whose_url_no_longer_matches_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A changed seed URL with the old document's cached text must not be re-parsed:
+    the parser copies the seed URL, so old quotations would be credited to the new PDF."""
+    from pipeline import sources
+
+    _seed_record(tmp_path, "pa-moved", parse=True)
+    report = tmp_path / "processed" / "pa-moved" / "report.json"
+    prior = json.loads(report.read_text())
+    prior["pdf_download_url"] = "https://www.puc.pa.gov/pcdocs/OLD.pdf"
+    report.write_text(json.dumps(prior), encoding="utf-8")
+    before = report.read_bytes()
+    monkeypatch.setattr(config, "SEEDS_DIR", tmp_path / "seeds")
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {})
+    monkeypatch.setattr(sources, "parse_seed_document",
+                        lambda *a: pytest.fail("parsed stale text under a changed seed URL"))
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", "pa-moved", "--overwrite"])
+    structure.main()
+    assert report.read_bytes() == before
+
+
+def test_ferc_only_structure_run_does_not_load_seeds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    entry = _entry()
+    monkeypatch.setattr(config, "PROCESSED_DIR", tmp_path)
+    (tmp_path / entry.id).mkdir()
+    (tmp_path / entry.id / "text.json").write_text(_report_text().model_dump_json(), encoding="utf-8")
+    monkeypatch.setattr(structure, "load_listing", lambda _path: {entry.id: entry})
+    monkeypatch.setattr(structure, "_load_seeds_by_id", lambda: pytest.fail("FERC run loaded seeds"))
+    monkeypatch.setattr("sys.argv", ["structure", "--ids", entry.id])
+    structure.main()
+    assert (tmp_path / entry.id / "report.json").exists()
