@@ -440,3 +440,15 @@ Both additions options use the same Form 1 population with visible respondent co
 ### Large-load chronology (2026-12-01)
 
 Use the existing editorial serif headings, semantic colors and native filters. One vertical entry per reviewed term, ordered by document date. Always show the original speaker/role, source page, and separately linked adoption passage when needed. Scheduled start dates are distinct from issuance dates; do not label an entry as current law. Context and exemptions travel with the entry and exports. Mobile uses a single column with no page overflow.
+
+### Transmission account explorer — 2026-12-08
+
+A separate account page follows the annual transmission view. Native account and
+utility selectors, a zero-baseline chart and an exact-value table share existing
+color tokens and typography. Negative amounts extend below zero; unreported years
+have no bar. Match each account's denominator to its reporting utilities and show
+both coverage counts. No pie/stack chart: missing account populations and negative
+values would imply a decomposition the source cannot support. Utility details load
+on demand and retain filing identity, source-vintage, footnote and reconciliation
+context. BAAJA's separate, cited feasibility assessment proposes tools and new data;
+it does not label utilities or tariffs compliant/noncompliant.
