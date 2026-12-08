@@ -1,6 +1,6 @@
 # Navigation review, 2026-12-07
 
-A design review of the public explorer measured how many interactions it takes to reach each kind of leaf: a finding with its official source, a deep finding in an older report, a keyword match, a topic pattern, a state's documents, a company across collections, and the Transmission and Large-load pages. Measurements use `scripts/interaction_cost.py`, adapted from the interaction-cost harness in the data-center community-benefits project, at 375×812, 768×1024 and 1280×800. Raw numbers are in [navigation-review-2026-12-07.json](navigation-review-2026-12-07.json).
+A design review of the public explorer measured how many interactions it takes to reach each kind of leaf: a finding with its official source, a deep finding in an older report, a keyword match, a topic pattern, a state's documents, a company across collections, and the Transmission and Large-load pages. Measurements use `scripts/interaction_cost.py`, adapted from an interaction-cost harness used in a sibling project, at 375×812, 768×1024 and 1280×800. Raw numbers are in [navigation-review-2026-12-07.json](navigation-review-2026-12-07.json).
 
 **Method.** Total = taps + typed queries + vertical scrolls (each 75% of the visible band, excluding the sticky header and the phone's bottom toolbar) + horizontal scrolls + page loads. Official links are checked but not followed. Before and after were measured the same day with the same script and settle time (900 ms); "before" is commit `e2412a1`.
 
