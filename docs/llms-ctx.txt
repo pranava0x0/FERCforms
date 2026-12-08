@@ -1,4 +1,4 @@
-<project title="FERC Audit Explorer" summary="523 structured records (127 FERC audits, 37 prudence reviews, 93 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
+<project title="FERC Audit Explorer" summary="527 structured records (127 FERC audits, 39 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
 Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-07). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
 <docs>
 <doc title="Idaho Power Company" collection="FERC Audits" docket="PA25-5-000" issued="2026-09-24" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&amp;optimized=false">
@@ -3761,6 +3761,14 @@ are added to the utility’s rate base, and the costs of such capital expenditur
 return, are recovered from ratepayers over the life of the investment through depreciation
 (return of investment) and the rate of return (interest rate of return on investment).
 </doc>
+<doc title="Louisville Gas and Electric Company" collection="Prudence Reviews" docket="2023-00011" issued="2024-05-06" industry="electric" source="https://psc.ky.gov/Case/ViewCaseFilings/2023-00011">
+Listed for reference (not machine-parsed into findings).
+Order in Case No. 2023-00011, the Commission's examination of LG&amp;E's fuel adjustment clause for November 1, 2020 through October 31, 2022: approves the FAC charges and credits for the period and a base fuel cost of $0.02860 per kWh (5 pp). The date is from the image-only "ENTERED MAY 06 2024" stamp on p. 4. A second order entered the same day in this case (20240506_PSC_ORDER.pdf) covers only two six-month periods and is not collected. Listed for reference (metadata-only).
+</doc>
+<doc title="Duke Energy Kentucky, Inc." collection="Prudence Reviews" docket="2023-00012" issued="2024-05-06" industry="electric" source="https://psc.ky.gov/Case/ViewCaseFilings/2023-00012">
+Listed for reference (not machine-parsed into findings).
+Order in Case No. 2023-00012, the Commission's examination of Duke Energy Kentucky's fuel adjustment clause for November 1, 2020 through October 31, 2022: approves the FAC charges and credits for the period and a base fuel cost of $0.033780 per kWh (6 pp). The date is from the image-only "ENTERED MAY 06 2024" stamp on p. 5. Listed for reference (metadata-only).
+</doc>
 <doc title="Black Hills Nebraska Gas, LLC (Black Hills Energy)" collection="Prudence Reviews" docket="NG-119" issued="2023-12-12" industry="gas" source="https://psc.nebraska.gov/natural-gas/ng-119-black-hills-energy-gas-supply-cost-review">
 Listed for reference (not machine-parsed into findings).
 "Order Closing Review and Adopting the Findings of the Audit Report", Application No. NG-119, entered December 12, 2023 (6 pp), concluding the Commission's review of Black Hills Energy's gas supply cost adjustment schedules under Neb. Rev. Stat. § 66-1854. Listed for reference (metadata-only).
@@ -5250,6 +5258,222 @@ Illinois Commerce Commission — 'Verification/Monitoring Investigation of Wind 
 Listed for reference (not machine-parsed into findings).
 Arizona Corporation Commission — 'Benchmarking Study of Arizona Public Service Company's Operations, Cost, and Financial Performance' (Final Report Supporting Analysis), prepared for the ACC Utilities Division by The Liberty Consulting Group (February 28, 2011, 260 pp; born-digital), Docket E-01345A-08-0172. A standalone independent consultant performance/management audit benchmarking APS against peer utilities (arose alongside the 2008 APS rate case but is a discrete audit report). Hosted on the valid-cert www.azcc.gov host (direct GET, application/pdf). The companion narrative 'Final Report' is filed only inside the docket (not separately hosted) — see docs/data-sources.md AZ dead-seam note. Page 1 verified 2026-07-11: 'Benchmarking Study of Arizona Public Service Company's Operations, Cost, and Financial Performance ... Presented to: Arizona Corporation Commission Utilities Division. Presented by: The Liberty Consulting Group. February 28, 2011.'. Listed for reference (metadata-only).
 </doc>
+<doc title="East Kentucky Power Cooperative, Inc." collection="State PUC Audits" docket="n/a" issued="2010-04-20" industry="electric" source="https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf">
+Listed for reference (not machine-parsed into findings).
+"Focused Management and Operations Audit of East Kentucky Power Cooperative, Inc. — Final Report", presented to the Kentucky Public Service Commission by The Liberty Consulting Group and dated April 20, 2010 (79 pp). The cover gives no case number. The PSC's management-audit index page refused scripted access, so the source page is the PDF itself. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+AFUDC / cost of capital | keyword: afudc | PDF p. 23 | https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+Despite its financial difficulties, EKPC has continued to plan for and receive approval from its
+board of directors for an extremely large capital expenditure program to meet the expected
+electric needs of its members. As each calendar year is beginning, the board approves a capital
+budget for the next three years as well as a two-year operating budget. The magnitude of the
+approved capital expenditures is shown by Figure III.2.
+
+Figure III.2: EKPC 3-Year Capital Budgets (without AFUDC; $x1million)
+Budget
+2003 2004 2005
+2006
+2007
+2008
+2009
+2010 2011 Total
+January 2003  292.1
+151.7
+102.9
+
+
+
+
+
+
+546.6
+January 2004
+
+269.3
+65.5
+127.0
+
+
+
+
+
+ 461.8
+January 2005
+
+
+309.1
+427.3
+358.5
+
+
+
+
+1,094.9
+January 2006
+
+
+
+566.5
+650.2
+289.1
+
+
+
+1,505.9
+January 2007
+
+
+
+
+615.8
+508.7
+292.9
+
+
+1,417.4
+January 2008
+
+
+
+
+
+583.1
+306.8
+180.6
+
+1,070.6
+January 2009
+
+
+
+
+
+
+222.3
+355.1
+475.0
+1,052.4
+
+New generating units (Gilbert, Spurlock 4, and Smith #1), pollution control equipment for
+existing units (Spurlock and Cooper), combustion turbines, and transmission facilities have
+comprised the primary drivers of planned capital expenditures. Had EKPC spent the full amounts
+of these budgets, it would have faced greater requirements for rate increases through both the
+environmental surcharge and through base rates. However, EKPC did not make capital
+expenditures at near the budget-approved levels, which will be discussed further later in this
+chapter.
+
+As far back as Liberty’s 2001 management audit, concern about the relationship between a low
+equity ratio and an ambitious generation capacity building program was raised: “EKPC’s equity
+ratio of 7-8 percent is very low and represents a major financial risk to the future, especially in
+light of plans to build additional generating capacity.” This issue remains a critical one.
+Depreciation | keyword: depreciation | PDF p. 24 | https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+Budgeting and budget performance are crucial to the effective financial management of a power
+supplier such as EKPC. The extremely large ongoing capital budget makes performance to
+budget a large determinant of needed rate increases, required levels of funding and liquidity, the
+timing of such funding, and the ability to forecast related operating expenses such as interest
+expense and depreciation. The MCR-led strategic planning process cited “manage construction
+costs to budget” and “improve liquidity through improvements in forecasted spending” as goals
+required for supporting financial stability.
+
+Capital expenditure projects and programs originate primarily through the generation production
+plants and transmission operations, with input from central engineering. Approximately 20
+managers have responsibility for capital budgeting, which they support by estimating and
+managing the cost of projects and programs. The 3-year capital expenditure budget requires
+annual executive management and board of directors approval. Reports on capital spending
+versus budget are provided to responsible managers, executive management and the board of
+directors on a monthly basis. Detailed spreadsheets summarize expenditures on major projects,
+and provide detailed variance information. Company financial managers note that a primary
+cause of large variances in the capital budget is under-spending that results from delays in
+receiving various required permits, right of ways, and equipment. The timing of expenditures on
+projects tends to slip from year to
+year, routinely causing large
+under-spends from the approved
+capital budget. The financial
+managers also noted that the
+board generally does not consider
+under-spending the budget to be a
+problem.
+Figure
+III.3
+shows
+EKPC’s
+capital
+expenditures
+versus budget for 2005-2008.
+Affiliate / intercompany transactions | keyword: affiliate | PDF p. 38 | https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+EKPC’s inability to transfer power with its neighbors or regional markets and its acknowledged
+lack of analysis of economies that can be gained through increasing transfer capability has been
+an issue of long standing. An EKPC internal, inter-discipline study team concluded in 2005:
+• EKPC has transmission constraints that create the need to run combustion turbines
+• EKPC dispatches its CT's different from its competitors
+• EKPC has no long-term purchased power contracts
+• EKPC has no affiliated company to rely on for purchased power.
+The same document stated that:
+Capitalization vs. expense | keyword: capitaliz | PDF p. 17 | https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+The final MCR report established strategic imperatives for six EKPC functional disciplines. The
+strategic imperatives addressed the issues facing EKPC, and each would require multiple
+strategies to address them. Each strategic imperative included from 7 to 10 supporting strategies
+(or “objectives”). The six high-level strategic imperatives consisted of:
+1. Financial Stability - Increase the financial stability of EKPC while maintaining rate
+competitiveness with surrounding utilities
+2. Generation Expansion - Optimize generation expansion plans consistent with EKPC's
+defined risk tolerance and environmental requirements
+3. Growth - Manage growth in the most cost effective manner
+4. Rate Predictability - Provide more predictable rates by proactively managing key risks in
+business
+5. Environmental Compliance - Comply with environmental/regulatory requirements in the
+most efficient manner
+6. Transmission System - Meet transmission reliability requirements and capitalize on
+transmission expansion opportunities.
+
+EKPC expressed these strategic imperatives at a high-level; this makes them less definitive. The
+supporting strategies and their background statements provide much more insight into the
+strategic issues and their effect on EKPC. The plan was to track strategies, specific action plans,
+and their status in a designed spreadsheet format. Specific executives undertook primary
+responsibility for developing action plans for each of the six imperatives, with assistance from an
+assigned, secondary executive. MCR designed a simple tracking and monitoring tool to facilitate
+review and discussion of progress, shortfalls, and plan alterations among senior managers and
+with the board.
+
+The strategies and action plans that Liberty considers the most important from a strategic
+viewpoint are those addressing financial stability, generation expansion, rate predictability, and
+transmission expansion imperatives. In the following sections of this report, Liberty will evaluate
+history, status and, performance regarding EKPC’s financial health and financial management,
+performance management, strategic asset mix, and utilization of power market resources.
+Internal audit &amp; internal controls | keyword: internal audit | PDF p. 67 | https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+Expanded efforts should include (a) more frequent meetings; (b) expanded risk capabilities; (c)
+implementation of its risk duties as defined in its charter and as may be modified by
+Recommendation #8 above; (d) implementation of an internal audit program; (e) greater focus on
+internal controls; (f) review of lessons learned from other cooperatives; (g) development and
+implementation of a whistle-blower policy; and (h) implementation of the fraud deterrent
+programs suggested by Crowe Chizek.
+Fuel &amp; purchased-power cost recovery | keyword: fuel cost | PDF p. 20 | https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+The strategic plan is now over two years old. Some of the strategies and action plans have been
+accomplished, some need to be revisited or revised, and some may no longer be a priority. A
+strategic plan has a shelf life of no more than one or two years. Even during this short period, it
+is necessary to apply some process to assure that it remains in each of its many respects
+completely consistent with current views of management and the board. The accomplishments
+and failures of the MCR-led process should be recognized, and the company should embark on a
+new and improved process.
+
+Management addressed many times in interviews with the Liberty team the view that it is “time
+to do the plan again” or “It needs to be updated.” The NorthStar targets, for instance, are no
+longer meaningful, given the tendency of fuel cost volatility to override all other expenses. It is
+also true that the original targets did not get the fullness of consideration that usually takes place
+in planning by similar entities.
+
+EKPC recently brought in a new, permanent CEO, whose mission appeared to be (and certainly
+needed to be) to chart a new course for the entity. This factor adds to the already extant need for
+a re-examination of EKPC’s strategic direction, plans, objectives, execution activities, and
+monitoring. Moreover, the establishment of a new strategic plan should not, as past practice
+would suggest has been the case, bring a sense of relief that focused and structured strategic
+thinking can once again be put off for several years. EKPC needs to begin to view strategic
+planning as a continuous exercise, and to create a culture and adopt methods that will allow it to
+act in ways that permit adjustments to be made on an informed, risk-sensitive, and timely basis.
+Understanding that such changes will be inevitable and unpredictable must lead to the collective
+mind-set and to supportive processes that will make such change the most responsive and
+effective.
+</doc>
 <doc title="Union Electric Company d/b/a Ameren Missouri" collection="State PUC Audits" docket="ER-2011-0028" issued="n/a" industry="electric" source="https://efis.psc.mo.gov/Document/Display/99523">
 Listed for reference (not machine-parsed into findings).
 Missouri Public Service Commission Staff's Construction Audit and Prudence Review of the Taum Sauk Project for costs reported as of October 31, 2010, for Union Electric Company d/b/a Ameren Missouri, Case No. ER-2011-0028 (34 pp; Staff's audit/prudence review of the rebuilt Taum Sauk pumped-storage hydroelectric plant). Listed for reference (metadata-only). Source: Missouri PSC EFIS, document 99523 (efis.psc.mo.gov/Document/Display/99523).
@@ -5869,6 +6093,145 @@ which time, any additional overcollection will be refunded.
 Outlining that once Staff has completed its review of requested
 documentation it will either file a letter of compliance if no additional
 refund is necessary or set the matter for a future open meeting.
+</doc>
+<doc title="Kentucky Power Company" collection="State Rate Cases (Reference)" docket="2025-00257" issued="2026-02-28" industry="electric" source="https://psc.ky.gov/Case/ViewCaseFilings/2025-00257">
+Listed for reference (not machine-parsed into findings).
+Order in Case No. 2025-00257 on Kentucky Power Company's application for a general adjustment of its electric rates, tariffs and riders, and regulatory and accounting treatments (225 pp, order through p. 211 with appendices). The date is from the image-only "ENTERED FEB 28 2026" stamp on p. 211. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 54 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+188 See Case No. 2017-00321, Electronic Application of Duke Energy Kentucky, Inc. for: (1) an
+Adjustment of Electric Rates; (2) Approval of an Environmental Compliance Plan and Surcharge
+Mechanism; (3) Approval of New Tariffs; (4) Approval of Accounting Practices to Establish Regulatory
+Assets and Liabilities; and (5) all Other Required Approvals and Tariff (Ky. PSC Apr. 13, 2018), Order at
+27; Case No. 2025-00113, Electronic Application of Kentucky Utilities Company for an Adjustment of its
+Electric Rates and Approval of Certain Regulatory and Accounting Treatments (Ky. PSC Feb. 16, 2026),
+Order at 59; Case No. 2025-00114, Electronic Application of Louisville Gas and Electric Company for an
+Adjustment of its Electric and Gas Rates and Approval of Certain Regulatory and Accounting Treatments
+Ky. PSC Feb. 16, 2026), Order at 61.
+Depreciation | keyword: depreciation | PDF p. 28 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+102 For instance, beginning in about 2015, the IRS issued a series of private letter rulings in which
+it indicated that the so called “with or without method” (also known as the “last dollar deducted method”)
+must be used when determining the extent to which NOLC DTAs should be attributed to accelerated tax
+depreciation in order to avoid a normalization violation.  See, e.g., Private Letter Ruling 2015-19021, 2015
+WL 2148898 (issued May 8, 2015).  However, in 2020, the IRS issued Revenue Procedure 2020-39 stating,
+in relevant part, that “there is not one single methodology provided for determination of the portion of an
+NOLC that is attributable to depreciation,” and that “[r]egulating commissions have expertise in this area,
+and any reasonable method for determining the portion of the NOLC attributable to depreciation should
+generally be respected provided such method does not clearly violate normalization requirements.”
+Membership dues &amp; industry associations | keyword: membership dues | PDF p. 91 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+O&amp;M Adjustments
+Amount
+Incentive Compensation - Financial
+(1,834,071)
+$
+Incentive Compensation - Safety, Reliability, Service
+(2,168,551)
+
+Other Compensation
+(7,286,925)
+
+SERP Expense
+(143,154)
+
+401(k) Expense
+(1,857,714)
+
+Property Tax Expense
+(318,986)
+
+Pension Settlement (AEP)
+(980,601)
+
+Depreciation TOR Veg Management
+(2,345,812)
+
+Depreciation Expense - Terminal Net (Big Sandy)
+(1,006,515)
+
+Depreciation Expense - Interim (Mitchell)
+(2,781,153)
+
+Depreciation Expense - Gen Rider Offset
+1,184,621
+
+Membership Dues
+(112,706)
+
+Increase Non-Major Storm Expense
+2,000,000
+
+O&amp;M TOR Veg Management
+7,209,925
+
+Amortization of TOR Reg Asset
+1,552,183
+
+Incidental Loss on Gas (Hedging)
+(1,872,000)
+
+Decrease FERC Transmission Rates Expense
+(9,981,873)
+
+Decrease Revenues for NRC Adjustments
+99,762
+
+Rate Case Expense
+(166,371)
+
+Outside Services Employed (Account 923)
+(1,708,519)
+Capitalization vs. expense | keyword: capitaliz | PDF p. 10 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+25-1  Rate actions of a regulator can provide reasonable assurance of the existence of an
+asset. An entity shall capitalize all or part of an incurred cost that would otherwise be charged to
+expense if both of the following criteria are met:
+Cost of service &amp; rates | keyword: rate base | PDF p. 213 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+Rate Base Adjustments:
+Amount
+Vendor Supplied Fuel Inventory
+(913,977)
+$
+Vendor Supplied Materials Inventory
+(206,786)
+
+Defered Tax Asset NOLC ADIT
+(4,110,057)
+
+Asset Deficient NOLC ADIT
+(884,669)
+
+TOR Veg Management
+(6,602,630)
+
+Remove Turbine Reservation Fee
+(914,760)
+
+Error in Short-Term Debt Rate
+(75,222)
+
+Return on Equity Impact
+(2,537,120)
+Service reliability &amp; vegetation management | keyword: vegetation | PDF p. 62 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+214 See Case No. 2017-00179, Electronic Application of Kentucky Power Company for (1) a General
+Adjustment of its Rates for Electric Service; (2) an Order Approving its 2017 Environmental Compliance
+Plan; (3) an Order Approving its Tariffs and Riders; (4) an Order Approving Accounting Practices to
+Establish Regulatory Assets and Liabilities; and (5) an Order Granting All Other Required Approvals and
+Relief (filed July 20, 2017),_Kentucky Power Company 2023 Distribution Vegetation Management Plan
+(filed April 3, 2023) at 17 of 17, and 2023 Distribution Vegetation Management Report of Kentucky Power
+Company (filed April 1, 2024) at 8 of 16, and Attachment 1.
+Fuel &amp; purchased-power cost recovery | keyword: fuel procurement | PDF p. 207 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+735 Hearing Testimony of Cynthia G. Wiseman (Wiseman Hearing Testimony) HVT of the Jan. 13,
+2026 Hearing at 11:21:04–11:25:15 (general authority of Kentucky Power Board of Directors); 11:51:18–
+11:56:08 (CPCN filings); 11:58:22–12:00:30 (fuel procurement); 12:04:22–12:05:32 (contractor
+management); 14:36:25–14:37:18 (cost allocation manual).
+Storm cost recovery &amp; securitization | keyword: storm damage | PDF p. 12 | https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+50 See Case No. 2025-00291, Electronic Application of Kentucky Power Company for an Order
+Approving Accounting Practices to Establish a Regulatory Asset Related to the Extraordinary Expenses
+Incurred by Kentucky Power Company in Connection with Several Severe Storms from February Through
+May 2025 (Ky. PSC Oct. 30, 2025), Order at 8, denying deferral of storm damage expenses; and Case No.
+2025-00031, Electronic Application of Kentucky Power Company for an Order Approving Accounting
+Practices to Establish a Regulatory Asset Related to the Extraordinary Expenses Incurred by Kentucky
+Power Company in Connection with the January 5, 2025 and February 15, 2025 Major Event Storms (Ky.
+PSC Mar. 31, 2025), Order at 8, which limited deferral of storm expenses to costs over $1.1 million.
 </doc>
 <doc title="Louisville Gas and Electric Company" collection="State Rate Cases (Reference)" docket="2025-00114" issued="2026-02-16" industry="electric" source="https://psc.ky.gov/Case/ViewCaseFilings/2025-00114">
 Listed for reference (not machine-parsed into findings).
