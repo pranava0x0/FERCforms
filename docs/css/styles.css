@@ -945,6 +945,8 @@ a:hover { color: var(--accent-hover); }
   margin: 14px 0;
   font-size: 13.5px;
 }
+.thread-root > summary { cursor: pointer; color: var(--text-muted); font-size: 12.5px; min-height: 44px; display: flex; align-items: center; }
+.thread-root[open] > summary { margin-bottom: 6px; }
 .thread-root dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; }
 .thread-root dt { color: var(--text-muted); font-size: 12px; }
 .thread-root dd { margin: 0; }
@@ -996,6 +998,16 @@ a:hover { color: var(--accent-hover); }
 /* Touch has no hover — never hide the only affordance behind one (DESIGN §7). */
 @media (hover: none) {
   .finding-link { opacity: 1; min-height: 44px; min-width: 44px; }
+}
+/* Each finding carries its own way to the official document, so a reader never
+   scrolls past the rest of a long report to verify one quote. */
+.finding-source {
+  margin-left: auto; flex: none; font-size: 12.5px; color: var(--accent);
+  text-decoration: none; white-space: nowrap; padding: 2px 4px; border-radius: 3px;
+}
+.finding-source:hover { text-decoration: underline; }
+@media (hover: none), (max-width: 1023px) {
+  .finding-source { min-height: 44px; display: inline-flex; align-items: center; }
 }
 .finding-summary { margin: 6px 0 0; font-size: 13.5px; color: var(--text); }
 
@@ -1049,7 +1061,7 @@ a:hover { color: var(--accent-hover); }
 .rec-num { font-weight: 600; color: var(--status-rec); font-variant-numeric: tabular-nums; }
 .rec-page { color: var(--text-muted); font-size: 0.85em; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: help; }
 
-.thread-footer { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.thread-footer { margin: 14px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- No-findings state (reports not yet machine-extracted) ---------- */
 .no-findings {
@@ -1303,3 +1315,13 @@ a:hover { color: var(--accent-hover); }
   .hero-title { font-size:24px; }
   .corpus-overview { margin-inline:16px; }
 }
+
+/* Touch layouts: every filter chip and overview link meets the 44px target
+   (measured 31px/34px at 768px in the 2026-12-07 review). */
+@media (max-width: 1023px) {
+  .filter-chip { min-height: 44px; }
+  .corpus-overview .btn-secondary { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 639px) { .tool-link.wide-only { display: none; } }
+@media (min-width: 640px) and (max-width: 1023px) { .brand-sub { display: none; } }

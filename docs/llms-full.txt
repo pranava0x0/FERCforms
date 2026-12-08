@@ -1,6 +1,6 @@
 # FERC Audit Explorer — full structured corpus
 
-> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 497 records, 872 findings, 2158 recommendations. Generated 2026-12-04.
+> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 527 records, 872 findings, 2158 recommendations. Generated 2026-12-07.
 
 Primary source: https://www.ferc.gov/audits. Findings and recommendations are quoted verbatim; metadata-only documents (legal orders, testimony, settlements) carry their source note instead. Generated from the same data as data/reports.json.
 
@@ -5738,6 +5738,17 @@ Finally, this matter is continued generally, pending audit and investigation of 
 
 ---
 
+## Cleco Power LLC
+- Collection: Prudence Reviews | Source: Louisiana Public Service Commission
+- Docket: U-36644 | Audit type: n/a
+- Issued: 2026-01-15 | Industry: electric | FERC Form: n/a
+- Source page: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/DocketDetails?docketId=30929
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. U-36644 (dated January 15, 2026; decided at the December 17, 2025 Business and Executive Session) accepting the uncontested Joint Report and Draft Order on the audit of Cleco Power's fuel adjustment clause filings for January 2020 through December 2022 (2 pp). The order states that the Joint Report indicated the FAC costs were prudent and eligible for recovery. OCR text layer. Listed for reference (metadata-only).
+
+---
+
 ## Puget Sound Energy
 - Collection: Prudence Reviews | Source: Washington Utilities and Transportation Commission
 - Docket: UE-250747 | Audit type: n/a
@@ -5992,6 +6003,49 @@ by the Commission in Case No. PUR-2023-00112? For example, does the Company earn
 any interest income on Deferred Fuel Cost Charge collections from customers before
 such collections are remitted to the fuel securitization affiliates’ accounts? Please explain
 in detail.
+
+---
+
+## Cleco Power LLC
+- Collection: Prudence Reviews | Source: Louisiana Public Service Commission
+- Docket: X-36644 | Audit type: n/a
+- Issued: 2025-07-28 | Industry: electric | FERC Form: n/a
+- Source page: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/DocketDetails?docketId=30929
+- Status: listed for reference (not machine-parsed into findings)
+
+"Audit of the Fuel Adjustment Clause of Cleco Power, LLC — Final Report" (public version), prepared for the Louisiana PSC by London Economics International and dated July 28, 2025, covering FAC filings for January 2020 through December 2022 (65 pp). Page 1 is the Staff transmittal letter dated July 31, 2025, for Docket No. X-36644. The text layer is OCR with garbled characters. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 36 | source: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D
+Cleco used neither Cleco Corp. (or any of its affiliates), nor any joint ventures in the procurement
+and management of fuel and transportation for &OHFR¶V generating XQLWV³ None of the coal
+procured for Cleco plants during the audit period originated from mines owned by Macquarie.
+
+- Emergency preparedness & business continuity | keyword: emergency response | PDF p. 50 | source: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D
+Overall, multiple units experienced prolonged forced outages. As noted above, these were
+primarily driven by either extreme weather events or failure of mechanical parts. This indicates the
+need for Cleco to improve its emergency response and preparedness. Further, different factors
+including quality control of operating parts and coordination issues with fuel supplier continued
+happening since the last audit period (2018-2019) are also worth noting. Those include problems
+with GE firmware, exciter, superheat section tube leak, and moisture intrusion on mechanical
+parts, as well as issues on the boiler, as described above. Ongoing fuel supply issues impacted
+the Dolet Hills unit (lignite) and Rodemacher Unit 2 (coal).
+
+- Fuel & purchased-power cost recovery | keyword: fuel adjustment | PDF p. 7 | source: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D
+I
+If applicable, the development and improvement of internal staff procedures to effectively
+monitor and evaluate a utility's performance in areas impacting the fuel and purchased
+power cost which are reflected in the XWLOLW\µV monthly fuel adjustment filings ZL¿L the
+Commission.
+
+- Storm cost recovery & securitization | keyword: storm restoration | PDF p. 11 | source: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D
+During the audit period, a change to the Cleco Group's structure was the dissolution of: (i) Attala
+Transmission LLC; (ii) Perryville Energy Partners L.L.C.; (iii) Cleco Evangeline LLC and Cleco
+Generation Services LLC. In 2022, Cleco Power established Cleco Securitization I to facilitate the
+financing through securitization of expenses related to storm restoration incurred after
+Hurricanes Laura, Delta, Zeta, and Ida, as well as Winter Storms Uri and Viola."
 
 ---
 
@@ -6339,6 +6393,39 @@ return, are recovered from ratepayers over the life of the investment through de
 
 ---
 
+## Louisville Gas and Electric Company
+- Collection: Prudence Reviews | Source: Kentucky Public Service Commission
+- Docket: 2023-00011 | Audit type: n/a
+- Issued: 2024-05-06 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.ky.gov/Case/ViewCaseFilings/2023-00011
+- Status: listed for reference (not machine-parsed into findings)
+
+Order in Case No. 2023-00011, the Commission's examination of LG&E's fuel adjustment clause for November 1, 2020 through October 31, 2022: approves the FAC charges and credits for the period and a base fuel cost of $0.02860 per kWh (5 pp). The date is from the image-only "ENTERED MAY 06 2024" stamp on p. 4. A second order entered the same day in this case (20240506_PSC_ORDER.pdf) covers only two six-month periods and is not collected. Listed for reference (metadata-only).
+
+---
+
+## Duke Energy Kentucky, Inc.
+- Collection: Prudence Reviews | Source: Kentucky Public Service Commission
+- Docket: 2023-00012 | Audit type: n/a
+- Issued: 2024-05-06 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.ky.gov/Case/ViewCaseFilings/2023-00012
+- Status: listed for reference (not machine-parsed into findings)
+
+Order in Case No. 2023-00012, the Commission's examination of Duke Energy Kentucky's fuel adjustment clause for November 1, 2020 through October 31, 2022: approves the FAC charges and credits for the period and a base fuel cost of $0.033780 per kWh (6 pp). The date is from the image-only "ENTERED MAY 06 2024" stamp on p. 5. Listed for reference (metadata-only).
+
+---
+
+## Black Hills Nebraska Gas, LLC (Black Hills Energy)
+- Collection: Prudence Reviews | Source: Nebraska Public Service Commission
+- Docket: NG-119 | Audit type: n/a
+- Issued: 2023-12-12 | Industry: gas | FERC Form: n/a
+- Source page: https://psc.nebraska.gov/natural-gas/ng-119-black-hills-energy-gas-supply-cost-review
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Closing Review and Adopting the Findings of the Audit Report", Application No. NG-119, entered December 12, 2023 (6 pp), concluding the Commission's review of Black Hills Energy's gas supply cost adjustment schedules under Neb. Rev. Stat. § 66-1854. Listed for reference (metadata-only).
+
+---
+
 ## Wabash Valley Power Association, Inc.
 - Collection: Prudence Reviews | Source: FERC (eLibrary)
 - Docket: ER20-1041 | Audit type: n/a
@@ -6358,6 +6445,47 @@ FERC Order Rejecting Wholesale Power Supply Contracts and Notices of Cancellatio
 - Status: listed for reference (not machine-parsed into findings)
 
 ICC Order in the purchased gas adjustment (PGA) reconciliation of Mt. Carmel Public Utility Co. — reconciliation of revenues collected under gas adjustment charges with the actual cost of gas demonstrated to be prudently incurred, Docket 22-0639, entered November 2, 2023; 3 pp. PDF: icc.illinois.gov/docket/P2022-0639/documents/343711/files/600359.pdf. Listed for reference (metadata-only).
+
+---
+
+## Black Hills Nebraska Gas, LLC (Black Hills Energy)
+- Collection: Prudence Reviews | Source: Nebraska Public Service Commission
+- Docket: NG-119 | Audit type: n/a
+- Issued: 2023-08-28 | Industry: gas | FERC Form: n/a
+- Source page: https://psc.nebraska.gov/natural-gas/ng-119-black-hills-energy-gas-supply-cost-review
+- Status: listed for reference (not machine-parsed into findings)
+
+"Management Review Audit of Black Hills Nebraska Gas, LLC d/b/a Black Hills Energy", a report to the Nebraska Public Service Commission prepared by Bates White, LLC and dated August 28, 2023 (70 pp), in the Commission's review of gas supply cost adjustment schedules (Application No. NG-119). The Commission posts this file as the revised, redacted public version, although its cover page still carries a confidential-version header. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 28 | source: https://psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/Revised%20Public%20Version%20-%20Bates%20White%20Audit%20of%20Nebraska%20Gas%20-%20August%2028%202023%20Report_Redacted.pdf
+At this point, we are unaware of any similar efforts in other states in Black Hills’ service footprint.
+Nevertheless, the risk of additional legislation remains, and the impact of Colorado’s legislation and
+potential legislation in other states is likely to reduce demand for natural gas in the overall Black Hills
+footprint. Since Nebraska Gas is a subsidiary of Black Hills Corporation, and since costs imposed by
+BHSC on behalf of Nebraska Gas and its affiliates is shared among Nebraska Gas and those same
+affiliates, it is important to recognize that even if no legislative action is taken in Nebraska, Nebraska Gas
+customers may not be insulated from supply, demand, and price impacts of legislation in other Black
+Hills states. The impacts of legislatively-mandated reductions in natural gas demand and/or supply can be
+numerous, including raising questions of stranded assets, non-gas alternative investments, and cost-
+benefit considerations in natural gas infrastructure investments, among many potential others.
+Furthermore, formulas that allocate shared services based on relative size or customer demand of the
+various Black Hills Corporation operating units will potentially impact Nebraska customers as a result of
+these initiatives in other jurisdictions.
+
+- Cybersecurity & physical security | keyword: cyber | PDF p. 10 | source: https://psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/Revised%20Public%20Version%20-%20Bates%20White%20Audit%20of%20Nebraska%20Gas%20-%20August%2028%202023%20Report_Redacted.pdf
+We focused our review on the natural gas procurement and hedging processes, practices, and procedures
+of Nebraska Gas. We did not audit Nebraska Gas’ operations outside of its natural gas procurement and
+hedging processes, nor its compliance with reliability or cybersecurity standards.
+
+- Workforce, training & succession planning | keyword: training | PDF p. 19 | source: https://psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/Revised%20Public%20Version%20-%20Bates%20White%20Audit%20of%20Nebraska%20Gas%20-%20August%2028%202023%20Report_Redacted.pdf
+Conclusion II-3: BHSC has faced staffing challenges since 2019 and the onset of the COVID-19
+pandemic, including historically high attrition rates and recruiting challenges. BHSC has taken reasonable
+steps to address these challenges, including cross-training for existing employees to leverage existing
+talent and skill sets and the expansion of recruiting efforts to other industries trained in logistics
+management.
 
 ---
 
@@ -6391,6 +6519,45 @@ FERC ALJ Initial Decision re Louisiana Public Service Commission et al. v. Syste
 - Status: listed for reference (not machine-parsed into findings)
 
 Staff's Report and Recommendation (KCC Utilities Division, Senior Auditor Bill Baldry) reviewing Evergy's fuel and purchased-power costs from the Feb 2021 winter storm, Docket 21-EKME-329-GIE; 134 pp. Companion to the docket settlement (id 2022-04-22_evergy-kansas_ks-21-ekme-329-gie-winter-storm-uri-stipulation). PDF: estar.kcc.ks.gov/estar/ViewFile.aspx/S202201210923455044.pdf. Listed for reference (metadata-only).
+
+---
+
+## Entergy Louisiana, LLC
+- Collection: Prudence Reviews | Source: Louisiana Public Service Commission
+- Docket: U-34109 | Audit type: n/a
+- Issued: 2021-12-02 | Industry: electric | FERC Form: n/a
+- Source page: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/DocketDetails?docketId=20169
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. U-34109 (dated December 2, 2021; decided at the November 17, 2021 Business and Executive Session) approving the Stipulated Settlement of Staff's audit of Entergy Louisiana's fuel adjustment clause filings for January 2014 through December 2015 (5 pp). The Staff audit report in this docket is filed under seal and is not collected. OCR text layer. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Fuel & purchased-power cost recovery | keyword: fuel adjustment | PDF p. 4 | source: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=68NoH8VpziA%3D
+1.
+The Stipulated Settlement fully resolves all issues arising out of or relating to the
+&RPPLVVLRQ¶V audit of FAC ¿OLQJV for ELL for the period of January 2014 through
+December 2015, whether or not raised by the Staff in its audit report, arising out of or
+relating to the fuel adjustment clause ¿OLQJV made by ELL.
+
+---
+
+## Southwestern Electric Power Company (SWEPCO)
+- Collection: Prudence Reviews | Source: Louisiana Public Service Commission
+- Docket: U-35173 | Audit type: n/a
+- Issued: 2021-03-09 | Industry: electric | FERC Form: n/a
+- Source page: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=kkBWhYdFfiw%3D
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. U-35173 (dated March 9, 2021; decided at the February 24, 2021 Business and Executive Session) accepting the Joint Report on Staff's audit of SWEPCO's fuel adjustment clause filings for January 2016 through December 2018, with language reserving the Commission's right to review the prudence of Dolet Hills Power Station operations (order on pp. 1–3; attachments follow; 39 pp total). No docket page was located, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Fuel & purchased-power cost recovery | keyword: fuel adjustment | PDF p. 1 | source: https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=kkBWhYdFfiw%3D
+Docket No. U-35173, In re: Audit of Fuel Adjustment Clause Filings for Southwestern Electric
+Power Company for the period of January 2016 through December 2018.
 
 ---
 
@@ -8843,6 +9010,237 @@ Arizona Corporation Commission — 'Benchmarking Study of Arizona Public Service
 
 ---
 
+## East Kentucky Power Cooperative, Inc.
+- Collection: State PUC Audits | Source: Kentucky Public Service Commission
+- Docket: n/a | Audit type: n/a
+- Issued: 2010-04-20 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+"Focused Management and Operations Audit of East Kentucky Power Cooperative, Inc. — Final Report", presented to the Kentucky Public Service Commission by The Liberty Consulting Group and dated April 20, 2010 (79 pp). The cover gives no case number. The PSC's management-audit index page refused scripted access, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- AFUDC / cost of capital | keyword: afudc | PDF p. 23 | source: https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+Despite its financial difficulties, EKPC has continued to plan for and receive approval from its
+board of directors for an extremely large capital expenditure program to meet the expected
+electric needs of its members. As each calendar year is beginning, the board approves a capital
+budget for the next three years as well as a two-year operating budget. The magnitude of the
+approved capital expenditures is shown by Figure III.2.
+
+Figure III.2: EKPC 3-Year Capital Budgets (without AFUDC; $x1million)
+Budget
+2003 2004 2005
+2006
+2007
+2008
+2009
+2010 2011 Total
+January 2003  292.1
+151.7
+102.9
+
+
+
+
+
+
+546.6
+January 2004
+
+269.3
+65.5
+127.0
+
+
+
+
+
+ 461.8
+January 2005
+
+
+309.1
+427.3
+358.5
+
+
+
+
+1,094.9
+January 2006
+
+
+
+566.5
+650.2
+289.1
+
+
+
+1,505.9
+January 2007
+
+
+
+
+615.8
+508.7
+292.9
+
+
+1,417.4
+January 2008
+
+
+
+
+
+583.1
+306.8
+180.6
+
+1,070.6
+January 2009
+
+
+
+
+
+
+222.3
+355.1
+475.0
+1,052.4
+
+New generating units (Gilbert, Spurlock 4, and Smith #1), pollution control equipment for
+existing units (Spurlock and Cooper), combustion turbines, and transmission facilities have
+comprised the primary drivers of planned capital expenditures. Had EKPC spent the full amounts
+of these budgets, it would have faced greater requirements for rate increases through both the
+environmental surcharge and through base rates. However, EKPC did not make capital
+expenditures at near the budget-approved levels, which will be discussed further later in this
+chapter.
+
+As far back as Liberty’s 2001 management audit, concern about the relationship between a low
+equity ratio and an ambitious generation capacity building program was raised: “EKPC’s equity
+ratio of 7-8 percent is very low and represents a major financial risk to the future, especially in
+light of plans to build additional generating capacity.” This issue remains a critical one.
+
+- Depreciation | keyword: depreciation | PDF p. 24 | source: https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+Budgeting and budget performance are crucial to the effective financial management of a power
+supplier such as EKPC. The extremely large ongoing capital budget makes performance to
+budget a large determinant of needed rate increases, required levels of funding and liquidity, the
+timing of such funding, and the ability to forecast related operating expenses such as interest
+expense and depreciation. The MCR-led strategic planning process cited “manage construction
+costs to budget” and “improve liquidity through improvements in forecasted spending” as goals
+required for supporting financial stability.
+
+Capital expenditure projects and programs originate primarily through the generation production
+plants and transmission operations, with input from central engineering. Approximately 20
+managers have responsibility for capital budgeting, which they support by estimating and
+managing the cost of projects and programs. The 3-year capital expenditure budget requires
+annual executive management and board of directors approval. Reports on capital spending
+versus budget are provided to responsible managers, executive management and the board of
+directors on a monthly basis. Detailed spreadsheets summarize expenditures on major projects,
+and provide detailed variance information. Company financial managers note that a primary
+cause of large variances in the capital budget is under-spending that results from delays in
+receiving various required permits, right of ways, and equipment. The timing of expenditures on
+projects tends to slip from year to
+year, routinely causing large
+under-spends from the approved
+capital budget. The financial
+managers also noted that the
+board generally does not consider
+under-spending the budget to be a
+problem.
+Figure
+III.3
+shows
+EKPC’s
+capital
+expenditures
+versus budget for 2005-2008.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 38 | source: https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+EKPC’s inability to transfer power with its neighbors or regional markets and its acknowledged
+lack of analysis of economies that can be gained through increasing transfer capability has been
+an issue of long standing. An EKPC internal, inter-discipline study team concluded in 2005:
+• EKPC has transmission constraints that create the need to run combustion turbines
+• EKPC dispatches its CT's different from its competitors
+• EKPC has no long-term purchased power contracts
+• EKPC has no affiliated company to rely on for purchased power.
+The same document stated that:
+
+- Capitalization vs. expense | keyword: capitaliz | PDF p. 17 | source: https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+The final MCR report established strategic imperatives for six EKPC functional disciplines. The
+strategic imperatives addressed the issues facing EKPC, and each would require multiple
+strategies to address them. Each strategic imperative included from 7 to 10 supporting strategies
+(or “objectives”). The six high-level strategic imperatives consisted of:
+1. Financial Stability - Increase the financial stability of EKPC while maintaining rate
+competitiveness with surrounding utilities
+2. Generation Expansion - Optimize generation expansion plans consistent with EKPC's
+defined risk tolerance and environmental requirements
+3. Growth - Manage growth in the most cost effective manner
+4. Rate Predictability - Provide more predictable rates by proactively managing key risks in
+business
+5. Environmental Compliance - Comply with environmental/regulatory requirements in the
+most efficient manner
+6. Transmission System - Meet transmission reliability requirements and capitalize on
+transmission expansion opportunities.
+
+EKPC expressed these strategic imperatives at a high-level; this makes them less definitive. The
+supporting strategies and their background statements provide much more insight into the
+strategic issues and their effect on EKPC. The plan was to track strategies, specific action plans,
+and their status in a designed spreadsheet format. Specific executives undertook primary
+responsibility for developing action plans for each of the six imperatives, with assistance from an
+assigned, secondary executive. MCR designed a simple tracking and monitoring tool to facilitate
+review and discussion of progress, shortfalls, and plan alterations among senior managers and
+with the board.
+
+The strategies and action plans that Liberty considers the most important from a strategic
+viewpoint are those addressing financial stability, generation expansion, rate predictability, and
+transmission expansion imperatives. In the following sections of this report, Liberty will evaluate
+history, status and, performance regarding EKPC’s financial health and financial management,
+performance management, strategic asset mix, and utilization of power market resources.
+
+- Internal audit & internal controls | keyword: internal audit | PDF p. 67 | source: https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+Expanded efforts should include (a) more frequent meetings; (b) expanded risk capabilities; (c)
+implementation of its risk duties as defined in its charter and as may be modified by
+Recommendation #8 above; (d) implementation of an internal audit program; (e) greater focus on
+internal controls; (f) review of lessons learned from other cooperatives; (g) development and
+implementation of a whistle-blower policy; and (h) implementation of the fraud deterrent
+programs suggested by Crowe Chizek.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 20 | source: https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf
+The strategic plan is now over two years old. Some of the strategies and action plans have been
+accomplished, some need to be revisited or revised, and some may no longer be a priority. A
+strategic plan has a shelf life of no more than one or two years. Even during this short period, it
+is necessary to apply some process to assure that it remains in each of its many respects
+completely consistent with current views of management and the board. The accomplishments
+and failures of the MCR-led process should be recognized, and the company should embark on a
+new and improved process.
+
+Management addressed many times in interviews with the Liberty team the view that it is “time
+to do the plan again” or “It needs to be updated.” The NorthStar targets, for instance, are no
+longer meaningful, given the tendency of fuel cost volatility to override all other expenses. It is
+also true that the original targets did not get the fullness of consideration that usually takes place
+in planning by similar entities.
+
+EKPC recently brought in a new, permanent CEO, whose mission appeared to be (and certainly
+needed to be) to chart a new course for the entity. This factor adds to the already extant need for
+a re-examination of EKPC’s strategic direction, plans, objectives, execution activities, and
+monitoring. Moreover, the establishment of a new strategic plan should not, as past practice
+would suggest has been the case, bring a sense of relief that focused and structured strategic
+thinking can once again be put off for several years. EKPC needs to begin to view strategic
+planning as a continuous exercise, and to create a culture and adopt methods that will allow it to
+act in ways that permit adjustments to be made on an informed, risk-sensitive, and timely basis.
+Understanding that such changes will be inevitable and unpredictable must lead to the collective
+mind-set and to supportive processes that will make such change the most responsive and
+effective.
+
+---
+
 ## Union Electric Company d/b/a Ameren Missouri
 - Collection: State PUC Audits | Source: Missouri Public Service Commission
 - Docket: ER-2011-0028 | Audit type: n/a
@@ -9459,6 +9857,37 @@ Lastly, the Company states that it would reduce a customer’s required CLOA Col
 
 ---
 
+## Interstate Power and Light Company (Alliant Energy)
+- Collection: State Rate Cases (Reference) | Source: Iowa Utilities Commission
+- Docket: RPU-2023-0002 | Audit type: n/a
+- Issued: 2026-08-26 | Industry: n/a | FERC Form: n/a
+- Source page: https://iuc.iowa.gov/press-release/2026-08-26/iuc-reduces-ipl-gas-rates
+- Status: listed for reference (not machine-parsed into findings)
+
+Commission order with a concurrence in part and dissent in part, reviewing actual costs and revenues for electric and natural gas service during the verification period after the 2024 future-test-year rate case. Every page carries the filing stamp "Filed with the Iowa Utilities Commission on August 26, 2026, RPU-2023-0002". Ordering clauses (PDF pp. 34–35) order a residential natural gas rate reduction, find electric results within the band, and open Docket No. INU-2026-0002 to review management efficiency. Official PDF downloaded with the pipeline client and caption-checked on physical pages 1–3 on December 3, 2026 (SHA-256 7744596142…). Metadata-only; findings not inferred.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 3 | source: https://iuc.iowa.gov/media/2236/download?inline=
+2 CEDI argued that the correct verification period should have begun on December 1, 2024, because final
+rates were effective November 22, 2024, when the Commission approved IPL's compliance tariff. CEDI
+Response at 4.
+
+- Cost of service & rates | keyword: rate base | PDF p. 18 | source: https://iuc.iowa.gov/media/2236/download?inline=
+IPL believes natural gas rates were appropriately set. IPL's
+costs continue to increase, including natural gas rate base,
+and IPL does not expect the level of ROE shown in this filing
+to continue. IPL's recommended approach, if any adjustment
+is required, is to apply the reduction through the TBR for 12
+months. That approach allows expedient implementation at
+minimal cost because the TBR is already established in IPL's
+billing system. IPL would make a reconciliation filing at the
+end of the 12-month period to validate the adjustment and
+evaluate whether the credit should continue or cease.
+
+---
+
 ## Georgia Power Company
 - Collection: State Rate Cases (Reference) | Source: Georgia Public Service Commission
 - Docket: 44280 | Audit type: n/a
@@ -9754,6 +10183,162 @@ which time, any additional overcollection will be refunded.
 Outlining that once Staff has completed its review of requested
 documentation it will either file a letter of compliance if no additional
 refund is necessary or set the matter for a future open meeting.
+
+---
+
+## Kentucky Power Company
+- Collection: State Rate Cases (Reference) | Source: Kentucky Public Service Commission
+- Docket: 2025-00257 | Audit type: n/a
+- Issued: 2026-02-28 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.ky.gov/Case/ViewCaseFilings/2025-00257
+- Status: listed for reference (not machine-parsed into findings)
+
+Order in Case No. 2025-00257 on Kentucky Power Company's application for a general adjustment of its electric rates, tariffs and riders, and regulatory and accounting treatments (225 pp, order through p. 211 with appendices). The date is from the image-only "ENTERED FEB 28 2026" stamp on p. 211. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 54 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+188 See Case No. 2017-00321, Electronic Application of Duke Energy Kentucky, Inc. for: (1) an
+Adjustment of Electric Rates; (2) Approval of an Environmental Compliance Plan and Surcharge
+Mechanism; (3) Approval of New Tariffs; (4) Approval of Accounting Practices to Establish Regulatory
+Assets and Liabilities; and (5) all Other Required Approvals and Tariff (Ky. PSC Apr. 13, 2018), Order at
+27; Case No. 2025-00113, Electronic Application of Kentucky Utilities Company for an Adjustment of its
+Electric Rates and Approval of Certain Regulatory and Accounting Treatments (Ky. PSC Feb. 16, 2026),
+Order at 59; Case No. 2025-00114, Electronic Application of Louisville Gas and Electric Company for an
+Adjustment of its Electric and Gas Rates and Approval of Certain Regulatory and Accounting Treatments
+Ky. PSC Feb. 16, 2026), Order at 61.
+
+- Depreciation | keyword: depreciation | PDF p. 28 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+102 For instance, beginning in about 2015, the IRS issued a series of private letter rulings in which
+it indicated that the so called “with or without method” (also known as the “last dollar deducted method”)
+must be used when determining the extent to which NOLC DTAs should be attributed to accelerated tax
+depreciation in order to avoid a normalization violation.  See, e.g., Private Letter Ruling 2015-19021, 2015
+WL 2148898 (issued May 8, 2015).  However, in 2020, the IRS issued Revenue Procedure 2020-39 stating,
+in relevant part, that “there is not one single methodology provided for determination of the portion of an
+NOLC that is attributable to depreciation,” and that “[r]egulating commissions have expertise in this area,
+and any reasonable method for determining the portion of the NOLC attributable to depreciation should
+generally be respected provided such method does not clearly violate normalization requirements.”
+
+- Membership dues & industry associations | keyword: membership dues | PDF p. 91 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+O&M Adjustments
+Amount
+Incentive Compensation - Financial
+(1,834,071)
+$
+Incentive Compensation - Safety, Reliability, Service
+(2,168,551)
+
+Other Compensation
+(7,286,925)
+
+SERP Expense
+(143,154)
+
+401(k) Expense
+(1,857,714)
+
+Property Tax Expense
+(318,986)
+
+Pension Settlement (AEP)
+(980,601)
+
+Depreciation TOR Veg Management
+(2,345,812)
+
+Depreciation Expense - Terminal Net (Big Sandy)
+(1,006,515)
+
+Depreciation Expense - Interim (Mitchell)
+(2,781,153)
+
+Depreciation Expense - Gen Rider Offset
+1,184,621
+
+Membership Dues
+(112,706)
+
+Increase Non-Major Storm Expense
+2,000,000
+
+O&M TOR Veg Management
+7,209,925
+
+Amortization of TOR Reg Asset
+1,552,183
+
+Incidental Loss on Gas (Hedging)
+(1,872,000)
+
+Decrease FERC Transmission Rates Expense
+(9,981,873)
+
+Decrease Revenues for NRC Adjustments
+99,762
+
+Rate Case Expense
+(166,371)
+
+Outside Services Employed (Account 923)
+(1,708,519)
+
+- Capitalization vs. expense | keyword: capitaliz | PDF p. 10 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+25-1  Rate actions of a regulator can provide reasonable assurance of the existence of an
+asset. An entity shall capitalize all or part of an incurred cost that would otherwise be charged to
+expense if both of the following criteria are met:
+
+- Cost of service & rates | keyword: rate base | PDF p. 213 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+Rate Base Adjustments:
+Amount
+Vendor Supplied Fuel Inventory
+(913,977)
+$
+Vendor Supplied Materials Inventory
+(206,786)
+
+Defered Tax Asset NOLC ADIT
+(4,110,057)
+
+Asset Deficient NOLC ADIT
+(884,669)
+
+TOR Veg Management
+(6,602,630)
+
+Remove Turbine Reservation Fee
+(914,760)
+
+Error in Short-Term Debt Rate
+(75,222)
+
+Return on Equity Impact
+(2,537,120)
+
+- Service reliability & vegetation management | keyword: vegetation | PDF p. 62 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+214 See Case No. 2017-00179, Electronic Application of Kentucky Power Company for (1) a General
+Adjustment of its Rates for Electric Service; (2) an Order Approving its 2017 Environmental Compliance
+Plan; (3) an Order Approving its Tariffs and Riders; (4) an Order Approving Accounting Practices to
+Establish Regulatory Assets and Liabilities; and (5) an Order Granting All Other Required Approvals and
+Relief (filed July 20, 2017),_Kentucky Power Company 2023 Distribution Vegetation Management Plan
+(filed April 3, 2023) at 17 of 17, and 2023 Distribution Vegetation Management Report of Kentucky Power
+Company (filed April 1, 2024) at 8 of 16, and Attachment 1.
+
+- Fuel & purchased-power cost recovery | keyword: fuel procurement | PDF p. 207 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+735 Hearing Testimony of Cynthia G. Wiseman (Wiseman Hearing Testimony) HVT of the Jan. 13,
+2026 Hearing at 11:21:04–11:25:15 (general authority of Kentucky Power Board of Directors); 11:51:18–
+11:56:08 (CPCN filings); 11:58:22–12:00:30 (fuel procurement); 12:04:22–12:05:32 (contractor
+management); 14:36:25–14:37:18 (cost allocation manual).
+
+- Storm cost recovery & securitization | keyword: storm damage | PDF p. 12 | source: https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf
+50 See Case No. 2025-00291, Electronic Application of Kentucky Power Company for an Order
+Approving Accounting Practices to Establish a Regulatory Asset Related to the Extraordinary Expenses
+Incurred by Kentucky Power Company in Connection with Several Severe Storms from February Through
+May 2025 (Ky. PSC Oct. 30, 2025), Order at 8, denying deferral of storm damage expenses; and Case No.
+2025-00031, Electronic Application of Kentucky Power Company for an Order Approving Accounting
+Practices to Establish a Regulatory Asset Related to the Extraordinary Expenses Incurred by Kentucky
+Power Company in Connection with the January 5, 2025 and February 15, 2025 Major Event Storms (Ky.
+PSC Mar. 31, 2025), Order at 8, which limited deferral of storm expenses to costs over $1.1 million.
 
 ---
 
@@ -10100,6 +10685,49 @@ Discovered from the regulator's docket Orders table. Caption, utility, docket an
 - Status: listed for reference (not machine-parsed into findings)
 
 PUCT order adjusting CenterPoint Houston energy efficiency cost recovery factor for program year 2026, Item 46. Printed page 1 (PDF page 2) states approximately $95,837,175 in annual recovery. Listed for reference; no findings parsed. Signature date visually verified on the last PDF page. PDF hash and caption evidence: data/sources/eastern-tx-58185.json.
+
+---
+
+## Black Hills Nebraska Gas, LLC (Black Hills Energy)
+- Collection: State Rate Cases (Reference) | Source: Nebraska Public Service Commission
+- Docket: NG-124 | Audit type: n/a
+- Issued: 2025-12-09 | Industry: gas | FERC Form: n/a
+- Source page: https://psc.nebraska.gov/natural-gas/ng-124-black-hills-nebraska-gas-llc-dba-black-hills-energy-rate-case
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Settlement Agreements", Application No. NG-124, entered December 9, 2025 (12 pp), in Black Hills Nebraska Gas's application for a natural gas rate increase. Listed for reference (metadata-only).
+
+### Source topic excerpts — ORDER APPROVING SETTLEMENT
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 5 | source: https://psc.nebraska.gov/sites/default/files/doc/2025-12-09%20NG-124%20Order%20Approving%20Settlement%20Agreements.pdf
+The PA Settlement Agreement establishes that the Choice Gas Program will
+not be changed in this proceeding except for reclassification of customers located
+within the village of, Western, Nebraska from Base Rate Area Five, which participates
+in the Choice Gas Program, to Base Rate Area Three, which does not. Western is the
+only community participating in the Choice Program that is served by interstate
+pipline, Northern Natural Gas Company, adding additional administrative costs to
+serve Western. Reclassifying Western with similarly situated communities in Base
+Rate Area Three will result in reductions in Operating Expenses of $6,527
+(Jurisdictional).17 Black Hills will notify customers in Western of the change in the
+First Quarter of 2026. Further, Black  Hills will file revised tariff sheets with the
+Commission on or about May 1, 2026 to reclassify the customers located within
+Western, Nebraska from Rate Area Five to Rate Area Three, effective June 1, 2026.18
+
+
+The Commission has reviewed this term of the PA Settlement Agreement and
+finds it to be just and reasonable.
+
+- Cost of service & rates | keyword: rate design | PDF p. 8 | source: https://psc.nebraska.gov/sites/default/files/doc/2025-12-09%20NG-124%20Order%20Approving%20Settlement%20Agreements.pdf
+The Commission has reviewed this term of the PA Settlement Agreement and
+finds it to be just and reasonable for approval as a limited pilot. However, the
+Commission remains cautious regarding the necessity and overall public interest of
+implementing a Weather Normalization Adjustment in concert with higher fixed cost
+recovery mechanisms approved in the rate design section discussed above. Approval
+of this provision is therefore based solely on its limited, temporary nature as a pilot
+program. The Commission expects that, prior to any continuation of the WNA Rider,
+Black Hills will apply for authority to do so, and provide a comprehensive analysis of
+the pilot results.
 
 ---
 
@@ -10943,6 +11571,49 @@ negotiation or execution of such contracts or agreements;
 
 ---
 
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Utah
+- Docket: 24-035-04 | Audit type: n/a
+- Issued: 2025-07-03 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.utah.gov/electric/orders-notices/electric-2025/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order Denying Request for Review of the Public Service Commission of Utah (issued July 3, 2025), Docket Nos. 24-035-04, 23-035-40 and 23-035-44 — on Rocky Mountain Power's May 27, 2025 request for review or rehearing of the April 25, 2025 rate-case order (76 pp). Listed for reference (metadata-only). Source: Utah PSC electric orders and notices, 2025.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 64 | source: https://pscdocs.utah.gov/electric/24docs/2403504/3405532403504,2303540,and2303544odrfr7-3-2025.pdf
+207 Application of Dominion to Increase Distribution Rates and Charges and Make Tariff
+Modifications, Docket No. 22-057-03, Order issued Dec. 23, 2022, at 21-22.
+
+- Cost of service & rates | keyword: cost allocation | PDF p. 57 | source: https://pscdocs.utah.gov/electric/24docs/2403504/3405532403504,2303540,and2303544odrfr7-3-2025.pdf
+188 Order at 47-48 (quoting RMP’s Application for Approval of the 2024 Energy
+Balancing Account, Docket No. 24-035-01, Order issued Feb. 25, 2025, at 23-24).
+189 Application of RMP for Approval of the 2020 Inter-Jurisdictional Cost Allocation
+Agreement, Docket No. 19-035-42, RMP’s Application filed Dec. 3, 2019, at Ex.
+RMP_(JRS-1)(2020 Protocol).
+
+- Fuel & purchased-power cost recovery | keyword: energy balancing account | PDF p. 57 | source: https://pscdocs.utah.gov/electric/24docs/2403504/3405532403504,2303540,and2303544odrfr7-3-2025.pdf
+188 Order at 47-48 (quoting RMP’s Application for Approval of the 2024 Energy
+Balancing Account, Docket No. 24-035-01, Order issued Feb. 25, 2025, at 23-24).
+189 Application of RMP for Approval of the 2020 Inter-Jurisdictional Cost Allocation
+Agreement, Docket No. 19-035-42, RMP’s Application filed Dec. 3, 2019, at Ex.
+RMP_(JRS-1)(2020 Protocol).
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Utah
+- Docket: 24-035-04 | Audit type: n/a
+- Issued: 2025-06-24 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.utah.gov/electric/orders-notices/electric-2025/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order Memorializing Decision of the Public Service Commission of Utah (issued June 24, 2025), Docket No. 24-035-04 — records approval of the December 10, 2024 partial settlement stipulation between Rocky Mountain Power and the Utah Large Customer Group in the rate case (6 pp). Listed for reference (metadata-only). Source: Utah PSC electric orders and notices, 2025.
+
+---
+
 ## Atlantic City Electric Company
 - Collection: State Rate Cases (Reference) | Source: New Jersey Board of Public Utilities
 - Docket: n/a | Audit type: n/a
@@ -10959,6 +11630,28 @@ Topic matches are reading leads; a passage may describe a party's position witho
 The undersigned is Assistant General Counsel to Atlantic City Electric Company.  Attached
 for filing please find an executed Stipulation of Settlement and Draft Tariff in the above-referenced
 docket.
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-25-05 | Audit type: n/a
+- Issued: 2025-06-03 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2505/OrdNotc/20250603Final_Order_No_36628.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36628 (service date June 3, 2025), Case No. PAC-E-25-05 — on Rocky Mountain Power's application for an accounting order to record a regulatory asset for about $2.33 million of 2024 ECAM-period Washington Climate Commitment Act compliance costs while its appeal of Order Nos. 36207 and 36367 is pending (4 pp). Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-25-04 | Audit type: n/a
+- Issued: 2025-05-30 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2504/OrdNotc/20250530Final_Order_No_36621.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36621 (service date May 30, 2025), Case No. PAC-E-25-04, "In the Matter of Rocky Mountain Power's Application for Approval of $66.7 Million ECAM Deferral" — the annual ECAM true-up of 2024 net power costs (11 pp). Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
 
 ---
 
@@ -12110,6 +12803,17 @@ each rate class are as follows:
 
 ---
 
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-24-05 | Audit type: n/a
+- Issued: 2024-10-18 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2405/OrdNotc/20241018Reconsideration_Order_No_36367.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36367 (service date October 18, 2024), Case No. PAC-E-24-05 — order on reconsideration of Order No. 36207 in Rocky Mountain Power's 2024 ECAM deferral case (14 pp). Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
+
+---
+
 ## Public Service Electric and Gas Company
 - Collection: State Rate Cases (Reference) | Source: New Jersey Board of Public Utilities
 - Docket: ER23120924 / GR23120925 | Audit type: n/a
@@ -12603,6 +13307,47 @@ Order No. 2024-500 Approving Adjustment in Fuel Cost Recovery Factors in Duke En
 - Status: listed for reference (not machine-parsed into findings)
 
 Office of Regulatory Staff proposed order on fuel-cost reasonableness in Duke Energy Progress, LLC's Annual Review of Base Rates for Fuel Costs, before the Public Service Commission of South Carolina, Docket No. 2024-1-E, filed July 22, 2024; 25 pp. Listed for reference (metadata-only). Source: SC PSC Document Management System, Matter fb34c4b6-f079-4fa2-9b38-2befcd66e54e (docket landing: dms.psc.sc.gov/Web/Dockets/Detail/118761).
+
+---
+
+## Potomac Electric Power Company (Pepco)
+- Collection: State Rate Cases (Reference) | Source: Maryland Public Service Commission
+- Docket: 9702 | Audit type: n/a
+- Issued: 2024-06-10 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.maryland.gov/news/2024/order-on-pepcos-application-for-an-myp-9702/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 91181, "Order on Application for a Multi-Year Rate Plan", Case No. 9702, on Pepco's application for adjustments to its retail electric distribution rates (213 pp). Issued June 10, 2024; the Commission's news release links it. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Cost of service & rates | keyword: rate design | PDF p. 116 | source: https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf
+547 Order No. 81517, In the Matter of the Application of Potomac Electric Power Company for Authority to
+Revise Rates and Charges for Electric Service and Certain Rate Design Changes, Case No. 9092, slip op. at 31
+(July 19, 2007).
+548 Order No. 90948 at 53, Case No. 9692.
+549 Proposed Order at 32, Case No. 9695 (September 6, 2023).
+
+- Customer service & billing | keyword: billing error | PDF p. 207 | source: https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf
+864 In Case No. 9706, Proposed Order at 24, Pepco witness Stewart that the Company did not intend to collect
+under-billed because the error was Pepco’s. In the Proposed Order, the PULJ noted that “Pursuant to an
+agreement between Pepco and Staff, incremental costs associated with both resolving streetlight billing errors
+and automating connections between Pepco’s streetlight inventory database have been removed from Pepco’s
+pending rate case, Case No. 9702”). Proposed Order. at 22.
+865 Patterson Direct at 4.
+866 Id.
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-24-05 | Audit type: n/a
+- Issued: 2024-05-31 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2405/OrdNotc/20240531Final_Order_No_36207.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Idaho PUC Order No. 36207 (service date May 31, 2024), Case No. PAC-E-24-05, "In the Matter of Rocky Mountain Power's Application for Approval of $62.4 Million ECAM Deferral" — the annual Energy Cost Adjustment Mechanism true-up of net power costs (14 pp). A later order in the case (No. 36367) describes this order as disallowing the Washington Climate Commitment Act compliance costs. Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
 
 ---
 
@@ -13629,6 +14374,17 @@ also set forth in PGE's Schedule 126.
 
 ---
 
+## Columbia Gas of Maryland, Inc.
+- Collection: State Rate Cases (Reference) | Source: Maryland Public Service Commission
+- Docket: 9664 | Audit type: n/a
+- Issued: 2021-12-03 | Industry: gas | FERC Form: n/a
+- Source page: https://psc.maryland.gov/wp-content/uploads/Order-No.-90001-Case-No.-9664-Order-on-Appeal-of-Proposed-Order.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 90001, "Order on Appeal of Proposed Order", Case No. 9664 (issue date December 3, 2021): the Office of People's Counsel's limited appeal is granted and the Proposed Order setting Columbia Gas of Maryland's rates is adopted with modifications (4 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+---
+
 ## Indianapolis Power & Light Company d/b/a AES Indiana
 - Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
 - Docket: 38703 FAC 132 | Audit type: n/a
@@ -13806,6 +14562,17 @@ PAA-EI and PSC-2016-0535-FOF-EI.
 
 ---
 
+## Alabama Power Company
+- Collection: State Rate Cases (Reference) | Source: Alabama Public Service Commission
+- Docket: 18117 / 18416 | Audit type: n/a
+- Issued: 2019-02-05 | Industry: electric | FERC Form: n/a
+- Source page: https://www.pscpublicaccess.alabama.gov/pscpublicaccess/ViewFile.aspx?Id=06842683-d67a-474c-9ca4-c889bd5f6f18
+- Status: listed for reference (not machine-parsed into findings)
+
+Commission order on the Rate RSE (Rate Stabilization and Equalization) results for the 12 months ended December 31, 2018, after an Electricity Policy Division staff report. Directs part of the required refund to customer bill credits and applies the remainder to under-collected Rate ECR (Energy Cost Recovery) costs; the order states the refund amounts as estimates. Signature page reads "DONE at Montgomery, Alabama, this the 5th day of February, 2019." Official PDF from the Commission's public-access docket system, located through search (no docket index page captured); downloaded with the pipeline client and caption-checked on all 3 physical pages on December 3, 2026 (SHA-256 f19f63ccf5…). Metadata-only; findings not inferred.
+
+---
+
 ## PacifiCorp d/b/a Pacific Power
 - Collection: State Rate Cases (Reference) | Source: Public Utility Commission of Oregon
 - Docket: UE-344 | Audit type: n/a
@@ -13846,6 +14613,126 @@ DocketNo. UE 309, Order No. 16-459 (Nov 30, 2016); 2016 Power Cost Adjustment Me
 Docket No. UE 327, Order No, 17-524 (Dec 27, 2017) (all orders adopting stipulations, 2013 and 2014
 PCAM filings resulted in no rate change due to the earnings test, and 2015 and 2016 PCAM filing resulted
 in no rate change due to the deadband).
+
+---
+
+## NorthWestern Energy
+- Collection: State Rate Cases (Reference) | Source: Montana Public Service Commission
+- Docket: D2016.9.68 | Audit type: n/a
+- Issued: 2018-02-28 | Industry: gas | FERC Form: n/a
+- Source page: https://psc.mt.gov/_docs/Docs/D2016968FinalOrderPhaseII.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 7522h, Final Order in Docket No. D2016.9.68 on NorthWestern Energy's application to change natural gas delivery service and production rates (16 pp). Service date February 28, 2018; the order says it was done "this 19th day of February, 2018, by a vote of 5 to 0." No docket index page was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+---
+
+## Delmarva Power & Light Company
+- Collection: State Rate Cases (Reference) | Source: Maryland Public Service Commission
+- Docket: 9455 | Audit type: n/a
+- Issued: 2018-02-09 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.maryland.gov/wp-content/uploads/Order-No.-88567-Case-No.-9455-Delmarva-Settlement-Order.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 88567, Case No. 9455 (issue date February 9, 2018), approving a unanimous stipulation and settlement in Delmarva Power & Light Company's electric distribution rate case (12 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+---
+
+## Delmarva Power & Light Company
+- Collection: State Rate Cases (Reference) | Source: Maryland Public Service Commission
+- Docket: 9424 | Audit type: n/a
+- Issued: 2017-02-15 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 88033, Case No. 9424 (issue date February 15, 2017), deciding appeals of the Chief Public Utility Law Judge's Proposed Order in Delmarva Power & Light Company's electric distribution rate case (31 pp). No official page linking it was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Depreciation | keyword: depreciation | PDF p. 20 | source: https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+50 See Delmarva Appeal, Attachment B.
+51 In finalizing the Order, we noted that a typographical error occurred in the exhibits in the record related
+to calculating the annualized depreciation expense.  In some instances, the net salvage value was not added
+to the plant accrual rate; thus, the revenue requirement in the Proposed Order was approximately $4 million
+too low, which we correct herein.
+52 See Delmarva Appeal at 3 (quoting Case No. 9299, In the Matter of the Application of Baltimore Gas &
+Electric Company for Adjustments to its Electric and Gas Base Rates, Order No. 85374, at 77 (Feb. 22,
+2013)).
+53 Delmarva notes that the Federal Reserve increased its short-term interest rates on December 14, 2016.
+
+- Cost of service & rates | keyword: rate design | PDF p. 17 | source: https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+39 Proposed Order at 100.
+40 OPC argues in its Reply that Delmarva failed to reveal the SFAS 143 calculations themselves.  OPC
+Reply Mem. at 5.
+41 See generally Case No. 9285, In the Matter of the Application of Delmarva Power & Light Company for
+Authority to Increase its Rates and Charges for Electric Distribution Service, Order No. 85029 (July 20,
+2012).
+42 In Case No. 9093, the Commission addressed how future net salvage should be estimated for Delmarva,
+rejecting the Straight-Line Method in favor of the Present Value Method.  See Case No. 9093, In the Matter
+of the Application of Delmarva Power and Light Company for Authority to Revise its Rates and Charges
+for Electric Service and for Certain Rate Design Changes, Order No. 81518, at 17 (July 19, 2007).
+
+- Service reliability & vegetation management | keyword: reliability report | PDF p. 1 | source: https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings,
+Inc.’s merger with Exelon Corporation.
+2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency
+plan, storm costs, and reliability reporting.
+
+- Storm cost recovery & securitization | keyword: storm cost | PDF p. 1 | source: https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf
+1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings,
+Inc.’s merger with Exelon Corporation.
+2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency
+plan, storm costs, and reliability reporting.
+
+---
+
+## UNS Electric, Inc.
+- Collection: State Rate Cases (Reference) | Source: Arizona Corporation Commission
+- Docket: E-04204A-15-0142 | Audit type: n/a
+- Issued: 2016-08-18 | Industry: electric | FERC Form: n/a
+- Source page: https://docket.images.azcc.gov/0000172763.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Arizona Corporation Commission Decision No. 75697, Opinion and Order in Docket No. E-04204A-15-0142, on UNS Electric, Inc.'s application for just and reasonable rates (153 pp). The date comes from the Executive Director's attestation on order page 146 (PDF p. 149), handwritten as the 18th day of August 2016 and read from the page image; a dissent follows. Scanned with an OCR text layer. No docket index page was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 76 | source: https://docket.images.azcc.gov/0000172763.pdf
+278 UNSE Initial Brief at 378 Ex s-5 Solganick Rate Dir at 36_
+279 UNSE Initial Brief at 37.
+280 Ex S-5 Solganick Rate Dir at 36.
+281 UNSE Initial Brief at 38.Prusuant to the Settlement agreement approved in Decision No. 74235, UNSE was required to
+evaluate options to redesign its ITS Tariff
+z82 Ex UNSE-31 Jones Dir at CA]-3, Rider R-12 Interruptible Service.
+283 Rider-12 is available to customers taldng service over 1,000 kW (either TOU or non-TOU) and willing to subscribe to
+at least 500 kW at a contiguous facility.
+284 Ex S-5 Solganick Rate Dir at 41. Staff accepted the Company' s proposed new Interruptible Rider- 12 and has not opposed
+freezing the current ITS rate. Staff recornniends the existing ITS tariff be eliminated in the Company's next rate case, which
+the Company agrees to propose in its next rate case,
+285 UNSE Initial Brief at 39, Ex S-5 Solganick Rate Dir at 46-47, Ex UNSE-32 Jones Reb at 22.
+286 Ex UNSE-31 Jones Dir at 69-73 and Exhibit CA]-3, Ex S-5 Solganick Rate Dir at 46-47, Ex UNSE-32 Jones Reb at 22,
+UNSE Initial Brief at 39.
+
+- Cost of service & rates | keyword: rate of return | PDF p. 63 | source: https://docket.images.azcc.gov/0000172763.pdf
+241 SWEEP/WRA/ACAA believe it worth noting that in 2015, UNSE's actual return on equity was 7.4 percent, which
+although below the authorized rate of return, the original revenue request would have resulted in over a 12 percent rate of
+return on equity in 2015 using only volumetric charges for residential customers (reduced to 10.8 percent under the reduced
+agreed revenue requirement). Tr. at 508 and 522. SWEEP/WRA/ACAA Initial Brief at '7.
+243 In their Reply Brief SWEEP/WRA/ACA consider the universal residential three-part rate proposal to be moot.
+244 SWEEP/WRA/ACAA Initial Brief at 10.
+
+- Fuel & purchased-power cost recovery | keyword: purchased power | PDF p. 38 | source: https://docket.images.azcc.gov/0000172763.pdf
+146 UNSE Initial Brief at 27, Ex UNSE-34 Overcast Rab at 14-27.
+147 As discussed in detail below, the Company also proposes to modify its net metering tariff to (1) eliminate the "banking"
+of excess energy produced by a DG system to offSet future energyusage and (2) compensate DG customers for exported
+energy at the Renewable Credit Rate ("RCR"), The RCR would be equivalent to the rate paid for utility scale solar resources
+under the most recent purchased power agreement entered into by UNSE's sister company, TEP.
+148 Ex UNSE-34 Overcast Reb at 15-19.
+149 UNSE Reply Brief at 8-9.
+150 Id. fit ll,
+151 rd. at 9.
 
 ---
 
@@ -13920,6 +14807,143 @@ Findings, Opinion and Order No. 8589 in Delmarva Power & Light's electric distri
 
 ---
 
+## Delmarva Power & Light Company
+- Collection: State Rate Cases (Reference) | Source: Delaware Public Service Commission
+- Docket: 12-546 | Audit type: n/a
+- Issued: 2013-10-22 | Industry: gas | FERC Form: n/a
+- Source page: https://depsc.delaware.gov/commission-orders/2013-orders/
+- Status: listed for reference (not machine-parsed into findings)
+
+Corrected Order No. 8465 in PSC Docket No. 12-546 ("this 22nd day of October, 2013"), adopting the Hearing Examiner's Findings and Recommendations and approving the settlement of Delmarva Power & Light Company's natural gas base rate case (68 pp). The settlement attachment pages from about p. 36 have little or no text layer. Listed for reference (metadata-only).
+
+---
+
+## Tucson Electric Power Company
+- Collection: State Rate Cases (Reference) | Source: Arizona Corporation Commission
+- Docket: E-01933A-12-0291 | Audit type: n/a
+- Issued: 2013-06-27 | Industry: electric | FERC Form: n/a
+- Source page: https://docket.images.azcc.gov/0000146156.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Arizona Corporation Commission Decision No. 73912, Opinion and Order in Docket No. E-01933A-12-0291, on Tucson Electric Power Company's application for just and reasonable rates. The order is pp. 1–75, with attachments to p. 338. The date comes from the Executive Director's attestation on p. 75, handwritten as the 27th day of June 2013 and read from the page image. Scanned with an OCR text layer. No docket index page was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 158 | source: https://docket.images.azcc.gov/0000146156.pdf
+Fixed Cost Option - The rate schedule choice for residential customers who prefer contributing
+to the recovery of Lost Fixed Cost Revenue in the form of an optional fixed rate added as an
+incremental charge to the Customer Charge in the applicable residential tariff rate. The total
+dollars paid as an incremental amount added to the otherwise effective Customer Charge will be
+accumulated over the Current Period and used to reduce the total Lost Fixed Cost Revenue
+recovered as part of the LFCR adjustment. The variable LFCR adjustment shall not be applied to
+residential customers who choose the Fixed Cost option. This rate will be reflected as an
+incremental addition.to the customer charge on the otherwise effective tariff and made available
+to customers at the time of the first LFCR adjustment. Customers choosing this fixed option
+within the first twelve months subsequent to the initial effective date of the LFCR will be
+allowed to change back to the volumetric option one time without any penalties. After the initial
+twelve month period, customers will be required to stay on which ever option they choose for
+twelve full months before a change can be made.
+
+- Depreciation | keyword: depreciation | PDF p. 184 | source: https://docket.images.azcc.gov/0000146156.pdf
+The recoverable ECA Capital Cauying Costs used in calculating the ECA $ per kwh rolte will
+include: 1) Return on ECA Qualised Investments based on TEP’s WACC agproved by the
+Commission in Decision No.
+2) depreciation expense; 3) income ~ e s ;
+4)  pro^
+taxes; 5) deferred income taxes and tax credits where appprki% and 6) associated O&M costs.
+The annual amount of Capital carrY;ng Costs to be recovered is subject to a cap equal to 0.25
+perceni of the total retail revenue requirement approved by the Commission in Decision No.
+xxxxx. The ECA Qualified Projects and the ECA recoverable costs cdcdation will be submitted
+by the Company to the Commission in the form of Schedule 1 and Schedule 2, as attached to this
+dOCUmellt.
+
+- Form reporting (Form No. 1/2/6, Page 700) | keyword: form no. | PDF p. 184 | source: https://docket.images.azcc.gov/0000146156.pdf
+Total Retail kwh Sales - Total retail kwh sales served under applicable ACC jurisdictional rate
+schedules as reported in TEP’s FERC Form No. 1 for the prior calendar year.
+
+- Property & plant records | keyword: plant in service | PDF p. 184 | source: https://docket.images.azcc.gov/0000146156.pdf
+Each ECA Qualified investment may be classified in one or more of the FERC Plant In
+Service accounts.listed below, any successor FERC account, or any other FERC Account
+approved by the Commission upon g o b  into service. The Plant In-Service FERC Accounts
+shall include the following:
+
+- Capitalization vs. expense | keyword: capitaliz | PDF p. 145 | source: https://docket.images.azcc.gov/0000146156.pdf
+The following discussion provides inputs and methodologies for each of the terms in the
+capitalization model. The revenue requirement will be ’determined by applying a 5-year
+amortization schedule to actual DSM/EE Costs for the previous calendar year. Exhibit 1
+provides an example of what the revenue requirement worksheets would look like over the next
+four years. Investment dollars are for illustration purposes only.
+
+- Cost of service & rates | keyword: rate base | PDF p. 86 | source: https://docket.images.azcc.gov/0000146156.pdf
+4.4
+The provisions set forth herein regarding the quantifkation of cost of capital,
+fair value rate base, fair value rate of return, and the revenue requirement are
+made for purposes of settlement only and should not be construed as
+admissions against interest or waivers of litigation positions related to other or
+future cases.
+
+- Workforce, training & succession planning | keyword: training | PDF p. 146 | source: https://docket.images.azcc.gov/0000146156.pdf
+Allowable Costs include: program implementation; rebates and incentives; training and technical
+assistance; consumer education; marketing; planning and administration; measurement,
+evaluation and research; new program development and analysis; any software development
+required for tracking and reporting of EE and DR programs; and any other expenses required to
+design and implement cost-effective EE and DR programs. All program costs will be charged to
+the appropriate regulatory asset after spending occurs and savings are verified through MER
+activities as previously described. As such amounts are amortized, they will be charged to FERC
+Account 908, Customer Assistance Expense or other appropriate accounts as required by the
+FERC Uniform System of Accounts. Amortization expense and revenues will be recorded
+monthly based on each month’s retail sales volumes.
+
+- Information technology & systems | keyword: customer information system | PDF p. 331 | source: https://docket.images.azcc.gov/0000146156.pdf
+TEP's customer information system (CIS) would generate a bill based on trend. Customers are assigned to a Trend area
+which differentiate consumption based on different geographic areas. Secondly, the customer is assigned to a Trend dass
+which is used to differentiate consumption trends based on the type of service and type of property. An example of this
+would be residential, commercial, and industrial usage. Thirdly, all consurnpbon is identified using unit of measure code and
+a time of use code. Within TEP's CIS, a trend record is created from each billed service. This record becomes part of a
+trend table. During estimation, consumption from three prior bill cycles is compared to the consumption from the same
+cycie in the previous month to determine a trend. This trend, plus a tolerance, is used to create a usage amount for bill
+estimation.
+
+- Customer service & billing | keyword: meter reading | PDF p. 253 | source: https://docket.images.azcc.gov/0000146156.pdf
+DIRECT ACCESS
+A customer's Direct Access bill will indude all unbundled components except those sewices provided by a aualiied third Dam.
+Those services may indude Metering (Installation, Maintenance andor Equipment), Meter Reading, Billkg and Collection,
+Transmission and Generation. If any of these seFlices are not available from a third party supplier and must be obtained from
+the Company, the rates for Unbundled Components set forth in this tariff will be applied to the customer's bill.
+1
+A charge per kwh shall, subject to FERC authorization, be applied for costs associated with the implementation of the AZISA in
+Arizona.
+
+- Service reliability & vegetation management | keyword: electric reliability | PDF p. 327 | source: https://docket.images.azcc.gov/0000146156.pdf
+North American Electric Reliability Council. A voluntary not-for-profit organization
+established to promote bulk electric system reliability and security. Membership includes:
+mvestor-ormed utilities; Meral power agencies; rural electric cooperatives; state,
+municipal and provinaal utilities; independent power producers; power marketers; and
+end-use customers.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 85 | source: https://docket.images.azcc.gov/0000146156.pdf
+2.2
+TEP’s base he1 rates shall be set to recover a total of $300,252,951 which is an
+annual increase of $3 1,599,730 over the amount recovered through current base
+fuel rates. However, as agreed to in this Agreement, the Purchased Power and
+Fuel Adjustment Clause (“PPFAC’) rate will be reset on the effective date of
+the new rates, which will reduce the present annual recovery of fuel costs by
+$52,750,597.
+
+---
+
+## Delmarva Power & Light Company
+- Collection: State Rate Cases (Reference) | Source: Delaware Public Service Commission
+- Docket: 12-419F | Audit type: n/a
+- Issued: 2013-06-18 | Industry: gas | FERC Form: n/a
+- Source page: https://depsc.delaware.gov/commission-orders/2013-orders/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 8397 in PSC Docket No. 12-419F ("this 18th day of June, 2013"), adopting the Hearing Examiner's Findings and Recommendations and the settlement of Delmarva Power & Light Company's application to modify its gas cost rates (43 pp). Listed for reference (metadata-only).
+
+---
+
 ## Florida investor-owned electric utilities (FPL, Progress Energy Florida, Tampa Electric, Gulf Power)
 - Collection: State Rate Cases (Reference) | Source: Florida Public Service Commission
 - Docket: 120001-EI | Audit type: n/a
@@ -13958,6 +14982,135 @@ thereafter for the period January 2013 through the last billing cycle for Decemb
 2013. The first billing cycle may start before January 1,2013, and the last billing
 cycle may end after December 31, 2013, so long as each customer is billed for 12
 months regardless of when the fuel factors became effective.
+
+---
+
+## Delmarva Power & Light Company
+- Collection: State Rate Cases (Reference) | Source: Delaware Public Service Commission
+- Docket: 09-414 | Audit type: n/a
+- Issued: 2011-08-09 | Industry: electric | FERC Form: n/a
+- Source page: https://depsc.delaware.gov/commission-orders/2011-orders/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Final Findings, Opinion and Order No. 8011" in PSC Docket Nos. 09-414 and 09-276T, on Delmarva Power & Light Company's application for an increase in electric base rates and a modified fixed variable rate design (153 pp). Ordered "this 9th day of August, 2011" (p. 148). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 1 | source: https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8011.pdf
+IN THE MATTER OF THE APPLICATION
+OF DELMARVA POWER & LIGHT
+COMPANY FOR AN INCREASE IN
+ELECTRIC BASE RATES AND
+MISCELLANEOUS TARIFF
+CHANGES (FILED SEPTEMBER 18, 2009)
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 141 | source: https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8011.pdf
+1.
+No distributions that would cause Delmarva‟s equity capital to fall below
+40% of permanent capital;
+
+2.
+No Delmarva participation in a money pool in which unregulated, non-
+utility businesses or operations also participate;
+
+3.
+Establishment of separate credit facilities through solicitation processes
+that are completely independent and wholly unconnected;
+
+4.
+Establishment of a bankruptcy-remote special purpose entity or class of
+preferred stock to protect Delmarva in the event of a PHI bankruptcy;
+
+5.
+Maintenance of cash management systems for Delmarva distinct from PHI
+and any affiliate;
+
+6.
+that inter-company loans, guarantees or credit support agreements with
+PHI or any affiliate or that create any expectation of any form of
+Delmarva support for non-utilities;
+
+7.
+Maintenance of accounting books and records using systems separate from
+those of PHI and any affiliate;
+
+8.
+Commission access to all books, records, documents, data, board minutes,
+presentations and forecasts of the Company, PHI and all PHI subsidiaries
+and affiliates;
+
+9.
+No pledge or use of Delmarva assets, financial support, or cash flow as
+collateral for the benefit of any entity except Delmarva, and that any PHI
+and affiliate financing agreements and arrangements disclaim any informal
+representation, commitment, or expectation of such support;
+
+10.
+Advance Commission approval for any Delmarva asset sales exceeding
+$20 million; and
+11.
+Annual reporting to address the status of Delmarva‟s compliance with
+each of the ring fencing requirements.
+
+- Cost of service & rates | keyword: collateral | PDF p. 141 | source: https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8011.pdf
+1.
+No distributions that would cause Delmarva‟s equity capital to fall below
+40% of permanent capital;
+
+2.
+No Delmarva participation in a money pool in which unregulated, non-
+utility businesses or operations also participate;
+
+3.
+Establishment of separate credit facilities through solicitation processes
+that are completely independent and wholly unconnected;
+
+4.
+Establishment of a bankruptcy-remote special purpose entity or class of
+preferred stock to protect Delmarva in the event of a PHI bankruptcy;
+
+5.
+Maintenance of cash management systems for Delmarva distinct from PHI
+and any affiliate;
+
+6.
+that inter-company loans, guarantees or credit support agreements with
+PHI or any affiliate or that create any expectation of any form of
+Delmarva support for non-utilities;
+
+7.
+Maintenance of accounting books and records using systems separate from
+those of PHI and any affiliate;
+
+8.
+Commission access to all books, records, documents, data, board minutes,
+presentations and forecasts of the Company, PHI and all PHI subsidiaries
+and affiliates;
+
+9.
+No pledge or use of Delmarva assets, financial support, or cash flow as
+collateral for the benefit of any entity except Delmarva, and that any PHI
+and affiliate financing agreements and arrangements disclaim any informal
+representation, commitment, or expectation of such support;
+
+10.
+Advance Commission approval for any Delmarva asset sales exceeding
+$20 million; and
+11.
+Annual reporting to address the status of Delmarva‟s compliance with
+each of the ring fencing requirements.
+
+---
+
+## Hawaiian Electric Company, Inc.
+- Collection: State Rate Cases (Reference) | Source: Hawaii Public Utilities Commission
+- Docket: 2008-0083 | Audit type: n/a
+- Issued: 2010-02-19 | Industry: electric | FERC Form: n/a
+- Source page: https://files.hawaii.gov/dcca/dca/dno/dno2010/02192009-01.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Interim, not final, decision approving an additional interim increase for CIP CT-1 revenue requirements in HECO's 2009 test year rate case; the final order is not held. The date comes from the signature stamp on physical page 23, visually confirmed as FEB 19 2010; the file name's "2009" is not the issue date. Scanned PDF with an OCR text layer. Official PDF on the State of Hawaii files host, located through search (no index page captured); downloaded with the pipeline client and caption-checked on physical pages 1–3 on December 3, 2026 (SHA-256 1af35fca9f…). Metadata-only; findings not inferred.
 
 ---
 

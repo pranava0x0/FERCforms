@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Optional
 
 from pipeline import config, forms
-from pipeline.models import AuditReport, Finding, ListingEntry, Recommendation, ReportText
+from pipeline.models import AuditReport, Finding, ListingEntry, Recommendation, ReportText, SourceSeed
 
 logger = logging.getLogger(__name__)
 
@@ -464,54 +464,6 @@ def _pymupdf_full(entry: ListingEntry) -> Optional[str]:
 _ELIBRARY_STAMP_RE = re.compile(r"Document Accession #:\s*\S+\s+Filed Date:\s*\d{2}/\d{2}/\d{4}")
 
 
-def structure_regulatory_order(entry: ListingEntry, text: ReportText, existing_report: Optional[dict] = None) -> AuditReport:
-    """State PUC orders/decisions/investigations (CT, MD, NY, OH, IL, ...).
-
-    These are free-form legal prose, not an enumerated findings list — there is
-    no structural marker to anchor on. A prior version of this function matched
-    "Finding N:" / "the Commission finds..." with a blind regex and truncated at
-    a fixed 500-char boundary; on real documents that produced zero usable
-    findings (the boundary almost never lands on a sentence break) while still
-    carrying the same "harvest garbage from unstructured prose" risk the project
-    guards against elsewhere (see CLAUDE.md "loose heuristic parsers"). Metadata-
-    only, matching the prudence_review default.
-    """
-    if existing_report:
-        return AuditReport(
-            **{k: v for k, v in existing_report.items() if k not in ("findings", "finding_count", "structured")},
-            findings=[],
-            finding_count=0,
-            structured=False,
-        )
-
-    return AuditReport(
-        source="State Regulatory Commission",
-        id=entry.id,
-        company=entry.company,
-        company_raw=entry.company_raw,
-        docket=entry.docket,
-        docket_full=None,
-        issued_date=entry.issued_date,
-        source_page_url=entry.source_page_url,
-        pdf_download_url=entry.pdf_download_url,
-        captured_at=entry.captured_at,
-        source_note=entry.source_note,
-        archived_via=entry.archived_via,
-        page_count=text.page_count,
-        scanned_pages=text.scanned_pages,
-        ocr_used=text.ocr_used,
-        audit_period=None,
-        industry="electric",
-        audit_type=None,
-        functions=[],
-        forms=[],
-        collection="state_audit",
-        finding_count=0,
-        findings=[],
-        structured=False,
-    )
-
-
 def _summary_text(entry: ListingEntry, text: ReportText) -> str:
     """Keep ruled footnotes out of FERC executive-summary prose.
 
@@ -560,52 +512,17 @@ def _summary_text(entry: ListingEntry, text: ReportText) -> str:
 
 
 def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
-    # Read existing report to get collection/doc_type (set by sources.py)
+    """Parse a FERC audit report (Division of Audits and Accounting format).
+
+    State and legal records are seed documents and are re-parsed by
+    ``pipeline.sources.parse_seed_document``; one without a seed has no parser here.
+    """
     existing_report_path = config.PROCESSED_DIR / entry.id / "report.json"
-    existing_report = None
     if existing_report_path.exists():
-        existing_report = json.loads(existing_report_path.read_text(encoding="utf-8"))
-
-    collection = existing_report.get("collection") if existing_report else None
-    doc_type = existing_report.get("doc_type") if existing_report else None
-
-    # State document dispatch based on collection
-    if collection == "state_audit":
-        if doc_type:
-            # PA management audits
-            if "management" in doc_type.lower():
-                return structure_state_pa_audit(entry, text, existing_report)
-            # Regulatory orders/decisions (CT, other PUC decisions)
-            elif any(word in doc_type.lower() for word in ["investigation", "decision", "order", "erra"]):
-                return structure_regulatory_order(entry, text, existing_report)
-            # Default: try regulatory parser for unknown formats
-            else:
-                logger.debug("no parser for state audit type: %s; trying regulatory order parser", doc_type)
-                return structure_regulatory_order(entry, text, existing_report)
-        # Fallback
-        logger.debug("no doc_type for state audit: %s", entry.id)
-
-    if collection == "state_rate_case":
-        return structure_state_rate_case(entry, text, existing_report)
-
-    # Preserve non-FERC state collections (prudence reviews, etc.)
-    if collection == "prudence_review":
-        logger.debug("preserving prudence_review collection for %s", entry.id)
-        # Return metadata-only report to preserve source collection type
-        return AuditReport(
-            collection=collection, jurisdiction=existing_report.get("jurisdiction"),
-            source=existing_report.get("source"), doc_type=doc_type,
-            id=entry.id, company=existing_report.get("company"), company_raw=existing_report.get("company"),
-            docket=None, docket_full=None, issued_date=existing_report.get("issued_date"),
-            source_page_url=existing_report.get("source_page_url"),
-            pdf_download_url=existing_report.get("pdf_download_url"),
-            captured_at=existing_report.get("captured_at"),
-            source_note=existing_report.get("source_note"),
-            archived_via=existing_report.get("archived_via"),
-            industry=existing_report.get("industry"),
-            page_count=len(text.pages), scanned_pages=[], ocr_used=False,
-            finding_count=0, findings=[], structured=False,
-        )
+        existing = json.loads(existing_report_path.read_text(encoding="utf-8"))
+        collection = existing.get("collection") if isinstance(existing, dict) else None
+        if collection not in (None, "ferc_audit"):
+            raise ValueError(f"{entry.id}: {collection} record has no seed; restore its seed to re-parse it")
 
     # FERC audit extraction (original)
     page1 = text.pages[0].text if text.pages else ""
@@ -725,191 +642,53 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
     )
 
 
-def structure_state_rate_case(entry: ListingEntry, text: ReportText, existing_report: Optional[dict] = None) -> AuditReport:
-    """State rate-case orders, testimony, and settlements — metadata-only.
-
-    Rate cases are free-form legal/testimony prose with no enumerable findings
-    structure (no "Exhibit I-2"-style table, no self-stated count to gate
-    against). A prior version here (`_extract_rate_case_findings`, removed) grabbed
-    a blind +/-100/150-char window around any "$N ... disallow/approve" or
-    "settlement ... agreement" match and called it a "finding" — on real
-    documents this produced mid-sentence fragments ~78% of the time (528 of the
-    corpus's 1341 findings, 100% of it in the 41 affected reports) with titles
-    like "Settlement: Agreement" that carry no audit signal. This is exactly the
-    "loose marker-based parser harvests garbage" anti-pattern documented in
-    CLAUDE.md/AGENTS.md — anchor on a structural marker or fall back to
-    metadata-only; there is no structural marker in rate-case prose, so: always
-    metadata-only, matching the prudence_review default.
-    """
-    if existing_report:
-        return AuditReport(
-            **{k: v for k, v in existing_report.items() if k not in ("findings", "finding_count", "structured")},
-            findings=[],
-            finding_count=0,
-            structured=False,
-        )
-
-    # Fallback if no existing report
-    return AuditReport(
-        source="State Regulatory Commission",
-        id=entry.id,
-        company=entry.company,
-        company_raw=entry.company_raw,
-        docket=entry.docket,
-        docket_full=None,
-        issued_date=entry.issued_date,
-        source_page_url=entry.source_page_url,
-        pdf_download_url=entry.pdf_download_url,
-        captured_at=entry.captured_at,
-        source_note=entry.source_note,
-        archived_via=entry.archived_via,
-        page_count=text.page_count,
-        scanned_pages=text.scanned_pages,
-        ocr_used=text.ocr_used,
-        audit_period=None,
-        industry="electric",
-        audit_type=None,
-        functions=[],
-        forms=[],
-        collection="state_rate_case",
-        finding_count=0,
-        findings=[],
-        structured=False,
-    )
-
-
-def structure_state_pa_audit(entry: ListingEntry, text: ReportText, existing_report: Optional[dict] = None) -> AuditReport:
-    """Parse PA Public Utility Commission management & operations audits.
-
-    PA audits structure findings via Exhibit I-3 (Summary of Recommendations):
-      - Format: Chapter heading (functional area)
-        followed by numbered recommendations with page/timeframe/benefits
-      - Example: "III-1 Complete and retain documentation..."
-                 "VI-3 Begin tracking pole attachment..."
-
-    This parser extracts:
-    - Functional areas from chapter headings as Finding titles
-    - Recommendations with their number and text
-    """
-    full_raw = "\n".join(p.text for p in text.pages)
-    full = _clean(full_raw, None)
-
-    findings: list[Finding] = []
-
-    # Pattern to extract chapter headings: "Chapter VI – Affiliated Interests..."
-    chapter_pattern = re.compile(
-        r"Chapter\s+[A-Z]{1,3}\s+(?:–|—|-)\s+([^(\n]+)",
-        re.IGNORECASE
-    )
-
-    # Pattern to extract recommendation entries
-    # Format: "III-1 Recommendation text... PageNum TimeFrame BenefitLevel"
-    rec_pattern = re.compile(
-        r"^([A-Z]{1,3})-(\d+)\s+(.+?)(?=^[A-Z]{1,3}-\d+\s|^Chapter\s|^Exhibit|Exhibit\s|$)",
-        re.MULTILINE | re.DOTALL
-    )
-
-    # Find all chapters and their recommendations
-    current_chapter = None
-    chapter_findings = {}
-
-    for m in chapter_pattern.finditer(full):
-        current_chapter = m.group(1).strip()
-        chapter_findings[current_chapter] = []
-
-    # Extract all recommendation entries
-    for m in rec_pattern.finditer(full):
-        rec_code = f"{m.group(1)}-{m.group(2)}"  # e.g., "III-1"
-        rec_text = m.group(3).strip()
-
-        # Clean up the text: remove page numbers, timeframes, benefits
-        # Keep only the recommendation itself
-        # Pattern: text until we hit "Page" or digits or timeframe keywords
-        rec_text = re.sub(r"\d+\s+(?:Month|Year|Months|Years)", "", rec_text)
-        rec_text = re.sub(r"(?:Low|Medium|High)\s+(?:Benefits?|Savings?)?.*", "", rec_text)
-        rec_text = re.sub(r"\$[\d,]+.*", "", rec_text)
-        rec_text = re.sub(r"\s+", " ", rec_text).strip()
-
-        # Filter out entries that are just page numbers or metadata
-        if len(rec_text) > 10 and not rec_text[0].isdigit():
-            # Try to assign to the correct chapter
-            chapter_letter = m.group(1)  # e.g., "VI"
-
-            # Find matching chapter
-            matched_chapter = None
-            for ch in chapter_findings.keys():
-                if chapter_letter in ch or chapter_letter in str(full[max(0, m.start() - 500):m.start()]):
-                    matched_chapter = ch
-                    break
-
-            if matched_chapter:
-                chapter_findings[matched_chapter].append({
-                    "number": int(m.group(2)),
-                    "text": rec_text,
-                    "code": rec_code
-                })
-
-    # Create Finding objects from chapters
-    idx = 1
-    for chapter_title, recs in chapter_findings.items():
-        if recs:
-            recommendations = [
-                Recommendation(number=r["number"], text=r["text"])
-                for r in sorted(recs, key=lambda x: x["number"])
-            ]
-            findings.append(
-                Finding(
-                    index=idx,
-                    title=chapter_title,
-                    summary=None,
-                    is_other_matter=False,
-                    recommendations=recommendations
-                )
-            )
-            idx += 1
-
-    if not findings:
-        logger.warning("no PA audit findings extracted for %s; falling back to minimal report", entry.id)
-
-    # Preserve metadata from existing report if available
-    if existing_report:
-        return AuditReport(
-            **{k: v for k, v in existing_report.items() if k not in ("findings", "finding_count")},
-            findings=findings,
-            finding_count=len(findings),
-        )
-
-    # Fallback if no existing report
-    return AuditReport(
-        source="PA PUC Bureau of Audits",
-        id=entry.id,
-        company=entry.company,
-        company_raw=entry.company_raw,
-        docket=entry.docket,
-        docket_full=None,
-        issued_date=entry.issued_date,
-        source_page_url=entry.source_page_url,
-        pdf_download_url=entry.pdf_download_url,
-        captured_at=entry.captured_at,
-        source_note=entry.source_note,
-        archived_via=entry.archived_via,
-        page_count=text.page_count,
-        scanned_pages=text.scanned_pages,
-        ocr_used=text.ocr_used,
-        audit_period=None,
-        industry="electric",
-        audit_type=None,
-        functions=[],
-        forms=[],
-        collection="state_audit",
-        finding_count=len(findings),
-        findings=findings,
-    )
-
-
 def load_listing(path: Path) -> dict[str, ListingEntry]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     return {d["id"]: ListingEntry.model_validate(d) for d in data}
+
+
+def _load_seeds_by_id() -> dict[str, SourceSeed]:
+    """Every committed seed, keyed by id (validated, official-source checked)."""
+    from pipeline.sources import load_seed
+
+    seeds: dict[str, SourceSeed] = {}
+    for path in sorted(config.SEEDS_DIR.glob("*.json")):
+        for seed in load_seed(path):
+            seeds[seed.id] = seed
+    return seeds
+
+
+def _restructure_seed(seed: SourceSeed, text: ReportText, prior: dict) -> Optional[AuditReport]:
+    """Re-parse a seed document with ingestion's own dispatch, or leave it unchanged.
+
+    A metadata-only seed, or a parse that finds nothing, never replaces the existing
+    record: that would silently discard reviewed findings. Nor does a seed whose source
+    no longer matches the record and its cached text (the parser copies the seed URL, so
+    old quotations would be attributed to the new document); re-ingest it instead.
+    """
+    from pipeline.sources import parse_seed_document
+
+    prior_url = prior.get("pdf_download_url")
+    if prior_url and prior_url != seed.pdf_url:
+        logger.error(
+            "%s: seed URL (%s) differs from the record and its cached text (%s); "
+            "record left unchanged — re-ingest with pipeline.sources", seed.id, seed.pdf_url, prior_url,
+        )
+        return None
+    prior_pages = prior.get("page_count") or 0
+    if prior_pages and text.page_count and prior_pages != text.page_count:
+        logger.error(
+            "%s: cached text has %d pages but the record has %d; record left unchanged",
+            seed.id, text.page_count, prior_pages,
+        )
+        return None
+    if not seed.parse:
+        logger.warning("%s: metadata-only seed (parse=false); record left unchanged", seed.id)
+        return None
+    report = parse_seed_document(seed, text.pages, text.scanned_pages)
+    if report is None:
+        logger.warning("%s: seed parser found no findings; record left unchanged", seed.id)
+    return report
 
 
 def main() -> None:
@@ -968,6 +747,9 @@ def main() -> None:
     ]
     if args.limit is not None:
         ids = ids[: args.limit]
+    # Seeds are needed only for state/legal records (ids outside the FERC listing),
+    # so a FERC-only run never depends on the seed files.
+    seeds = _load_seeds_by_id() if any(rid not in listing_ids for rid in ids) else {}
 
     ok = 0
     for rid in ids:
@@ -997,7 +779,16 @@ def main() -> None:
                     )
                 else:
                     continue
-            report = structure_report(entry, text)
+            seed = seeds.get(rid)
+            if seed is not None:
+                # State/legal seed documents use the same parser ingestion used.
+                report_path = config.PROCESSED_DIR / rid / "report.json"
+                prior = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+                report = _restructure_seed(seed, text, prior if isinstance(prior, dict) else {})
+                if report is None:
+                    continue
+            else:
+                report = structure_report(entry, text)
             (config.PROCESSED_DIR / rid / "report.json").write_text(
                 report.model_dump_json(indent=2), encoding="utf-8"
             )

@@ -1,10 +1,29 @@
-"""Structure PA PUC Management & Operations (M&O) audits into findings.
+"""Findings parsers for state and legal seed documents.
 
-FERC audits are parsed by `pipeline/structure.py`; state PUC documents are
-ingested metadata-only by `pipeline/sources.py`. This module is the first
-exception: PA Bureau of Audits **M&O audits** carry an **Exhibit I-2 "Summary
-of Recommendations"** — a clean, enumerated table that linearizes (via the PDF
-text extractor) as:
+FERC audits are parsed by `pipeline/structure.py`. Every seed document (state PUC
+audits, orders, rate cases, references) is routed by :func:`seed_parser_name` to
+exactly one of the parsers in :data:`SEED_PARSERS`, or to metadata-only:
+
+``management_audit`` -> :func:`structure_mo_audit`
+    Commission-ordered management and operations audits with an enumerated
+    recommendations table: the PA Bureau of Audits Exhibit I-2/I-3 "Summary of
+    Recommendations", the Overland "Comprehensive Listing of All Recommendations"
+    (NJ BPU PSE&G) and the NorthStar per-chapter tables (NY DPS NYSEG/RG&E, LIPA).
+``cpuc_findings_of_fact`` -> :func:`structure_ca_audit`
+    CPUC ERRA decisions' numbered "Findings of Fact" section.
+
+A seed reaches a parser only with ``parse=True`` and a matching doc type; everything
+else stays metadata-only. A parser returns None when its structural anchor is
+missing, so a format it does not recognize falls back to metadata-only rather than
+emitting a broken structured record.
+
+Retired parsers (removed, see ISSUES.md): the marker-based NJ parser (TOC leader
+lines as findings, 2026-06-23), the TX internal-audit parser (built for records later
+found fabricated and purged), the MI Liberty parser (chapter and TOC lines as
+findings; no validated record), and the PA/regulatory-order/rate-case variants that
+lived in `pipeline/structure.py`.
+
+The management-audit format, as linearized by the PDF text extractor:
 
     Chapter III – Executive Management and Organizational Structure   <- functional area
     III-1                                                             <- rec label
@@ -21,16 +40,13 @@ So we map, **verbatim, no LLM**:
   - one `Recommendation` per `{ROMAN}-{N}` row (text verbatim, page/timeframe/benefit
     columns stripped), numbered sequentially across the report.
 
-Chapters whose entry is "None" are genuinely clean areas -> no finding. Only the
-M&O format (Exhibit I-2) is handled here; PA focused audits / MEI and MI consultant
-reports stay metadata-only until their formats are added (see BACKLOG.md). The
-caller falls back to metadata-only when this yields zero findings, so a parser miss
-never emits a broken structured record.
+Chapters whose entry is "None" are genuinely clean areas -> no finding.
 """
 from __future__ import annotations
 
 import logging
 import re
+from typing import Callable, Optional
 
 from pipeline.models import AuditReport, Finding, PageText, Recommendation, SourceSeed
 
@@ -362,171 +378,6 @@ def structure_mo_audit(
     )
 
 
-# --- Texas PUC Internal Audits ----
-# TX internal audits published by the PUC's Internal Audit Division use a consistent
-# "Detailed Results" section with numbered findings (either "Chapter N" or "Observation N").
-# Each finding has a title (headline) and descriptive paragraphs. We map, verbatim:
-#   - one Finding per Chapter/Observation (title = headline, summary = description)
-#   - no separate Recommendations (TX format puts action items in the description)
-_TX_CHAPTER_RE = re.compile(r"^Chapter\s+(\d+)\s*$")
-_TX_OBSERVATION_RE = re.compile(r"^Observation\s+(\d+)\s*$")
-_TX_DETAILED_RESULTS_RE = re.compile(r"Detailed Results")
-
-
-def parse_tx_findings(full_text: str) -> list[tuple[str, str]]:
-    """Parse Texas PUC audit findings from Detailed Results section.
-
-    Returns a list of (title, description) tuples. Scans for "Detailed Results"
-    anchor, then extracts numbered findings (Chapter N or Observation N format).
-    """
-    idx = full_text.find("Detailed Results")
-    if idx == -1:
-        return []
-
-    # Extract from Detailed Results to Appendix/end
-    rest = full_text[idx:]
-    end = max(
-        rest.find("Appendix") if rest.find("Appendix") != -1 else 999999,
-        rest.find("Project Information") if rest.find("Project Information") != -1 else 999999,
-    )
-    block = rest[: min(end, len(rest))]
-
-    lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
-
-    findings: list[tuple[str, str]] = []
-    current_title = ""
-    current_desc_lines: list[str] = []
-
-    for line in lines:
-        # Check for chapter or observation header
-        ch = _TX_CHAPTER_RE.match(line)
-        obs = _TX_OBSERVATION_RE.match(line)
-
-        if ch or obs:
-            # Flush previous finding
-            if current_title:
-                desc = re.sub(r"\s+", " ", " ".join(current_desc_lines)).strip()
-                if desc:
-                    findings.append((current_title, desc))
-            # Reset for new finding
-            current_title = ""
-            current_desc_lines = []
-        elif current_title == "" and line and not line.startswith("Detailed Results"):
-            # This is the title line for the current finding
-            current_title = line
-        elif current_title:
-            # Accumulate description lines
-            current_desc_lines.append(line)
-
-    # Flush final finding
-    if current_title:
-        desc = re.sub(r"\s+", " ", " ".join(current_desc_lines)).strip()
-        if desc:
-            findings.append((current_title, desc))
-
-    return findings
-
-
-def structure_tx_audit(
-    seed: SourceSeed, pages: list[PageText], scanned_pages: list[int]
-) -> AuditReport | None:
-    """Build a structured AuditReport from a Texas PUC internal audit.
-
-    Extracts findings from the "Detailed Results" section. Returns None if no
-    findings are found (metadata-only fallback).
-    """
-    full_text = "\n".join(p.text for p in pages)
-    findings_data = parse_tx_findings(full_text)
-
-    if not findings_data:
-        return None
-
-    findings: list[Finding] = []
-    for idx, (title, description) in enumerate(findings_data, 1):
-        findings.append(Finding(index=idx, title=title, summary=description, recommendations=[]))
-
-    return AuditReport(
-        collection=seed.collection,
-        jurisdiction=seed.jurisdiction,
-        source=seed.source,
-        doc_type=seed.doc_type,
-        id=seed.id,
-        company=seed.company,
-        company_raw=seed.company,
-        docket=seed.docket,
-        docket_full=None,
-        issued_date=seed.issued_date,
-        source_page_url=seed.source_page_url,
-        pdf_download_url=seed.pdf_url,
-        captured_at=seed.captured_at,
-        source_note=seed.source_note,
-        archived_via=seed.archived_via,
-        industry=seed.industry,
-        page_count=len(pages),
-        scanned_pages=scanned_pages,
-        ocr_used=False,
-        finding_count=len(findings),
-        findings=findings,
-        structured=True,
-    )
-
-
-# --- Michigan Distribution Reliability Audits ---
-_MI_CHAPTER_RE = re.compile(r"^Chapter\s+([IVXLCM]+)\s*(?:–|—|-)\s*(.+?)$")
-_MI_FINDING_RE = re.compile(r"^(\d+)\.\s+(.+?)$")
-
-
-def parse_mi_findings(full_text: str) -> list[tuple[str, list[tuple[str, "int | None"]]]]:
-    """Parse Michigan MPSC reliability audit findings by chapter."""
-    chapters: list[tuple[str, list[tuple[str, "int | None"]]]] = []
-    current_chapter = None
-    lines = [ln.strip() for ln in full_text.splitlines() if ln.strip()]
-
-    for line in lines:
-        chapter_match = _MI_CHAPTER_RE.match(line)
-        if chapter_match:
-            current_chapter = chapter_match.group(2)
-            chapters.append((current_chapter, []))
-            continue
-
-        finding_match = _MI_FINDING_RE.match(line)
-        if finding_match and current_chapter is not None:
-            finding_text = finding_match.group(2)
-            if finding_text:
-                chapters[-1][1].append((finding_text, None))
-
-    return chapters
-
-
-def structure_mi_audit(seed: SourceSeed, pages: list[PageText], scanned_pages: list[int]) -> "AuditReport | None":
-    """Build AuditReport from Michigan distribution reliability audit."""
-    full_text = "\n".join(p.text for p in pages)
-    chapters = parse_mi_findings(full_text)
-    with_findings = [(title, findings) for title, findings in chapters if findings]
-
-    if not with_findings:
-        return None
-
-    findings: list[Finding] = []
-    rec_no = 0
-    for idx, (title, finding_items) in enumerate(with_findings, 1):
-        rec_models = []
-        for text, _page in finding_items:
-            rec_no += 1
-            rec_models.append(Recommendation(number=rec_no, text=text, source_page=None))
-        findings.append(Finding(index=idx, title=title, summary=None, recommendations=rec_models))
-
-    return AuditReport(
-        collection=seed.collection, jurisdiction=seed.jurisdiction, source=seed.source,
-        doc_type=seed.doc_type, id=seed.id, company=seed.company, company_raw=seed.company,
-        docket=seed.docket, docket_full=None, issued_date=seed.issued_date,
-        source_page_url=seed.source_page_url, pdf_download_url=seed.pdf_url,
-        captured_at=seed.captured_at, source_note=seed.source_note, archived_via=seed.archived_via,
-        industry=seed.industry, page_count=len(pages), scanned_pages=scanned_pages, ocr_used=False,
-        finding_count=len(findings), findings=findings, structured=True,
-    )
-
-
 # --- California ERRA Decisions ---
 # Every CPUC decision (ERRA reasonableness reviews included) ends with a
 # formally-headed, sequentially-numbered "Findings of Fact" section — the
@@ -621,10 +472,28 @@ def structure_ca_audit(seed: SourceSeed, pages: list[PageText], scanned_pages: l
     )
 
 
-# NOTE: NJ BPU documents are routed through `structure_mo_audit` (Overland/Exhibit-I2)
-# in pipeline/sources.py. The PSE&G affiliate/management audit carries the Overland
-# "Comprehensive Listing of All Recommendations" (parsed verbatim → 17 findings/61 recs);
-# the Liberty audits (JCP&L/ACE/NJNG) and the rate-case orders have no consolidated list,
-# so structure_mo_audit returns None and they stay metadata-only. The earlier marker-based
-# `parse_nj_findings`/`structure_nj_audit` were removed (2026-06-23): they harvested TOC
-# dotted-leader lines as 477 garbled "findings" (JCP&L 183, ACE 252, NJNG 42). See ISSUES.md.
+# --- Dispatch -------------------------------------------------------------------
+SeedParser = Callable[[SourceSeed, "list[PageText]", "list[int]"], Optional[AuditReport]]
+
+SEED_PARSERS: dict[str, SeedParser] = {
+    "management_audit": structure_mo_audit,
+    "cpuc_findings_of_fact": structure_ca_audit,
+}
+
+
+def seed_parser_name(seed: SourceSeed) -> Optional[str]:
+    """The registered parser for a seed, or None for a metadata-only document.
+
+    CA ERRA decisions use the Findings of Fact parser; any other CA document has
+    no validated parser (the old marker parser garbled CPUC audit boilerplate, see
+    ISSUES.md 2026-08-09). Elsewhere, a management audit uses the management-audit
+    parser. Other audits, orders, rate cases and investigations have no validated parser.
+    """
+    if not seed.parse:
+        return None
+    doc_type = (seed.doc_type or "").lower()
+    if seed.jurisdiction == "CA":
+        return "cpuc_findings_of_fact" if "erra" in doc_type else None
+    if "management" in doc_type and "audit" in doc_type:
+        return "management_audit"
+    return None

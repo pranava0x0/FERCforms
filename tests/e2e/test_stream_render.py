@@ -118,3 +118,53 @@ def test_massachusetts_vermont_orders_keep_their_caption_and_sources(page_factor
     assert card.locator('.card-source').get_attribute('href') == seed['pdf_url']
     assert card.get_by_role('link',name='View source').get_attribute('href') == seed['source_page_url']
     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+
+
+def _first_ferc_report_with_findings() -> tuple[dict, dict]:
+    docs = Path(__file__).resolve().parents[2] / "docs/data"
+    index = json.loads((docs / "reports_index.json").read_text())
+    details = json.loads((docs / "findings_ferc_audit.json").read_text())
+    r = next(x for x in index if x["collection"] == "ferc_audit" and x["finding_count"] > 0)
+    return r, details[r["id"]]
+
+
+@pytest.mark.parametrize("width,height", [(375, 812), (768, 1024), (1280, 800)])
+def test_open_report_leads_with_source_and_links_each_finding(page_factory, width: int, height: int) -> None:
+    """2026-12-07 review: the source sat after every finding (6,865px below finding 1
+    on mobile), the metadata grid read a jurisdiction field no detail record has,
+    and FERC records offered eLibrary's POST-only DownloadPDF as a plain link."""
+    r, detail = _first_ferc_report_with_findings()
+    page = page_factory(width=width, height=height, hash_=f"#/ferc_audit?open={r['id']}")
+    card = page.locator(f"#r-{r['id']}")
+    card.locator(".thread").wait_for()
+    thread = card.locator(".thread")
+    # Source actions come before the first finding.
+    assert thread.locator("> *").first.get_attribute("class") == "thread-footer"
+    source = thread.get_by_role("link", name="View on eLibrary")
+    assert source.get_attribute("href") == detail["source_page_url"]
+    assert thread.get_by_role("link", name="Read document").count() == 0
+    # Every finding links to the official source, never the POST-only endpoint.
+    links = thread.locator(".finding .finding-source")
+    assert links.count() == len(detail["findings"])
+    assert {links.nth(i).get_attribute("href") for i in range(links.count())} == {detail["source_page_url"]}
+    # Document details are collapsed at the end and carry the real jurisdiction.
+    details = thread.locator("details.thread-root")
+    assert details.get_attribute("open") is None
+    details.locator("summary").click()
+    assert "Jurisdiction" in details.inner_text()
+    jur = page.evaluate("""() => { const dts=[...document.querySelectorAll('details.thread-root dt')];
+        const dt=dts.find(d=>d.textContent==='Jurisdiction'); return dt && dt.nextElementSibling.textContent; }""")
+    assert jur == r["jurisdiction"]
+    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
+
+
+@pytest.mark.parametrize("width,height,inert", [(375, 812, True), (768, 1024, True), (1280, 800, False)])
+def test_closed_filter_sheet_is_out_of_the_tab_order(page_factory, width: int, height: int, inert: bool) -> None:
+    page = page_factory(width=width, height=height, hash_="#/ferc_audit")
+    page.locator("#stream .card").first.wait_for()
+    assert page.evaluate("document.getElementById('filters').inert") is inert
+    if inert:
+        page.locator("#filters-toggle").click()
+        assert page.evaluate("document.getElementById('filters').inert") is False
+        page.keyboard.press("Escape")
+        assert page.evaluate("document.getElementById('filters').inert") is True
