@@ -18,6 +18,7 @@ def test_account_explorer(page_factory,width,height,scheme):
     assert row.locator('td').nth(3).inner_text()==f'{100*float(expected["additions_usd"])/float(expected["matched_total_usd"]):.1f}%'
     assert not p.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('transmission_utilities.json'))")
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert p.locator('#account-chart text').first.evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)*e.ownerSVGElement.getBoundingClientRect().width/1000') >= 14
     for id in ['account','utility']:
         p.locator('#'+id).focus();expect(p.locator('#'+id)).to_be_focused()
         assert p.locator('#'+id).bounding_box()['height']>=44
