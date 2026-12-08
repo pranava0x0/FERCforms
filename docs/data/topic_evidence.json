@@ -1899,6 +1899,28 @@
       }
     ]
   },
+  "2024-06-10_pepco_md-9702-order-91181": {
+    "id": "2024-06-10_pepco_md-9702-order-91181",
+    "source_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf",
+    "pdf_sha256": "1cc919adf37f95e902c324500a1c60d0b3ba51ce85be9ad80cae312e98b96538",
+    "page_count": 213,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate design",
+        "quote": "547 Order No. 81517, In the Matter of the Application of Potomac Electric Power Company for Authority to \nRevise Rates and Charges for Electric Service and Certain Rate Design Changes, Case No. 9092, slip op. at 31 \n(July 19, 2007). \n548 Order No. 90948 at 53, Case No. 9692. \n549 Proposed Order at 32, Case No. 9695 (September 6, 2023).",
+        "pdf_page": 116
+      },
+      {
+        "theme": "Customer service & billing",
+        "keyword": "billing error",
+        "quote": "864 In Case No. 9706, Proposed Order at 24, Pepco witness Stewart that the Company did not intend to collect \nunder-billed because the error was Pepco’s. In the Proposed Order, the PULJ noted that “Pursuant to an \nagreement between Pepco and Staff, incremental costs associated with both resolving streetlight billing errors \nand automating connections between Pepco’s streetlight inventory database have been removed from Pepco’s \npending rate case, Case No. 9702”). Proposed Order. at 22. \n865 Patterson Direct at 4. \n866 Id.",
+        "pdf_page": 207
+      }
+    ]
+  },
   "2024-05-23_constellation-mystic-power_er18-1639": {
     "id": "2024-05-23_constellation-mystic-power_er18-1639",
     "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20240523-3096",
@@ -2585,6 +2607,40 @@
         "theme": "Fuel & purchased-power cost recovery",
         "keyword": "power cost adjustment",
         "quote": "1 See In the Matter of PacifiCorp, dba Pacific Power, Request for a General Rate Revision, \nDocket No. UE 246, Order No. 12-493 at 14-15 (Dec 20, 2012) (establishing features of PacifiCorp's \nPCAM). \n2 See In the Matter of PacifiCorp, dba Pacific Power, 2013 Power Cost Adjustment Mechanism, \nDoc;,!<et No. UE 290, Order No. 14-357 (Oct 16, 2014); 2014 Power Cost Adjustment Mechanism, \nDoct(\\No. UE 298, Order No. 15-380 (Nov 25, 2015); 2015 Power Cost Adjustment Mechanism, \nDocketNo. UE 309, Order No. 16-459 (Nov 30, 2016); 2016 Power Cost Adjustment Mechanism, \nDocket No. UE 327, Order No, 17-524 (Dec 27, 2017) (all orders adopting stipulations, 2013 and 2014 \nPCAM filings resulted in no rate change due to the earnings test, and 2015 and 2016 PCAM filing resulted \nin no rate change due to the deadband).",
+        "pdf_page": 1
+      }
+    ]
+  },
+  "2017-02-15_delmarva-power-light_md-9424-order-88033": {
+    "id": "2017-02-15_delmarva-power-light_md-9424-order-88033",
+    "source_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf",
+    "pdf_sha256": "884734e8f64f4c09ad098e1c31885a5f4bbdd6a698fe19f1071598985d55f4d9",
+    "page_count": 31,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Depreciation",
+        "keyword": "depreciation",
+        "quote": "50 See Delmarva Appeal, Attachment B. \n51 In finalizing the Order, we noted that a typographical error occurred in the exhibits in the record related \nto calculating the annualized depreciation expense.  In some instances, the net salvage value was not added \nto the plant accrual rate; thus, the revenue requirement in the Proposed Order was approximately $4 million \ntoo low, which we correct herein. \n52 See Delmarva Appeal at 3 (quoting Case No. 9299, In the Matter of the Application of Baltimore Gas & \nElectric Company for Adjustments to its Electric and Gas Base Rates, Order No. 85374, at 77 (Feb. 22, \n2013)).   \n53 Delmarva notes that the Federal Reserve increased its short-term interest rates on December 14, 2016.",
+        "pdf_page": 20
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate design",
+        "quote": "39 Proposed Order at 100. \n40 OPC argues in its Reply that Delmarva failed to reveal the SFAS 143 calculations themselves.  OPC \nReply Mem. at 5. \n41 See generally Case No. 9285, In the Matter of the Application of Delmarva Power & Light Company for \nAuthority to Increase its Rates and Charges for Electric Distribution Service, Order No. 85029 (July 20, \n2012). \n42 In Case No. 9093, the Commission addressed how future net salvage should be estimated for Delmarva, \nrejecting the Straight-Line Method in favor of the Present Value Method.  See Case No. 9093, In the Matter \nof the Application of Delmarva Power and Light Company for Authority to Revise its Rates and Charges \nfor Electric Service and for Certain Rate Design Changes, Order No. 81518, at 17 (July 19, 2007).",
+        "pdf_page": 17
+      },
+      {
+        "theme": "Service reliability & vegetation management",
+        "keyword": "reliability report",
+        "quote": "1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings, \nInc.’s merger with Exelon Corporation. \n2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency \nplan, storm costs, and reliability reporting.",
+        "pdf_page": 1
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "keyword": "storm cost",
+        "quote": "1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings, \nInc.’s merger with Exelon Corporation. \n2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency \nplan, storm costs, and reliability reporting.",
         "pdf_page": 1
       }
     ]
