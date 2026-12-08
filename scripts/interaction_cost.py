@@ -1,7 +1,7 @@
 """Interaction cost of reaching leaf nodes on the FERC Document Analysis public site.
 
-Adapted from the data-center-community-benefits harness (tools/interaction_cost.py)
-and the Robotics Leadership port (same 375x812 / 768x1024 / 1280x800 devices).
+Adapted from an interaction-cost harness used in a sibling project
+(same 375x812 / 768x1024 / 1280x800 devices).
 Standalone: serves the worktree's docs/ on 127.0.0.1:<ephemeral> from a thread,
 drives headless Chromium, shuts the server down at the end. Read-only toward the
 repo; writes only into OUT_DIR.
