@@ -168,12 +168,47 @@ def validate_snapshot(data: dict) -> list[Filing]:
     return filings
 
 
+def explorer_data(filings: list[Filing]) -> tuple[dict, dict]:
+    """Aggregate only paired account/total facts; never turn absence into zero."""
+    selected = latest_filings(filings)
+    annual = []
+    for year in sorted({f.year for f in selected}):
+        rows = [f for f in selected if f.year == year]
+        covered = [f for f in rows if f.additions_usd.get('Total') is not None]
+        accounts = {}
+        for account in ACCOUNTS:
+            paired = [f for f in covered if f.additions_usd.get(account) is not None]
+            accounts[account] = {
+                'additions_usd': str(sum((f.additions_usd[account] for f in paired), Decimal(0))) if paired else None,
+                'matched_total_usd': str(sum((f.additions_usd['Total'] for f in paired), Decimal(0))) if paired else None,
+                'reporters': len(paired),
+            }
+        annual.append({'year': year, 'total_reporters': len(covered),
+                       'missing_totals': len(rows)-len(covered), 'accounts': accounts})
+    by_cid = defaultdict(list)
+    for f in selected:
+        row = f.model_dump(mode='json')
+        total = f.additions_usd.get('Total')
+        row['component_difference_usd'] = str(total-sum((v for k,v in f.additions_usd.items() if k != 'Total' and v is not None), Decimal(0))) if total is not None else None
+        by_cid[f.cid].append(row)
+    utilities = [{'cid': cid, 'company': rows[-1]['company']} for cid, rows in sorted(by_cid.items())]
+    return {'version': 1, 'accounts': ACCOUNTS, 'years': annual, 'utilities': utilities}, dict(by_cid)
+
+
 def bake(out: Path) -> dict:
     data = json.loads((config.TRANSMISSION_DIR/'plant_additions.json').read_text())
     filings = validate_snapshot(data)
     from pipeline.transmission_verify import validate_report
     validation = json.loads((config.TRANSMISSION_DIR/'form1_validation.json').read_text())
     validate_report(data,validation)
+    overview, utilities = explorer_data(filings)
+    overview['source'] = {k: data['receipt'][k] for k in ('source_url', 'captured_at', 'source_updated_at', 'export_sha256')}
+    overview['source']['validated_at'] = validation['validated_at']
+    utility_bytes = (json.dumps(utilities, separators=(',', ':'))+'\n').encode()
+    # The overview binds deferred detail to the same build, including across deployments.
+    overview['utilities_sha256'] = digest(utility_bytes)
+    (out/'transmission_utilities.json').write_bytes(utility_bytes)
+    (out/'transmission_explorer.json').write_text(json.dumps(overview, separators=(',', ':'))+'\n')
     (out/'transmission_validation.json').write_text(json.dumps(validation,indent=2)+'\n')
     with (out/'transmission_accounts.csv').open('w',newline='') as stream:
         writer = csv.writer(stream,lineterminator='\n')

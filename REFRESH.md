@@ -38,3 +38,16 @@ validation commands in [large-load methodology](docs/large-load-methodology.md).
 If browser tests use a separate Python ≥3.10 environment, set
 `PREFLIGHT_PYTHON=/absolute/path/to/the/pipeline/.venv/bin/python` so the existing
 private-tool browser tests use the environment with the runtime dependencies.
+
+## Account explorer and BAAJA sources
+
+The normal `pipeline.build` also generates the annual account overview and deferred
+utility detail. Both derive from the validated Form 1 snapshot; the overview pins
+the detail file's hash so mixed deployments fail visibly. No new financial series
+or chart-digitized values are introduced.
+
+For the separate official BAAJA source roster, run `python -m pipeline.baaja capture`
+(first capture), `python -m pipeline.baaja validate --live` (fresh hashes and exact
+passages), then `python -m pipeline.baaja bake`. See
+[scope and data gaps](docs/baaja-tool-assessment.md). Changed sources require review;
+refresh is a pinned-source check, not automatic discovery of later legislation.
