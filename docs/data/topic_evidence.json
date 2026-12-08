@@ -15,6 +15,28 @@
       }
     ]
   },
+  "2026-08-26_interstate-power-and-light_ia-rpu-2023-0002-subsequent-proceeding-order": {
+    "id": "2026-08-26_interstate-power-and-light_ia-rpu-2023-0002-subsequent-proceeding-order",
+    "source_url": "https://iuc.iowa.gov/media/2236/download?inline=",
+    "pdf_sha256": "774459614b2198e5c0ba1008be119c88e20c245ad50048a5ac80b499978e439a",
+    "page_count": 40,
+    "captured_at": "2026-12-03",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "2 CEDI argued that the correct verification period should have begun on December 1, 2024, because final \nrates were effective November 22, 2024, when the Commission approved IPL's compliance tariff. CEDI \nResponse at 4.",
+        "pdf_page": 3
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate base",
+        "quote": "IPL believes natural gas rates were appropriately set. IPL's \ncosts continue to increase, including natural gas rate base, \nand IPL does not expect the level of ROE shown in this filing \nto continue. IPL's recommended approach, if any adjustment \nis required, is to apply the reduction through the TBR for 12 \nmonths. That approach allows expedient implementation at \nminimal cost because the TBR is already established in IPL's \nbilling system. IPL would make a reconciliation filing at the \nend of the 12-month period to validate the adjustment and \nevaluate whether the credit should continue or cease.",
+        "pdf_page": 18
+      }
+    ]
+  },
   "2026-07-31_dominion-energy-virginia_va-pur-2026-00056-rider-t1-final-order": {
     "id": "2026-07-31_dominion-energy-virginia_va-pur-2026-00056-rider-t1-final-order",
     "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dt001%21.PDF",
@@ -140,6 +162,64 @@
         "keyword": "rate base",
         "quote": "(1) \nRequiring the Company to modify WN U-76, Schedule 94, Capital \nReview Adjustment, to reflect a reduction in provisional rate base \nadditions of approximately $12.5 million for the period of January 1, \n2024, to December 31, 2024; \n \n(2) \nRequiring the Company to file tariff revisions to provide customers with \nthe $1.3 million refund associated with discrete projects to be effective by \nApril 1, 2026; \n \n(3) \nRequiring the Company to provide Commission staff with all requested \ndocumentation concerning reimbursement funds received related to \nInflation Reduction Act/Infrastructure Investment and Jobs Act \n(IRA/IIJA) within 30 days. \n \n(4) \nClarifying that the annual review will not be finalized until Staff is able to \nverify the outstanding issues concerning federal reimbursement funds, at \nwhich time, any additional overcollection will be refunded. \n \n(5) \nOutlining that once Staff has completed its review of requested \ndocumentation it will either file a letter of compliance if no additional \nrefund is necessary or set the matter for a future open meeting.",
         "pdf_page": 3
+      }
+    ]
+  },
+  "2026-02-28_kentucky-power_ky-2025-00257-rate-case-order": {
+    "id": "2026-02-28_kentucky-power_ky-2025-00257-rate-case-order",
+    "source_url": "https://psc.ky.gov/pscscf/2025%20Cases/2025-00257//20260228_PSC_ORDER.pdf",
+    "pdf_sha256": "607f90c10f1be5cdbe472819befd7550e0a48072f4ad36840fe9370f3d654056",
+    "page_count": 225,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "188 See Case No. 2017-00321, Electronic Application of Duke Energy Kentucky, Inc. for: (1) an \nAdjustment of Electric Rates; (2) Approval of an Environmental Compliance Plan and Surcharge \nMechanism; (3) Approval of New Tariffs; (4) Approval of Accounting Practices to Establish Regulatory \nAssets and Liabilities; and (5) all Other Required Approvals and Tariff (Ky. PSC Apr. 13, 2018), Order at \n27; Case No. 2025-00113, Electronic Application of Kentucky Utilities Company for an Adjustment of its \nElectric Rates and Approval of Certain Regulatory and Accounting Treatments (Ky. PSC Feb. 16, 2026), \nOrder at 59; Case No. 2025-00114, Electronic Application of Louisville Gas and Electric Company for an \nAdjustment of its Electric and Gas Rates and Approval of Certain Regulatory and Accounting Treatments \nKy. PSC Feb. 16, 2026), Order at 61.",
+        "pdf_page": 54
+      },
+      {
+        "theme": "Depreciation",
+        "keyword": "depreciation",
+        "quote": "102 For instance, beginning in about 2015, the IRS issued a series of private letter rulings in which \nit indicated that the so called “with or without method” (also known as the “last dollar deducted method”) \nmust be used when determining the extent to which NOLC DTAs should be attributed to accelerated tax \ndepreciation in order to avoid a normalization violation.  See, e.g., Private Letter Ruling 2015-19021, 2015 \nWL 2148898 (issued May 8, 2015).  However, in 2020, the IRS issued Revenue Procedure 2020-39 stating, \nin relevant part, that “there is not one single methodology provided for determination of the portion of an \nNOLC that is attributable to depreciation,” and that “[r]egulating commissions have expertise in this area, \nand any reasonable method for determining the portion of the NOLC attributable to depreciation should \ngenerally be respected provided such method does not clearly violate normalization requirements.”",
+        "pdf_page": 28
+      },
+      {
+        "theme": "Membership dues & industry associations",
+        "keyword": "membership dues",
+        "quote": "O&M Adjustments\nAmount\nIncentive Compensation - Financial\n(1,834,071)\n$           \nIncentive Compensation - Safety, Reliability, Service\n(2,168,551)\n             \nOther Compensation\n(7,286,925)\n             \nSERP Expense\n(143,154)\n                \n401(k) Expense\n(1,857,714)\n             \nProperty Tax Expense\n(318,986)\n                \nPension Settlement (AEP)\n(980,601)\n                \nDepreciation TOR Veg Management\n(2,345,812)\n             \nDepreciation Expense - Terminal Net (Big Sandy)\n(1,006,515)\n             \nDepreciation Expense - Interim (Mitchell)\n(2,781,153)\n             \nDepreciation Expense - Gen Rider Offset\n1,184,621\n              \nMembership Dues\n(112,706)\n                \nIncrease Non-Major Storm Expense\n2,000,000\n              \nO&M TOR Veg Management\n7,209,925\n              \nAmortization of TOR Reg Asset\n1,552,183\n              \nIncidental Loss on Gas (Hedging)\n(1,872,000)\n             \nDecrease FERC Transmission Rates Expense\n(9,981,873)\n             \nDecrease Revenues for NRC Adjustments\n99,762\n                   \nRate Case Expense\n(166,371)\n                \nOutside Services Employed (Account 923)\n(1,708,519)",
+        "pdf_page": 91
+      },
+      {
+        "theme": "Capitalization vs. expense",
+        "keyword": "capitaliz",
+        "quote": "25-1  Rate actions of a regulator can provide reasonable assurance of the existence of an \nasset. An entity shall capitalize all or part of an incurred cost that would otherwise be charged to \nexpense if both of the following criteria are met:",
+        "pdf_page": 10
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate base",
+        "quote": "Rate Base Adjustments:\nAmount\nVendor Supplied Fuel Inventory\n(913,977)\n$             \nVendor Supplied Materials Inventory\n(206,786)\n               \nDefered Tax Asset NOLC ADIT\n(4,110,057)\n            \nAsset Deficient NOLC ADIT\n(884,669)\n               \nTOR Veg Management\n(6,602,630)\n            \nRemove Turbine Reservation Fee\n(914,760)\n               \nError in Short-Term Debt Rate\n(75,222)\n                 \nReturn on Equity Impact\n(2,537,120)",
+        "pdf_page": 213
+      },
+      {
+        "theme": "Service reliability & vegetation management",
+        "keyword": "vegetation",
+        "quote": "214 See Case No. 2017-00179, Electronic Application of Kentucky Power Company for (1) a General \nAdjustment of its Rates for Electric Service; (2) an Order Approving its 2017 Environmental Compliance \nPlan; (3) an Order Approving its Tariffs and Riders; (4) an Order Approving Accounting Practices to \nEstablish Regulatory Assets and Liabilities; and (5) an Order Granting All Other Required Approvals and \nRelief (filed July 20, 2017),_Kentucky Power Company 2023 Distribution Vegetation Management Plan \n(filed April 3, 2023) at 17 of 17, and 2023 Distribution Vegetation Management Report of Kentucky Power \nCompany (filed April 1, 2024) at 8 of 16, and Attachment 1.",
+        "pdf_page": 62
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel procurement",
+        "quote": "735 Hearing Testimony of Cynthia G. Wiseman (Wiseman Hearing Testimony) HVT of the Jan. 13, \n2026 Hearing at 11:21:04–11:25:15 (general authority of Kentucky Power Board of Directors); 11:51:18–\n11:56:08 (CPCN filings); 11:58:22–12:00:30 (fuel procurement); 12:04:22–12:05:32 (contractor \nmanagement); 14:36:25–14:37:18 (cost allocation manual).",
+        "pdf_page": 207
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "keyword": "storm damage",
+        "quote": "50 See Case No. 2025-00291, Electronic Application of Kentucky Power Company for an Order \nApproving Accounting Practices to Establish a Regulatory Asset Related to the Extraordinary Expenses \nIncurred by Kentucky Power Company in Connection with Several Severe Storms from February Through \nMay 2025 (Ky. PSC Oct. 30, 2025), Order at 8, denying deferral of storm damage expenses; and Case No. \n2025-00031, Electronic Application of Kentucky Power Company for an Order Approving Accounting \nPractices to Establish a Regulatory Asset Related to the Extraordinary Expenses Incurred by Kentucky \nPower Company in Connection with the January 5, 2025 and February 15, 2025 Major Event Storms (Ky. \nPSC Mar. 31, 2025), Order at 8, which limited deferral of storm expenses to costs over $1.1 million.",
+        "pdf_page": 12
       }
     ]
   },
@@ -306,6 +386,28 @@
         "keyword": "storm cost",
         "quote": "In an effort to undermine Mr. Fitzhenry’s analysis, Ameren witness Tomc argued \nthat the 2024 under-recovery was affected by depreciation expense as well as storm \ncosts.  Ameren Ex 9.0 at 6.  Mr.  Fitzhenry set aside the claim, noting he had identified \nseveral other cost increases included in the 2024 reconciliation revenue requirement that \nalso drove increases in the AAA.  Further IIEC-CUB observe, Mr. Fitzhenry explained the \nCommission should consider the totality of the Company’s expenditures, those that are \nincreasing and those that are decreasing, when assessing the reasonableness of the \nCompany’s 2024 reconciliation revenue requirement.  IIEC-CUB Ex. 2.0 at 6.",
         "pdf_page": 94
+      }
+    ]
+  },
+  "2025-12-09_black-hills-nebraska-gas_ne-ng-124-order-approving-settlements": {
+    "id": "2025-12-09_black-hills-nebraska-gas_ne-ng-124-order-approving-settlements",
+    "source_url": "https://psc.nebraska.gov/sites/default/files/doc/2025-12-09%20NG-124%20Order%20Approving%20Settlement%20Agreements.pdf",
+    "pdf_sha256": "e22ec5d5f02b5ab6db6ac7f8e8b6b692e5448af01ea86debe098cde9edbdb46e",
+    "page_count": 12,
+    "captured_at": "2026-12-07",
+    "document_label": "ORDER APPROVING SETTLEMENT",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "The PA Settlement Agreement establishes that the Choice Gas Program will \nnot be changed in this proceeding except for reclassification of customers located \nwithin the village of, Western, Nebraska from Base Rate Area Five, which participates \nin the Choice Gas Program, to Base Rate Area Three, which does not. Western is the \nonly community participating in the Choice Program that is served by interstate \npipline, Northern Natural Gas Company, adding additional administrative costs to \nserve Western. Reclassifying Western with similarly situated communities in Base \nRate Area Three will result in reductions in Operating Expenses of $6,527 \n(Jurisdictional).17 Black Hills will notify customers in Western of the change in the \nFirst Quarter of 2026. Further, Black  Hills will file revised tariff sheets with the \nCommission on or about May 1, 2026 to reclassify the customers located within \nWestern, Nebraska from Rate Area Five to Rate Area Three, effective June 1, 2026.18  \n \n \nThe Commission has reviewed this term of the PA Settlement Agreement and \nfinds it to be just and reasonable.",
+        "pdf_page": 5
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate design",
+        "quote": "The Commission has reviewed this term of the PA Settlement Agreement and \nfinds it to be just and reasonable for approval as a limited pilot. However, the \nCommission remains cautious regarding the necessity and overall public interest of \nimplementing a Weather Normalization Adjustment in concert with higher fixed cost \nrecovery mechanisms approved in the rate design section discussed above. Approval \nof this provision is therefore based solely on its limited, temporary nature as a pilot \nprogram. The Commission expects that, prior to any continuation of the WNA Rider, \nBlack Hills will apply for authority to do so, and provide a comprehensive analysis of \nthe pilot results.",
+        "pdf_page": 8
       }
     ]
   },
@@ -923,6 +1025,40 @@
       }
     ]
   },
+  "2025-07-28_cleco-power_la-x-36644-fac-audit-report": {
+    "id": "2025-07-28_cleco-power_la-x-36644-fac-audit-report",
+    "source_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D",
+    "pdf_sha256": "fc7540067706043843b02273bf50ea0a05d9fdc25d6160cc2c667d7d9567fc46",
+    "page_count": 65,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Affiliate / intercompany transactions",
+        "keyword": "affiliate",
+        "quote": "Cleco used neither Cleco Corp. (or any of its affiliates), nor any joint ventures in the procurement\nand management of fuel and transportation for &OHFR¶V generating XQLWV\u0011³ None of the coal\nprocured for Cleco plants during the audit period originated from mines owned by Macquarie.",
+        "pdf_page": 36
+      },
+      {
+        "theme": "Emergency preparedness & business continuity",
+        "keyword": "emergency response",
+        "quote": "Overall, multiple units experienced prolonged forced outages. As noted above, these were \nprimarily driven by either extreme weather events or failure of mechanical parts. This indicates the \nneed for Cleco to improve its emergency response and preparedness. Further, different factors \nincluding quality control of operating parts and coordination issues with fuel supplier continued \nhappening since the last audit period (2018-2019) are also worth noting. Those include problems \nwith GE firmware, exciter, superheat section tube leak, and moisture intrusion on mechanical \nparts, as well as issues on the boiler, as described above. Ongoing fuel supply issues impacted \nthe Dolet Hills unit (lignite) and Rodemacher Unit 2 (coal).",
+        "pdf_page": 50
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel adjustment",
+        "quote": "I\nIf applicable, the development and improvement of internal staff procedures to effectively\nmonitor and evaluate a utility's performance in areas impacting the fuel and purchased\npower cost which are reflected in the XW\u0010LOLW\\µV monthly fuel adjustment filings ZL¿L the\nCommission.",
+        "pdf_page": 7
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "keyword": "storm restoration",
+        "quote": "During the audit period, a change to the Cleco Group's structure was the dissolution of: (i) Attala \nTransmission LLC; (ii) Perryville Energy Partners L.L.C.; (iii) Cleco Evangeline LLC and Cleco \nGeneration Services LLC. In 2022, Cleco Power established Cleco Securitization I to facilitate the \nfinancing through securitization of expenses related to storm restoration incurred after \nHurricanes Laura, Delta, Zeta, and Ida, as well as Winter Storms Uri and Viola.\"",
+        "pdf_page": 11
+      }
+    ]
+  },
   "2025-07-25_appalachian-power_va-pur-2025-00057-large-load-staff-report": {
     "id": "2025-07-25_appalachian-power_va-pur-2025-00057-large-load-staff-report",
     "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/86xf01%21.PDF",
@@ -1030,6 +1166,34 @@
         "keyword": "purchased power",
         "quote": "U. \nContracts or agreements between EAI and a counter-party (or any \naffiliate thereof) related to a purchased power agreement (\"PPA\"), \nincluding the agreement and schedules and exhibits thereto, and other \nagreements, documents, analyses or information relating to the \nnegotiation or execution of such contracts or agreements;",
         "pdf_page": 35
+      }
+    ]
+  },
+  "2025-07-03_rocky-mountain-power_ut-24-035-04-order-denying-review": {
+    "id": "2025-07-03_rocky-mountain-power_ut-24-035-04-order-denying-review",
+    "source_url": "https://pscdocs.utah.gov/electric/24docs/2403504/3405532403504,2303540,and2303544odrfr7-3-2025.pdf",
+    "pdf_sha256": "201e928b1b33af147d2528899be8ac9d272d55a71735b68968c46c6aca1ffd93",
+    "page_count": 76,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "207 Application of Dominion to Increase Distribution Rates and Charges and Make Tariff \nModifications, Docket No. 22-057-03, Order issued Dec. 23, 2022, at 21-22.",
+        "pdf_page": 64
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "cost allocation",
+        "quote": "188 Order at 47-48 (quoting RMP’s Application for Approval of the 2024 Energy \nBalancing Account, Docket No. 24-035-01, Order issued Feb. 25, 2025, at 23-24). \n189 Application of RMP for Approval of the 2020 Inter-Jurisdictional Cost Allocation \nAgreement, Docket No. 19-035-42, RMP’s Application filed Dec. 3, 2019, at Ex. \nRMP_(JRS-1)(2020 Protocol).",
+        "pdf_page": 57
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "energy balancing account",
+        "quote": "188 Order at 47-48 (quoting RMP’s Application for Approval of the 2024 Energy \nBalancing Account, Docket No. 24-035-01, Order issued Feb. 25, 2025, at 23-24). \n189 Application of RMP for Approval of the 2020 Inter-Jurisdictional Cost Allocation \nAgreement, Docket No. 19-035-42, RMP’s Application filed Dec. 3, 2019, at Ex. \nRMP_(JRS-1)(2020 Protocol).",
+        "pdf_page": 57
       }
     ]
   },
@@ -1793,6 +1957,28 @@
       }
     ]
   },
+  "2024-06-10_pepco_md-9702-order-91181": {
+    "id": "2024-06-10_pepco_md-9702-order-91181",
+    "source_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-91181-Order-on-Application-for-a-Multi-Year-Rate-Plan-9702.pdf",
+    "pdf_sha256": "1cc919adf37f95e902c324500a1c60d0b3ba51ce85be9ad80cae312e98b96538",
+    "page_count": 213,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate design",
+        "quote": "547 Order No. 81517, In the Matter of the Application of Potomac Electric Power Company for Authority to \nRevise Rates and Charges for Electric Service and Certain Rate Design Changes, Case No. 9092, slip op. at 31 \n(July 19, 2007). \n548 Order No. 90948 at 53, Case No. 9692. \n549 Proposed Order at 32, Case No. 9695 (September 6, 2023).",
+        "pdf_page": 116
+      },
+      {
+        "theme": "Customer service & billing",
+        "keyword": "billing error",
+        "quote": "864 In Case No. 9706, Proposed Order at 24, Pepco witness Stewart that the Company did not intend to collect \nunder-billed because the error was Pepco’s. In the Proposed Order, the PULJ noted that “Pursuant to an \nagreement between Pepco and Staff, incremental costs associated with both resolving streetlight billing errors \nand automating connections between Pepco’s streetlight inventory database have been removed from Pepco’s \npending rate case, Case No. 9702”). Proposed Order. at 22. \n865 Patterson Direct at 4. \n866 Id.",
+        "pdf_page": 207
+      }
+    ]
+  },
   "2024-05-23_constellation-mystic-power_er18-1639": {
     "id": "2024-05-23_constellation-mystic-power_er18-1639",
     "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20240523-3096",
@@ -2137,6 +2323,34 @@
       }
     ]
   },
+  "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit": {
+    "id": "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
+    "source_url": "https://psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/Revised%20Public%20Version%20-%20Bates%20White%20Audit%20of%20Nebraska%20Gas%20-%20August%2028%202023%20Report_Redacted.pdf",
+    "pdf_sha256": "f74026c81a33027589c64d77e84c38fb2bcbd9d1bea24555a9659206b34c4739",
+    "page_count": 70,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Affiliate / intercompany transactions",
+        "keyword": "affiliate",
+        "quote": "At this point, we are unaware of any similar efforts in other states in Black Hills’ service footprint. \nNevertheless, the risk of additional legislation remains, and the impact of Colorado’s legislation and \npotential legislation in other states is likely to reduce demand for natural gas in the overall Black Hills \nfootprint. Since Nebraska Gas is a subsidiary of Black Hills Corporation, and since costs imposed by \nBHSC on behalf of Nebraska Gas and its affiliates is shared among Nebraska Gas and those same \naffiliates, it is important to recognize that even if no legislative action is taken in Nebraska, Nebraska Gas \ncustomers may not be insulated from supply, demand, and price impacts of legislation in other Black \nHills states. The impacts of legislatively-mandated reductions in natural gas demand and/or supply can be \nnumerous, including raising questions of stranded assets, non-gas alternative investments, and cost-\nbenefit considerations in natural gas infrastructure investments, among many potential others.  \nFurthermore, formulas that allocate shared services based on relative size or customer demand of the \nvarious Black Hills Corporation operating units will potentially impact Nebraska customers as a result of \nthese initiatives in other jurisdictions.",
+        "pdf_page": 28
+      },
+      {
+        "theme": "Cybersecurity & physical security",
+        "keyword": "cyber",
+        "quote": "We focused our review on the natural gas procurement and hedging processes, practices, and procedures \nof Nebraska Gas. We did not audit Nebraska Gas’ operations outside of its natural gas procurement and \nhedging processes, nor its compliance with reliability or cybersecurity standards.",
+        "pdf_page": 10
+      },
+      {
+        "theme": "Workforce, training & succession planning",
+        "keyword": "training",
+        "quote": "Conclusion II-3: BHSC has faced staffing challenges since 2019 and the onset of the COVID-19 \npandemic, including historically high attrition rates and recruiting challenges. BHSC has taken reasonable \nsteps to address these challenges, including cross-training for existing employees to leverage existing \ntalent and skill sets and the expansion of recruiting efforts to other industries trained in logistics \nmanagement.",
+        "pdf_page": 19
+      }
+    ]
+  },
   "2023-08-25_tucson-electric-power_az-e-01933a-22-0107-decision-79065": {
     "id": "2023-08-25_tucson-electric-power_az-e-01933a-22-0107-decision-79065",
     "source_url": "https://docket.images.azcc.gov/0000209684.pdf",
@@ -2289,6 +2503,22 @@
       }
     ]
   },
+  "2021-12-02_entergy-louisiana_la-u-34109-fac-audit-order": {
+    "id": "2021-12-02_entergy-louisiana_la-u-34109-fac-audit-order",
+    "source_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=68NoH8VpziA%3D",
+    "pdf_sha256": "3f68721f63ea4eaf50d10659fd5e0034d9acd9cc62f41de82f1e11350c8541ab",
+    "page_count": 5,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel adjustment",
+        "quote": "1.\nThe Stipulated Settlement fully resolves all issues arising out of or relating to the\n&RPPLVVLRQ¶V audit of FAC ¿OLQJV for ELL for the period of January 2014 through\nDecember 2015, whether or not raised by the Staff in its audit report, arising out of or\nrelating to the fuel adjustment clause ¿OLQJV made by ELL.",
+        "pdf_page": 4
+      }
+    ]
+  },
   "2021-08-25_aes-indiana_in-38703-fac132": {
     "id": "2021-08-25_aes-indiana_in-38703-fac132",
     "source_url": "https://www.in.gov/iurc/files/ord_38703-FAC132_082521.pdf",
@@ -2308,6 +2538,22 @@
         "keyword": "fuel cost",
         "quote": "The Commission finds the proposal to spread the $12,987,449 variance over FAC 132 and \n133 to be reasonable and approves the proposed fuel factor of $(0.000036). Under Ind. Code § 8-\n1-2-42(a), the Commission finds the approved factor should become effective for all bills rendered \nfor electric services during the first full billing month following issuance of this Order. As a result \nof the approved fuel cost factor, the typical residential customer using 1,000 kWh per month will \nexperience an increase of $6.14 or 5.61% on his or her electric bill as compared to the factor \ncurrently in effect.",
         "pdf_page": 11
+      }
+    ]
+  },
+  "2021-03-09_swepco_la-u-35173-fac-audit-order": {
+    "id": "2021-03-09_swepco_la-u-35173-fac-audit-order",
+    "source_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=kkBWhYdFfiw%3D",
+    "pdf_sha256": "f1c1db435f938b4ab0c2dea707958714656f32cac7bed8b0ab8c4d010d4044b6",
+    "page_count": 39,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel adjustment",
+        "quote": "Docket No. U-35173, In re: Audit of Fuel Adjustment Clause Filings for Southwestern Electric\nPower Company for the period of January 2016 through December 2018.",
+        "pdf_page": 1
       }
     ]
   },
@@ -2423,6 +2669,40 @@
       }
     ]
   },
+  "2017-02-15_delmarva-power-light_md-9424-order-88033": {
+    "id": "2017-02-15_delmarva-power-light_md-9424-order-88033",
+    "source_url": "https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf",
+    "pdf_sha256": "884734e8f64f4c09ad098e1c31885a5f4bbdd6a698fe19f1071598985d55f4d9",
+    "page_count": 31,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Depreciation",
+        "keyword": "depreciation",
+        "quote": "50 See Delmarva Appeal, Attachment B. \n51 In finalizing the Order, we noted that a typographical error occurred in the exhibits in the record related \nto calculating the annualized depreciation expense.  In some instances, the net salvage value was not added \nto the plant accrual rate; thus, the revenue requirement in the Proposed Order was approximately $4 million \ntoo low, which we correct herein. \n52 See Delmarva Appeal at 3 (quoting Case No. 9299, In the Matter of the Application of Baltimore Gas & \nElectric Company for Adjustments to its Electric and Gas Base Rates, Order No. 85374, at 77 (Feb. 22, \n2013)).   \n53 Delmarva notes that the Federal Reserve increased its short-term interest rates on December 14, 2016.",
+        "pdf_page": 20
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate design",
+        "quote": "39 Proposed Order at 100. \n40 OPC argues in its Reply that Delmarva failed to reveal the SFAS 143 calculations themselves.  OPC \nReply Mem. at 5. \n41 See generally Case No. 9285, In the Matter of the Application of Delmarva Power & Light Company for \nAuthority to Increase its Rates and Charges for Electric Distribution Service, Order No. 85029 (July 20, \n2012). \n42 In Case No. 9093, the Commission addressed how future net salvage should be estimated for Delmarva, \nrejecting the Straight-Line Method in favor of the Present Value Method.  See Case No. 9093, In the Matter \nof the Application of Delmarva Power and Light Company for Authority to Revise its Rates and Charges \nfor Electric Service and for Certain Rate Design Changes, Order No. 81518, at 17 (July 19, 2007).",
+        "pdf_page": 17
+      },
+      {
+        "theme": "Service reliability & vegetation management",
+        "keyword": "reliability report",
+        "quote": "1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings, \nInc.’s merger with Exelon Corporation. \n2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency \nplan, storm costs, and reliability reporting.",
+        "pdf_page": 1
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "keyword": "storm cost",
+        "quote": "1 Delmarva last filed an application to increase its rates in March 2013, prior to its parent Pepco Holdings, \nInc.’s merger with Exelon Corporation. \n2 The Proposed Order also addresses other issues, such as the continuation of Delmarva’s grid resiliency \nplan, storm costs, and reliability reporting.",
+        "pdf_page": 1
+      }
+    ]
+  },
   "2017-01-19_potomac-appalachian-transmission-highline_er12-2708-opinion-554": {
     "id": "2017-01-19_potomac-appalachian-transmission-highline_er12-2708-opinion-554",
     "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20170119-3062",
@@ -2466,6 +2746,34 @@
         "keyword": "return on equity",
         "quote": "1.\nThis case is before the Commission on exceptions to an Initial Decision1 issued on \nSeptember 14, 2015.  The Initial Decision addressed disputes relating to a project ordered \nand later cancelled by PJM, known as the PATH Project.2  The project’s developer, \nPATH, has filed under FPA section 2053 to recover its prudently incurred costs \nassociated with the PATH Project’s abandonment.  Pro Se Challengers have filed formal \nchallenges pursuant to PATH’s Formula Rate Protocols for the three rate years preceding \nthe abandonment filing.  In this order, we affirm in part, and reverse in part, the \ndeterminations of the Presiding Judge on the formal challenges, prudence, return on \nequity, legal fees, the closing out of transactions, and the effective date, as discussed \nbelow.  Accordingly, as discussed below, we direct PATH to file a compliance filing\nwithin 60 days of the date of this opinion, which includes a report estimating refunds that \nit will issue under the Formula Rate Protocols.  We affirm the Presiding Judge’s Initial \nDecision in all other respects.",
         "pdf_page": 4
+      }
+    ]
+  },
+  "2016-08-18_uns-electric_az-e-04204a-15-0142-decision-75697": {
+    "id": "2016-08-18_uns-electric_az-e-04204a-15-0142-decision-75697",
+    "source_url": "https://docket.images.azcc.gov/0000172763.pdf",
+    "pdf_sha256": "dabc70efeab9f2bd9612c0ac4f6dd6bf51bcb7677862b0af1c760c6235ddcf6b",
+    "page_count": 153,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "278 UNSE Initial Brief at 378 Ex s-5 Solganick Rate Dir at 36_\n279 UNSE Initial Brief at 37.\n280 Ex S-5 Solganick Rate Dir at 36.\n281 UNSE Initial Brief at 38.Prusuant to the Settlement agreement approved in Decision No. 74235, UNSE was required to\nevaluate options to redesign its ITS Tariff\nz82 Ex UNSE-31 Jones Dir at CA]-3, Rider R-12 Interruptible Service.\n283 Rider-12 is available to customers taldng service over 1,000 kW (either TOU or non-TOU) and willing to subscribe to\nat least 500 kW at a contiguous facility.\n284 Ex S-5 Solganick Rate Dir at 41. Staff accepted the Company' s proposed new Interruptible Rider- 12 and has not opposed\nfreezing the current ITS rate. Staff recornniends the existing ITS tariff be eliminated in the Company's next rate case, which\nthe Company agrees to propose in its next rate case,\n285 UNSE Initial Brief at 39, Ex S-5 Solganick Rate Dir at 46-47, Ex UNSE-32 Jones Reb at 22.\n286 Ex UNSE-31 Jones Dir at 69-73 and Exhibit CA]-3, Ex S-5 Solganick Rate Dir at 46-47, Ex UNSE-32 Jones Reb at 22,\nUNSE Initial Brief at 39.",
+        "pdf_page": 76
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate of return",
+        "quote": "241 SWEEP/WRA/ACAA believe it worth noting that in 2015, UNSE's actual return on equity was 7.4 percent, which\nalthough below the authorized rate of return, the original revenue request would have resulted in over a 12 percent rate of\nreturn on equity in 2015 using only volumetric charges for residential customers (reduced to 10.8 percent under the reduced\nagreed revenue requirement). Tr. at 508 and 522. SWEEP/WRA/ACAA Initial Brief at '7.\n243 In their Reply Brief SWEEP/WRA/ACA consider the universal residential three-part rate proposal to be moot.\n244 SWEEP/WRA/ACAA Initial Brief at 10.",
+        "pdf_page": 63
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "purchased power",
+        "quote": "146 UNSE Initial Brief at 27, Ex UNSE-34 Overcast Rab at 14-27.\n147 As discussed in detail below, the Company also proposes to modify its net metering tariff to (1) eliminate the \"banking\"\nof excess energy produced by a DG system to offSet future energyusage and (2) compensate DG customers for exported\nenergy at the Renewable Credit Rate (\"RCR\"), The RCR would be equivalent to the rate paid for utility scale solar resources\nunder the most recent purchased power agreement entered into by UNSE's sister company, TEP.\n148 Ex UNSE-34 Overcast Reb at 15-19.\n149 UNSE Reply Brief at 8-9.\n150 Id. fit ll,\n151 rd. at 9.",
+        "pdf_page": 38
       }
     ]
   },
@@ -2565,6 +2873,82 @@
       }
     ]
   },
+  "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912": {
+    "id": "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
+    "source_url": "https://docket.images.azcc.gov/0000146156.pdf",
+    "pdf_sha256": "55fc6ee82dd14ea6a94b1b3d1c6a02c7e2ecab63600cf3e7e24f007d480f2c3e",
+    "page_count": 338,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "Fixed Cost Option - The rate schedule choice for residential customers who prefer contributing \nto the recovery of Lost Fixed Cost Revenue in the form of an optional fixed rate added as an \nincremental charge to the Customer Charge in the applicable residential tariff rate. The total \ndollars paid as an incremental amount added to the otherwise effective Customer Charge will be \naccumulated over the Current Period and used to reduce the total Lost Fixed Cost Revenue \nrecovered as part of the LFCR adjustment. The variable LFCR adjustment shall not be applied to \nresidential customers who choose the Fixed Cost option. This rate will be reflected as an \nincremental addition.to the customer charge on the otherwise effective tariff and made available \nto customers at the time of the first LFCR adjustment. Customers choosing this fixed option \nwithin the first twelve months subsequent to the initial effective date of the LFCR will be \nallowed to change back to the volumetric option one time without any penalties. After the initial \ntwelve month period, customers will be required to stay on which ever option they choose for \ntwelve full months before a change can be made.",
+        "pdf_page": 158
+      },
+      {
+        "theme": "Depreciation",
+        "keyword": "depreciation",
+        "quote": "The recoverable ECA Capital Cauying Costs used in calculating the ECA $ per kwh rolte will \ninclude: 1) Return on ECA Qualised Investments based on TEP’s WACC agproved by the \nCommission in Decision No. \n2) depreciation expense; 3) income ~ e s ;  \n4)  pro^ \ntaxes; 5) deferred income taxes and tax credits where appprki% and 6) associated O&M costs. \nThe annual amount of Capital carrY;ng Costs to be recovered is subject to a cap equal to 0.25 \nperceni of the total retail revenue requirement approved by the Commission in Decision No. \nxxxxx. The ECA Qualified Projects and the ECA recoverable costs cdcdation will be submitted \nby the Company to the Commission in the form of Schedule 1 and Schedule 2, as attached to this \ndOCUmellt.",
+        "pdf_page": 184
+      },
+      {
+        "theme": "Form reporting (Form No. 1/2/6, Page 700)",
+        "keyword": "form no.",
+        "quote": "Total Retail kwh Sales - Total retail kwh sales served under applicable ACC jurisdictional rate \nschedules as reported in TEP’s FERC Form No. 1 for the prior calendar year.",
+        "pdf_page": 184
+      },
+      {
+        "theme": "Property & plant records",
+        "keyword": "plant in service",
+        "quote": "Each ECA Qualified investment may be classified in one or more of the FERC Plant In \nService accounts.listed below, any successor FERC account, or any other FERC Account \napproved by the Commission upon g o b  into service. The Plant In-Service FERC Accounts \nshall include the following:",
+        "pdf_page": 184
+      },
+      {
+        "theme": "Capitalization vs. expense",
+        "keyword": "capitaliz",
+        "quote": "The following discussion provides inputs and methodologies for each of the terms in the \ncapitalization model. The revenue requirement will be ’determined by applying a 5-year \namortization schedule to actual DSM/EE Costs for the previous calendar year. Exhibit 1 \nprovides an example of what the revenue requirement worksheets would look like over the next \nfour years. Investment dollars are for illustration purposes only.",
+        "pdf_page": 145
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "rate base",
+        "quote": "4.4 \nThe provisions set forth herein regarding the quantifkation of cost of capital, \nfair value rate base, fair value rate of return, and the revenue requirement are \nmade for purposes of settlement only and should not be construed as \nadmissions against interest or waivers of litigation positions related to other or \nfuture cases.",
+        "pdf_page": 86
+      },
+      {
+        "theme": "Workforce, training & succession planning",
+        "keyword": "training",
+        "quote": "Allowable Costs include: program implementation; rebates and incentives; training and technical \nassistance; consumer education; marketing; planning and administration; measurement, \nevaluation and research; new program development and analysis; any software development \nrequired for tracking and reporting of EE and DR programs; and any other expenses required to \ndesign and implement cost-effective EE and DR programs. All program costs will be charged to \nthe appropriate regulatory asset after spending occurs and savings are verified through MER \nactivities as previously described. As such amounts are amortized, they will be charged to FERC \nAccount 908, Customer Assistance Expense or other appropriate accounts as required by the \nFERC Uniform System of Accounts. Amortization expense and revenues will be recorded \nmonthly based on each month’s retail sales volumes.",
+        "pdf_page": 146
+      },
+      {
+        "theme": "Information technology & systems",
+        "keyword": "customer information system",
+        "quote": "TEP's customer information system (CIS) would generate a bill based on trend. Customers are assigned to a Trend area \nwhich differentiate consumption based on different geographic areas. Secondly, the customer is assigned to a Trend dass \nwhich is used to differentiate consumption trends based on the type of service and type of property. An example of this \nwould be residential, commercial, and industrial usage. Thirdly, all consurnpbon is identified using unit of measure code and \na time of use code. Within TEP's CIS, a trend record is created from each billed service. This record becomes part of a \ntrend table. During estimation, consumption from three prior bill cycles is compared to the consumption from the same \ncycie in the previous month to determine a trend. This trend, plus a tolerance, is used to create a usage amount for bill \nestimation.",
+        "pdf_page": 331
+      },
+      {
+        "theme": "Customer service & billing",
+        "keyword": "meter reading",
+        "quote": "DIRECT ACCESS \nA customer's Direct Access bill will indude all unbundled components except those sewices provided by a aualiied third Dam. \nThose services may indude Metering (Installation, Maintenance andor Equipment), Meter Reading, Billkg and Collection, \nTransmission and Generation. If any of these seFlices are not available from a third party supplier and must be obtained from \nthe Company, the rates for Unbundled Components set forth in this tariff will be applied to the customer's bill. \n1\nA charge per kwh shall, subject to FERC authorization, be applied for costs associated with the implementation of the AZISA in \nArizona.",
+        "pdf_page": 253
+      },
+      {
+        "theme": "Service reliability & vegetation management",
+        "keyword": "electric reliability",
+        "quote": "North American Electric Reliability Council. A voluntary not-for-profit organization \nestablished to promote bulk electric system reliability and security. Membership includes: \nmvestor-ormed utilities; Meral power agencies; rural electric cooperatives; state, \nmunicipal and provinaal utilities; independent power producers; power marketers; and \nend-use customers.",
+        "pdf_page": 327
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel cost",
+        "quote": "2.2 \nTEP’s base he1 rates shall be set to recover a total of $300,252,951 which is an \nannual increase of $3 1,599,730 over the amount recovered through current base \nfuel rates. However, as agreed to in this Agreement, the Purchased Power and \nFuel Adjustment Clause (“PPFAC’) rate will be reset on the effective date of \nthe new rates, which will reduce the present annual recovery of fuel costs by \n$52,750,597.",
+        "pdf_page": 85
+      }
+    ]
+  },
   "2013-02-28_pepco-delmarva-mapp_er13-607": {
     "id": "2013-02-28_pepco-delmarva-mapp_er13-607",
     "source_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadPDF?accesssionNumber=20130228-3064",
@@ -2612,6 +2996,80 @@
         "keyword": "fuel adjustment",
         "quote": "FPL is requesting that the fuel adjustment factors and capacity cost recovery \nfactors become effective with customer bills for January 20 13 (cycle day 1) \nthrough December 2013 (cycle day 21). This will provide for 12 months of \nbilling for all customers. Thereafter, FPL's fuel adjustment factors and capacity \ncost recovery factors should remain in effect until modified by us. We approve \nFPL's requested effective date. \nThe new factors shall be effective beginning with the first billing cycle for \nJanuary 2013 through the last billing cycle for December 2013. The first billing \ncycle may start before January 1, 2013, and the last billing cycle may end after \nDecember 31, 2013, so long as each customer is billed for twelve months \nregardless of when the factors became effective. \nThe effective date for FPUC's cost recovery factors shall be the first billing cycle \nfor January 1, 2013, which could include some consumption from the prior \nmonth. Thereafter, customers shall be billed the approved factors for a full 12 \nmonths, unless the factors are otherwise modified by us. \nThe new fuel and. capacity factors shall be effective beginning with the first \nbilling cycle for January 2013 and thereafter through the last billing cycle for \nDecember 2013. Billing cycles may start before January 1, 2013 and the last \ncycle may be read after December 31, 2013, so that each customer is billed for \ntwelve months regardless of when the adjustment factor became effective. \nThe new factors shall be effective beginning with the specified billing cycle and \nthereafter for the period January 2013 through the last billing cycle for December \n2013. The first billing cycle may start before January 1,2013, and the last billing \ncycle may end after December 31, 2013, so long as each customer is billed for 12 \nmonths regardless of when the fuel factors became effective.",
         "pdf_page": 36
+      }
+    ]
+  },
+  "2011-08-09_delmarva-power-light_de-09-414-order-8011": {
+    "id": "2011-08-09_delmarva-power-light_de-09-414-order-8011",
+    "source_url": "https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8011.pdf",
+    "pdf_sha256": "4743c77b507c259af3725196136fa6222ff80181d214963238bdb54cae84bce0",
+    "page_count": 153,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "IN THE MATTER OF THE APPLICATION \nOF DELMARVA POWER & LIGHT \nCOMPANY FOR AN INCREASE IN \nELECTRIC BASE RATES AND \nMISCELLANEOUS TARIFF  \nCHANGES (FILED SEPTEMBER 18, 2009)",
+        "pdf_page": 1
+      },
+      {
+        "theme": "Affiliate / intercompany transactions",
+        "keyword": "affiliate",
+        "quote": "1. \nNo distributions that would cause Delmarva‟s equity capital to fall below \n40% of permanent capital; \n \n2. \nNo Delmarva participation in a money pool in which unregulated, non-\nutility businesses or operations also participate; \n \n3. \nEstablishment of separate credit facilities through solicitation processes \nthat are completely independent and wholly unconnected; \n \n4. \nEstablishment of a bankruptcy-remote special purpose entity or class of \npreferred stock to protect Delmarva in the event of a PHI bankruptcy; \n \n5. \nMaintenance of cash management systems for Delmarva distinct from PHI \nand any affiliate; \n \n6. \nthat inter-company loans, guarantees or credit support agreements with \nPHI or any affiliate or that create any expectation of any form of \nDelmarva support for non-utilities; \n \n7. \nMaintenance of accounting books and records using systems separate from \nthose of PHI and any affiliate; \n \n8. \nCommission access to all books, records, documents, data, board minutes, \npresentations and forecasts of the Company, PHI and all PHI subsidiaries \nand affiliates; \n \n9. \nNo pledge or use of Delmarva assets, financial support, or cash flow as \ncollateral for the benefit of any entity except Delmarva, and that any PHI \nand affiliate financing agreements and arrangements disclaim any informal \nrepresentation, commitment, or expectation of such support; \n \n10. \nAdvance Commission approval for any Delmarva asset sales exceeding \n$20 million; and \n11. \nAnnual reporting to address the status of Delmarva‟s compliance with \neach of the ring fencing requirements.",
+        "pdf_page": 141
+      },
+      {
+        "theme": "Cost of service & rates",
+        "keyword": "collateral",
+        "quote": "1. \nNo distributions that would cause Delmarva‟s equity capital to fall below \n40% of permanent capital; \n \n2. \nNo Delmarva participation in a money pool in which unregulated, non-\nutility businesses or operations also participate; \n \n3. \nEstablishment of separate credit facilities through solicitation processes \nthat are completely independent and wholly unconnected; \n \n4. \nEstablishment of a bankruptcy-remote special purpose entity or class of \npreferred stock to protect Delmarva in the event of a PHI bankruptcy; \n \n5. \nMaintenance of cash management systems for Delmarva distinct from PHI \nand any affiliate; \n \n6. \nthat inter-company loans, guarantees or credit support agreements with \nPHI or any affiliate or that create any expectation of any form of \nDelmarva support for non-utilities; \n \n7. \nMaintenance of accounting books and records using systems separate from \nthose of PHI and any affiliate; \n \n8. \nCommission access to all books, records, documents, data, board minutes, \npresentations and forecasts of the Company, PHI and all PHI subsidiaries \nand affiliates; \n \n9. \nNo pledge or use of Delmarva assets, financial support, or cash flow as \ncollateral for the benefit of any entity except Delmarva, and that any PHI \nand affiliate financing agreements and arrangements disclaim any informal \nrepresentation, commitment, or expectation of such support; \n \n10. \nAdvance Commission approval for any Delmarva asset sales exceeding \n$20 million; and \n11. \nAnnual reporting to address the status of Delmarva‟s compliance with \neach of the ring fencing requirements.",
+        "pdf_page": 141
+      }
+    ]
+  },
+  "2010-04-20_east-kentucky-power-cooperative_ky-management-audit": {
+    "id": "2010-04-20_east-kentucky-power-cooperative_ky-management-audit",
+    "source_url": "https://psc.ky.gov/agencies/psc/m_audit/ekpcfinalreport4-20-2010.pdf",
+    "pdf_sha256": "47bf90ccf873d4b3cc329654669ca5081f1b7a5b8780a40fa4d4f97352cf39d9",
+    "page_count": 79,
+    "captured_at": "2026-12-07",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "AFUDC / cost of capital",
+        "keyword": "afudc",
+        "quote": "Despite its financial difficulties, EKPC has continued to plan for and receive approval from its \nboard of directors for an extremely large capital expenditure program to meet the expected \nelectric needs of its members. As each calendar year is beginning, the board approves a capital \nbudget for the next three years as well as a two-year operating budget. The magnitude of the \napproved capital expenditures is shown by Figure III.2.  \n \nFigure III.2: EKPC 3-Year Capital Budgets (without AFUDC; $x1million) \nBudget \n2003 2004 2005\n2006\n2007\n2008\n2009\n2010 2011 Total \nJanuary 2003  292.1 \n151.7 \n102.9 \n \n \n \n \n \n \n546.6 \nJanuary 2004  \n \n269.3 \n65.5 \n127.0 \n \n \n \n \n \n 461.8 \nJanuary 2005  \n \n \n309.1 \n427.3 \n358.5 \n \n \n \n \n1,094.9 \nJanuary 2006  \n \n \n \n566.5 \n650.2 \n289.1 \n \n \n \n1,505.9 \nJanuary 2007  \n \n \n \n \n615.8 \n508.7 \n292.9 \n \n \n1,417.4 \nJanuary 2008  \n \n \n \n \n \n583.1 \n306.8 \n180.6 \n \n1,070.6 \nJanuary 2009  \n \n \n \n \n \n \n222.3 \n355.1 \n475.0 \n1,052.4 \n    \nNew generating units (Gilbert, Spurlock 4, and Smith #1), pollution control equipment for \nexisting units (Spurlock and Cooper), combustion turbines, and transmission facilities have \ncomprised the primary drivers of planned capital expenditures. Had EKPC spent the full amounts \nof these budgets, it would have faced greater requirements for rate increases through both the \nenvironmental surcharge and through base rates. However, EKPC did not make capital \nexpenditures at near the budget-approved levels, which will be discussed further later in this \nchapter. \n \nAs far back as Liberty’s 2001 management audit, concern about the relationship between a low \nequity ratio and an ambitious generation capacity building program was raised: “EKPC’s equity \nratio of 7-8 percent is very low and represents a major financial risk to the future, especially in \nlight of plans to build additional generating capacity.” This issue remains a critical one.",
+        "pdf_page": 23
+      },
+      {
+        "theme": "Depreciation",
+        "keyword": "depreciation",
+        "quote": "Budgeting and budget performance are crucial to the effective financial management of a power \nsupplier such as EKPC. The extremely large ongoing capital budget makes performance to \nbudget a large determinant of needed rate increases, required levels of funding and liquidity, the \ntiming of such funding, and the ability to forecast related operating expenses such as interest \nexpense and depreciation. The MCR-led strategic planning process cited “manage construction \ncosts to budget” and “improve liquidity through improvements in forecasted spending” as goals \nrequired for supporting financial stability.  \n \nCapital expenditure projects and programs originate primarily through the generation production \nplants and transmission operations, with input from central engineering. Approximately 20 \nmanagers have responsibility for capital budgeting, which they support by estimating and \nmanaging the cost of projects and programs. The 3-year capital expenditure budget requires \nannual executive management and board of directors approval. Reports on capital spending \nversus budget are provided to responsible managers, executive management and the board of \ndirectors on a monthly basis. Detailed spreadsheets summarize expenditures on major projects, \nand provide detailed variance information. Company financial managers note that a primary \ncause of large variances in the capital budget is under-spending that results from delays in \nreceiving various required permits, right of ways, and equipment. The timing of expenditures on \nprojects tends to slip from year to \nyear, routinely causing large \nunder-spends from the approved \ncapital budget. The financial \nmanagers also noted that the \nboard generally does not consider \nunder-spending the budget to be a \nproblem. \nFigure \nIII.3 \nshows \nEKPC’s \ncapital \nexpenditures \nversus budget for 2005-2008.",
+        "pdf_page": 24
+      },
+      {
+        "theme": "Affiliate / intercompany transactions",
+        "keyword": "affiliate",
+        "quote": "EKPC’s inability to transfer power with its neighbors or regional markets and its acknowledged \nlack of analysis of economies that can be gained through increasing transfer capability has been \nan issue of long standing. An EKPC internal, inter-discipline study team concluded in 2005: \n• EKPC has transmission constraints that create the need to run combustion turbines \n• EKPC dispatches its CT's different from its competitors \n• EKPC has no long-term purchased power contracts \n• EKPC has no affiliated company to rely on for purchased power. \nThe same document stated that:",
+        "pdf_page": 38
+      },
+      {
+        "theme": "Capitalization vs. expense",
+        "keyword": "capitaliz",
+        "quote": "The final MCR report established strategic imperatives for six EKPC functional disciplines. The \nstrategic imperatives addressed the issues facing EKPC, and each would require multiple \nstrategies to address them. Each strategic imperative included from 7 to 10 supporting strategies \n(or “objectives”). The six high-level strategic imperatives consisted of: \n1. Financial Stability - Increase the financial stability of EKPC while maintaining rate \ncompetitiveness with surrounding utilities \n2. Generation Expansion - Optimize generation expansion plans consistent with EKPC's \ndefined risk tolerance and environmental requirements \n3. Growth - Manage growth in the most cost effective manner \n4. Rate Predictability - Provide more predictable rates by proactively managing key risks in \nbusiness \n5. Environmental Compliance - Comply with environmental/regulatory requirements in the \nmost efficient manner \n6. Transmission System - Meet transmission reliability requirements and capitalize on \ntransmission expansion opportunities. \n \nEKPC expressed these strategic imperatives at a high-level; this makes them less definitive. The \nsupporting strategies and their background statements provide much more insight into the \nstrategic issues and their effect on EKPC. The plan was to track strategies, specific action plans, \nand their status in a designed spreadsheet format. Specific executives undertook primary \nresponsibility for developing action plans for each of the six imperatives, with assistance from an \nassigned, secondary executive. MCR designed a simple tracking and monitoring tool to facilitate \nreview and discussion of progress, shortfalls, and plan alterations among senior managers and \nwith the board. \n \nThe strategies and action plans that Liberty considers the most important from a strategic \nviewpoint are those addressing financial stability, generation expansion, rate predictability, and \ntransmission expansion imperatives. In the following sections of this report, Liberty will evaluate \nhistory, status and, performance regarding EKPC’s financial health and financial management, \nperformance management, strategic asset mix, and utilization of power market resources.",
+        "pdf_page": 17
+      },
+      {
+        "theme": "Internal audit & internal controls",
+        "keyword": "internal audit",
+        "quote": "Expanded efforts should include (a) more frequent meetings; (b) expanded risk capabilities; (c) \nimplementation of its risk duties as defined in its charter and as may be modified by \nRecommendation #8 above; (d) implementation of an internal audit program; (e) greater focus on \ninternal controls; (f) review of lessons learned from other cooperatives; (g) development and \nimplementation of a whistle-blower policy; and (h) implementation of the fraud deterrent \nprograms suggested by Crowe Chizek.",
+        "pdf_page": 67
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel cost",
+        "quote": "The strategic plan is now over two years old. Some of the strategies and action plans have been \naccomplished, some need to be revisited or revised, and some may no longer be a priority. A \nstrategic plan has a shelf life of no more than one or two years. Even during this short period, it \nis necessary to apply some process to assure that it remains in each of its many respects \ncompletely consistent with current views of management and the board. The accomplishments \nand failures of the MCR-led process should be recognized, and the company should embark on a \nnew and improved process. \n \nManagement addressed many times in interviews with the Liberty team the view that it is “time \nto do the plan again” or “It needs to be updated.” The NorthStar targets, for instance, are no \nlonger meaningful, given the tendency of fuel cost volatility to override all other expenses. It is \nalso true that the original targets did not get the fullness of consideration that usually takes place \nin planning by similar entities.  \n \nEKPC recently brought in a new, permanent CEO, whose mission appeared to be (and certainly \nneeded to be) to chart a new course for the entity. This factor adds to the already extant need for \na re-examination of EKPC’s strategic direction, plans, objectives, execution activities, and \nmonitoring. Moreover, the establishment of a new strategic plan should not, as past practice \nwould suggest has been the case, bring a sense of relief that focused and structured strategic \nthinking can once again be put off for several years. EKPC needs to begin to view strategic \nplanning as a continuous exercise, and to create a culture and adopt methods that will allow it to \nact in ways that permit adjustments to be made on an informed, risk-sensitive, and timely basis. \nUnderstanding that such changes will be inevitable and unpredictable must lead to the collective \nmind-set and to supportive processes that will make such change the most responsive and \neffective.",
+        "pdf_page": 20
       }
     ]
   },
