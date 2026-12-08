@@ -108,3 +108,32 @@ def test_export_sparse_cells_dates_and_layout_rejection():
     assert row['Period_Instant'] is None and row['Fact_Value']=='100.25'
     for bad in [xml.replace('Fact_Value','Changed'),xml.replace('<v>100.25</v>','<f>1+1</f><v>2</v>'),xml.replace('r="2"','r="3"')]:
         with pytest.raises(ValueError):accounts.read_export(pack(bad),columns)
+
+
+def test_explorer_pairs_population_preserves_nils_negatives_and_whole_revisions():
+    rows = [filing(additions_usd={'Total':'100','StationEquipment':'-10'}),
+            filing(cid='C000002',report_id='2',additions_usd={'Total':'900'}),
+            filing(cid='C000003',report_id='3',additions_usd={'Total':None,'StationEquipment':'30'}),
+            filing(cid='C000004',report_id='4',additions_usd={'Total':'0','StationEquipment':'0'})]
+    overview, utilities = accounts.explorer_data(rows)
+    year = overview['years'][0]
+    assert year['total_reporters'] == 3 and year['missing_totals'] == 1
+    assert year['accounts']['StationEquipment'] == {'additions_usd':'-10','matched_total_usd':'100','reporters':2}
+    assert year['accounts']['UndergroundConduit'] == {'additions_usd':None,'matched_total_usd':None,'reporters':0}
+    assert utilities['C000003'][0]['additions_usd']['StationEquipment'] == '30'
+    assert utilities['C000003'][0]['component_difference_usd'] is None
+    assert utilities['C000001'][0]['component_difference_usd'] == '110'
+    revised = filing(report_id='5',accepted_at='2026-07-01T00:00:00Z',additions_usd={'Total':'100'})
+    overview, utilities = accounts.explorer_data([rows[0],revised])
+    assert overview['years'][0]['accounts']['StationEquipment']['additions_usd'] is None
+    assert utilities['C000001'][0]['report_id'] == '5'
+
+
+def test_explorer_baked_outputs_match_validated_snapshot():
+    overview, utilities = accounts.explorer_data(accounts.validate_snapshot(SNAPSHOT))
+    public = json.loads((config.SITE_DATA_DIR/'transmission_explorer.json').read_text())
+    assert {k:public[k] for k in overview} == overview
+    raw = (config.SITE_DATA_DIR/'transmission_utilities.json').read_bytes()
+    assert public['utilities_sha256'] == accounts.digest(raw)
+    assert json.loads(raw) == utilities
+    assert public['source']['export_sha256'] == SNAPSHOT['receipt']['export_sha256']

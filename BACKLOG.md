@@ -4,13 +4,46 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Implemented 2026-12-08 — accounts, source expansion and BAAJA
+
+User requested all three follow-ups and an assessment of tools for BAAJA provisions.
+Chosen scope: a separate account explorer with a small annual overview and deferred
+utility detail; matched account/total denominators, missing values and negative
+additions remain explicit. Extending the existing disclosure would hide utility
+trends; a project ledger needs project-level records we do not yet hold.
+Expand sources with the official enrolled BAAJA text and signing evidence; pin
+bytes, physical-page excerpts and refresh checks. Assess provision-specific tools
+against held evidence and specify missing datasets and acceptance gates. No legal
+compliance score or inference that an old state tariff satisfies the new Act.
+The account explorer is implemented with 234 utility drilldowns. Official BAAJA enrolled text, signing notice and a separately labeled proposed technical bill are captured with deterministic refresh/validation. Unit/data and browser checks plus independent PR review gate merge. See [validation](docs/transmission-accounts-validation-2026-12-08.md).
+
+## BAAJA tool queue — filed 2026-12-08
+
+[Source-checked assessment](docs/baaja-tool-assessment.md) holds 20 excerpts from three
+official sources, with exact locators, hashes and refresh scripts. These are proposed
+tools, not determinations about any utility. Do not merge the introduced technical
+bill into the enrolled law; track later actions and implementing rules separately.
+
+| Priority | Tool | Next bounded data work |
+| --- | --- | --- |
+| High | Data-center cost-allocation evidence checklist (§2107) | One VA/SC utility: effective tariff, approved arrangement and amendments, site interconnection date, incremental cost study, exit recovery, security and credits. Apply the prospective/existing-arrangement distinction before matching evidence. |
+| High | Local-transmission referral evidence packet (§2104) | One utility's project alternatives, planning processes, asserted customer harm and state resolution efforts; official FERC referral procedure. Annual account growth does not prove harm. |
+| High | Community question builder (§2117) | Extend cited cost-allocation questions; acquire official local energy/water/cooling/jobs/tax/incentive records and DOE toolkit when released. Label independent work and unknowns. |
+| Medium | EIA computational-load coverage monitor (§2114) | Pin revised EIA-861 form/instructions and released schema, then validate observations and a reviewed EIA-ID/FERC-CID crosswalk. No assumed numeric endpoint or industrial-load proxy. |
+| Medium | Grid-enhancing alternatives workbook (§2109) | Official project costs/benefits, engineering feasibility, alternatives and implementing methodology. Reproduce a source calculation before comparison. |
+| Medium | Grid-data request ledger (§2111) | Covered study, authorized provider/representative, request/response/extension dates, data inventory and confidentiality terms. Keep protected inputs outside the public corpus. |
+
+A shared implementation-event tracker is a later extension: discover official
+rule/order notices and retain publication/effective dates and version-specific triggers.
+Neither a news announcement nor an elapsed deadline establishes implementation.
+
 ## Screenshot follow-ups — filed 2026-12-04
 
 The Ryan Wiser screenshot asks where growing transmission investment goes as new line miles decline. These are bounded follow-ups; none establishes the screenshot's national claim from our current data.
 
 | Priority / idea | Held evidence | Missing data and acceptance gate |
 | --- | --- | --- |
-| **High: station equipment versus line assets** | Dataset 44 already has transmission additions by account and utility, plus cited plant-accounting passages | Extend the account table into annual shares and utility drilldowns. Preserve missing-account counts and disclosed reconciliation gaps; do not label station additions as new substations without project evidence. |
+| **Done Dec 8: account trends and utility drilldowns** | Dataset 44 already has transmission additions by account and utility, plus cited plant-accounting passages | [Account explorer](docs/transmission-accounts.html) shows annual matched-population shares and utility filings. Missing accounts, negative additions and reconciliation differences remain explicit; project classification still requires project evidence. |
 | **High: comparable utility panel and revision explorer** | All 2,638 matching filings and accepted timestamps are retained | Obtain an official complete filing inventory to catch revised submissions with no matching facts. Show entrants/exits, a fixed respondent panel, and revision effects separately. Gate latest-filing claims on full-inventory reconciliation. |
 | **High: replacement versus expansion project ledger** | Cited replacement, construction, capitalization and AFUDC passages | Acquire regulator-hosted project workpapers/rate-case exhibits with stable project IDs, spend periods, new/rebuild/reconductoring status and explicit adopted/proposed roles. Start with one utility; no national dollars-per-new-mile ratio. |
 | **Medium: voltage mix and delivered capacity** | December FERC reports supply ≤230 / 345 / ≥500 kV completions and revisions | Need an official released project table with voltage, circuit versus route miles, completion dates and capacity. Do not split ≤230 kV by inference or substitute EIA-411 planned miles. Separate capacity upgrades without new route miles. |
