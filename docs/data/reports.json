@@ -2240,6 +2240,38 @@
     "cost_to_customers": false
   },
   {
+    "collection": "prudence_review",
+    "jurisdiction": "LA",
+    "source": "Louisiana Public Service Commission",
+    "doc_type": "fuel adjustment clause audit order",
+    "id": "2026-01-15_cleco-power_la-u-36644-fac-audit-order",
+    "company": "Cleco Power LLC",
+    "company_raw": "Cleco Power LLC",
+    "docket": "U-36644",
+    "docket_full": null,
+    "issued_date": "2026-01-15",
+    "source_page_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/DocketDetails?docketId=30929",
+    "pdf_download_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=xfEFS%2F2IheU%3D",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. U-36644 (dated January 15, 2026; decided at the December 17, 2025 Business and Executive Session) accepting the uncontested Joint Report and Draft Order on the audit of Cleco Power's fuel adjustment clause filings for January 2020 through December 2022 (2 pp). The order states that the Joint Report indicated the FAC costs were prudent and eligible for recovery. OCR text layer. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 2,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [
+      "Fuel & purchased-power cost recovery"
+    ],
+    "cost_to_customers": false
+  },
+  {
     "collection": "state_rate_case",
     "jurisdiction": "VA",
     "source": "Virginia State Corporation Commission",
@@ -2878,6 +2910,61 @@
     "findings": [],
     "structured": false,
     "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "NE",
+    "source": "Nebraska Public Service Commission",
+    "doc_type": "gas rate case order (settlement)",
+    "id": "2025-12-09_black-hills-nebraska-gas_ne-ng-124-order-approving-settlements",
+    "company": "Black Hills Nebraska Gas, LLC (Black Hills Energy)",
+    "company_raw": "Black Hills Nebraska Gas, LLC (Black Hills Energy)",
+    "docket": "NG-124",
+    "docket_full": null,
+    "issued_date": "2025-12-09",
+    "source_page_url": "https://psc.nebraska.gov/natural-gas/ng-124-black-hills-nebraska-gas-llc-dba-black-hills-energy-rate-case",
+    "pdf_download_url": "https://psc.nebraska.gov/sites/default/files/doc/2025-12-09%20NG-124%20Order%20Approving%20Settlement%20Agreements.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "\"Order Approving Settlement Agreements\", Application No. NG-124, entered December 9, 2025 (12 pp), in Black Hills Nebraska Gas's application for a natural gas rate increase. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 12,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2025-12-09_black-hills-nebraska-gas_ne-ng-124-order-approving-settlements",
+      "source_url": "https://psc.nebraska.gov/sites/default/files/doc/2025-12-09%20NG-124%20Order%20Approving%20Settlement%20Agreements.pdf",
+      "pdf_sha256": "e22ec5d5f02b5ab6db6ac7f8e8b6b692e5448af01ea86debe098cde9edbdb46e",
+      "page_count": 12,
+      "captured_at": "2026-12-07",
+      "document_label": "ORDER APPROVING SETTLEMENT",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "The PA Settlement Agreement establishes that the Choice Gas Program will \nnot be changed in this proceeding except for reclassification of customers located \nwithin the village of, Western, Nebraska from Base Rate Area Five, which participates \nin the Choice Gas Program, to Base Rate Area Three, which does not. Western is the \nonly community participating in the Choice Program that is served by interstate \npipline, Northern Natural Gas Company, adding additional administrative costs to \nserve Western. Reclassifying Western with similarly situated communities in Base \nRate Area Three will result in reductions in Operating Expenses of $6,527 \n(Jurisdictional).17 Black Hills will notify customers in Western of the change in the \nFirst Quarter of 2026. Further, Black  Hills will file revised tariff sheets with the \nCommission on or about May 1, 2026 to reclassify the customers located within \nWestern, Nebraska from Rate Area Five to Rate Area Three, effective June 1, 2026.18  \n \n \nThe Commission has reviewed this term of the PA Settlement Agreement and \nfinds it to be just and reasonable.",
+          "pdf_page": 5
+        },
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "rate design",
+          "quote": "The Commission has reviewed this term of the PA Settlement Agreement and \nfinds it to be just and reasonable for approval as a limited pilot. However, the \nCommission remains cautious regarding the necessity and overall public interest of \nimplementing a Weather Normalization Adjustment in concert with higher fixed cost \nrecovery mechanisms approved in the rate design section discussed above. Approval \nof this provision is therefore based solely on its limited, temporary nature as a pilot \nprogram. The Commission expects that, prior to any continuation of the WNA Rider, \nBlack Hills will apply for authority to do so, and provide a comprehensive analysis of \nthe pilot results.",
+          "pdf_page": 8
+        }
+      ]
+    },
+    "themes": [
+      "Cost of service & rates",
+      "Tariff administration & oversight"
+    ],
     "cost_to_customers": false
   },
   {
@@ -5776,6 +5863,75 @@
       "Storm cost recovery & securitization",
       "Tariff administration & oversight",
       "Workforce, training & succession planning"
+    ],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "prudence_review",
+    "jurisdiction": "LA",
+    "source": "Louisiana Public Service Commission",
+    "doc_type": "fuel adjustment clause audit report (consultant, public version)",
+    "id": "2025-07-28_cleco-power_la-x-36644-fac-audit-report",
+    "company": "Cleco Power LLC",
+    "company_raw": "Cleco Power LLC",
+    "docket": "X-36644",
+    "docket_full": null,
+    "issued_date": "2025-07-28",
+    "source_page_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/DocketDetails?docketId=30929",
+    "pdf_download_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D",
+    "captured_at": "2026-12-07",
+    "source_note": "\"Audit of the Fuel Adjustment Clause of Cleco Power, LLC — Final Report\" (public version), prepared for the Louisiana PSC by London Economics International and dated July 28, 2025, covering FAC filings for January 2020 through December 2022 (65 pp). Page 1 is the Staff transmittal letter dated July 31, 2025, for Docket No. X-36644. The text layer is OCR with garbled characters. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 65,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2025-07-28_cleco-power_la-x-36644-fac-audit-report",
+      "source_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D",
+      "pdf_sha256": "fc7540067706043843b02273bf50ea0a05d9fdc25d6160cc2c667d7d9567fc46",
+      "page_count": 65,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Affiliate / intercompany transactions",
+          "keyword": "affiliate",
+          "quote": "Cleco used neither Cleco Corp. (or any of its affiliates), nor any joint ventures in the procurement\nand management of fuel and transportation for &OHFR¶V generating XQLWV\u0011³ None of the coal\nprocured for Cleco plants during the audit period originated from mines owned by Macquarie.",
+          "pdf_page": 36
+        },
+        {
+          "theme": "Emergency preparedness & business continuity",
+          "keyword": "emergency response",
+          "quote": "Overall, multiple units experienced prolonged forced outages. As noted above, these were \nprimarily driven by either extreme weather events or failure of mechanical parts. This indicates the \nneed for Cleco to improve its emergency response and preparedness. Further, different factors \nincluding quality control of operating parts and coordination issues with fuel supplier continued \nhappening since the last audit period (2018-2019) are also worth noting. Those include problems \nwith GE firmware, exciter, superheat section tube leak, and moisture intrusion on mechanical \nparts, as well as issues on the boiler, as described above. Ongoing fuel supply issues impacted \nthe Dolet Hills unit (lignite) and Rodemacher Unit 2 (coal).",
+          "pdf_page": 50
+        },
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "fuel adjustment",
+          "quote": "I\nIf applicable, the development and improvement of internal staff procedures to effectively\nmonitor and evaluate a utility's performance in areas impacting the fuel and purchased\npower cost which are reflected in the XW\u0010LOLW\\µV monthly fuel adjustment filings ZL¿L the\nCommission.",
+          "pdf_page": 7
+        },
+        {
+          "theme": "Storm cost recovery & securitization",
+          "keyword": "storm restoration",
+          "quote": "During the audit period, a change to the Cleco Group's structure was the dissolution of: (i) Attala \nTransmission LLC; (ii) Perryville Energy Partners L.L.C.; (iii) Cleco Evangeline LLC and Cleco \nGeneration Services LLC. In 2022, Cleco Power established Cleco Securitization I to facilitate the \nfinancing through securitization of expenses related to storm restoration incurred after \nHurricanes Laura, Delta, Zeta, and Ida, as well as Winter Storms Uri and Viola.\"",
+          "pdf_page": 11
+        }
+      ]
+    },
+    "themes": [
+      "Affiliate / intercompany transactions",
+      "Emergency preparedness & business continuity",
+      "Fuel & purchased-power cost recovery",
+      "Storm cost recovery & securitization"
     ],
     "cost_to_customers": false
   },
@@ -16244,6 +16400,36 @@
     "cost_to_customers": false
   },
   {
+    "collection": "prudence_review",
+    "jurisdiction": "NE",
+    "source": "Nebraska Public Service Commission",
+    "doc_type": "gas supply cost review order",
+    "id": "2023-12-12_black-hills-nebraska-gas_ne-ng-119-order-closing-review",
+    "company": "Black Hills Nebraska Gas, LLC (Black Hills Energy)",
+    "company_raw": "Black Hills Nebraska Gas, LLC (Black Hills Energy)",
+    "docket": "NG-119",
+    "docket_full": null,
+    "issued_date": "2023-12-12",
+    "source_page_url": "https://psc.nebraska.gov/natural-gas/ng-119-black-hills-energy-gas-supply-cost-review",
+    "pdf_download_url": "https://psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/2023-12-12%20NG-119%20Order%20Closing%20Review%20and%20Adopting%20the%20Findings%20of%20the%20Audit%20Report.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "\"Order Closing Review and Adopting the Findings of the Audit Report\", Application No. NG-119, entered December 12, 2023 (6 pp), concluding the Commission's review of Black Hills Energy's gas supply cost adjustment schedules under Neb. Rev. Stat. § 66-1854. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 6,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [],
+    "cost_to_customers": false
+  },
+  {
     "collection": "state_rate_case",
     "jurisdiction": "NM",
     "source": "New Mexico Public Regulation Commission",
@@ -17615,6 +17801,83 @@
       "Tariff administration & oversight"
     ],
     "cost_to_customers": true
+  },
+  {
+    "collection": "prudence_review",
+    "jurisdiction": "NE",
+    "source": "Nebraska Public Service Commission",
+    "doc_type": "gas supply cost review audit report (consultant, public redacted version)",
+    "id": "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
+    "company": "Black Hills Nebraska Gas, LLC (Black Hills Energy)",
+    "company_raw": "Black Hills Nebraska Gas, LLC (Black Hills Energy)",
+    "docket": "NG-119",
+    "docket_full": null,
+    "issued_date": "2023-08-28",
+    "source_page_url": "https://psc.nebraska.gov/natural-gas/ng-119-black-hills-energy-gas-supply-cost-review",
+    "pdf_download_url": "https://psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/Revised%20Public%20Version%20-%20Bates%20White%20Audit%20of%20Nebraska%20Gas%20-%20August%2028%202023%20Report_Redacted.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "\"Management Review Audit of Black Hills Nebraska Gas, LLC d/b/a Black Hills Energy\", a report to the Nebraska Public Service Commission prepared by Bates White, LLC and dated August 28, 2023 (70 pp), in the Commission's review of gas supply cost adjustment schedules (Application No. NG-119). The Commission posts this file as the revised, redacted public version, although its cover page still carries a confidential-version header. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 70,
+    "scanned_pages": [
+      9,
+      22,
+      26,
+      35,
+      36,
+      37,
+      38,
+      44,
+      48,
+      49,
+      50,
+      51,
+      60,
+      69
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
+      "source_url": "https://psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/Revised%20Public%20Version%20-%20Bates%20White%20Audit%20of%20Nebraska%20Gas%20-%20August%2028%202023%20Report_Redacted.pdf",
+      "pdf_sha256": "f74026c81a33027589c64d77e84c38fb2bcbd9d1bea24555a9659206b34c4739",
+      "page_count": 70,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Affiliate / intercompany transactions",
+          "keyword": "affiliate",
+          "quote": "At this point, we are unaware of any similar efforts in other states in Black Hills’ service footprint. \nNevertheless, the risk of additional legislation remains, and the impact of Colorado’s legislation and \npotential legislation in other states is likely to reduce demand for natural gas in the overall Black Hills \nfootprint. Since Nebraska Gas is a subsidiary of Black Hills Corporation, and since costs imposed by \nBHSC on behalf of Nebraska Gas and its affiliates is shared among Nebraska Gas and those same \naffiliates, it is important to recognize that even if no legislative action is taken in Nebraska, Nebraska Gas \ncustomers may not be insulated from supply, demand, and price impacts of legislation in other Black \nHills states. The impacts of legislatively-mandated reductions in natural gas demand and/or supply can be \nnumerous, including raising questions of stranded assets, non-gas alternative investments, and cost-\nbenefit considerations in natural gas infrastructure investments, among many potential others.  \nFurthermore, formulas that allocate shared services based on relative size or customer demand of the \nvarious Black Hills Corporation operating units will potentially impact Nebraska customers as a result of \nthese initiatives in other jurisdictions.",
+          "pdf_page": 28
+        },
+        {
+          "theme": "Cybersecurity & physical security",
+          "keyword": "cyber",
+          "quote": "We focused our review on the natural gas procurement and hedging processes, practices, and procedures \nof Nebraska Gas. We did not audit Nebraska Gas’ operations outside of its natural gas procurement and \nhedging processes, nor its compliance with reliability or cybersecurity standards.",
+          "pdf_page": 10
+        },
+        {
+          "theme": "Workforce, training & succession planning",
+          "keyword": "training",
+          "quote": "Conclusion II-3: BHSC has faced staffing challenges since 2019 and the onset of the COVID-19 \npandemic, including historically high attrition rates and recruiting challenges. BHSC has taken reasonable \nsteps to address these challenges, including cross-training for existing employees to leverage existing \ntalent and skill sets and the expansion of recruiting efforts to other industries trained in logistics \nmanagement.",
+          "pdf_page": 19
+        }
+      ]
+    },
+    "themes": [
+      "Affiliate / intercompany transactions",
+      "Cybersecurity & physical security",
+      "Workforce, training & succession planning"
+    ],
+    "cost_to_customers": false
   },
   {
     "collection": "state_rate_case",
@@ -23532,6 +23795,54 @@
     "cost_to_customers": false
   },
   {
+    "collection": "prudence_review",
+    "jurisdiction": "LA",
+    "source": "Louisiana Public Service Commission",
+    "doc_type": "fuel adjustment clause audit order (stipulated settlement)",
+    "id": "2021-12-02_entergy-louisiana_la-u-34109-fac-audit-order",
+    "company": "Entergy Louisiana, LLC",
+    "company_raw": "Entergy Louisiana, LLC",
+    "docket": "U-34109",
+    "docket_full": null,
+    "issued_date": "2021-12-02",
+    "source_page_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/DocketDetails?docketId=20169",
+    "pdf_download_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=68NoH8VpziA%3D",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. U-34109 (dated December 2, 2021; decided at the November 17, 2021 Business and Executive Session) approving the Stipulated Settlement of Staff's audit of Entergy Louisiana's fuel adjustment clause filings for January 2014 through December 2015 (5 pp). The Staff audit report in this docket is filed under seal and is not collected. OCR text layer. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 5,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2021-12-02_entergy-louisiana_la-u-34109-fac-audit-order",
+      "source_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=68NoH8VpziA%3D",
+      "pdf_sha256": "3f68721f63ea4eaf50d10659fd5e0034d9acd9cc62f41de82f1e11350c8541ab",
+      "page_count": 5,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "fuel adjustment",
+          "quote": "1.\nThe Stipulated Settlement fully resolves all issues arising out of or relating to the\n&RPPLVVLRQ¶V audit of FAC ¿OLQJV for ELL for the period of January 2014 through\nDecember 2015, whether or not raised by the Staff in its audit report, arising out of or\nrelating to the fuel adjustment clause ¿OLQJV made by ELL.",
+          "pdf_page": 4
+        }
+      ]
+    },
+    "themes": [
+      "Fuel & purchased-power cost recovery"
+    ],
+    "cost_to_customers": false
+  },
+  {
     "collection": "state_audit",
     "jurisdiction": "OH",
     "source": "Public Utilities Commission of Ohio",
@@ -25945,6 +26256,91 @@
     ],
     "structured": true,
     "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "prudence_review",
+    "jurisdiction": "LA",
+    "source": "Louisiana Public Service Commission",
+    "doc_type": "fuel adjustment clause audit order",
+    "id": "2021-03-09_swepco_la-u-35173-fac-audit-order",
+    "company": "Southwestern Electric Power Company (SWEPCO)",
+    "company_raw": "Southwestern Electric Power Company (SWEPCO)",
+    "docket": "U-35173",
+    "docket_full": null,
+    "issued_date": "2021-03-09",
+    "source_page_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=kkBWhYdFfiw%3D",
+    "pdf_download_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=kkBWhYdFfiw%3D",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. U-35173 (dated March 9, 2021; decided at the February 24, 2021 Business and Executive Session) accepting the Joint Report on Staff's audit of SWEPCO's fuel adjustment clause filings for January 2016 through December 2018, with language reserving the Commission's right to review the prudence of Dolet Hills Power Station operations (order on pp. 1–3; attachments follow; 39 pp total). No docket page was located, so the source page is the PDF itself. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 39,
+    "scanned_pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2021-03-09_swepco_la-u-35173-fac-audit-order",
+      "source_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=kkBWhYdFfiw%3D",
+      "pdf_sha256": "f1c1db435f938b4ab0c2dea707958714656f32cac7bed8b0ab8c4d010d4044b6",
+      "page_count": 39,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "fuel adjustment",
+          "quote": "Docket No. U-35173, In re: Audit of Fuel Adjustment Clause Filings for Southwestern Electric\nPower Company for the period of January 2016 through December 2018.",
+          "pdf_page": 1
+        }
+      ]
+    },
+    "themes": [
+      "Fuel & purchased-power cost recovery"
+    ],
     "cost_to_customers": false
   },
   {
@@ -32799,6 +33195,38 @@
     "cost_to_customers": false
   },
   {
+    "collection": "state_rate_case",
+    "jurisdiction": "MT",
+    "source": "Montana Public Service Commission",
+    "doc_type": "gas rate case final order (phase II)",
+    "id": "2018-02-28_northwestern-energy_mt-d2016-9-68-order-7522h",
+    "company": "NorthWestern Energy",
+    "company_raw": "NorthWestern Energy",
+    "docket": "D2016.9.68",
+    "docket_full": null,
+    "issued_date": "2018-02-28",
+    "source_page_url": "https://psc.mt.gov/_docs/Docs/D2016968FinalOrderPhaseII.pdf",
+    "pdf_download_url": "https://psc.mt.gov/_docs/Docs/D2016968FinalOrderPhaseII.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. 7522h, Final Order in Docket No. D2016.9.68 on NorthWestern Energy's application to change natural gas delivery service and production rates (16 pp). Service date February 28, 2018; the order says it was done \"this 19th day of February, 2018, by a vote of 5 to 0.\" No docket index page was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 16,
+    "scanned_pages": [
+      14
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [],
+    "cost_to_customers": false
+  },
+  {
     "collection": "ferc_audit",
     "jurisdiction": "FERC",
     "source": "FERC Office of Enforcement, Division of Audits & Accounting",
@@ -36287,6 +36715,68 @@
     "cost_to_customers": true
   },
   {
+    "collection": "state_rate_case",
+    "jurisdiction": "AZ",
+    "source": "Arizona Corporation Commission",
+    "doc_type": "rate case opinion and order",
+    "id": "2016-08-18_uns-electric_az-e-04204a-15-0142-decision-75697",
+    "company": "UNS Electric, Inc.",
+    "company_raw": "UNS Electric, Inc.",
+    "docket": "E-04204A-15-0142",
+    "docket_full": null,
+    "issued_date": "2016-08-18",
+    "source_page_url": "https://docket.images.azcc.gov/0000172763.pdf",
+    "pdf_download_url": "https://docket.images.azcc.gov/0000172763.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Arizona Corporation Commission Decision No. 75697, Opinion and Order in Docket No. E-04204A-15-0142, on UNS Electric, Inc.'s application for just and reasonable rates (153 pp). The date comes from the Executive Director's attestation on order page 146 (PDF p. 149), handwritten as the 18th day of August 2016 and read from the page image; a dissent follows. Scanned with an OCR text layer. No docket index page was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 153,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2016-08-18_uns-electric_az-e-04204a-15-0142-decision-75697",
+      "source_url": "https://docket.images.azcc.gov/0000172763.pdf",
+      "pdf_sha256": "dabc70efeab9f2bd9612c0ac4f6dd6bf51bcb7677862b0af1c760c6235ddcf6b",
+      "page_count": 153,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "278 UNSE Initial Brief at 378 Ex s-5 Solganick Rate Dir at 36_\n279 UNSE Initial Brief at 37.\n280 Ex S-5 Solganick Rate Dir at 36.\n281 UNSE Initial Brief at 38.Prusuant to the Settlement agreement approved in Decision No. 74235, UNSE was required to\nevaluate options to redesign its ITS Tariff\nz82 Ex UNSE-31 Jones Dir at CA]-3, Rider R-12 Interruptible Service.\n283 Rider-12 is available to customers taldng service over 1,000 kW (either TOU or non-TOU) and willing to subscribe to\nat least 500 kW at a contiguous facility.\n284 Ex S-5 Solganick Rate Dir at 41. Staff accepted the Company' s proposed new Interruptible Rider- 12 and has not opposed\nfreezing the current ITS rate. Staff recornniends the existing ITS tariff be eliminated in the Company's next rate case, which\nthe Company agrees to propose in its next rate case,\n285 UNSE Initial Brief at 39, Ex S-5 Solganick Rate Dir at 46-47, Ex UNSE-32 Jones Reb at 22.\n286 Ex UNSE-31 Jones Dir at 69-73 and Exhibit CA]-3, Ex S-5 Solganick Rate Dir at 46-47, Ex UNSE-32 Jones Reb at 22,\nUNSE Initial Brief at 39.",
+          "pdf_page": 76
+        },
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "rate of return",
+          "quote": "241 SWEEP/WRA/ACAA believe it worth noting that in 2015, UNSE's actual return on equity was 7.4 percent, which\nalthough below the authorized rate of return, the original revenue request would have resulted in over a 12 percent rate of\nreturn on equity in 2015 using only volumetric charges for residential customers (reduced to 10.8 percent under the reduced\nagreed revenue requirement). Tr. at 508 and 522. SWEEP/WRA/ACAA Initial Brief at '7.\n243 In their Reply Brief SWEEP/WRA/ACA consider the universal residential three-part rate proposal to be moot.\n244 SWEEP/WRA/ACAA Initial Brief at 10.",
+          "pdf_page": 63
+        },
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "purchased power",
+          "quote": "146 UNSE Initial Brief at 27, Ex UNSE-34 Overcast Rab at 14-27.\n147 As discussed in detail below, the Company also proposes to modify its net metering tariff to (1) eliminate the \"banking\"\nof excess energy produced by a DG system to offSet future energyusage and (2) compensate DG customers for exported\nenergy at the Renewable Credit Rate (\"RCR\"), The RCR would be equivalent to the rate paid for utility scale solar resources\nunder the most recent purchased power agreement entered into by UNSE's sister company, TEP.\n148 Ex UNSE-34 Overcast Reb at 15-19.\n149 UNSE Reply Brief at 8-9.\n150 Id. fit ll,\n151 rd. at 9.",
+          "pdf_page": 38
+        }
+      ]
+    },
+    "themes": [
+      "Cost of service & rates",
+      "Fuel & purchased-power cost recovery",
+      "Tariff administration & oversight"
+    ],
+    "cost_to_customers": false
+  },
+  {
     "collection": "ferc_audit",
     "jurisdiction": "FERC",
     "source": "FERC Office of Enforcement, Division of Audits & Accounting",
@@ -38216,6 +38706,235 @@
     "cost_to_customers": false
   },
   {
+    "collection": "state_rate_case",
+    "jurisdiction": "DE",
+    "source": "Delaware Public Service Commission",
+    "doc_type": "gas base rate case order (settlement)",
+    "id": "2013-10-22_delmarva-power-light_de-12-546-order-8465",
+    "company": "Delmarva Power & Light Company",
+    "company_raw": "Delmarva Power & Light Company",
+    "docket": "12-546",
+    "docket_full": null,
+    "issued_date": "2013-10-22",
+    "source_page_url": "https://depsc.delaware.gov/commission-orders/2013-orders/",
+    "pdf_download_url": "https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8465.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Corrected Order No. 8465 in PSC Docket No. 12-546 (\"this 22nd day of October, 2013\"), adopting the Hearing Examiner's Findings and Recommendations and approving the settlement of Delmarva Power & Light Company's natural gas base rate case (68 pp). The settlement attachment pages from about p. 36 have little or no text layer. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 68,
+    "scanned_pages": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "AZ",
+    "source": "Arizona Corporation Commission",
+    "doc_type": "rate case opinion and order",
+    "id": "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
+    "company": "Tucson Electric Power Company",
+    "company_raw": "Tucson Electric Power Company",
+    "docket": "E-01933A-12-0291",
+    "docket_full": null,
+    "issued_date": "2013-06-27",
+    "source_page_url": "https://docket.images.azcc.gov/0000146156.pdf",
+    "pdf_download_url": "https://docket.images.azcc.gov/0000146156.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Arizona Corporation Commission Decision No. 73912, Opinion and Order in Docket No. E-01933A-12-0291, on Tucson Electric Power Company's application for just and reasonable rates. The order is pp. 1–75, with attachments to p. 338. The date comes from the Executive Director's attestation on p. 75, handwritten as the 27th day of June 2013 and read from the page image. Scanned with an OCR text layer. No docket index page was fetched, so the source page is the PDF itself. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 338,
+    "scanned_pages": [
+      114,
+      117,
+      135,
+      139,
+      149,
+      150,
+      161,
+      167,
+      175,
+      176,
+      177,
+      178,
+      180,
+      183,
+      185,
+      203
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
+      "source_url": "https://docket.images.azcc.gov/0000146156.pdf",
+      "pdf_sha256": "55fc6ee82dd14ea6a94b1b3d1c6a02c7e2ecab63600cf3e7e24f007d480f2c3e",
+      "page_count": 338,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "Fixed Cost Option - The rate schedule choice for residential customers who prefer contributing \nto the recovery of Lost Fixed Cost Revenue in the form of an optional fixed rate added as an \nincremental charge to the Customer Charge in the applicable residential tariff rate. The total \ndollars paid as an incremental amount added to the otherwise effective Customer Charge will be \naccumulated over the Current Period and used to reduce the total Lost Fixed Cost Revenue \nrecovered as part of the LFCR adjustment. The variable LFCR adjustment shall not be applied to \nresidential customers who choose the Fixed Cost option. This rate will be reflected as an \nincremental addition.to the customer charge on the otherwise effective tariff and made available \nto customers at the time of the first LFCR adjustment. Customers choosing this fixed option \nwithin the first twelve months subsequent to the initial effective date of the LFCR will be \nallowed to change back to the volumetric option one time without any penalties. After the initial \ntwelve month period, customers will be required to stay on which ever option they choose for \ntwelve full months before a change can be made.",
+          "pdf_page": 158
+        },
+        {
+          "theme": "Depreciation",
+          "keyword": "depreciation",
+          "quote": "The recoverable ECA Capital Cauying Costs used in calculating the ECA $ per kwh rolte will \ninclude: 1) Return on ECA Qualised Investments based on TEP’s WACC agproved by the \nCommission in Decision No. \n2) depreciation expense; 3) income ~ e s ;  \n4)  pro^ \ntaxes; 5) deferred income taxes and tax credits where appprki% and 6) associated O&M costs. \nThe annual amount of Capital carrY;ng Costs to be recovered is subject to a cap equal to 0.25 \nperceni of the total retail revenue requirement approved by the Commission in Decision No. \nxxxxx. The ECA Qualified Projects and the ECA recoverable costs cdcdation will be submitted \nby the Company to the Commission in the form of Schedule 1 and Schedule 2, as attached to this \ndOCUmellt.",
+          "pdf_page": 184
+        },
+        {
+          "theme": "Form reporting (Form No. 1/2/6, Page 700)",
+          "keyword": "form no.",
+          "quote": "Total Retail kwh Sales - Total retail kwh sales served under applicable ACC jurisdictional rate \nschedules as reported in TEP’s FERC Form No. 1 for the prior calendar year.",
+          "pdf_page": 184
+        },
+        {
+          "theme": "Property & plant records",
+          "keyword": "plant in service",
+          "quote": "Each ECA Qualified investment may be classified in one or more of the FERC Plant In \nService accounts.listed below, any successor FERC account, or any other FERC Account \napproved by the Commission upon g o b  into service. The Plant In-Service FERC Accounts \nshall include the following:",
+          "pdf_page": 184
+        },
+        {
+          "theme": "Capitalization vs. expense",
+          "keyword": "capitaliz",
+          "quote": "The following discussion provides inputs and methodologies for each of the terms in the \ncapitalization model. The revenue requirement will be ’determined by applying a 5-year \namortization schedule to actual DSM/EE Costs for the previous calendar year. Exhibit 1 \nprovides an example of what the revenue requirement worksheets would look like over the next \nfour years. Investment dollars are for illustration purposes only.",
+          "pdf_page": 145
+        },
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "rate base",
+          "quote": "4.4 \nThe provisions set forth herein regarding the quantifkation of cost of capital, \nfair value rate base, fair value rate of return, and the revenue requirement are \nmade for purposes of settlement only and should not be construed as \nadmissions against interest or waivers of litigation positions related to other or \nfuture cases.",
+          "pdf_page": 86
+        },
+        {
+          "theme": "Workforce, training & succession planning",
+          "keyword": "training",
+          "quote": "Allowable Costs include: program implementation; rebates and incentives; training and technical \nassistance; consumer education; marketing; planning and administration; measurement, \nevaluation and research; new program development and analysis; any software development \nrequired for tracking and reporting of EE and DR programs; and any other expenses required to \ndesign and implement cost-effective EE and DR programs. All program costs will be charged to \nthe appropriate regulatory asset after spending occurs and savings are verified through MER \nactivities as previously described. As such amounts are amortized, they will be charged to FERC \nAccount 908, Customer Assistance Expense or other appropriate accounts as required by the \nFERC Uniform System of Accounts. Amortization expense and revenues will be recorded \nmonthly based on each month’s retail sales volumes.",
+          "pdf_page": 146
+        },
+        {
+          "theme": "Information technology & systems",
+          "keyword": "customer information system",
+          "quote": "TEP's customer information system (CIS) would generate a bill based on trend. Customers are assigned to a Trend area \nwhich differentiate consumption based on different geographic areas. Secondly, the customer is assigned to a Trend dass \nwhich is used to differentiate consumption trends based on the type of service and type of property. An example of this \nwould be residential, commercial, and industrial usage. Thirdly, all consurnpbon is identified using unit of measure code and \na time of use code. Within TEP's CIS, a trend record is created from each billed service. This record becomes part of a \ntrend table. During estimation, consumption from three prior bill cycles is compared to the consumption from the same \ncycie in the previous month to determine a trend. This trend, plus a tolerance, is used to create a usage amount for bill \nestimation.",
+          "pdf_page": 331
+        },
+        {
+          "theme": "Customer service & billing",
+          "keyword": "meter reading",
+          "quote": "DIRECT ACCESS \nA customer's Direct Access bill will indude all unbundled components except those sewices provided by a aualiied third Dam. \nThose services may indude Metering (Installation, Maintenance andor Equipment), Meter Reading, Billkg and Collection, \nTransmission and Generation. If any of these seFlices are not available from a third party supplier and must be obtained from \nthe Company, the rates for Unbundled Components set forth in this tariff will be applied to the customer's bill. \n1\nA charge per kwh shall, subject to FERC authorization, be applied for costs associated with the implementation of the AZISA in \nArizona.",
+          "pdf_page": 253
+        },
+        {
+          "theme": "Service reliability & vegetation management",
+          "keyword": "electric reliability",
+          "quote": "North American Electric Reliability Council. A voluntary not-for-profit organization \nestablished to promote bulk electric system reliability and security. Membership includes: \nmvestor-ormed utilities; Meral power agencies; rural electric cooperatives; state, \nmunicipal and provinaal utilities; independent power producers; power marketers; and \nend-use customers.",
+          "pdf_page": 327
+        },
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "fuel cost",
+          "quote": "2.2 \nTEP’s base he1 rates shall be set to recover a total of $300,252,951 which is an \nannual increase of $3 1,599,730 over the amount recovered through current base \nfuel rates. However, as agreed to in this Agreement, the Purchased Power and \nFuel Adjustment Clause (“PPFAC’) rate will be reset on the effective date of \nthe new rates, which will reduce the present annual recovery of fuel costs by \n$52,750,597.",
+          "pdf_page": 85
+        }
+      ]
+    },
+    "themes": [
+      "Capitalization vs. expense",
+      "Cost of service & rates",
+      "Customer service & billing",
+      "Depreciation",
+      "Form reporting (Form No. 1/2/6, Page 700)",
+      "Fuel & purchased-power cost recovery",
+      "Information technology & systems",
+      "Property & plant records",
+      "Service reliability & vegetation management",
+      "Tariff administration & oversight",
+      "Workforce, training & succession planning"
+    ],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "DE",
+    "source": "Delaware Public Service Commission",
+    "doc_type": "gas cost rate order (settlement)",
+    "id": "2013-06-18_delmarva-power-light_de-12-419f-order-8397",
+    "company": "Delmarva Power & Light Company",
+    "company_raw": "Delmarva Power & Light Company",
+    "docket": "12-419F",
+    "docket_full": null,
+    "issued_date": "2013-06-18",
+    "source_page_url": "https://depsc.delaware.gov/commission-orders/2013-orders/",
+    "pdf_download_url": "https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8397.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "Order No. 8397 in PSC Docket No. 12-419F (\"this 18th day of June, 2013\"), adopting the Hearing Examiner's Findings and Recommendations and the settlement of Delmarva Power & Light Company's application to modify its gas cost rates (43 pp). Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 43,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [],
+    "cost_to_customers": false
+  },
+  {
     "collection": "state_audit",
     "jurisdiction": "FL",
     "source": "Florida PSC Office of Auditing and Performance Analysis",
@@ -38394,6 +39113,68 @@
     "findings": [],
     "structured": false,
     "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "DE",
+    "source": "Delaware Public Service Commission",
+    "doc_type": "electric base rate case final order",
+    "id": "2011-08-09_delmarva-power-light_de-09-414-order-8011",
+    "company": "Delmarva Power & Light Company",
+    "company_raw": "Delmarva Power & Light Company",
+    "docket": "09-414",
+    "docket_full": null,
+    "issued_date": "2011-08-09",
+    "source_page_url": "https://depsc.delaware.gov/commission-orders/2011-orders/",
+    "pdf_download_url": "https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8011.pdf",
+    "captured_at": "2026-12-07",
+    "source_note": "\"Final Findings, Opinion and Order No. 8011\" in PSC Docket Nos. 09-414 and 09-276T, on Delmarva Power & Light Company's application for an increase in electric base rates and a modified fixed variable rate design (153 pp). Ordered \"this 9th day of August, 2011\" (p. 148). Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 153,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2011-08-09_delmarva-power-light_de-09-414-order-8011",
+      "source_url": "https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/03/8011.pdf",
+      "pdf_sha256": "4743c77b507c259af3725196136fa6222ff80181d214963238bdb54cae84bce0",
+      "page_count": 153,
+      "captured_at": "2026-12-07",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "IN THE MATTER OF THE APPLICATION \nOF DELMARVA POWER & LIGHT \nCOMPANY FOR AN INCREASE IN \nELECTRIC BASE RATES AND \nMISCELLANEOUS TARIFF  \nCHANGES (FILED SEPTEMBER 18, 2009)",
+          "pdf_page": 1
+        },
+        {
+          "theme": "Affiliate / intercompany transactions",
+          "keyword": "affiliate",
+          "quote": "1. \nNo distributions that would cause Delmarva‟s equity capital to fall below \n40% of permanent capital; \n \n2. \nNo Delmarva participation in a money pool in which unregulated, non-\nutility businesses or operations also participate; \n \n3. \nEstablishment of separate credit facilities through solicitation processes \nthat are completely independent and wholly unconnected; \n \n4. \nEstablishment of a bankruptcy-remote special purpose entity or class of \npreferred stock to protect Delmarva in the event of a PHI bankruptcy; \n \n5. \nMaintenance of cash management systems for Delmarva distinct from PHI \nand any affiliate; \n \n6. \nthat inter-company loans, guarantees or credit support agreements with \nPHI or any affiliate or that create any expectation of any form of \nDelmarva support for non-utilities; \n \n7. \nMaintenance of accounting books and records using systems separate from \nthose of PHI and any affiliate; \n \n8. \nCommission access to all books, records, documents, data, board minutes, \npresentations and forecasts of the Company, PHI and all PHI subsidiaries \nand affiliates; \n \n9. \nNo pledge or use of Delmarva assets, financial support, or cash flow as \ncollateral for the benefit of any entity except Delmarva, and that any PHI \nand affiliate financing agreements and arrangements disclaim any informal \nrepresentation, commitment, or expectation of such support; \n \n10. \nAdvance Commission approval for any Delmarva asset sales exceeding \n$20 million; and \n11. \nAnnual reporting to address the status of Delmarva‟s compliance with \neach of the ring fencing requirements.",
+          "pdf_page": 141
+        },
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "collateral",
+          "quote": "1. \nNo distributions that would cause Delmarva‟s equity capital to fall below \n40% of permanent capital; \n \n2. \nNo Delmarva participation in a money pool in which unregulated, non-\nutility businesses or operations also participate; \n \n3. \nEstablishment of separate credit facilities through solicitation processes \nthat are completely independent and wholly unconnected; \n \n4. \nEstablishment of a bankruptcy-remote special purpose entity or class of \npreferred stock to protect Delmarva in the event of a PHI bankruptcy; \n \n5. \nMaintenance of cash management systems for Delmarva distinct from PHI \nand any affiliate; \n \n6. \nthat inter-company loans, guarantees or credit support agreements with \nPHI or any affiliate or that create any expectation of any form of \nDelmarva support for non-utilities; \n \n7. \nMaintenance of accounting books and records using systems separate from \nthose of PHI and any affiliate; \n \n8. \nCommission access to all books, records, documents, data, board minutes, \npresentations and forecasts of the Company, PHI and all PHI subsidiaries \nand affiliates; \n \n9. \nNo pledge or use of Delmarva assets, financial support, or cash flow as \ncollateral for the benefit of any entity except Delmarva, and that any PHI \nand affiliate financing agreements and arrangements disclaim any informal \nrepresentation, commitment, or expectation of such support; \n \n10. \nAdvance Commission approval for any Delmarva asset sales exceeding \n$20 million; and \n11. \nAnnual reporting to address the status of Delmarva‟s compliance with \neach of the ring fencing requirements.",
+          "pdf_page": 141
+        }
+      ]
+    },
+    "themes": [
+      "Affiliate / intercompany transactions",
+      "Cost of service & rates",
+      "Tariff administration & oversight"
+    ],
     "cost_to_customers": false
   },
   {
