@@ -957,11 +957,14 @@ function kv(label, value, muted) {
    target; the shareable form is routed state (`?open=<id>&finding=<n>`), because
    a bare "#f-<report>-<n>" anchor would collide with this app's own use of the
    fragment and decode to the default view. */
+// eLibrary's combined-PDF URL is a POST endpoint; its file-list page is the
+// human-facing source. Other regulators serve PDFs from extensionless URLs.
+const isPostOnlyPdf = (url) => /elibrary\.ferc\.gov.*\/DownloadPDF/i.test(url || "");
+const readableSourceUrl = (report) => isPostOnlyPdf(report.pdf_download_url)
+  ? report.source_page_url : (report.pdf_download_url || report.source_page_url);
+
 function sourcePageUrl(report, page) {
-  // eLibrary's combined-PDF URL is a POST endpoint; its file-list page is the
-  // human-facing source. Other regulators serve PDFs from extensionless URLs.
-  const url = /elibrary\.ferc\.gov.*\/DownloadPDF/i.test(report.pdf_download_url || "")
-    ? report.source_page_url : (report.pdf_download_url || report.source_page_url);
+  const url = readableSourceUrl(report);
   return url ? `${url.split("#")[0]}#page=${page}` : null;
 }
 
@@ -991,11 +994,10 @@ function findingNode(f, reportId, report) {
           return b;
         })()
       : null,
-    reportId && report && (report.source_page_url || report.pdf_download_url)
+    reportId && report && readableSourceUrl(report)
       ? el("a", {
           class: "finding-source",
-          href: (/elibrary\.ferc\.gov.*\/DownloadPDF/i.test(report.pdf_download_url || "") || !report.pdf_download_url)
-            ? report.source_page_url : report.pdf_download_url,
+          href: readableSourceUrl(report),
           target: "_blank", rel: "noopener",
           "aria-label": `Official source for finding ${f.index}: ${f.title}`,
           text: "Source ↗",
@@ -1239,7 +1241,7 @@ function threadNode(r, detail) {
   // POST endpoint, so it is never offered as a plain "Read document" link.
   const onELibrary = /elibrary\.ferc\.gov/i.test(detail.source_page_url || "");
   const sourceLabel = onELibrary ? "View on eLibrary ↗" : "View source ↗";
-  const postOnly = /elibrary\.ferc\.gov.*\/DownloadPDF/i.test(detail.pdf_download_url || "");
+  const postOnly = isPostOnlyPdf(detail.pdf_download_url);
   const footer = el("div", { class: "thread-footer" }, [
     el("a", { class: "btn-secondary primary", href: detail.source_page_url, rel: "noopener", target: "_blank", text: sourceLabel }),
     !postOnly && detail.pdf_download_url && detail.pdf_download_url !== detail.source_page_url
