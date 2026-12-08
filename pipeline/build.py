@@ -24,6 +24,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+from pipeline.publication import add_publication_args, publishable_reports
 from pipeline import config, llmstxt
 from pipeline.evidence import load_evidence
 from pipeline.models import AuditReport, DocumentEvidence
@@ -32,7 +33,6 @@ from pipeline.patterns import (
     descriptor_themes,
     finding_theme_text,
     is_ratepayer_harm,
-    load_reports,
     summarize,
 )
 
@@ -202,9 +202,10 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser(description="Bake docs/data/*.json for the static site")
     ap.add_argument("--out", type=Path, default=config.SITE_DATA_DIR)
+    add_publication_args(ap)
     args = ap.parse_args()
 
-    reports = load_reports(config.PROCESSED_DIR)
+    reports = publishable_reports(config.PROCESSED_DIR, exclude_untracked=args.exclude_untracked)
     # Scope: all FERC utility audits across the electric, gas, and oil sectors,
     # both financial (FA) and non-financial (PA). See CLAUDE.md.
     reports.sort(key=lambda r: (r.issued_date or date.min, r.id), reverse=True)

@@ -37,10 +37,8 @@ from pipeline import config, fetch
 from pipeline.extract import extract_pages, extract_html, pymupdf_pages
 from pipeline.models import AuditReport, ListingEntry, ReportText, SourceSeed
 from pipeline.state_structure import (
-    structure_ca_audit,
-    structure_mi_audit,
-    structure_mo_audit,
-    structure_tx_audit,
+    SEED_PARSERS,
+    seed_parser_name,
 )
 
 logger = logging.getLogger(__name__)
@@ -137,14 +135,22 @@ def fetch_doc(
 ) -> Path:
     """Download one source PDF to raw_dir/<id>.pdf. Raises SourceFetchError."""
     dest = raw_dir / f"{seed.id}.pdf"
+    # The cache is keyed by seed id, so record which URL filled it: a seed edited to
+    # point at a different document must not silently reuse the old bytes. A cache
+    # without this sidecar predates it and is trusted as before.
+    url_marker = dest.with_suffix(".pdf.url")
     if not force and dest.exists() and dest.stat().st_size > _MIN_PDF_BYTES:
-        return _return_cached(dest)
+        cached_url = url_marker.read_text(encoding="utf-8").strip() if url_marker.exists() else None
+        if cached_url is None or cached_url == seed.pdf_url:
+            return _return_cached(dest)
+        logger.info("%s: seed URL changed since the cached download — re-downloading", seed.id)
 
     def _save(content: bytes) -> Path:
         n = len(content)
         tmp = dest.with_suffix(".pdf.part")
         tmp.write_bytes(content)
         tmp.replace(dest)
+        url_marker.write_text(seed.pdf_url + "\n", encoding="utf-8")
         if n < _SUSPICIOUS_PDF_BYTES:
             logger.warning(
                 "downloaded %s but only %d bytes — possible placeholder/cover page; verify page 1",
@@ -324,18 +330,25 @@ def _fetch_elibrary_once(
     )
 
 
-def _fetch_html_once(session: requests.Session, seed: SourceSeed, raw_dir: Path) -> Path:
+def _fetch_html_once(
+    session: requests.Session, seed: SourceSeed, raw_dir: Path, *, force: bool = False
+) -> Path:
     """Fetch an HTML document from pdf_url and save it as .html file."""
     dest = raw_dir / f"{seed.id}.html"
-    if dest.exists():
-        logger.info("cached: %s", dest.name)
-        return dest
+    url_marker = dest.with_suffix(".html.url")  # same URL sidecar as fetch_doc's PDF cache
+    if not force and dest.exists():
+        cached_url = url_marker.read_text(encoding="utf-8").strip() if url_marker.exists() else None
+        if cached_url is None or cached_url == seed.pdf_url:
+            logger.info("cached: %s", dest.name)
+            return dest
+        logger.info("%s: seed URL changed since the cached download — re-downloading", seed.id)
 
     time.sleep(config.REQUEST_DELAY_SECONDS)
     resp = session.get(seed.pdf_url, timeout=30)
     resp.raise_for_status()
 
     dest.write_text(resp.text, encoding="utf-8")
+    url_marker.write_text(seed.pdf_url + "\n", encoding="utf-8")
     logger.info("downloaded %s (%d bytes)", dest.name, len(resp.text))
     return dest
 
@@ -349,6 +362,56 @@ def load_seed(path: Path) -> list[SourceSeed]:
     for seed in seeds:  # official-government-source guard (fail loud, like backfill's ferc.gov check)
         _assert_official_gov(seed)
     return seeds
+
+
+def parse_seed_document(seed: SourceSeed, pages: list, scanned: list[int]) -> AuditReport | None:
+    """The one parser dispatch for a ``parse=True`` seed document.
+
+    Ingestion (:func:`process_seed`) and targeted re-structuring
+    (``pipeline.structure --ids ... --overwrite``) both call this, so a reviewed
+    record is always re-parsed by the parser that produced it. The parser comes
+    from :func:`pipeline.state_structure.seed_parser_name`. Returns None when the
+    seed has no registered parser, or the parser finds nothing or fails; the
+    caller then keeps the record metadata-only.
+    """
+    name = seed_parser_name(seed)
+    if name is None:
+        if seed.parse:
+            logger.warning(
+                "%s: no findings parser for %s %r; metadata-only", seed.id, seed.jurisdiction, seed.doc_type,
+            )
+        return None
+    try:
+        return SEED_PARSERS[name](seed, pages, scanned)
+    except Exception as exc:  # noqa: BLE001 — parser miss falls back to metadata-only
+        logger.warning("%s parser failed for %s (%s) — metadata-only", name, seed.id, exc)
+        return None
+
+
+class SourceIdentityError(RuntimeError):
+    """A reviewed record's source document changed, or could not be read; it is left untouched.
+
+    ``written`` and ``no_pdf`` carry the tallies for the rest of the seed file, which
+    was still processed.
+    """
+
+    def __init__(self, message: str, *, written: int = 0, no_pdf: list[str] | None = None) -> None:
+        super().__init__(message)
+        self.written = written
+        self.no_pdf = no_pdf or []
+
+
+def _source_identity_changed(prior: dict, report: AuditReport) -> bool:
+    """True when the prior record names a different document than this run produced.
+
+    Compares the download URL, and the page count when both runs actually read a PDF
+    (a metadata-only pass without a fetch has page_count 0 and proves nothing).
+    """
+    prior_url = prior.get("pdf_download_url")
+    if prior_url and prior_url != report.pdf_download_url:
+        return True
+    prior_pages = prior.get("page_count") or 0
+    return bool(prior_pages and report.page_count and prior_pages != report.page_count)
 
 
 def process_seed(
@@ -368,9 +431,40 @@ def process_seed(
     logger.info("processing %d document(s) from %s", len(seeds), path.name)
     written = 0
     no_pdf: list[str] = []
+    identity_changed: list[str] = []
+    unreadable: list[str] = []
     for i, seed in enumerate(seeds, 1):
         logger.info("[%d/%d] %s — %s", i, len(seeds), seed.id, seed.company)
+        existing = processed_dir / seed.id / "report.json"
+        prior: dict = {}
+        if existing.exists():
+            try:
+                prior = json.loads(existing.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                # A reviewed record we cannot read must not be overwritten unseen.
+                logger.error("%s: existing report.json is unreadable (%s); left untouched", seed.id, exc)
+                unreadable.append(seed.id)
+                continue
+            if not isinstance(prior, dict):
+                logger.error("%s: existing report.json is not an object; left untouched", seed.id)
+                unreadable.append(seed.id)
+                continue
+        prior_findings = prior.get("finding_count", 0) or 0
+        prior_url = prior.get("pdf_download_url")
+        # The record names another document than the seed: never reuse a cached copy
+        # (it may predate the cache's URL sidecar) for this seed.
+        source_moved = bool(prior_url and prior_url != seed.pdf_url)
+        if prior_findings > 0 and prior_url and prior_url != seed.pdf_url:
+            # Reviewed findings belong to another document. Stop before downloading,
+            # so neither the raw cache nor text.json is replaced under the old record.
+            logger.error(
+                "%s: seed URL changed (%s -> %s); not touching %d reviewed findings",
+                seed.id, prior_url, seed.pdf_url, prior_findings,
+            )
+            identity_changed.append(seed.id)
+            continue
         page_count, scanned, pages = 0, [], []  # type: ignore[var-annotated]
+        text_json: str | None = None  # written only once the source identity checks pass
         pdf_path = None
         html_path = None
         try:
@@ -378,7 +472,7 @@ def process_seed(
                 # HTML documents (e.g., CPUC ERRA decisions) have fetch: false but parse: true.
                 # For these, fetch directly from the URL and extract as HTML.
                 if seed.parse:
-                    html_path = _fetch_html_once(session, seed, raw_dir)
+                    html_path = _fetch_html_once(session, seed, raw_dir, force=force or source_moved)
                     pages = extract_html(html_path)
                     page_count = len(pages)
                     scanned = []
@@ -392,7 +486,7 @@ def process_seed(
                         elib_session = fetch.make_session()
                     pdf_path = _fetch_elibrary_once(elib_session, seed, raw_dir, force=force)
                 else:
-                    pdf_path = fetch_doc(session, seed, raw_dir, force=force)
+                    pdf_path = fetch_doc(session, seed, raw_dir, force=force or source_moved)
                 pages = extract_pages(pdf_path)
                 page_count = len(pages)
                 scanned = [p.page for p in pages if p.is_image_only]
@@ -419,43 +513,13 @@ def process_seed(
                 parse_pages = pages  # Already extracted HTML pages
             else:
                 parse_pages = pymupdf_pages(pdf_path)
-            (out_dir / "text.json").write_text(
-                ReportText(
-                    id=seed.id, accession_number=seed.accession or seed.id,
-                    page_count=len(parse_pages), ocr_used=False,
-                    scanned_pages=[p.page for p in parse_pages if p.is_image_only],
-                    pages=parse_pages,
-                ).model_dump_json(indent=2),
-                encoding="utf-8",
-            )
-            try:
-                if seed.jurisdiction == "TX":
-                    report = structure_tx_audit(seed, parse_pages, scanned)
-                elif seed.jurisdiction == "PA":
-                    report = structure_mo_audit(seed, parse_pages, scanned)
-                elif seed.jurisdiction == "MI":
-                    report = structure_mi_audit(seed, parse_pages, scanned)
-                elif seed.jurisdiction == "CA" and "erra" in (seed.doc_type or "").lower():
-                    # structure_ca_audit's marker-based parser (parse_ca_erra_findings)
-                    # is built for ERRA reasonableness-decision prose ("We find that...",
-                    # "is ordered") and garbles when pointed at other CA doc types — it
-                    # matched CPUC boilerplate ("This audit report is intended solely for
-                    # the information and use of...") as a "finding" on 2 Utility Audits
-                    # Branch balancing-accounts audits that had parse=True left on by
-                    # mistake. Gate on doc_type so a stray parse=True on a non-ERRA CA
-                    # seed can't reproduce this. See ISSUES.md 2026-08-09.
-                    report = structure_ca_audit(seed, parse_pages, scanned)
-                else:
-                    # NJ included here: its M&O/affiliate audits use the Overland
-                    # "Comprehensive Listing" (PSE&G) or no consolidated list at all
-                    # (Liberty: JCP&L/ACE/NJNG) — structure_mo_audit parses the former
-                    # verbatim and returns None for the latter so they fall back to
-                    # metadata-only. (The old marker-based structure_nj_audit harvested
-                    # TOC dotted-leader lines as hundreds of garbled "findings" — see
-                    # ISSUES.md 2026-06-23.)
-                    report = structure_mo_audit(seed, parse_pages, scanned)
-            except Exception as exc:  # noqa: BLE001 — parser miss falls back to metadata-only
-                logger.warning("parse failed for %s (%s) — metadata-only", seed.id, exc)
+            text_json = ReportText(
+                id=seed.id, accession_number=seed.accession or seed.id,
+                page_count=len(parse_pages), ocr_used=False,
+                scanned_pages=[p.page for p in parse_pages if p.is_image_only],
+                pages=parse_pages,
+            ).model_dump_json(indent=2)
+            report = parse_seed_document(seed, parse_pages, scanned)
             if report is None:
                 logger.info("%s: parse yielded no findings — metadata-only", seed.id)
 
@@ -472,23 +536,44 @@ def process_seed(
         # writing metadata-only over a richer report — clobbered ComEd, BGE (17 findings),
         # PSE&G, etc.). If THIS run produced no findings but an existing report.json has
         # some, the existing one was structured by another stage — preserve it.
-        existing = out_dir / "report.json"
-        if report.finding_count == 0 and existing.exists():
-            try:
-                prior = json.loads(existing.read_text(encoding="utf-8"))
-            except Exception:  # noqa: BLE001 — unreadable prior: fall through and overwrite
-                prior = {}
-            if prior.get("finding_count", 0) > 0:
-                logger.warning(
-                    "%s: keeping existing %d-finding report.json — this metadata-only "
-                    "pass would have clobbered findings structured by another stage",
-                    seed.id, prior["finding_count"],
-                )
-                written += 1
-                continue
+        if prior_findings > 0 and _source_identity_changed(prior, report):
+            # Reviewed findings belong to a different document than this run read —
+            # neither keep them nor overwrite them with a fresh parse; stop for a curator.
+            logger.error(
+                "%s: source identity changed (url %s -> %s, pages %s -> %s); "
+                "not touching %d reviewed findings",
+                seed.id, prior.get("pdf_download_url"), report.pdf_download_url,
+                prior.get("page_count"), report.page_count, prior_findings,
+            )
+            identity_changed.append(seed.id)
+            continue
+        if text_json is not None:
+            (out_dir / "text.json").write_text(text_json, encoding="utf-8")
+        if report.finding_count == 0 and prior_findings > 0:
+            logger.warning(
+                "%s: keeping existing %d-finding report.json — this metadata-only "
+                "pass would have clobbered findings structured by another stage",
+                seed.id, prior_findings,
+            )
+            written += 1
+            continue
         existing.write_text(report.model_dump_json(indent=2), encoding="utf-8")
         logger.info("ingested %s (%d pages, %s)", seed.id, page_count, kind)
         written += 1
+    problems = []
+    if identity_changed:
+        problems.append(
+            f"{len(identity_changed)} reviewed record(s) now point at a different source document: "
+            f"{', '.join(identity_changed)}. Restore the original seed URL, or, after reviewing the "
+            "new document, move the old record out of data/processed and rerun this seed."
+        )
+    if unreadable:
+        problems.append(
+            f"{len(unreadable)} existing record(s) could not be read: {', '.join(unreadable)}. "
+            "Restore them from Git before rerunning."
+        )
+    if problems:
+        raise SourceIdentityError(" ".join(problems), written=written, no_pdf=no_pdf)
     return written, no_pdf
 
 
@@ -511,10 +596,15 @@ def main() -> None:
 
     total_written = 0
     total_no_pdf: list[str] = []
+    identity_errors: list[str] = []
     for sp in seed_paths:
-        written, no_pdf = process_seed(
-            sp, raw_dir=config.RAW_DIR, processed_dir=config.PROCESSED_DIR, force=args.force
-        )
+        try:
+            written, no_pdf = process_seed(
+                sp, raw_dir=config.RAW_DIR, processed_dir=config.PROCESSED_DIR, force=args.force
+            )
+        except SourceIdentityError as exc:
+            identity_errors.append(f"{sp.name}: {exc}")
+            written, no_pdf = exc.written, exc.no_pdf
         total_written += written
         total_no_pdf += no_pdf
 
@@ -524,6 +614,8 @@ def main() -> None:
     )
     for sid in total_no_pdf:
         logger.warning("  no PDF fetched (record still written from seed): %s", sid)
+    if identity_errors:
+        raise SourceIdentityError("; ".join(identity_errors))
 
 
 if __name__ == "__main__":

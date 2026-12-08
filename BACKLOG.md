@@ -45,6 +45,18 @@ Built a separate static transmission view: annual FERC completed line miles by p
 
 **Next, in order:** large-load cost allocation timeline (21 documents), asset-base/accounting ledger (19), reliability implementation timeline (25), and fuel-cost recovery tracker (31). These are proposals with reproducible evidence inventories, not completed analyses. Final-order attribution, like-for-like amount roles and outcome metrics remain prerequisites. Exact Yes Energy bands and spending through 2025 require a suitable published dataset; do not substitute total-utility CapEx or planned line additions.
 
+## Done 2026-12-03 — publication safety and three new states
+
+User asked to continue the backlog and add documents. Backlog P0/P1 items: public stages publish only Git-indexed records and stop on anything else (`pipeline/publication.py`); generated `reports.json`/`findings.csv` must match the approved records exactly; form detection no longer reads a page number as “Form 32”. The generic FERC parser was confirmed to reproduce the curated FA25-3/FA25-4 recommendations; footnote bleed in two summaries remains (ISSUES.md).
+
+Documents: **497 total; 48 jurisdictions.** Added first records for Iowa (IPL RPU-2023-0002 subsequent proceeding order, Aug 26, 2026), Alabama (Alabama Power Rate RSE refund order, Feb 5, 2019) and Hawaii (HECO 2008-0083 second interim decision, Feb 19, 2010), all metadata-only. Each was independently re-downloaded, hash-matched, caption-checked and live-verified. NC, NH and AK official hosts returned 403 to scripted clients; NV dockets need a browser session. Logged in `data/ingest_manifest.jsonl` with next targets.
+
+2026-12-07 (second pass): **527 documents.** +4 Kentucky PSC documents (EKPC 2010 management audit; LG&E/Duke two-year FAC review orders; Kentucky Power 2025-00257 rate order); dates on the three orders read from image-only ENTERED stamps. Tennessee, South Dakota and North Dakota not yet searched. +4 Maryland PSC rate-case orders (Pepco 9702; Delmarva 9424, 9455; Columbia Gas 9664), same verification. Blocked or unreachable to scripts: Connecticut `dpuc.state.ct.us`, Maryland DMS case pages (403), Rhode Island `ripuc.ri.gov` dockets (403); Oklahoma `imaging.occ.ok.gov` URLs from search returned 404. Earlier in this pass: +13 metadata-only documents from four Sonnet source-finder agents, each PDF re-downloaded, hash-matched and caption/date-checked (Arizona dates read from the handwritten attestation page images): LA fuel adjustment clause audits (Cleco X/U-36644 report + order, Entergy Louisiana U-34109, SWEPCO U-35173); AZ TEP Decision 73912 and UNS Electric Decision 75697; DE Delmarva Orders 8011, 8465, 8397; NE Black Hills NG-119 Bates White audit + closing order and NG-124 settlement order; MT NorthWestern Order 7522h. Blocked to scripts (403 or JavaScript-only, not bypassed): Maine `maine.gov/mpuc`, Massachusetts `mass.gov` DPU, Vermont `puc.vermont.gov`/ePUC, Mississippi `mpus.ms.gov`, Colorado PUC pages, Nevada PUCN postbacks. Not taken: Colorado 21A-0192EG recommended decision R22-0279 (ALJ recommendation; the Commission's decision on exceptions was not found); Nebraska NG-119 Horne accounting-procedures report (3 pp, candidate). The Cleco audit report is a 65-page consultant fuel audit with an OCR text layer — a candidate for a validated findings parser.
+
+2026-12-07: **506 documents.** +6 Rocky Mountain Power orders (Idaho ECAM PAC-E-24-05/25-04/25-05; Utah 24-035-04 review and settlement orders), each re-downloaded, hash-matched and caption-checked, metadata-only. Retried and still unavailable: HECO 2008-0083 final order, 2019-0085 management audit and ECRC D&O 40044 (`dms.puc.hawaii.gov` timed out; the new `hpuc.my.site.com` system is script-only inaccessible); IA INU-2026-0002 (JavaScript-only `efs.iowa.gov`, no document found); WY 20000-671-ER-24 (`dms.wyo.gov` needs interactive lookup; copies only on non-official hosts).
+
+**Next (med):** browser-capture named NC/NH/AK/NV orders (`fetch:false`); IA INU-2026-0002, HECO 2008-0083 final order / 2019-0085 audit / ECRC D&O 40044 and WY 20000-671-ER-24 — all need browser capture.
+
 ## Done 2026-11-28 — state coverage, shorter paths and slim agent rules
 
 User requested more verified state evidence and real-case preflight tests, a return route to the explorer, faster access to reports/sources on mobile/tablet/desktop, UAT/performance/stability measurements, and one short AGENTS.md with CLAUDE.md as its wrapper. [Plan](docs/state-coverage-ux-plan.md). Work is isolated from the other Claude session; open a new PR after verification. Four Massachusetts/Vermont orders and seven reviewed annotations are added; all earlier report/catalog entries are preserved. Reports and official sources are visible sooner, all five collections are reachable without a sideways swipe, and both tools return to the explorer. CLAUDE.md imports the shared 8.8 KB agent guide. A reproduced PDF CPU-limit failure is corrected within the existing wall-clock bound. [Validation](docs/state-coverage-validation-2026-11-28.md). Follow-up: expand curated source depth and measure relevance/time with a human reviewer.
@@ -80,6 +92,21 @@ User-authorized sequence: display and expand cited dollar amounts; make extracti
 This earlier 427-document checkpoint precedes integration with PR #19. The brief and private preflight are now implemented above; typed amount comparisons remain future work. Earlier validation: [validation record](docs/validation-2026-11-28.md).
 
 ## ⭐ Prioritized queue (reprioritized 2026-06-22)
+## Navigation review follow-ups — filed 2026-12-07
+
+From [the 2026-12-07 navigation review](docs/navigation-review-2026-12-07.md); re-measure each with `scripts/interaction_cost.py` (before/after, all three widths).
+Shipped the same day: per-finding source links, source actions first, document details collapsed, jurisdiction/eLibrary label fix, inert closed filter sheet, 44px tablet targets.
+
+| Priority | Change | Measured now (mobile / tablet / desktop) | Keep |
+| --- | --- | --- | --- |
+| **High** | Search, state and company carry across collections; an "All" scope with per-tab match counts | Dominion across 3 collections 8/8/8; all VA documents 14/12/6 | Collection keys, labels on every card; load other collections' findings only when searching |
+| **High** | Show which finding matched a search, linking to it | keyword → finding + source 11/7/7 | Verbatim text |
+| **High** | Topic select next to State; vertical list on touch | topic pattern 16/6/4 (10 sideways swipes on phones) | Plain counts, never scores; non-compliance caveat |
+| **Med** | Shorter above-results area on phones: short tab labels, move summary/trends/how-to/coverage to About, drop `patterns.json` from first paint | first report 0.62 screens down on phones | Honesty labels |
+| **Med** | Results before the filter rail in the desktop DOM | 77 Tab presses to the first report on desktop | Visual layout |
+| **Med** | One shared header and product name on every page (name is a curator decision) | Transmission 5/3/5 | — |
+| **Low** | Source column in the ledger | ~4–5 interactions from a ledger row to its source | One line per row |
+
 ## Current priorities — 2026-09-24
 
 This queue supersedes the historical ordering below. [Stocktake](docs/stocktake-2026-09-24.md)
@@ -91,12 +118,14 @@ Seven-state refresh added 14 official PDFs (VA1, TX2, PA3, NY1, OH1, GA3, OR3),
 including the 2026 PECO MEI. Reusable discovery and review receipts shipped;
 [coverage and remaining seams](docs/state-expansion-2026-09-24.md).
 
-1. **P0: publication and rerun safety.** Approved-record inventory gate; discovery candidates
-   cannot publish; unify `sources`/`structure` dispatch; reject changed source identity rather
-   than preserving stale findings. Keep original untracked records outside builds meanwhile.
+1. **P0: publication and rerun safety.** ✅ 2026-12-03: approved-record inventory gate — public
+   stages publish only Git-indexed records and stop on unapproved ones, so discovery candidates
+   cannot publish (`pipeline/publication.py`, `tests/test_publication.py`). ✅ 2026-12-03: a re-ingest whose seed now names a different document (URL, or page count
+   when both runs read the PDF) stops with `SourceIdentityError` instead of preserving stale
+   findings (or overwriting them with a fresh parse), and leaves the reviewed record untouched; public stages also stop when an approved record was rewritten since staging. ✅ The raw PDF cache records the URL that filled it and re-downloads when a seed's URL changes; public stages share one `--exclude-untracked` flag. ✅ 2026-12-07: one parser dispatch — `structure --ids … --overwrite` re-parses a seed record with `sources.parse_seed_document`, the parser ingestion used, and leaves the record unchanged when that parser finds nothing (8/8 cached PA/MI/TX/CA records reproduce their committed counts). ✅ 2026-12-07: parser set consolidated — every seed routes through `state_structure.SEED_PARSERS` (`management_audit`, `cpuc_findings_of_fact`) or stays metadata-only; the unreachable `structure.py` state parsers and the unused TX/MI parsers are removed, `parse=true` now marks exactly the 15 seeds whose records carry parsed findings, and `tests/test_seed_parsers.py` holds that mapping. Keep original untracked records outside builds meanwhile.
 2. **P1: extraction and provenance.** Snapshot-tested boundaries, `DAA’s` recommendation intros,
    correct Form 549D/scope classification; PDF hashes, parser versions and quote page ranges;
-   distinct partial/unreadable/not-attempted states; generated CSV/JSON parity gate. Preserve
+   distinct partial/unreadable/not-attempted states; ✅ generated CSV/JSON parity gate (2026-12-03). Preserve
    the three curated September-refresh records until generic reruns reproduce their receipts.
 3. **P1: insight semantics (approval required).** Separate descriptor tags from finding evidence,
    facts from violations, and customer-cost direction from topic. PacifiCorp underbilling must
@@ -445,24 +474,9 @@ See detailed plan: `docs/SCALE_THREE_STATES_PHASED_PLAN.md`
 
 ---
 
-### 4. MI Liberty Findings Parser Refinement (3.5 hours, MEDIUM-LOW priority)
+### 4. ~~MI Liberty Findings Parser Refinement~~ (retired 2026-12-07)
 
-**[MEDIUM-LOW] Scope: Extract true audit findings instead of chapter headers. Quality improvement +10–20 findings.**
-
-See detailed plan: `docs/MI_PARSER_REFINEMENT_PHASED_PLAN.md`
-
-Current: 4 MI audits extract 22 findings (mostly chapter/section headers, not audit findings).  
-Root cause: Regex patterns capture structural markers instead of true audit findings.  
-Goal: Identify real "Finding N:" markers in text; extract substantive findings ("The utility did not..." style).
-
-**Phases:**
-1. Document Analysis (45 min): Understand MI audit structure, find true-finding markers
-2. Regex Refinement (1.5 hours): Update parse_mi_findings(); add unit test
-3. Re-extraction (1 hour): Run updated parser on all 4 MI audits
-4. Testing (30 min): Full pipeline + test suite validation
-5. Commit (15 min): Clean commit with improved data quality
-
-**Success:** MI findings now extract meaningful audit content, finding_count reasonable (5–10 per audit), zero regressions, 1 commit.
+The MI parser harvested chapter and table-of-contents lines, and no committed MI record used it; it was removed and the 4 MI seeds are metadata-only. A future MI parser should start from a structural anchor in the Liberty reports (see `docs/MI_PARSER_REFINEMENT_PHASED_PLAN.md` for the earlier analysis) and register in `state_structure.SEED_PARSERS`.
 
 **Optional expansion:** Apply same method to NJ Liberty audits (4 docs, currently metadata-only) → additional 50–100 findings.
 
