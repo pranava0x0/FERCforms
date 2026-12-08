@@ -25,8 +25,10 @@ remain visible; December 8 is the new view/source-assessment review date.
   a full-act legal review. H.R. 11213 is a separately labeled introduced proposal.
   Canonical receipts retain original capture dates; live-check dates are in logs.
 
-The broader browser-suite result and independent review are recorded on the PR
-before merge. Optional-cache skips are not passes; financial API validation was
+The full existing browser suite completed with 288 passes and 15 optional public-PDF
+cache skips. Three added access-budget checks also pass (291 distinct browser checks
+passed overall). Independent review is recorded on the PR before merge. Optional-cache
+skips are not passes; financial API validation was
 completed in the preceding merged work, not rerun or re-dated by this view change.
 
 ## Paths to useful information
