@@ -1,0 +1,217 @@
+{
+  "evaluated_at": "2026-12-07",
+  "scope": "Local headless Chromium (Playwright 1.x); public corpus of 523 documents; official links checked for absolute URLs but not followed; settle 900 ms after each step",
+  "method": "scripts/interaction_cost.py; total = taps + types + vertical swipes (75% of visible band) + horizontal swipes + navigations",
+  "before_commit": "e2412a1",
+  "tasks": {
+    "first_report": {
+      "mobile": {
+        "before": 0,
+        "after": 0
+      },
+      "tablet": {
+        "before": 0,
+        "after": 0
+      },
+      "desktop": {
+        "before": 0,
+        "after": 0
+      },
+      "question": "What is the newest report in the library?"
+    },
+    "report_source_pdf": {
+      "mobile": {
+        "before": 1,
+        "after": 1
+      },
+      "tablet": {
+        "before": 1,
+        "after": 1
+      },
+      "desktop": {
+        "before": 1,
+        "after": 1
+      },
+      "question": "Open the official source of the newest report."
+    },
+    "finding_with_source": {
+      "mobile": {
+        "before": 19,
+        "after": 5
+      },
+      "tablet": {
+        "before": 10,
+        "after": 5
+      },
+      "desktop": {
+        "before": 11,
+        "after": 4
+      },
+      "question": "Read finding 1 of the Niagara Mohawk FA25-3 audit and open its official source."
+    },
+    "cited_amount_page": {
+      "mobile": {
+        "before": 9,
+        "after": 9
+      },
+      "tablet": {
+        "before": 6,
+        "after": 5
+      },
+      "desktop": {
+        "before": 6,
+        "after": 5
+      },
+      "question": "Check the page-cited dollar quote behind the largest amount."
+    },
+    "older_report_last_finding": {
+      "mobile": {
+        "before": 16,
+        "after": 16
+      },
+      "tablet": {
+        "before": 9,
+        "after": 9
+      },
+      "desktop": {
+        "before": 10,
+        "after": 9
+      },
+      "question": "Read the last finding of Georgia Power's 2017 audit (FA15-6) and its source."
+    },
+    "finding_by_keyword": {
+      "mobile": {
+        "before": 15,
+        "after": 11
+      },
+      "tablet": {
+        "before": 9,
+        "after": 7
+      },
+      "desktop": {
+        "before": 10,
+        "after": 7
+      },
+      "question": "Find a membership-dues finding and its source."
+    },
+    "pattern_topic": {
+      "mobile": {
+        "before": 16,
+        "after": 16
+      },
+      "tablet": {
+        "before": 6,
+        "after": 6
+      },
+      "desktop": {
+        "before": 4,
+        "after": 4
+      },
+      "question": "Which FERC audits raise membership dues, and how often?"
+    },
+    "pattern_top": {
+      "mobile": {
+        "before": 3,
+        "after": 3
+      },
+      "tablet": {
+        "before": 1,
+        "after": 1
+      },
+      "desktop": {
+        "before": 1,
+        "after": 1
+      },
+      "question": "What is the most common FERC audit issue?"
+    },
+    "state_documents_va": {
+      "mobile": {
+        "before": 14,
+        "after": 14
+      },
+      "tablet": {
+        "before": 12,
+        "after": 12
+      },
+      "desktop": {
+        "before": 6,
+        "after": 6
+      },
+      "question": "Show all of Virginia's documents."
+    },
+    "company_across": {
+      "mobile": {
+        "before": 8,
+        "after": 8
+      },
+      "tablet": {
+        "before": 8,
+        "after": 8
+      },
+      "desktop": {
+        "before": 8,
+        "after": 8
+      },
+      "question": "Everything held on Dominion across collections."
+    },
+    "transmission_chart": {
+      "mobile": {
+        "before": 5,
+        "after": 5
+      },
+      "tablet": {
+        "before": 3,
+        "after": 3
+      },
+      "desktop": {
+        "before": 5,
+        "after": 5
+      },
+      "question": "Open the transmission spending chart."
+    },
+    "large_load_entry": {
+      "mobile": {
+        "before": 5,
+        "after": 5
+      },
+      "tablet": {
+        "before": 3,
+        "after": 3
+      },
+      "desktop": {
+        "before": 4,
+        "after": 4
+      },
+      "question": "Read the first large-load cost-allocation entry."
+    },
+    "deep_link_finding": {
+      "mobile": {
+        "before": 0,
+        "after": 0
+      },
+      "tablet": {
+        "before": 0,
+        "after": 0
+      },
+      "desktop": {
+        "before": 0,
+        "after": 0
+      },
+      "question": "Open a shared link to finding 3 of FA25-3."
+    }
+  },
+  "keyboard_tabs_to_first_report": {
+    "mobile": {
+      "before": 76,
+      "after": 14
+    },
+    "tablet": {
+      "before": 77,
+      "after": 17
+    },
+    "desktop": {
+      "before": 75,
+      "after": 77
+    }
+  }
+}

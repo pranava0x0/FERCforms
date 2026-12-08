@@ -92,6 +92,21 @@ User-authorized sequence: display and expand cited dollar amounts; make extracti
 This earlier 427-document checkpoint precedes integration with PR #19. The brief and private preflight are now implemented above; typed amount comparisons remain future work. Earlier validation: [validation record](docs/validation-2026-11-28.md).
 
 ## ⭐ Prioritized queue (reprioritized 2026-06-22)
+## Navigation review follow-ups — filed 2026-12-07
+
+From [the 2026-12-07 navigation review](docs/navigation-review-2026-12-07.md); re-measure each with `scripts/interaction_cost.py` (before/after, all three widths).
+Shipped the same day: per-finding source links, source actions first, document details collapsed, jurisdiction/eLibrary label fix, inert closed filter sheet, 44px tablet targets.
+
+| Priority | Change | Measured now (mobile / tablet / desktop) | Keep |
+| --- | --- | --- | --- |
+| **High** | Search, state and company carry across collections; an "All" scope with per-tab match counts | Dominion across 3 collections 8/8/8; all VA documents 14/12/6 | Collection keys, labels on every card; load other collections' findings only when searching |
+| **High** | Show which finding matched a search, linking to it | keyword → finding + source 11/7/7 | Verbatim text |
+| **High** | Topic select next to State; vertical list on touch | topic pattern 16/6/4 (10 sideways swipes on phones) | Plain counts, never scores; non-compliance caveat |
+| **Med** | Shorter above-results area on phones: short tab labels, move summary/trends/how-to/coverage to About, drop `patterns.json` from first paint | first report 0.62 screens down on phones | Honesty labels |
+| **Med** | Results before the filter rail in the desktop DOM | 77 Tab presses to the first report on desktop | Visual layout |
+| **Med** | One shared header and product name on every page (name is a curator decision) | Transmission 5/3/5 | — |
+| **Low** | Source column in the ledger | ~4–5 interactions from a ledger row to its source | One line per row |
+
 ## Current priorities — 2026-09-24
 
 This queue supersedes the historical ordering below. [Stocktake](docs/stocktake-2026-09-24.md)
