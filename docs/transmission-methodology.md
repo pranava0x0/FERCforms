@@ -118,3 +118,25 @@ Numeric-data follow-up verification: 416 unit tests passed (10 optional-cache sk
 All **18,670 held facts, 2,638 filings and 26 source columns** agree with the official JSON API after exact type normalization. The unique four-column sort removed the observed pagination ambiguity; all **187 pages** have receipts. Fifteen nil facts, six missing selected totals, 194 older matching filings and source reconciliation gaps remain explicit. No financial observations changed in the new export. EIA's **15 annual values** reconcile with **60 quarters**, and a fresh second API request matched the saved values. All 16 mileage PDFs and eight large-load PDFs also matched held hashes.
 
 Before integrating current main: **445 unit checks passed**, ten optional-cache checks skipped, and **15 transmission/large-load browser checks passed**. The full integrated suite and independent PR review are recorded in the pull request.
+
+## Account trends and utility drilldowns (December 8, 2026)
+
+The [account explorer](transmission-accounts.html) uses the same validated Form 1
+snapshot. Annual shares pair an account and a reported total within the same
+selected filing. A utility missing either is excluded from that account's aggregate;
+the displayed denominator is the sum of totals for those exact respondents. Different
+accounts may have different populations, so their shares must not be added.
+Zero values remain zero, absent observations remain null, negative additions remain
+negative, and a nonpositive denominator has no displayed share. Values above 100%
+are not capped. A utility drilldown retains available facts even when its total is
+missing; it shows the filing ID, acceptance timestamp, footnote flag and total less
+available component amounts. A zero difference does not prove complete reporting.
+The utility selector uses the latest held company name for each CID, while CSV and
+deferred JSON retain each filing's reported name.
+
+The overview is generated separately from utility detail, fetched only when needed.
+Its SHA-256 binds the detail to the same snapshot. Stale asynchronous responses
+cannot replace a later selection; failures clear the old values and remain visible.
+This is an accounting view, not a fixed panel, project ledger or construction-cost
+estimate. [BAAJA tool assessment](baaja-tool-assessment.md) identifies the additional
+project, tariff and engineering evidence needed for statutory questions.
