@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where transmission additions go | FERC Document Analysis</title>
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/transmission.css">
+<script>try{const t=localStorage.getItem('ferc-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<script type="module" src="js/transmission-accounts.mjs"></script>
+<style>.tx-controls label{max-width:100%}.tx-controls select{max-width:100%}#account-chart{width:100%;min-width:650px;display:block}#account-chart text{fill:var(--text-muted);font:14px var(--font-sans)}#account-chart .grid{stroke:var(--rule)}#account-chart rect{fill:var(--cat-1)}#account-chart .negative{fill:var(--cat-4)}#account-panel{scroll-margin-top:150px}</style>
+</head><body>
+<a class="skip-link" href="#account-panel">Skip to accounts</a>
+<header class="site-header"><a href="index.html" class="tx-home">FERC Document Analysis</a><nav aria-label="Tools"><a href="transmission.html">Transmission</a><a href="large-load.html">Large loads</a><button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" type="button">◐</button></nav></header>
+<main class="tx-shell"><div class="tx-eyebrow">Transmission accounts · 2011–2025</div><h1>Where do additions go?</h1>
+<p class="tx-deck">Follow station equipment, conductors and other reported accounts across years and utilities.</p>
+<p id="status" role="status">Loading account coverage…</p><p id="error" role="alert" hidden></p>
+<section class="tx-panel" id="account-panel" hidden aria-labelledby="account-heading">
+<h2 id="account-heading">Station equipment</h2><p id="scope"></p>
+<div class="tx-controls"><label>Account<select id="account"></select></label><label>Utility<select id="utility"><option value="all">All reporting utilities</option></select></label></div>
+<p class="tx-note">Nominal dollars. A negative value is retained as reported. Missing accounts are not zero. An account is an accounting category: station additions do not establish new substations, and conductor additions do not establish new lines.</p>
+<div class="tx-chart-scroll" tabindex="0" role="region" aria-label="Account additions chart; scroll horizontally on narrow screens"><svg id="account-chart" viewBox="0 0 1000 340" role="img" aria-labelledby="chart-title chart-desc"></svg></div>
+<p id="coverage" aria-live="polite"></p>
+<p class="tx-note">Share uses the total from the same utilities reporting both this account and a total in that year. Shares are not additive across accounts with different reporting populations. A nonpositive denominator has no share. Coverage changes; this is not a fixed utility panel.</p>
+<div class="tx-table-scroll" tabindex="0" role="region" aria-label="Account values and filing details"><table id="values"><caption>Exact nominal dollars. A dash means unreported or unavailable. Shares are rounded to one decimal. Source totals are not forced to equal available components.</caption><thead></thead><tbody></tbody></table></div>
+<p id="filing-note" class="tx-note">Select a utility for filing identifiers, acceptance dates, footnote indicators and reconciliation differences.</p>
+<a href="data/transmission_accounts.csv" download>Download utility and account CSV</a>
+</section>
+<section class="tx-method"><h2>What these records can tell us</h2><p>These are transmission plant additions from FERC dataset 44, using the latest matching filing per CID and year. A later filing with no matching transmission facts cannot be detected here. A utility with a missing total is excluded from aggregate shares; its available account facts remain visible in the utility view.</p><p>Filing footnotes are not supplied by this dataset. A marked value requires reading the complete filing. The difference column subtracts all available components from the reported total; missing accounts can explain a gap. Zero difference is not proof of complete reporting.</p><p id="provenance"></p><a id="source">Open the official dataset and filing guidance</a><p><a href="transmission-methodology.md">Methods and refresh commands</a> · <a href="baaja-tool-assessment.md">BAAJA provisions: tools and data gaps</a></p></section>
+<footer class="tx-footer"><a href="transmission.html">Back to transmission trends</a><a href="large-load.html">Large-load cost allocation</a></footer>
+<noscript><a href="data/transmission_accounts.csv">Download the utility and account records</a>.</noscript>
+</main></body></html>
