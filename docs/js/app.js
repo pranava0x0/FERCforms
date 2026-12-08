@@ -957,11 +957,14 @@ function kv(label, value, muted) {
    target; the shareable form is routed state (`?open=<id>&finding=<n>`), because
    a bare "#f-<report>-<n>" anchor would collide with this app's own use of the
    fragment and decode to the default view. */
+// eLibrary's combined-PDF URL is a POST endpoint; its file-list page is the
+// human-facing source. Other regulators serve PDFs from extensionless URLs.
+const isPostOnlyPdf = (url) => /elibrary\.ferc\.gov.*\/DownloadPDF/i.test(url || "");
+const readableSourceUrl = (report) => isPostOnlyPdf(report.pdf_download_url)
+  ? report.source_page_url : (report.pdf_download_url || report.source_page_url);
+
 function sourcePageUrl(report, page) {
-  // eLibrary's combined-PDF URL is a POST endpoint; its file-list page is the
-  // human-facing source. Other regulators serve PDFs from extensionless URLs.
-  const url = /elibrary\.ferc\.gov.*\/DownloadPDF/i.test(report.pdf_download_url || "")
-    ? report.source_page_url : (report.pdf_download_url || report.source_page_url);
+  const url = readableSourceUrl(report);
   return url ? `${url.split("#")[0]}#page=${page}` : null;
 }
 
@@ -990,6 +993,15 @@ function findingNode(f, reportId, report) {
           });
           return b;
         })()
+      : null,
+    reportId && report && readableSourceUrl(report)
+      ? el("a", {
+          class: "finding-source",
+          href: readableSourceUrl(report),
+          target: "_blank", rel: "noopener",
+          "aria-label": `Official source for finding ${f.index}: ${f.title}`,
+          text: "Source ↗",
+        })
       : null,
   ]);
   const parts = [head];
@@ -1178,7 +1190,7 @@ function threadNode(r, detail) {
   if (r.audit_period) rows.push(...kv("Audit period", r.audit_period, false));
   if (r.audit_type) rows.push(...kv("Audit type", _ABBR[r.audit_type] || r.audit_type, false));
   if (r.doc_type) rows.push(...kv("Document type", cap(r.doc_type), false));
-  rows.push(...kv("Jurisdiction", detail.jurisdiction || "—", !detail.jurisdiction));
+  rows.push(...kv("Jurisdiction", r.jurisdiction || "—", !r.jurisdiction));
   if (r.functions && r.functions.length) rows.push(...kv("Function(s)", r.functions.map(cap).join(", "), false));
   if (r.forms && r.forms.length) rows.push(...kv("FERC forms", r.forms.map((f) => "No. " + f).join(", "), false));
   if (detail.page_count > 0) rows.push(...kv("Pages", String(detail.page_count), false));
@@ -1186,7 +1198,10 @@ function threadNode(r, detail) {
   // between absence-of-data and absence-of-issues.
   if (detail.captured_at) rows.push(...kv("Captured", fmtDate(detail.captured_at), false));
   rows.push(...kv("Source", r.source || detail.source_note || "Not stated", !(r.source || detail.source_note)));
-  const root = el("div", { class: "thread-root" }, [el("dl", {}, rows)]);
+  const root = el("details", { class: "thread-root" }, [
+    el("summary", { text: "Document details" }),
+    el("dl", {}, rows),
+  ]);
 
   const findings = (detail.findings || []).length
     ? el("div", {}, detail.findings.map((f) => findingNode(f, r.id, {...r, ...detail})))
@@ -1222,10 +1237,14 @@ function threadNode(r, detail) {
 
   // E1 — the source triplet leads (ProPublica's per-filing pattern): the official
   // document first, then the ways to carry it away.
-  const sourceLabel = detail.jurisdiction === "FERC" ? "View on eLibrary ↗" : "View source ↗";
+  // Labels follow the URL, not a jurisdiction field: eLibrary's DownloadPDF is a
+  // POST endpoint, so it is never offered as a plain "Read document" link.
+  const onELibrary = /elibrary\.ferc\.gov/i.test(detail.source_page_url || "");
+  const sourceLabel = onELibrary ? "View on eLibrary ↗" : "View source ↗";
+  const postOnly = isPostOnlyPdf(detail.pdf_download_url);
   const footer = el("div", { class: "thread-footer" }, [
     el("a", { class: "btn-secondary primary", href: detail.source_page_url, rel: "noopener", target: "_blank", text: sourceLabel }),
-    detail.jurisdiction !== "FERC" && detail.pdf_download_url && detail.pdf_download_url !== detail.source_page_url
+    !postOnly && detail.pdf_download_url && detail.pdf_download_url !== detail.source_page_url
       ? el("a", { class: "btn-secondary", href: detail.pdf_download_url, rel: "noopener", target: "_blank", text: "Read document ↗" })
       : null,
     detail.archived_via
@@ -1236,7 +1255,7 @@ function threadNode(r, detail) {
     reportIssueLink(r),
   ]);
 
-  return el("div", { class: "thread" }, [root, findings, topicNodes, moreOnCompanyRow(r), footer]);
+  return el("div", { class: "thread" }, [footer, findings, topicNodes, root, moreOnCompanyRow(r)]);
 }
 
 /* Fill a card's thread on first expand. The detail file is usually already warm
@@ -1648,11 +1667,16 @@ function wireChrome() {
   const fToggle = document.getElementById("filters-toggle");
   const filters = document.getElementById("filters");
   const backdrop = document.getElementById("filters-backdrop");
+  const sheetMode = window.matchMedia("(max-width: 1023px)");
+  const syncInert = () => { filters.inert = sheetMode.matches && !filters.classList.contains("open"); };
   const setFilters = (open) => {
     filters.classList.toggle("open", open);
+    syncInert();
     fToggle.setAttribute("aria-expanded", open ? "true" : "false");
     if (backdrop) backdrop.hidden = !open;
   };
+  syncInert();
+  sheetMode.addEventListener("change", syncInert);
   fToggle.addEventListener("click", () => setFilters(!filters.classList.contains("open")));
   if (backdrop) backdrop.addEventListener("click", () => setFilters(false));
   const sheetClose = document.getElementById("sheet-close");
