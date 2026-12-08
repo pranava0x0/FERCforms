@@ -1151,6 +1151,19 @@
       "pdf_sha256": "3e67885373b54cea8a8a400edd51b2b5a793679fb2ecf2bf0282fa42311d4f01"
     },
     {
+      "id": "2025-07-28_cleco-power_la-x-36644-fac-audit-report",
+      "company": "Cleco Power LLC",
+      "docket": "X-36644",
+      "collection": "prudence_review",
+      "doc_type": "fuel adjustment clause audit report (consultant, public version)",
+      "issued_date": "2025-07-28",
+      "quote": "During the audit period, a change to the Cleco Group's structure was the dissolution of: (i) Attala \nTransmission LLC; (ii) Perryville Energy Partners L.L.C.; (iii) Cleco Evangeline LLC and Cleco \nGeneration Services LLC. In 2022, Cleco Power established Cleco Securitization I to facilitate the \nfinancing through securitization of expenses related to storm restoration incurred after \nHurricanes Laura, Delta, Zeta, and Ida, as well as Winter Storms Uri and Viola.\"",
+      "pdf_page": 11,
+      "source_url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=2YgdLk8LLJg%3D",
+      "captured_at": "2026-12-07",
+      "pdf_sha256": "fc7540067706043843b02273bf50ea0a05d9fdc25d6160cc2c667d7d9567fc46"
+    },
+    {
       "id": "2025-07-25_appalachian-power_va-pur-2025-00057-large-load-staff-report",
       "company": "Appalachian Power Company",
       "docket": "PUR-2025-00057",
@@ -1437,6 +1450,19 @@
       "pdf_sha256": "4fb2e4aef59e455688f482a94f7751882958f934eaba8e983b4c065c10cd3444"
     },
     {
+      "id": "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
+      "company": "Tucson Electric Power Company",
+      "docket": "E-01933A-12-0291",
+      "collection": "state_rate_case",
+      "doc_type": "rate case opinion and order",
+      "issued_date": "2013-06-27",
+      "quote": "DIRECT ACCESS \nA customer's Direct Access bill will indude all unbundled components except those sewices provided by a aualiied third Dam. \nThose services may indude Metering (Installation, Maintenance andor Equipment), Meter Reading, Billkg and Collection, \nTransmission and Generation. If any of these seFlices are not available from a third party supplier and must be obtained from \nthe Company, the rates for Unbundled Components set forth in this tariff will be applied to the customer's bill. \n1\nA charge per kwh shall, subject to FERC authorization, be applied for costs associated with the implementation of the AZISA in \nArizona.",
+      "pdf_page": 253,
+      "source_url": "https://docket.images.azcc.gov/0000146156.pdf",
+      "captured_at": "2026-12-07",
+      "pdf_sha256": "55fc6ee82dd14ea6a94b1b3d1c6a02c7e2ecab63600cf3e7e24f007d480f2c3e"
+    },
+    {
       "id": "otter-tail-power_sd-el25-026-phase-in-rider-petition",
       "company": "Otter Tail Power Company",
       "docket": "EL25-026",
@@ -1493,9 +1519,10 @@
     {
       "title": "Who pays for large loads?",
       "pattern": "large.load|cost allocation|collateral|minimum demand",
-      "documents": 22,
-      "passages": 33,
+      "documents": 23,
+      "passages": 35,
       "document_ids": [
+        "2011-08-09_delmarva-power-light_de-09-414-order-8011",
         "2015-09-14_potomac-appalachian-transmission-highline_er09-1256",
         "2020-08-28_delmarva-power-light_er09-1158",
         "2023-08-25_tucson-electric-power_az-e-01933a-22-0107-decision-79065",
@@ -1524,9 +1551,10 @@
     {
       "title": "What enters the asset base?",
       "pattern": "capitaliz|construction work|plant in service|AFUDC",
-      "documents": 19,
-      "passages": 26,
+      "documents": 20,
+      "passages": 27,
       "document_ids": [
+        "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
         "2014-10-27_florida-nuclear_fl-140009-ei-psc-14-0617-fof-ei",
         "2017-01-19_potomac-appalachian-transmission-highline_er12-2708-opinion-554",
         "2023-08-25_tucson-electric-power_az-e-01933a-22-0107-decision-79065",
@@ -1552,10 +1580,12 @@
     {
       "title": "What did reliability spending deliver?",
       "pattern": "reliability|outage|storm|resilien",
-      "documents": 26,
-      "passages": 50,
+      "documents": 29,
+      "passages": 54,
       "document_ids": [
+        "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
         "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
+        "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
         "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
         "2023-12-14_baltimore-gas-electric_md-9692",
         "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
@@ -1571,6 +1601,7 @@
         "2025-04-30_dominion-energy-south-carolina_sc-2025-2-e-fuel-final-order",
         "2025-05-27_duke-energy-progress_sc-2025-1-e-ors-fuel-review-testimony",
         "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
+        "2025-07-28_cleco-power_la-x-36644-fac-audit-report",
         "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
         "2025-07_nyseg_ny-25-e-0375-rate-case-summary",
         "2025-08_niagara-mohawk-national-grid_ny-24-e-0322-rate-case-summary",
@@ -1587,11 +1618,14 @@
     {
       "title": "How are fuel costs passed through?",
       "pattern": "fuel cost|fuel factor|hedg|purchased power",
-      "documents": 32,
-      "passages": 37,
+      "documents": 35,
+      "passages": 40,
       "document_ids": [
         "2012-12-21_florida-iou_fl-120001-ei-psc-12-0664-fof-ei",
+        "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
+        "2016-08-18_uns-electric_az-e-04204a-15-0142-decision-75697",
         "2021-08-25_aes-indiana_in-38703-fac132",
+        "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
         "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
         "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
         "2024-06-11_basin-electric-power-cooperative_er20-2441",
@@ -1626,7 +1660,7 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 506,
+  "corpus_documents": 519,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "source_updated_at": "2026-12-04T10:16:17.711Z",

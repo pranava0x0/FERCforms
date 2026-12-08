@@ -54,18 +54,18 @@
   "scope": "FERC utility audits — electric, gas & oil",
   "reports_total_listed": 127,
   "by_industry_identified": {
-    "electric": 341,
+    "electric": 348,
     "other": 1,
     "unknown": 94,
-    "gas": 52,
+    "gas": 58,
     "oil": 18
   },
-  "reports_structured": 506,
+  "reports_structured": 519,
   "by_collection": {
     "ferc_audit": 127,
-    "prudence_review": 31,
+    "prudence_review": 37,
     "state_audit": 93,
-    "state_rate_case": 166,
+    "state_rate_case": 173,
     "state_reference": 89
   },
   "listing_captured_at": "2026-11-28"
