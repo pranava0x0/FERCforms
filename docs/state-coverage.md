@@ -2,7 +2,7 @@
 
 ## December 3, 2026 update
 
-**506 documents, 48 jurisdictions.** 2026-12-07: +6 Rocky Mountain Power orders — Idaho ECAM (PAC-E-24-05 Orders 36207 and 36367, PAC-E-25-04 Order 36621, PAC-E-25-05 Order 36628) and Utah rate case 24-035-04 (order denying review, order memorializing the partial settlement). First held records for Iowa, Alabama and Hawaii (one metadata-only order each). Still none for North Carolina, New Hampshire and Alaska: their official hosts refused scripted downloads, and no mirror or bypass was used. See the ingest manifest for next targets.
+**519 documents, 48 jurisdictions.** 2026-12-07 (second pass): +13 metadata-only documents — four Louisiana fuel adjustment clause audits (Cleco X/U-36644 report and order, Entergy Louisiana U-34109, SWEPCO U-35173), two Arizona rate-case decisions (TEP 73912, UNS Electric 75697), three Delmarva orders in Delaware (8011, 8465, 8397), Black Hills Nebraska Gas's NG-119 gas-supply audit and closing order and NG-124 rate settlement, and NorthWestern Energy's Montana gas rate order 7522h. Earlier the same day: +6 Rocky Mountain Power orders — Idaho ECAM (PAC-E-24-05 Orders 36207 and 36367, PAC-E-25-04 Order 36621, PAC-E-25-05 Order 36628) and Utah rate case 24-035-04 (order denying review, order memorializing the partial settlement). First held records for Iowa, Alabama and Hawaii (one metadata-only order each). Still none for North Carolina, New Hampshire and Alaska: their official hosts refused scripted downloads, and no mirror or bypass was used. See the ingest manifest for next targets.
 
 ## November 28, 2026 update
 
