@@ -1,5 +1,9 @@
 # Issues
 
+## 2026-12-09 · Pages deploy could not find its upload
+
+On Dec 4 the deploy workflow uploaded `docs/` and deploy-pages, in the same job, looked the package up about half a second later and found none ("No artifacts named github-pages"); an immediate rerun worked. GitHub's artifact list lags the upload, and other trackers with the same one-job layout failed the same way several times in late November and December. `deploy.yml` now uploads in a `build` job and deploys in a `deploy` job, so the lookup comes seconds later.
+
 ## 2026-12-07 · state parser consolidation
 
 Every seed now maps through one registry, `state_structure.SEED_PARSERS`, to `management_audit` (PA Exhibit I-2/I-3, NJ Overland listing, NY NorthStar tables) or `cpuc_findings_of_fact` (CA ERRA decisions), or to metadata-only. Removed: `structure.py`'s `structure_state_pa_audit`, `structure_regulatory_order` and `structure_state_rate_case` (unreachable since every non-FERC record has a seed); the TX internal-audit parser (written for records later purged as fabricated, and no TX seed used it); and the MI parser (chapter/TOC lines as findings, no MI record used it). Sixteen `parse=true` seeds whose records hold no parsed findings were set to `parse=false`: 4 MI Liberty audits, 7 NJ documents (Liberty audits without a consolidated list, and rate/BGS orders), the PA management efficiency investigation, and 4 CA ERRA decisions whose stored text is a single page. No `report.json` or generated file changed. `structure_report` now refuses a non-FERC record that has no seed.
