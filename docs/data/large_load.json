@@ -1563,6 +1563,44 @@
       "context": [],
       "effective_basis": null,
       "outcome": "not_captured"
+    },
+    {
+      "annotation_id": "ll-va-coordination-status",
+      "title": "Continued coordination toward potential wholesale agreements",
+      "categories": [
+        "process",
+        "allocation"
+      ],
+      "adoption_id": null,
+      "context_ids": [],
+      "effective_date": null,
+      "effective_basis_id": null,
+      "id": "ll-va-coordination-status",
+      "issued_date": "2026-11-30",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "jurisdiction": "VA",
+      "docket": "PUR-2026-00131",
+      "report_id": "2026-11-30_dominion-energy-virginia_va-pur-2026-00131-coordination-status",
+      "doc_type": "status update on coordination with ODEC and other distribution companies",
+      "passage": {
+        "id": "ll-va-coordination-status",
+        "report_id": "2026-11-30_dominion-energy-virginia_va-pur-2026-00131-coordination-status",
+        "theme": "Cost of service & rates",
+        "quote": "With these points in mind, the Company anticipates that ODEC and the other EDCs will continue to coordinate regarding these matters, with a focus on potential agreements to present to FERC following the resolution of this matter.",
+        "pdf_page": 5,
+        "speaker": "Dominion Energy Virginia",
+        "statement_role": "reported_position",
+        "outcome": "not_captured",
+        "attribution_quote": "VIRGINIA ELECTRIC AND POWER COMPANY",
+        "attribution_page": 5,
+        "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8g0r01%21.PDF",
+        "pdf_sha256": "bf5f25c63f0893335257a20f2e839c701731d7e47f3e3ead8d33013d1ea516ea",
+        "captured_at": "2026-12-09"
+      },
+      "adoption": null,
+      "context": [],
+      "effective_basis": null,
+      "outcome": "not_captured"
     }
   ],
   "captured_at": "2026-12-09",

@@ -1,0 +1,72 @@
+{
+  "jurisdiction": "VA",
+  "captured_at": "2026-12-09T22:18:48.814219+00:00",
+  "target": "PUR-2026-00131",
+  "match": "Status Update|Final Order|Compliance|Tariff",
+  "search_text": "Order",
+  "scope": "One index page; GA at most 50 matching filings. Not a completeness claim.",
+  "indexes": [
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CASES_ESTABDATE/GetCasesEstDate?%24filter=Case_Number+eq+%27PUR-2026-00131%27&%24select=MATTER_NO%2CCase_Number",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/cases_estabdate/getcasesestdate?%24filter=Case_Number+eq+%27PUR-2026-00131%27&%24select=MATTER_NO%2CCase_Number",
+      "sha256": "5488941b642d54276f3a235654db4e1147f3e54ff168695efea3ace834b8399f"
+    },
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/casedetails/getdocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "sha256": "eb7eac7e210cd535835cecc07bf3c46f7d59fe2e023d902c35ec2ccd29732d7f"
+    }
+  ],
+  "candidates": [
+    {
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/8g0r01%21.PDF",
+      "label": "Virginia Electric and Power Company - Status Update Regarding Work with Old Dominion Electric Cooperative and Other Electric Distribution Companies",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "filed_at": "2026-11-30T00:00:00.000",
+      "document_id": 394011,
+      "pdf_sha256": "bf5f25c63f0893335257a20f2e839c701731d7e47f3e3ead8d33013d1ea516ea",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8g0r01%21.PDF",
+      "downloaded_at": "2026-12-09T22:18:59.167896+00:00",
+      "page_count": 6,
+      "bytes": 415292,
+      "cache_path": "data/raw/state_portals/d5dccc6567d831dcfc2be1f546b561fb4e4f8218b92edd80595d94c2ed56ee89.pdf",
+      "caption_pages": [
+        {
+          "pdf_page": 1,
+          "text": "261190084\nPUR-2026-00131\nCase Number (if already assigned)\nCase Name (if known)\nDocument Type\nOTHR\n5\nTotal Number of Pages\nSubmission ID\n40543\n11/30/2026 3:15:35PM\neFiling Date Stamp\nVirginia State Corporation Commission \neFiling CASE Document Cover Sheet\nCommonwealth of Virginia, ex re. State Corporation \nCommission Ex Parte: In the matter of allocating \ntransmission costs to large-load customers\nDocument Description Summary Virginia Electric and Power Company’s Status Update \nRegarding Work with Old Dominion Electric\nCooperative and Other Electric Distribution Companies\n"
+        },
+        {
+          "pdf_page": 2,
+          "text": "261190084\nMcGuireWoods\nNovember 30, 2026\nBY ELECTRONIC DELIVERY\nDear Mr. Logan:\nPlease do not hesitate to contact me if you have any questions regarding fiiis filing.\nHighest regards,\nAZ Jontille D. Ray\nJontille D. Ray\nEnclosures\ncc:\nEnclosed for electronic filing in the above-captioned proceeding, please find Virginia \nElectric and Power Company’s Status Update Regarding Work with Old Dominion Electric \nCooperative and Other Electric Distribution Companies.\nBernard Logan, Clerk \nState Corporation Commission \nDocument Control Center \nTyler Building, First Floor \n1300 East Main Street \nRichmond, Virginia 23219\nAtlanta | Austin | Baltimore | Charlotte | Charlottesville ] Chicago | Dallas | Houston | Jacksonville | London | Los Angeles - Century City \nLos Angeles - Downtown | New York | Norfolk | Pittsburgh | Raleigh | Richmond | San Francisco | Seattle | Tysons ] Washington, D C\nJontille D. Ray \nDirect: 804.775.1173 \nj ray@mcgu i rewoods.com\nCommonwealth of Virginia, ex re. State Corporation Commission\nEx Parte: In the matter of allocating transmission costs to large-load customers\nCase No. PUR-2026-00131\nPaul E. Pfeffer, Esq. \nDavid J. DePippo, Esq. \nJoseph K. Reid, III, Esq. \nEtahjayne J. Harris, Esq. \nService List\nMcGuireWoods LLP\nGateway Plaza \n800 East Canal Street \nRichmond, VA 23219-3916 \nPhone; 804.775.1000 \nFax: 804.775.1061 \nwww.mcguirewoods.com\n"
+        },
+        {
+          "pdf_page": 3,
+          "text": "261190084\nCOMMONWEALTH OF VIRGINIA\nSTATE CORPORATION COMMISSION\nCOMMONWEALTH OF VIRGINIA, ex rel.\nSTATE CORPORATION COMMISSION\nCase No. PUR-2026-00131\nIn its July 3 L 2026 Final Order in Case No. PUR-2026-00056? the Virginia State\nCorporation Commission (“Commission”), among other things, directed Virginia Electric and\nPower Company (“Dominion Energy Virginia” or die “Company”) to file in a separate docket to\nbe established by the Commission proposed amendments to the Company’s existing line\nextension policy within 90 days of the date of the Final Order.’ On August 25, 2026, the\nCommission established this docket for the purpose of receiving that filing.The Company filed\nits Application of Virginia Electric and Power Company for Approval of Amendments to its Line\nExtension Policy on October 29, 2026 (“Amendment Application”).\nRelated thereto, in the Final Order, the Commission also recognized diat equitable issues\narise when the Company’s retail customers may be required to pay contributions in aid of\nconstruction under the Company’s amended line extension policy while retail customers of other\nVIRGINIA ELECTRIC AND POWER COMPANY’S\nSTATUS UPDATE REGARDING WORK WITH OLD DOMINION ELECTRIC \nCOOPERATIVE AND OTHER ELECTRIC DISTRIBUTION COMPANIES\n)\n)\n)\n)\n)\n)\nEx Parte: In the matter of allocating transmission \ncosts to large-load customers\n’ Application of Virginia Electric and Poyver Company, For approval of a rate adjustment clause pursuant to § 56-\n585.1 A 4 of the Code of Virginia., Case No, PUR-2026-00056, Final Order (Jul. 31, 2026) (“Final Order\").\n■ Final Order al 16, Ordering Paragraph (3).\n’ Commomvealth of Virginia, ex rel. State Corporation Commission, Ex Parte: In the matter of allocating \ntransmission costs to large-load customers. Case No, PUR-2026-00131, Order Establishing Docket at 2 (Aug, 25,\n2026),\n"
+        }
+      ],
+      "index_metadata": null,
+      "needs_visual_review": false,
+      "reviewed_metadata": {
+        "id": "2026-11-30_dominion-energy-virginia_va-pur-2026-00131-coordination-status",
+        "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+        "collection": "state_rate_case",
+        "jurisdiction": "VA",
+        "source": "Virginia State Corporation Commission",
+        "doc_type": "status update on coordination with ODEC and other distribution companies",
+        "industry": "electric",
+        "pdf_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8g0r01%21.PDF",
+        "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+        "accession": null,
+        "issued_date": "2026-11-30",
+        "docket": "PUR-2026-00131",
+        "captured_at": "2026-12-09",
+        "source_note": "Filing date and caption read on physical pages 1–3. Page 5 anticipates continuing coordination toward potential FERC agreements following resolution of this matter; not a completed agreement or commission determination. Official API discovery, source hash and physical pages checked. Metadata-only; no automatic legal findings.",
+        "archived_via": null,
+        "parse": false,
+        "fetch": true
+      }
+    }
+  ],
+  "failures": [],
+  "already_held": 0
+}
