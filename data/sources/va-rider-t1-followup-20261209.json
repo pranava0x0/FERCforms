@@ -1,0 +1,150 @@
+{
+  "jurisdiction": "VA",
+  "captured_at": "2026-12-09T22:18:06.794076+00:00",
+  "target": "PUR-2026-00056",
+  "match": "Compliance|Tariff|Order",
+  "search_text": "Order",
+  "scope": "One index page; GA at most 50 matching filings. Not a completeness claim.",
+  "indexes": [
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CASES_ESTABDATE/GetCasesEstDate?%24filter=Case_Number+eq+%27PUR-2026-00056%27&%24select=MATTER_NO%2CCase_Number",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/cases_estabdate/getcasesestdate?%24filter=Case_Number+eq+%27PUR-2026-00056%27&%24select=MATTER_NO%2CCase_Number",
+      "sha256": "97a72b8b18bb5a5787e6a23722506f88170cddf701abca7a3654c5379a36f906"
+    },
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/casedetails/getdocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "sha256": "bd6f4946c613e7d3725a6289bb8325acb6c87b7103dc6c5c50a9d6bc07331f58"
+    }
+  ],
+  "candidates": [
+    {
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/8%23x601%21.PDF",
+      "label": "Old Dominion Electric Cooperative - Motion to be Named a Party to Coordinated Efforts Directed in Final Order with Request for Expedited Treatment",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "filed_at": "2026-10-01T00:00:00.000",
+      "document_id": 392586,
+      "pdf_sha256": "52d4e2426aa54c2c9032f54dc0f6fd9f3af89b0298fc1634edac93d9e2b319e8",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8%23x601%21.PDF",
+      "downloaded_at": "2026-12-09T22:18:17.487654+00:00",
+      "page_count": 9,
+      "bytes": 2023843,
+      "cache_path": "data/raw/state_portals/6de4b9be6ce375071caaea0abc3d84e9ab1761ead5631627b7160e870b7f2b87.pdf",
+      "caption_pages": [
+        {
+          "pdf_page": 1,
+          "text": "261010028\nPUR-2026-00056\nCase Number (if already assigned)\nCase Name (if known)\nEXMO\nDocument Type\n8\nTotal Number of Pages\n39625\nSubmission ID\n10/1/2026 10:49:13AM\neFiling Date Stamp\nVirginia State Corporation Commission \neFiling CASE Document Cover Sheet\nApplication of Virginia Electric and Power Company, \nFor approval of a rate\nadjustment clause pursuant to § 56-585.1 A 4 of the \nCode of Virginia\nDocument Description Summary Motion of Old Dominion Electric Cooperative To Be\nNamed a Party to the Coordinated Efforts Directed in \nFinal Order\n"
+        },
+        {
+          "pdf_page": 2,
+          "text": "261010028\nODEC\nOctober 1,2026\nVIA ELECTRONIC FILING\nRE:\nDear Mr. Logan,\nSincerely,\nF. Garland Slaughter\ncc:\n9\nPlease do not hesitate to call if you have any questions regarding this filing. Thank you \nfor your assistance.\nOld Dominion\nElectric Cooperative®\nMr. Bernard Logan, Clerk \nc/o Document Control Center \nState Corporation Commission \nTyler Building — First Floor \n1300 East Main Street \nRichmond, Virginia 23219\nPlease find enclosed for filing electronically in the above-captioned proceeding, the \nMotion of Old Dominion Electric Cooperative To Be Named a Party to the Coordinated Efforts \nDirected in Final Order.\nEnclosures\nJack Robb, Esq. \nService List\nApplication of Virginia Electric and Power Company, For approval of a rate \nadjustment clause pursuant to § 56-585.1 A 4 of the Code of Virginia \nCase No. PUR-2026-00056\nIlli odec.com\n4201 Dominion Blvd, Glen Allen, VA 23060 Q (804)747-0592\n"
+        },
+        {
+          "pdf_page": 3,
+          "text": "261010028\nAPPLICATION OF\nVIRGINIA ELECTRIC AND POWER COMPANY\nCASE NO. PUR-2026-00056\nPursuant to Rule 110^ of the Rules of Practice and Procedure of the State Corporation\nCommission (“Commission”), Old Dominion Electric Cooperative (“ODEC”), by counsel, hereby\nsubmits this Motion to Be a Party to Coordinated Efforts Directed in Final Order with Request for\nExpedited Treatment (“Motion”) in the above-captioned proceeding. ODEC respectfully states as\nfollows:\nOn July 31, 2026, the Commission issued a Final Order on the application of\n1.\nVirginia Electric and Power Company d/b/a Dominion Energy Virginia (“Dominion”) for approval\nof a revised increment/decrement rate adjustment clause (“RAC”) designated as Rider Tl, for an\nadjustment to the Company’s recovery of costs under Subsection A 4 (\"Final Order\").\" Among\nother things, the Commission directed Dominion, “after coordinating with Staff, to file for the\napproval of amendments to the Company’s existing line extension policy that would require a\nmandatory CIAC for defined types of transmission facilities” within 90 days of the date of the\nFinal Order (“Coordinated Efforts”).^ The Commission stated that.\nFor approval of a rate adjustment clause pursuant to \n§ 56-585.1 A4 of the Code of Virginia\nMOTION OF OLD DOMINION ELECTRIC COOPERATIVE\nTO BE NAMED A PARTY TO COORDINATED EFFORTS DIRECTED \nIN FINAL ORDER WITH REQUEST FOR EXPEDITED TREATMENT\nCOMMONWEALTH OF VIRGINIA \nSTATE CORPORATION COMMISSION\n)\n)\n)\n)\n)\n)\n'5 VAC 5-20-110.\n2 Application of Virginia Electric and Power Company, For approval of a rate adjustment clause pursuant to § 56-\n585.1 A 4 of the Code of Virginia, Case No. PUR-2026-00056, Final Order (July 31, 2026) (“Rider Tl Final Order”).\n3 Rider Tl Final Order at 11.\n"
+        }
+      ],
+      "index_metadata": null,
+      "needs_visual_review": false,
+      "review_disposition": "Not ingested: party-participation motion; outside selected tariff/workpaper expansion."
+    },
+    {
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dyt01%21.PDF",
+      "label": "Virginia Electric and Power Company - Staff letter acknowledging receipt of Company's Revised Rider T1 tariff, filed 07/31/2026 effective for usage on and after 09/01/2026.",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "filed_at": "2026-08-12T00:00:00.000",
+      "document_id": 391349,
+      "pdf_sha256": "582adcdf11b19dbefde4e516e48eb747e9252f9e52bdc79b4e6bbf3b6758f135",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dyt01%21.PDF",
+      "downloaded_at": "2026-12-09T22:18:19.629372+00:00",
+      "page_count": 3,
+      "bytes": 1065219,
+      "cache_path": "data/raw/state_portals/7b4c7e1544f876c6d2b82fb0e535e352cb3c80bb07b3a0680dea9d223d74a33c.pdf",
+      "caption_pages": [
+        {
+          "pdf_page": 1,
+          "text": "260820045\nsee\nCommonwealth of Virginia\nSTATE CORPORATION COMMISSION\nAugust 12, 2026\nBy Electronic Mail\nRe:\nDear Mr. Stuller:\nShould you have any questions or concerns, please feel free to contact me directly at (804) 371-9847.\nAttachment\ncc:\n1300 E. Main St., Richmond, VA 23219\nP.O. Box 1197, Richmond, VA 23218\nscc.virginia.gov\nMr. Timothy P. Stuller\nManager-Regulation\nVirginia Electric and Power Company \ntimothy.p.stuller@dominionenergy.com\nApplication of Virginia Electric and Power Company For approval of a rate adjustment clause \npursuant to § 56-585.1 A 4 of the Code of Virginia\nCase No. PUR-2026-00056\nThis letter acknowledges receipt of Virginia Electric and Power Company's revised Rider T1 \ntariff, filed pursuant to Ordering Paragraph (2) of the State Corporation Commission of Virginia's July \n31, 2026 Final Order in the above-captioned proceeding. The Rider T1 tariff sheet is effective for usage \non and after September 1, 2026. A stamped copy is enclosed for your records.\nDAVID ESSAH, Ph.D.\nDIRECTOR\nState Corporation Commission\nDocument Control Center \n08/12/2026 - 4:02 PM\nGabriel N. Knight\nPUR Analyst\nDIVISION OF\nPUBLIC UTILITY REGULATION\nP.O. Box 1197\nRichmond, Virginia 23218-1197 \n(P) 804-371-9611 (F) 804-371-9350\nDocument Control Center\nCase No. PUR-2026-00056 NOT FOR DISTRIBUTION\nMs. Michele G. Grant (michele.g.grant@dominionenergy.com)\nVery truly yours,\n"
+        },
+        {
+          "pdf_page": 2,
+          "text": "August 11, 2026\nDear Dr. Essah:\nSincerely,\n/s/ David J. DePippo\nEnclosures\ncc:\nDominion Energy Services, Inc.\nLaw Department\n120 Tredegar Street. Richmond. VA 23219 \nDominionEnergy.com\nDavid J. DePippo\nManaging Counsel\nDr. David N. Essah, Director\nDivision of Public Utility Regulation \nState Corporation Commission of Virginia \n1300 East Main Street\nRichmond, Virginia 23219\nKindly return the stamped Rider T1 tariff sheet to the attention of Mr. Timothy P. Stuller, Manager- \nRegulation, at timothy.p.stuller@dominionenergy.com. Additionally, please provide a copy of the \nstamped Rider TRG tariff sheet to Michele Grant at michele.g.grant@dominionenergy.com.\nWilliam EL Chambliss, Esq. \nKimberly B. Pate \nTanner S. Katsarelis\nPursuant to Ordering Paragraph No. (2) of the State Corporation Commission of Virginia’s \nJuly 31, 2026, Final Order in the above-referenced proceeding, enclosed are the Rider T1 tariff \nsheet and supporting workpapers. The Rider T1 tariff sheet is effective for usage on and after \nSeptember 1, 2026.\nSTATE CORPORATION CO)3615ffi2®045 \nRECEIVED\nAug 11,2026\nShould you have any questions or require further information related to this filing, please contact \nMichele Grant at (804) 513-8623.\nApplication of Virginia Electric and Power Company \nFor approval of a rate adjustment clause \npursuant to § 56-585.1 A 4 of the Code of Virginia \nCase No. PUR-2026-00056\nDominion\nEnergy\nDavid J. DePippo\nManaging Counsel\nDirect: (804)418-2421\nEmail: david.j.depippo@dominionenergy.com\nBY ELECTRONIC FILING\n"
+        },
+        {
+          "pdf_page": 3,
+          "text": "Virginia Electric and Power Company\nRIDER T1\nTRANSMISSION\nRate Schedules\n1.09360/kWh\n$3.972/kW3\n3.58070/kWh\n0.03440/kWh6\n0.03440/kWh6\n0.03440/kWh6\nSuperseding Filing Effective For Usage On and After 07-01-26. \nThis Filing Effective For Usage On and After 09-01-26.\n$3.798/kW2\n$4.554/kW3\n$4.624/kW2\n$8.009/kW6\n$4.729/kW3\n$7.958/kW6\n$4.673/kW3\n$7.827/kW6\n$4.729/kW4\nS4.673/kW4\n$3.897/kW5\nS3.988/kW5\nFiled 08-11-26\nElectric - Virginia\n1.09960/kWh\n1.28230/kWh\n1.28230/kWh\n0.96960/kWh\n0.97460/kWh\n1.17190/kWh\n0.02180/kWh\nThe following Virginia Electric and Power Company filed Bundled Rate Schedules and special \ncontracts approved by the State Corporation Commission pursuant to Virginia Code § 56-235.2 shall be \nincreased by the applicable cents per kilowatt-hour and/or dollars per kilowatt charge.\n260820045\nACCEPTED FOR FILING\nPUBLIC UTILITY REGULATION\nSTATE CORPORATION COMMISSION \nAug 12 2026\nCents per Electricity Supply \nkWh Charge \n_______ 1.27300/kWh_______\n_______ 1.19290/kWh_______\n2.94760/kWh\nSchedules 1, 1G, IP, IS, IT, 1W, DP-R, 1EV, EV \nSchedules GS-1,DP-1_________________________\nSchedule GS-2 (Non-Demand Billing)\nSchedule GS-2 (Demand Billing)\nSchedule GS-2T______________________________\nSchedule DP-2\nSchedule GS-3 (Secondary)\nSchedule GS-3 EV (Non-Demand Billing)\nSchedule GS-3 EV (Demand Billing)\nSchedules MBR, SCR (Secondary)\nSchedule GS-4 (Primary)\nSchedules MBR, SCR (Primary)\nSchedule GS-4 (Transmission)\nSchedules MBR, SCR (Transmission)\nSchedule 8 (Primary)\nSchedule 8 (Transmission)\nSchedule 10 (Secondary)\nSchedule 10 (Primary and Transmission)\nSchedule 5\nSchedule 5C\nSchedule 5P\nSchedule 6\nSchedule 6TS\nSchedule 7 \nSchedules 24, 25, 27, 28, 29___________________\n’Applied to kW of Demand only for Schedules 1,1G, and IS net-metering applications where the aggregate nameplate capacity of generation is sized above 20 kW of \nalternating current. Such installations will pay the Rider T1 energy char ge or the Rider T1 demand char ge, whichever is greater.\nApplied to kW of Demand \nApplied to kW of On-peak Electricity Supply Demand \nApplied to kW of Contract Supplementary - Standby Demand\n5 Applied to kW of Electricity Supply Peak Demand\nApplied to Customer’s NSPL (12CP Based) kW Demand and kWh Energy\nDollars per kW \nDemand Charge\nSl^/kW1\n"
+        }
+      ],
+      "index_metadata": null,
+      "needs_visual_review": false,
+      "reviewed_metadata": {
+        "id": "2026-08-12_dominion-energy-virginia_va-pur-2026-00056-stamped-rider-t1",
+        "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+        "collection": "state_rate_case",
+        "jurisdiction": "VA",
+        "source": "Virginia State Corporation Commission",
+        "doc_type": "staff acknowledgment with stamped Rider T1 tariff",
+        "industry": "electric",
+        "pdf_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dyt01%21.PDF",
+        "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+        "accession": null,
+        "issued_date": "2026-08-12",
+        "docket": "PUR-2026-00056",
+        "captured_at": "2026-12-09",
+        "source_note": "Staff letter dated August 12 on physical page 1; stamped tariff page 3 states effective for usage on and after September 1, 2026. Staff acknowledgment is not relabeled as a new commission approval or evidence of a current tariff. Public docket copy; unrelated to adoption of later direct-connect amendments. Official API discovery, source hash and physical pages checked. Metadata-only; no automatic legal findings.",
+        "archived_via": null,
+        "parse": false,
+        "fetch": true
+      }
+    },
+    {
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dy101%21.PDF",
+      "label": "Virginia Electric and Power Company - Rider T1 tariff sheet and supporting workpapers effective for usage on and after  09/01/2026",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "filed_at": "2026-08-11T00:00:00.000",
+      "document_id": 391321,
+      "pdf_sha256": "8faf0afa209321962e8296cb50937d59e16f5e47b0109cd3581620a721247209",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dy101%21.PDF",
+      "downloaded_at": "2026-12-09T22:18:22.001585+00:00",
+      "page_count": 16,
+      "bytes": 3618959,
+      "cache_path": "data/raw/state_portals/94d928d551644dedac77cc4a8a11905801b3842ed3cd692c9f64fa107bd4a5d3.pdf",
+      "caption_pages": [
+        {
+          "pdf_page": 1,
+          "text": "260820018\nPUR-2026-00056\nCase Number (if already assigned)\nCase Name (if known)\nDocument Type\nTAFI\nDocument Description Summary\n15\nTotal Number of Pages\nSubmission ID\n38849\n8/11/2026 3:12:10PM\neFiling Date Stamp\nApplication of Virginia Electric and Power Company\nFor approval of a rate adjustment clause pursuant to § \n56-585.1 A 4 of the Code of Virginia\nRider T1 tariff sheet and supporting workpapers. The \nRider T1 tariff sheet is effective for usage on and after \nSeptember 1, 2026\nVirginia State Corporation Commission \neFiling CASE Document Cover Sheet\n"
+        },
+        {
+          "pdf_page": 2,
+          "text": "260820018\nBY ELECTRONIC FILING\nAugust 11, 2026\nDear Mr. Logan:\nSincerely,\n/s/ David J. DePippo\nEnclosures\ncc:\nDavid J. DePippo\nManaging Counsel\nMr. Bernard Logan, Clerk\nDocument Control Center\nState Corporation Commission of Virginia\n1300 East Main Street\nRichmond, Virginia 23219\nApplication of Virginia Electric and Power Company \nFor approval of a rate adjustment clause \npursuant to § 56-585.1 A 4 of the Code of Virginia \nCase No. PUR-2026-00056\nDominion Energy Services, Inc.\nLaw Department\n120 Tredegar Street, Richmond, VA 23219\nDommionEnergy.com\nWilliam H. Chambliss, Esq. \nKimberly B. Pate \nTanner S. Katsarelis\nPursuant to Ordering Paragraph No. (2) of the State Corporation Commission of Virginia’s \nJuly 31, 2026, Final Order in the above-referenced proceeding, enclosed are the Rider T1 tariff \nsheet and supporting workpapers. The Rider T1 tariff sheet is effective for usage on and after \nSeptember 1, 2026.\nShould you have any questions or require further information related to this Filing, please contact \nMichele Grant at (804) 513-8623.\nDavid J. DePippo\nManaging Counsel\nDirect: (804)418-2421\nEmail: david.j.depippo@domimonenergy.com\nDominion\nEnergy\n"
+        },
+        {
+          "pdf_page": 3,
+          "text": "260820018\nRider T1\nTariff Sheet and\nSupporting Workpapers\n"
+        }
+      ],
+      "index_metadata": null,
+      "needs_visual_review": false,
+      "reviewed_metadata": {
+        "id": "2026-08-11_dominion-energy-virginia_va-pur-2026-00056-rider-t1-workpapers",
+        "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+        "collection": "state_rate_case",
+        "jurisdiction": "VA",
+        "source": "Virginia State Corporation Commission",
+        "doc_type": "Rider T1 tariff filing and supporting allocation workpapers",
+        "industry": "electric",
+        "pdf_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dy101%21.PDF",
+        "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+        "accession": null,
+        "issued_date": "2026-08-11",
+        "docket": "PUR-2026-00056",
+        "captured_at": "2026-12-09",
+        "source_note": "Filing date read on physical pages 1–2; caption page 3. Workpaper page 10 contains seven customer classes and forecast sales for 12 months ended August 31, 2027. Forecast recovery factors are not actual project spend or data-center costs. Physical pages 15–16 have rotated/poor text and are not numerically parsed. Official API discovery, source hash and physical pages checked. Metadata-only; no automatic legal findings.",
+        "archived_via": null,
+        "parse": false,
+        "fetch": true
+      }
+    }
+  ],
+  "failures": [],
+  "already_held": 0
+}

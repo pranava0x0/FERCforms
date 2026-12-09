@@ -2,7 +2,7 @@
 
 [Open the timeline](large-load.html). Initial capture December 1, 2026; expanded December 9, 2026.
 
-The timeline contains 23 reviewed entries from ten documents across Virginia and South Carolina. Each entry preserves a source quotation, physical PDF page, speaker, statement role and SHA256. Terms are curated reading aids, not extracted audit findings. The timeline does not claim complete docket coverage, establish current tariffs, or convert an absence of annotations into an absence of policy.
+The timeline contains 24 reviewed entries from eleven documents across Virginia and South Carolina. Each entry preserves a source quotation, physical PDF page, speaker, statement role and SHA256. Terms are curated reading aids, not extracted audit findings. The timeline does not claim complete docket coverage, establish current tariffs, or convert an absence of annotations into an absence of policy.
 
 ## What the sources support
 
@@ -100,3 +100,10 @@ are retained. Details and resume points are in the ingest logs and
 `data/sources/large-load-verification.json`. No fallback mirror or access bypass was
 used. Recheck the named official SC sources when service is available; do not infer
 that no later orders exist.
+
+December 9 follow-through: a November 30 status filing adds a reported-position
+entry about continued coordination toward potential wholesale agreements. Two
+separate Rider T1 records add a stamped tariff and numeric forecast allocation
+workpapers to the case brief. Staff acknowledgment remains distinct from commission
+approval; neither record establishes adoption of the direct-connect proposal.
+[Source chain, reproducible numeric table and remaining data needs](rider-t1-followthrough.md).
