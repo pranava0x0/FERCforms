@@ -38,7 +38,7 @@ def test_cutoff_excludes_later_outcomes_and_separates_future_start(page_factory,
 def test_filters_csv_and_empty_reset(page_factory,site_url):
     p=open_timeline(page_factory,site_url)
     p.get_by_label('Term',exact=True).select_option('collateral');p.get_by_role('button',name='Apply filters').click()
-    expect(p.locator('#ll-status')).to_contain_text('4 entries')
+    expect(p.locator('#ll-status')).to_contain_text('5 entries')
     with p.expect_download() as dl:p.get_by_role('button',name='Export selected evidence CSV').click()
     rows=list(csv.DictReader(io.StringIO(open(dl.value.path(),encoding='utf-8-sig').read())))
     assert any(r['citation_kind']=='adoption' and '#page=9' in r['source_page'] for r in rows)
@@ -55,7 +55,7 @@ def test_filters_csv_and_empty_reset(page_factory,site_url):
     p.get_by_label('Documents issued through').fill('2020-01-01');p.get_by_role('button',name='Apply filters').click()
     expect(p.locator('#timeline')).to_contain_text('does not establish that no policy exists')
     expect(p.locator('#ll-export')).to_be_disabled()
-    p.get_by_role('button',name='Reset filters').click();expect(p.locator('#ll-status')).to_contain_text('16 entries')
+    p.get_by_role('button',name='Reset filters').click();expect(p.locator('#ll-status')).to_contain_text('23 entries')
 
 @pytest.mark.parametrize('width',[375,768,1280])
 def test_layout_context_and_theme(page_factory,site_url,width):
@@ -82,7 +82,7 @@ def test_source_text_is_escaped_and_csv_formula_is_inert(page_factory,site_url):
     data=json.loads((Path(__file__).resolve().parents[2]/'docs/data/large_load.json').read_text())
     data['events'][0]['passage']['quote']='=HYPERLINK("https://example.invalid") <img src=x onerror="window.injected=1">'
     p=page_factory();p.route('**/data/large_load.json',lambda route:route.fulfill(json=data))
-    p.goto(site_url+'large-load.html');expect(p.locator('#ll-status')).to_contain_text('16 entries')
+    p.goto(site_url+'large-load.html');expect(p.locator('#ll-status')).to_contain_text('23 entries')
     expect(p.locator('#timeline img')).to_have_count(0)
     assert p.evaluate('window.injected || null') is None
     with p.expect_download() as dl:p.locator('#ll-export').click()
@@ -100,3 +100,20 @@ def test_entry_permalink_preserves_filters_and_clears_sticky_header(page_factory
     expect(card).to_contain_text('agrees to assume the associated capacity.')
     p.wait_for_timeout(150)
     assert card.bounding_box()['y'] >= p.locator('.site-header').bounding_box()['height']
+
+
+@pytest.mark.parametrize('width',[375,768,1280])
+def test_new_proposal_preserves_context_and_cutoff(page_factory,site_url,width):
+    p=open_timeline(page_factory,site_url,'?role=request&through=2026-12-09',width=width)
+    card=p.locator('#ll-va-proposed-ciac')
+    expect(card).to_contain_text('No commission outcome annotated')
+    expect(card).to_contain_text('Scheduled start not annotated')
+    card.locator('summary').first.click()
+    expect(card).to_contain_text('This Filing Effective XX-XX-XX.')
+    expect(card).to_contain_text('CIAC is not required')
+    expect(card).to_contain_text('minus the Transmission Revenue Credit')
+    assert card.locator('a[href*="8ffx01"]').count()>0
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    p.get_by_label('Documents issued through').fill('2026-10-28')
+    p.get_by_role('button',name='Apply filters').click()
+    expect(p.locator('#ll-va-proposed-ciac')).to_have_count(0)

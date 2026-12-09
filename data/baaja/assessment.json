@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "scope": "Selected Division B electricity and data-center provisions, with signing evidence. Statutory excerpts and our proposed tools are separate. This is a source/data feasibility assessment, not a determination for any project or tariff.",
   "sources": [
     {
@@ -184,8 +184,8 @@
         "retail-jurisdiction",
         "technical-retail"
       ],
-      "held": "16 reviewed VA/SC large-load timeline entries from eight public documents; exact historical terms and adoption passages. Form 1 adds utility/account context.",
-      "missing": "Site purpose and interconnection date; pre-enactment state-approved arrangements and later revisions; effective tariffs/service contracts; incremental cost studies, exit recovery schedules, posted security and credits; FERC definitions, pricing policy, NOPR and final rule.",
+      "held": "23 reviewed VA/SC large-load timeline entries from ten public documents. The October 29, 2026 Dominion application adds proposed CIAC calculation, fourteen-year revenue credit, shared-facility allocation, collateral forms, true-up and prospective CLOA scope (Exhibit 1, physical PDF pp. 25–27). The effective-date placeholder remains explicit; these are requests, not an effective tariff. Form 1 adds utility/account context.",
+      "missing": "Final disposition and effective tariff/service contracts; site purpose and interconnection date; pre-enactment state-approved arrangements and later revisions; site-specific incremental cost studies, exit recovery schedules, posted security and credits; FERC definitions, pricing policy, NOPR and final rule. The new application is not proof of any site’s actual costs or security.",
       "gate": "Separate retail from transmission requirements. Review applicability first, including existing arrangements. Compare citations and missing evidence, never issue a compliance score. Track the 90-day policy/NOPR trigger and final-rule clock from the actual NOPR; do not treat a proposed rule as effective. The held H.R. 11213 introduced print proposes definition changes; verify its subsequent status before applying exclusions."
     },
     {
@@ -239,7 +239,7 @@
         "community-toolkit",
         "neutrality"
       ],
-      "held": "Large-load source terms, case brief and cited allocation examples can support infrastructure-cost questions now.",
+      "held": "Large-load source terms, including the new Dominion proposed policy exhibits, case brief and cited allocation examples can support infrastructure-cost questions now.",
       "missing": "Official DOE toolkit/program materials; site peak MW and annual MWh, capacity/upgrades and payer allocation; water withdrawals/consumption and sources; cooling, backup generation, jobs, taxes and incentives from local official records.",
       "gate": "Build a clearly independent, plain-language checklist with known/unknown fields and citations. Do not call it DOE’s toolkit, estimate community effects from national totals, or recommend approval/rejection. Private developer materials remain outside this public repository."
     }

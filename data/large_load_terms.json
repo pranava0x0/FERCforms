@@ -199,5 +199,107 @@
     "context_ids": [],
     "effective_date": null,
     "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-va-proposed-ciac",
+    "title": "Proposed direct-connect contribution calculation",
+    "categories": [
+      "allocation"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-va-proposed-date-unset",
+      "ll-va-proposed-applicability",
+      "ll-va-proposed-facility-scope",
+      "ll-va-proposed-ciac-exceptions"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-va-proposed-collateral-types",
+    "title": "Proposed construction collateral forms",
+    "categories": [
+      "collateral"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-va-proposed-date-unset",
+      "ll-va-proposed-applicability"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-va-proposed-revenue-credit",
+    "title": "Proposed fourteen-year transmission revenue credit",
+    "categories": [
+      "allocation",
+      "contract"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-va-proposed-date-unset",
+      "ll-va-proposed-applicability"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-va-proposed-shared-cost",
+    "title": "Proposed shared-facility allocation and payment",
+    "categories": [
+      "allocation"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-va-proposed-date-unset",
+      "ll-va-proposed-applicability",
+      "ll-va-proposed-facility-scope",
+      "ll-va-proposed-ciac-exceptions"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-va-proposed-true-up",
+    "title": "Proposed post-connection cost true-up",
+    "categories": [
+      "allocation"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-va-proposed-date-unset",
+      "ll-va-proposed-applicability",
+      "ll-va-proposed-facility-scope",
+      "ll-va-proposed-ciac-exceptions"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-va-proposed-applicability",
+    "title": "Proposed prospective construction-authorization scope",
+    "categories": [
+      "eligibility",
+      "process"
+    ],
+    "adoption_id": null,
+    "context_ids": [
+      "ll-va-proposed-date-unset"
+    ],
+    "effective_date": null,
+    "effective_basis_id": null
+  },
+  {
+    "annotation_id": "ll-va-direct-connect-docket",
+    "title": "Separate direct-connect docket established",
+    "categories": [
+      "process"
+    ],
+    "adoption_id": null,
+    "context_ids": [],
+    "effective_date": null,
+    "effective_basis_id": null
   }
 ]

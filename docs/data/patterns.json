@@ -1,10 +1,10 @@
 {
-  "report_count": 527,
+  "report_count": 529,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 355,
+    "electric": 357,
     "unknown": 94,
     "gas": 59,
     "oil": 18,
@@ -28,7 +28,7 @@
     "2023": 33,
     "2024": 63,
     "2025": 102,
-    "2026": 42
+    "2026": 44
   },
   "by_function": {
     "transmission": 72,
@@ -73,7 +73,7 @@
     },
     {
       "jurisdiction": "VA",
-      "report_count": 18,
+      "report_count": 20,
       "finding_count": 0
     },
     {
@@ -346,7 +346,7 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 103,
+      "report_count": 104,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
@@ -368,12 +368,12 @@
         "2023": 5,
         "2024": 16,
         "2025": 28,
-        "2026": 9
+        "2026": 10
       },
       "top_companies": [
         {
           "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-          "report_count": 5
+          "report_count": 6
         },
         {
           "company": "Montana-Dakota Utilities Co.",
@@ -1746,5 +1746,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-08"
+  "generated_at": "2026-12-09"
 }
