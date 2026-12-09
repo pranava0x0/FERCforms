@@ -61,3 +61,12 @@ applications as well as orders; preserve each document’s literal role and date
 See [the expanded source record](docs/large-load-methodology.md). A timeout is logged
 as access-unverified, not a source change or an empty docket. The December 9 refresh
 retains the three unavailable SC PDFs at their last verified hashes.
+
+## Rider T1 follow-through
+
+`python -m pipeline.rider_t1 --live` checks the three reviewed tariff/workpaper/status
+PDFs sequentially, preserves source/output bytes on failure, and regenerates the
+seven-class allocation JSON and Markdown table. Without `--live`, it validates and
+parses the pinned local PDF. Use it after source ingestion and before the normal
+public build. This is a separate forecast workpaper series, never merged into
+Form 1 additions. [Scope, source chain and commands](docs/rider-t1-followthrough.md).
