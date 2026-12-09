@@ -55,7 +55,7 @@ def test_filters_csv_and_empty_reset(page_factory,site_url):
     p.get_by_label('Documents issued through').fill('2020-01-01');p.get_by_role('button',name='Apply filters').click()
     expect(p.locator('#timeline')).to_contain_text('does not establish that no policy exists')
     expect(p.locator('#ll-export')).to_be_disabled()
-    p.get_by_role('button',name='Reset filters').click();expect(p.locator('#ll-status')).to_contain_text('23 entries')
+    p.get_by_role('button',name='Reset filters').click();expect(p.locator('#ll-status')).to_contain_text('24 entries')
 
 @pytest.mark.parametrize('width',[375,768,1280])
 def test_layout_context_and_theme(page_factory,site_url,width):
@@ -82,7 +82,7 @@ def test_source_text_is_escaped_and_csv_formula_is_inert(page_factory,site_url):
     data=json.loads((Path(__file__).resolve().parents[2]/'docs/data/large_load.json').read_text())
     data['events'][0]['passage']['quote']='=HYPERLINK("https://example.invalid") <img src=x onerror="window.injected=1">'
     p=page_factory();p.route('**/data/large_load.json',lambda route:route.fulfill(json=data))
-    p.goto(site_url+'large-load.html');expect(p.locator('#ll-status')).to_contain_text('23 entries')
+    p.goto(site_url+'large-load.html');expect(p.locator('#ll-status')).to_contain_text('24 entries')
     expect(p.locator('#timeline img')).to_have_count(0)
     assert p.evaluate('window.injected || null') is None
     with p.expect_download() as dl:p.locator('#ll-export').click()
@@ -117,3 +117,14 @@ def test_new_proposal_preserves_context_and_cutoff(page_factory,site_url,width):
     p.get_by_label('Documents issued through').fill('2026-10-28')
     p.get_by_role('button',name='Apply filters').click()
     expect(p.locator('#ll-va-proposed-ciac')).to_have_count(0)
+
+
+def test_coordination_status_remains_a_party_position(page_factory,site_url):
+    p=open_timeline(page_factory,site_url,'?role=reported_position&through=2026-12-09')
+    card=p.locator('#ll-va-coordination-status')
+    expect(card).to_contain_text('potential agreements')
+    expect(card).to_contain_text('No commission outcome annotated')
+    expect(card).to_contain_text('Scheduled start not annotated')
+    p.get_by_label('Documents issued through').fill('2026-11-29')
+    p.get_by_role('button',name='Apply filters').click()
+    expect(p.locator('#ll-va-coordination-status')).to_have_count(0)

@@ -4,6 +4,38 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Implemented 2026-12-09 — follow-through evidence
+
+Continue the official-source expansion: inspect VA direct-connect and Rider T1
+dockets for final orders/compliance filings; retry the SC generic docket and held
+sources; check official BAAJA implementation sources. Prefer existing API collectors
+and bounded manifests. Add only caption-verified material with explicit proposed,
+procedural or adopted roles. If implementation documents are not available, retain
+the gap and improve repeatable discovery rather than infer an effective tariff.
+Review, test and merge the resulting sources and tools.
+
+Selected expansion after source inspection: ingest the stamped Rider T1 letter,
+its compliance workpapers, and November 30 coordination status filing. Reproduce
+only the seven-class allocation table on physical workpaper page 10 with a
+format-specific, fail-closed numeric parser and rounding-aware checks. This is a
+forecast revenue-requirement table, not plant additions, actual project cost or a
+data-center allocation. Staff receipt is not relabeled as commission approval;
+anticipated agreements remain a party position. No broader tariff parser or bill
+calculator is included.
+
+Completed: three source records, three exact annotations, one reported-position
+entry and a seven-class numeric reproduction with source/format/arithmetic gates.
+All three added PDFs and eight timeline VA PDFs matched fresh downloads. Three SC
+PDFs and the docket lookup remain inaccessible. [Results and refresh commands](docs/rider-t1-followthrough.md).
+
+New bounded ideas from the workpapers:
+
+| Priority | Tool | Next evidence / acceptance gate |
+| --- | --- | --- |
+| Medium | Total A4 → base transmission → incremental Rider T1 rate bridge | Validate physical pp. 15–16 or obtain official machine-readable workpapers; retain kW/kWh units and all tariff footnotes. Reproduce the bridge before offering bill arithmetic. |
+| Medium | Forecast versus realized sales by customer class | Official observations for the same September–August period and a stable class crosswalk; no GS-4/commercial-to-data-center inference. |
+| High | Retail/wholesale agreement source chain | Later final orders, effective compliance tariffs and executed FERC-filed agreements. The November 30 filing only anticipates potential agreements. |
+
 ## Implemented 2026-12-09 — sync, refresh and source expansion
 
 Sync from main and revalidate held Form 1, EIA, mileage, BAAJA and large-load

@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-09T22:24:09.695315+00:00",
+  "method": "Bounded web search; not a full official API or rulemaking inventory",
+  "queries": [
+    "site:ferc.gov \"BAAJA\"",
+    "site:federalregister.gov \"Bipartisan American Affordability\"",
+    "site:eia.gov \"computational load\"",
+    "site:energy.gov \"BAAJA\""
+  ],
+  "result": "No relevant implementation source returned; unrelated historical EIA and DOE results excluded",
+  "published_sources": [],
+  "resume": "Discover and review official FERC/DOE/EIA implementation documents and subsequent bill prints before adding claims; preserve pinned enrolled/proposed source distinction."
+}
