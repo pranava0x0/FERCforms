@@ -1,0 +1,22 @@
+{
+  "jurisdiction": "SC",
+  "captured_at": "2026-12-09T22:18:06.794057+00:00",
+  "target": "https://dms.psc.sc.gov/Web/Dockets/Detail/119719",
+  "match": "Order",
+  "search_text": "Order",
+  "scope": "One index page; GA at most 50 matching filings. Not a completeness claim.",
+  "indexes": [],
+  "candidates": [],
+  "failures": [
+    {
+      "timestamp": "2026-12-09T22:18:23.874551+00:00",
+      "jurisdiction": "SC",
+      "url": "https://dms.psc.sc.gov/Web/Dockets/Detail/119719",
+      "status": "failed",
+      "error": "HTTPSConnectionPool(host='dms.psc.sc.gov', port=443): Max retries exceeded with url: /Web/Dockets/Detail/119719 (Caused by ConnectTimeoutError(<HTTPSConnection(host='dms.psc.sc.gov', port=443) at 0x10b4ee850>, 'Connection to dms.psc.sc.gov timed out. (connect timeout=15)'))",
+      "retryable": true,
+      "next_steps": "Inspect recorded endpoint; retry explicitly. Nothing published."
+    }
+  ],
+  "already_held": 0
+}
