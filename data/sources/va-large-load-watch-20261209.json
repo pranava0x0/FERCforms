@@ -1,0 +1,116 @@
+{
+  "jurisdiction": "VA",
+  "captured_at": "2026-12-09T14:28:46.364956+00:00",
+  "target": "PUR-2026-00131",
+  "match": "Application|Order",
+  "search_text": "Order",
+  "scope": "One index page; GA at most 50 matching filings. Not a completeness claim.",
+  "indexes": [
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CASES_ESTABDATE/GetCasesEstDate?%24filter=Case_Number+eq+%27PUR-2026-00131%27&%24select=MATTER_NO%2CCase_Number",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/cases_estabdate/getcasesestdate?%24filter=Case_Number+eq+%27PUR-2026-00131%27&%24select=MATTER_NO%2CCase_Number",
+      "sha256": "5488941b642d54276f3a235654db4e1147f3e54ff168695efea3ace834b8399f"
+    },
+    {
+      "url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearchapi/breeze/casedetails/getdocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "sha256": "eb7eac7e210cd535835cecc07bf3c46f7d59fe2e023d902c35ec2ccd29732d7f"
+    }
+  ],
+  "candidates": [
+    {
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/8ffx01%21.PDF",
+      "label": "Virginia Electric and Power Company - Application for Approval of Amendments to its Line Extension Policy",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "filed_at": "2026-10-29T00:00:00.000",
+      "document_id": 393261,
+      "pdf_sha256": "b264133fd1b7619930d30af59a956f0bd47561d386c668d8dc4429d52d156570",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8ffx01%21.PDF",
+      "downloaded_at": "2026-12-09T14:28:57.662121+00:00",
+      "page_count": 27,
+      "bytes": 10357428,
+      "cache_path": "data/raw/state_portals/564283c46079ebd77b12821b89feccdeefbfb66ccc7869c5b6a17798d17d50b0.pdf",
+      "caption_pages": [
+        {
+          "pdf_page": 1,
+          "text": "261080001\nPUR-2026-00131\nCase Number (if already assigned)\nCase Name (if known)\nDocument Type\nAPLA\n26\nTotal Number of Pages\nSubmission ID\n39989\n10/29/2026 2:52:12PM\neFiling Date Stamp\nCommonwealth of Virginia, ex re. State Corporation \nCommission Ex Parte: In the matter of allocating \ntransmission costs to large-load customers\nVirginia State Corporation Commission \neFiling CASE Document Cover Sheet\nDocument Description Summary Application of Virginia Electric and Power Company for\nApproval of Amendments to its Line Extension Policy\n"
+        },
+        {
+          "pdf_page": 2,
+          "text": "261080001\nMcGuireWoods\nOctober 29, 2026\nBY ELECTRONIC DELIVERY\nDear Mr. Logan:\nPlease do not hesitate to contact me if you have any questions regarding fiiis filing.\nHighest regards,\nAZ Jontille D. Ray\nJontille D. Ray\nEnclosures\ncc:\nEnclosed for electronic filing in the above-captioned proceeding, please find the \nApplication of Virginia Electric and Power Company for Approval of Amendments to its Line \nExtension Policy.\nBernard Logan, Clerk \nState Corporation Commission \nDocument Control Center \nTyler Building, First Floor \n1300 East Main Street \nRichmond, Virginia 23219\nAtlanta | Austin | Baltimore | Charlotte | Charlottesville ] Chicago | Dallas | Houston | Jacksonville | London | Los Angeles - Century City \nLos Angeles - Downtown | New York | Norfolk | Pittsburgh | Raleigh | Richmond | San Francisco | Seattle | Tysons ] Washington, D C\nJontille D. Ray \nDirect: 804.775.1173 \nj ray@mcgu i rewoods.com\nCommonwealth of Virginia, ex re. State Corporation Commission\nEx Parte: In the matter of allocating transmission costs to large-load customers \nCase No. PUR-2026-00131\nWilliam H. Chambliss, Esq. \nPaul E. Pfeffer, Esq. \nDavid J. DePippo, Esq. \nJoseph K. Reid, III, Esq. \nEtahjayne J. Harris, Esq.\nMcGuireWoods LLP\nGateway Plaza \n800 East Canal Street \nRichmond, VA 23219-3916 \nPhone; 804.775.1000 \nFax: 804.775.1061 \nwww.mcguirewoods.com\n"
+        },
+        {
+          "pdf_page": 3,
+          "text": "261080001\nCOMMONWEALTH OF VIRGINIA\nSTATE CORPORATION COMMISSION\nCOMMONWEALTH OF VIRGINIA, ex rel.\nSTATE CORPORATION COMMISSION\nCase No. PUR-2026-00I3I\nBy its July 31, 2026 Final Order in Case No. PLJR-2026-00056,^ the Virginia State\nCorporation Commission (“Commission”), among other things, directed Virginia Electric and\nPower Company (“Dominion Energy Virginia” or the “Company”), after coordinating with Staff,\nto file in a separate docket to be established by the Commission, proposed amenchnents to the\nCompany’s existing line extension policy as described in that Final Order within 90 days of the\ndate of the Final Order. On August 25, 2026, the Commission established this proceeding for\nthe purpose of receiving this filing.^ Consistent with the Final Order, the Company’s proposed\namenthnents to its Line Extension Policy will require qualifying large-load customers to provide\ncontributions in aid of construction for direct connect transmission facilities, net of a credit for\nexpected transmission revenues. The amendments adcftess cost sharing for direct connect\nEx Parte'. In the matter of allocating transmission \ncosts to large-load customers\nAPPLICATION OF\nVIRGINIA ELECTRIC AND POWER COMPANY \nFOR APPROVAL OF AMENDMENTS TO ITS \nLINE EXTENSION POLICY\n)\n)\n)\n)\n)\n)\n)\n)\n’ Application of Virginia Electric and Power Company, For approval of a rate adjustment clause pursuant to § 56-\n585.1 A 4 of the Code of Virginia, Case No. PUR-2026-00056, Final Order (Jul. 31, 2026) (“Final Order”). \nFinal Order at 16, Ordering Paragraph (3).\n’ Commonwealth of Virginia, ex rel. State Corporation Commission, Ex Parte: In the matter of allocating \ntransmission costs to large-load customers. Case No. PUR-2026-00131. Order Establishing Docket at 2 (Aug. 25, \n2026).\n"
+        }
+      ],
+      "index_metadata": null,
+      "needs_visual_review": false,
+      "reviewed_metadata": {
+        "id": "2026-10-29_dominion-energy-virginia_va-pur-2026-00131-line-extension-application",
+        "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+        "collection": "state_rate_case",
+        "jurisdiction": "VA",
+        "source": "Virginia State Corporation Commission",
+        "doc_type": "application for approval of line-extension policy amendments (filed)",
+        "industry": "electric",
+        "pdf_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8ffx01%21.PDF",
+        "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+        "accession": null,
+        "issued_date": "2026-10-29",
+        "docket": "PUR-2026-00131",
+        "captured_at": "2026-12-09",
+        "source_note": "Application filing date read from the eFiling cover and transmittal, physical PDF pages 1–2; utility and requested relief read on page 3. Proposed redline policy in Exhibit 1, including pages 25–27, is not an effective tariff: its effective date is XX-XX-XX. All proposed terms remain party requests; no adoption or BAAJA applicability inferred. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.",
+        "archived_via": null,
+        "parse": false,
+        "fetch": true
+      }
+    },
+    {
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/8%237%2501%21.PDF",
+      "label": "Ex Parte: In the matter of allocating transmission costs to large-load customers - Order Establishing Docket - 08/25/2026",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "filed_at": "2026-08-25T00:00:00.000",
+      "document_id": 391674,
+      "pdf_sha256": "3e90fb44b8bb72c11ce43cbe0f2b17bb6addef88aeee065deb47f2348eee182a",
+      "resolved_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8%237%2501%21.PDF",
+      "downloaded_at": "2026-12-09T14:28:59.781334+00:00",
+      "page_count": 2,
+      "bytes": 544043,
+      "cache_path": "data/raw/state_portals/b1a92776b09a396509f6f7b5083162993b4288cee5f9b874943812dc9e482739.pdf",
+      "caption_pages": [
+        {
+          "pdf_page": 1,
+          "text": "260850026\nCOMMONWEALTH OF VIRGINIA\nSTATE CORPORATION COMMISSION\nAT RICHMOND, AUGUST 25, 2026\nCOMMONWEALTH OF VIRGINIA, ex rel.\nSTATE CORPORATION COMMISSION\nCASE NO. PUR-2026-00131\nORDER ESTABLISHING DOCKET\nOn May 1, 2026, Virginia Electric and Power Company d/b/a Dominion Energy Virginia \n(“Dominion” or “Company”), pursuant to § 56-585.1 A 4 of the Code of Virginia and \n20 VAC 5-204-5, 20 VAC 5-204-10, 20 VAC 5-204-60, and 20 VAC 5-204-90 of the Rules\nGoverning Utility Rate Applications and Annual Informational Filings of Investor-Owned\nElectric Utilities, 20 VAC 5-204-5, et seq., filed an application with the State Corporation\nCommission (“Commission”) for approval of a revised increment/decrement rate adjustment \n1\nclause designated as Rider Tl.\nOn July 31, 2026, the Commission entered a Final Order in the Rider Tl matter and \ndismissed the case from its docket.1 \n2 In the Rider Tl Final Order, the Commission set forth \nparameters regarding direct assignment of certain transmission costs to large-load customers and \nrecognized the position of all parties and Staff that supplemental proceedings would be necessary \nfor that purpose. The Company was directed to file proposed amendments to Dominion’s\nEx Parte'. In the matter of allocating \ntransmission costs to large-load customers\n2 Application of Virginia Electric and Power Company, For approval of a rate adjustment clause pursuant to \n§ 56-585.1 A 4 of the Code of Virginia, Case No. PUR-2026-00056, Doc. Con. Cen. No. 260750228, Final Order \n(July 31, 2026) (“Rider Tl Final Order”).\nState Corporation Commission \nDocument Control Center \n08/25/2026 -12:18 PM\n1 Application of Virginia Electric and Power Company, For approval of a rate adjustment clause pursuant to \n§ 56-585.1 A 4 of the Code of Virginia, Case No. PUR-2026-00056, Doc. Con. Cen. No. 260510050, Application \n(May 1,2026).\n"
+        },
+        {
+          "pdf_page": 2,
+          "text": "260850026\nexisting line extension policy within 90 days of the Rider T1 Final Order. The Company was \nfurther directed to provide a status update on its work with other electric distribution companies \nwithin 120 days of the Rider T1 Final Order. The Rider T1 Final Order stated that the\nCommission would be establishing a separate docket for the above purposes.\nAccordingly, IT IS ORDERED THAT:\n(1) The Commission establishes this docket for purposes of receiving the filings \naddressed above, and all subsequent submissions in the proceeding shall be filed in Case No.\nPUR-2026-00131.\n(2) This matter is continued generally.\nA COPY hereof shall be sent electronically by the Clerk of the Commission to all persons \non the official Service List in this matter. The Service List is available from the Clerk of the\nCommission.\n2\n"
+        }
+      ],
+      "index_metadata": null,
+      "needs_visual_review": false,
+      "reviewed_metadata": {
+        "id": "2026-08-25_dominion-energy-virginia_va-pur-2026-00131-order-establishing-docket",
+        "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+        "collection": "state_rate_case",
+        "jurisdiction": "VA",
+        "source": "Virginia State Corporation Commission",
+        "doc_type": "order establishing large-load transmission cost-allocation docket",
+        "industry": "electric",
+        "pdf_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8%237%2501%21.PDF",
+        "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+        "accession": null,
+        "issued_date": "2026-08-25",
+        "docket": "PUR-2026-00131",
+        "captured_at": "2026-12-09",
+        "source_note": "Caption date and procedural role read on physical PDF pages 1–2. Establishes the docket and continues the matter generally; does not adopt the later line-extension proposal. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.",
+        "archived_via": null,
+        "parse": false,
+        "fetch": true
+      }
+    }
+  ],
+  "failures": [],
+  "already_held": 1
+}

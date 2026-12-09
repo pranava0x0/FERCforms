@@ -17,8 +17,8 @@ def test_baked_timeline_and_source_inventory():
     index,terms=inputs()
     actual=large_load.build(index,ROOT/'data/large_load_terms.json')
     assert actual==json.loads((ROOT/'docs/data/large_load.json').read_text())
-    assert len(actual['events'])==16
-    assert len({e['report_id'] for e in actual['events']})==8
+    assert len(actual['events'])==23
+    assert len({e['report_id'] for e in actual['events']})==10
     assert [e['issued_date'] for e in actual['events']]==sorted(e['issued_date'] for e in actual['events'])
     apco=next(e for e in actual['events'] if e['id']=='ll-apco-minimum-demand')
     assert apco['passage']['statement_role']=='recommendation'
@@ -76,3 +76,35 @@ def test_live_changed_source_fails_with_durable_log_and_removes_temporary_pdf(tm
     assert 'hash changed' in receipt['failures'][0]['error']
     assert (tmp_path/'ingest_log.jsonl').exists()
     assert not list((tmp_path/'raw/large_load').glob('*.pdf'))
+
+
+def test_va_application_terms_are_requests_with_no_effective_date():
+    index,_=inputs()
+    events=large_load.build(index,ROOT/'data/large_load_terms.json')['events']
+    proposed=[e for e in events if e['id'].startswith('ll-va-proposed-')]
+    assert len(proposed)==6
+    for e in proposed:
+        assert e['passage']['statement_role']=='request'
+        assert e['outcome']=='not_captured' and e['adoption'] is None
+        assert e['effective_date'] is None and e['effective_basis'] is None
+        assert e['issued_date']=='2026-10-29'
+        assert any('This Filing Effective XX-XX-XX.' in a['quote'] for a in e['context'])
+    ciac=next(e for e in proposed if e['id']=='ll-va-proposed-ciac')
+    assert 'minus the Transmission Revenue Credit' in ciac['passage']['quote']
+    assert any('CIAC is not required' in a['quote'] for a in ciac['context'])
+    process=next(e for e in events if e['id']=='ll-va-direct-connect-docket')
+    assert process['passage']['statement_role']=='procedural' and process['outcome']=='continued'
+
+
+def test_new_va_sources_are_metadata_only_with_unique_provenance():
+    from pipeline.sources import load_seed
+    seeds=load_seed(ROOT/'data/seeds/va_scc_large_load_expansion.json')
+    reports={r.id:r for r in load_reports(config.PROCESSED_DIR)}
+    urls=[s.pdf_url for p in config.SEEDS_DIR.glob('*.json') for s in load_seed(p)]
+    assert len(seeds)==2
+    for seed in seeds:
+        assert urls.count(seed.pdf_url)==1
+        report=reports[seed.id]
+        assert not report.structured and not report.findings
+        assert report.page_count in {2,27}
+        assert seed.captured_at.isoformat()=='2026-12-09'
