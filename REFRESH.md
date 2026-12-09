@@ -51,3 +51,13 @@ For the separate official BAAJA source roster, run `python -m pipeline.baaja cap
 passages), then `python -m pipeline.baaja bake`. See
 [scope and data gaps](docs/baaja-tool-assessment.md). Changed sources require review;
 refresh is a pinned-source check, not automatic discovery of later legislation.
+
+
+## December 9 expansion checkpoint
+
+The VA application/policy-exhibit expansion is now included in normal large-load
+validation. Use `--match 'Application|Order'` for the PUR-2026-00131 watcher to find
+applications as well as orders; preserve each document’s literal role and date basis.
+See [the expanded source record](docs/large-load-methodology.md). A timeout is logged
+as access-unverified, not a source change or an empty docket. The December 9 refresh
+retains the three unavailable SC PDFs at their last verified hashes.
