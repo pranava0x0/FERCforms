@@ -1,8 +1,8 @@
 # Large-load terms: source record and refresh
 
-[Open the timeline](large-load.html). Captured December 1, 2026.
+[Open the timeline](large-load.html). Initial capture December 1, 2026; expanded December 9, 2026.
 
-The pilot contains 16 reviewed entries from eight documents across Virginia and South Carolina. Each entry preserves a source quotation, physical PDF page, speaker, statement role and SHA256. Terms are curated reading aids, not extracted audit findings. The timeline does not claim complete docket coverage, establish current tariffs, or convert an absence of annotations into an absence of policy.
+The timeline contains 23 reviewed entries from ten documents across Virginia and South Carolina. Each entry preserves a source quotation, physical PDF page, speaker, statement role and SHA256. Terms are curated reading aids, not extracted audit findings. The timeline does not claim complete docket coverage, establish current tariffs, or convert an absence of annotations into an absence of policy.
 
 ## What the sources support
 
@@ -64,3 +64,39 @@ Review SC's workshop follow-through and any substantive orders in 2026-138-E. Tr
 December 4 source revalidation: all eight PDFs matched their held SHA-256 values. The first Appalachian Power final-order request timed out; the second complete run succeeded. The transient failure and recovery remain in the ingest log; quoted evidence and capture dates were not restamped.
 
 December 4 review corrections: the CSV now retains each citation’s `source_captured_at` alongside its hash and page link; it is distinct from issuance and the selected cutoff. Export tests match those fields to the original annotations. Mobile permalink offsets follow the measured header height at 375/768/1280px.
+
+
+## December 9, 2026: underlying Virginia proposal
+
+The timeline now holds 23 entries from ten documents. Two new metadata-only
+records in PUR-2026-00131 add the August 25 docket-establishment order and Dominion’s
+October 29 application with proposed Exhibit 1 policy sheets. Ten reviewed annotations
+support seven timeline entries. No automatic legal findings extraction was used.
+The application’s date is its filing date, verified on the cover and transmittal.
+
+The proposed CIAC calculation, collateral forms, fourteen-year revenue credit,
+shared-facility allocation, true-up and prospective CLOA scope appear on physical
+PDF pages 25–27. Red underlining and the literal `This Filing Effective XX-XX-XX.`
+were visually checked. Each proposal remains a request with no adopted outcome or
+scheduled effective date. The proposal’s scope and exceptions travel with the
+relevant entries and CSV exports. This historical filing does not establish BAAJA
+applicability, a site’s actual incremental cost, posted security or a current tariff.
+
+Repeat discovery with the existing VA API collector:
+
+```sh
+python -m pipeline.discover_state_portals discover --state VA --target PUR-2026-00131 --match 'Application|Order' --limit 3 --output data/sources/va-large-load-watch-next.json
+```
+
+The reviewed seed is `data/seeds/va_scc_large_load_expansion.json`; the original
+receipt is `data/sources/va-large-load-watch-20261209.json`. Both new PDFs matched
+independent fresh downloads. The existing `pipeline.large_load --live` will include
+all ten documents on subsequent revalidation.
+
+Five previously held Virginia PDFs also matched fresh downloads on December 9.
+South Carolina’s three pinned PDFs and generic-docket discovery timed out. Those
+checks remain access-unverified for this run; previous verified bytes and quotations
+are retained. Details and resume points are in the ingest logs and
+`data/sources/large-load-verification.json`. No fallback mirror or access bypass was
+used. Recheck the named official SC sources when service is available; do not infer
+that no later orders exist.

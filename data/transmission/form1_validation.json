@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "validated_at": "2026-12-04T14:37:40.658065+00:00",
+  "validated_at": "2026-12-09T14:35:30.046463+00:00",
   "endpoint": "https://data.ferc.gov/api/v1/dataset/44/",
-  "source_updated_at": "2026-12-04T10:16:17.711Z",
+  "source_updated_at": "2026-12-09T10:16:57.013Z",
   "snapshot_sha256": "6e9b738fdc902dfee54d2e696bf323f3e7cb9f16a67819e9c53a9f7b9497a3a4",
-  "export_sha256": "567fa5d2c2895fb8040e90a435171b6da26de7129d51a4c1ddc739aaf39cc4cd",
+  "export_sha256": "01ce16e1d10bb08972d42c95528e6e65cb151316ee35496e5e05a2c86bee2305",
   "facts_compared": 18670,
   "columns_compared": [
     "CID",

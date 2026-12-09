@@ -1,0 +1,40 @@
+[
+  {
+    "id": "2026-10-29_dominion-energy-virginia_va-pur-2026-00131-line-extension-application",
+    "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+    "collection": "state_rate_case",
+    "jurisdiction": "VA",
+    "source": "Virginia State Corporation Commission",
+    "doc_type": "application for approval of line-extension policy amendments (filed)",
+    "industry": "electric",
+    "pdf_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8ffx01%21.PDF",
+    "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+    "accession": null,
+    "issued_date": "2026-10-29",
+    "docket": "PUR-2026-00131",
+    "captured_at": "2026-12-09",
+    "source_note": "Application filing date read from the eFiling cover and transmittal, physical PDF pages 1–2; utility and requested relief read on page 3. Proposed redline policy in Exhibit 1, including pages 25–27, is not an effective tariff: its effective date is XX-XX-XX. All proposed terms remain party requests; no adoption or BAAJA applicability inferred. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.",
+    "archived_via": null,
+    "parse": false,
+    "fetch": true
+  },
+  {
+    "id": "2026-08-25_dominion-energy-virginia_va-pur-2026-00131-order-establishing-docket",
+    "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+    "collection": "state_rate_case",
+    "jurisdiction": "VA",
+    "source": "Virginia State Corporation Commission",
+    "doc_type": "order establishing large-load transmission cost-allocation docket",
+    "industry": "electric",
+    "pdf_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8%237%2501%21.PDF",
+    "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+    "accession": null,
+    "issued_date": "2026-08-25",
+    "docket": "PUR-2026-00131",
+    "captured_at": "2026-12-09",
+    "source_note": "Caption date and procedural role read on physical PDF pages 1–2. Establishes the docket and continues the matter generally; does not adopt the later line-extension proposal. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.",
+    "archived_via": null,
+    "parse": false,
+    "fetch": true
+  }
+]
