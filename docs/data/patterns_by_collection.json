@@ -3139,12 +3139,12 @@
     "generated_at": "2026-12-09"
   },
   "state_rate_case": {
-    "report_count": 180,
+    "report_count": 183,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 161,
+      "electric": 164,
       "gas": 15,
       "unknown": 4
     },
@@ -3165,13 +3165,13 @@
       "2023": 9,
       "2024": 31,
       "2025": 63,
-      "2026": 17
+      "2026": 20
     },
     "by_function": {},
     "by_jurisdiction": [
       {
         "jurisdiction": "VA",
-        "report_count": 17,
+        "report_count": 20,
         "finding_count": 0
       },
       {
@@ -3382,6 +3382,53 @@
     ],
     "themes": [
       {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 0,
+        "report_count": 64,
+        "example_titles": [],
+        "evidence_count": 56,
+        "evidence_report_count": 56,
+        "by_year": {
+          "2011": 1,
+          "2013": 1,
+          "2016": 1,
+          "2018": 1,
+          "2019": 2,
+          "2021": 2,
+          "2022": 3,
+          "2023": 3,
+          "2024": 10,
+          "2025": 19,
+          "2026": 12
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 7
+          },
+          {
+            "company": "Montana-Dakota Utilities Co.",
+            "report_count": 3
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 2
+          },
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 2
+          },
+          {
+            "company": "Dominion Energy South Carolina, Inc.",
+            "report_count": 2
+          }
+        ]
+      },
+      {
         "theme": "Fuel & purchased-power cost recovery",
         "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
         "keywords": [
@@ -3508,53 +3555,6 @@
           {
             "company": "Delmarva Power & Light Company",
             "report_count": 3
-          }
-        ]
-      },
-      {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
-        "keywords": [
-          "tariff"
-        ],
-        "finding_count": 0,
-        "report_count": 62,
-        "example_titles": [],
-        "evidence_count": 56,
-        "evidence_report_count": 56,
-        "by_year": {
-          "2011": 1,
-          "2013": 1,
-          "2016": 1,
-          "2018": 1,
-          "2019": 2,
-          "2021": 2,
-          "2022": 3,
-          "2023": 3,
-          "2024": 10,
-          "2025": 19,
-          "2026": 10
-        },
-        "top_companies": [
-          {
-            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 5
-          },
-          {
-            "company": "Montana-Dakota Utilities Co.",
-            "report_count": 3
-          },
-          {
-            "company": "Appalachian Power Company",
-            "report_count": 2
-          },
-          {
-            "company": "Ameren Illinois Company",
-            "report_count": 2
-          },
-          {
-            "company": "Dominion Energy South Carolina, Inc.",
-            "report_count": 2
           }
         ]
       },
