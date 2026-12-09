@@ -1578,6 +1578,83 @@
       ]
     },
     {
+      "id": "2026-08-11_dominion-energy-virginia_va-pur-2026-00056-rider-t1-workpapers",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "jurisdiction": "VA",
+      "docket": "PUR-2026-00056",
+      "issued_date": "2026-08-11",
+      "doc_type": "Rider T1 tariff filing and supporting allocation workpapers",
+      "source": "Virginia State Corporation Commission",
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dy101%21.PDF",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "captured_at": "2026-12-09",
+      "receipt": {
+        "report_id": "2026-08-11_dominion-energy-virginia_va-pur-2026-00056-rider-t1-workpapers",
+        "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dy101%21.PDF",
+        "pdf_sha256": "8faf0afa209321962e8296cb50937d59e16f5e47b0109cd3581620a721247209",
+        "page_count": 16,
+        "readable_pages": 16,
+        "scanned_pages": [],
+        "extractor": "PyMuPDF 1.26.4",
+        "verified_at": "2026-12-09"
+      },
+      "passages": []
+    },
+    {
+      "id": "2026-08-12_dominion-energy-virginia_va-pur-2026-00056-stamped-rider-t1",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "jurisdiction": "VA",
+      "docket": "PUR-2026-00056",
+      "issued_date": "2026-08-12",
+      "doc_type": "staff acknowledgment with stamped Rider T1 tariff",
+      "source": "Virginia State Corporation Commission",
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dyt01%21.PDF",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "captured_at": "2026-12-09",
+      "receipt": {
+        "report_id": "2026-08-12_dominion-energy-virginia_va-pur-2026-00056-stamped-rider-t1",
+        "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dyt01%21.PDF",
+        "pdf_sha256": "582adcdf11b19dbefde4e516e48eb747e9252f9e52bdc79b4e6bbf3b6758f135",
+        "page_count": 3,
+        "readable_pages": 3,
+        "scanned_pages": [],
+        "extractor": "PyMuPDF 1.26.4",
+        "verified_at": "2026-12-09"
+      },
+      "passages": [
+        {
+          "id": "ll-va-t1-staff-receipt",
+          "report_id": "2026-08-12_dominion-energy-virginia_va-pur-2026-00056-stamped-rider-t1",
+          "theme": "Cost of service & rates",
+          "quote": "This letter acknowledges receipt of Virginia Electric and Power Company's revised Rider T1 tariff, filed pursuant to Ordering Paragraph (2) of the State Corporation Commission of Virginia's July 31, 2026 Final Order in the above-captioned proceeding. The Rider T1 tariff sheet is effective for usage on and after September 1, 2026. A stamped copy is enclosed for your records.",
+          "pdf_page": 1,
+          "speaker": "Virginia SCC Public Utility Regulation staff",
+          "statement_role": "procedural",
+          "outcome": "not_captured",
+          "attribution_quote": "Gabriel N. Knight PUR Analyst",
+          "attribution_page": 1,
+          "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dyt01%21.PDF",
+          "pdf_sha256": "582adcdf11b19dbefde4e516e48eb747e9252f9e52bdc79b4e6bbf3b6758f135",
+          "captured_at": "2026-12-09"
+        },
+        {
+          "id": "ll-va-t1-stamped-date",
+          "report_id": "2026-08-12_dominion-energy-virginia_va-pur-2026-00056-stamped-rider-t1",
+          "theme": "Cost of service & rates",
+          "quote": "Superseding Filing Effective For Usage On and After 07-01-26. This Filing Effective For Usage On and After 09-01-26.",
+          "pdf_page": 3,
+          "speaker": "Virginia Electric and Power Company (stamped tariff sheet)",
+          "statement_role": "reported_position",
+          "outcome": "not_captured",
+          "attribution_quote": "Virginia Electric and Power Company RIDER T1 TRANSMISSION",
+          "attribution_page": 3,
+          "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dyt01%21.PDF",
+          "pdf_sha256": "582adcdf11b19dbefde4e516e48eb747e9252f9e52bdc79b4e6bbf3b6758f135",
+          "captured_at": "2026-12-09"
+        }
+      ]
+    },
+    {
       "id": "2026-08-25_dominion-energy-virginia_va-pur-2026-00131-order-establishing-docket",
       "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
       "jurisdiction": "VA",
@@ -1813,7 +1890,46 @@
           "captured_at": "2026-11-28"
         }
       ]
+    },
+    {
+      "id": "2026-11-30_dominion-energy-virginia_va-pur-2026-00131-coordination-status",
+      "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+      "jurisdiction": "VA",
+      "docket": "PUR-2026-00131",
+      "issued_date": "2026-11-30",
+      "doc_type": "status update on coordination with ODEC and other distribution companies",
+      "source": "Virginia State Corporation Commission",
+      "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8g0r01%21.PDF",
+      "source_page_url": "https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName",
+      "captured_at": "2026-12-09",
+      "receipt": {
+        "report_id": "2026-11-30_dominion-energy-virginia_va-pur-2026-00131-coordination-status",
+        "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8g0r01%21.PDF",
+        "pdf_sha256": "bf5f25c63f0893335257a20f2e839c701731d7e47f3e3ead8d33013d1ea516ea",
+        "page_count": 6,
+        "readable_pages": 6,
+        "scanned_pages": [],
+        "extractor": "PyMuPDF 1.26.4",
+        "verified_at": "2026-12-09"
+      },
+      "passages": [
+        {
+          "id": "ll-va-coordination-status",
+          "report_id": "2026-11-30_dominion-energy-virginia_va-pur-2026-00131-coordination-status",
+          "theme": "Cost of service & rates",
+          "quote": "With these points in mind, the Company anticipates that ODEC and the other EDCs will continue to coordinate regarding these matters, with a focus on potential agreements to present to FERC following the resolution of this matter.",
+          "pdf_page": 5,
+          "speaker": "Dominion Energy Virginia",
+          "statement_role": "reported_position",
+          "outcome": "not_captured",
+          "attribution_quote": "VIRGINIA ELECTRIC AND POWER COMPANY",
+          "attribution_page": 5,
+          "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8g0r01%21.PDF",
+          "pdf_sha256": "bf5f25c63f0893335257a20f2e839c701731d7e47f3e3ead8d33013d1ea516ea",
+          "captured_at": "2026-12-09"
+        }
+      ]
     }
   ],
-  "corpus_version": "f06bae5945109ca645ff6ed9d6bac4227ef26cfcd9350dab86e2d31b6f3ecf87"
+  "corpus_version": "5dbe196f195aae36b6cd703bcf71c8e5be27eb56f89b8943203784a2a2bb4a66"
 }

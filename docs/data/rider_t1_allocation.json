@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "scope": "Filed forecast revenue-requirement allocation for twelve months ended August 31, 2027. Not actual plant additions, a project cost study, data-center-specific load, the incremental Rider T1 tariff, or a current bill calculation.",
+  "report_id": "2026-08-11_dominion-energy-virginia_va-pur-2026-00056-rider-t1-workpapers",
+  "source_url": "https://www.scc.virginia.gov/docketsearch/DOCS/8dy101%21.PDF",
+  "pdf_sha256": "8faf0afa209321962e8296cb50937d59e16f5e47b0109cd3581620a721247209",
+  "captured_at": "2026-12-09",
+  "pdf_page": 10,
+  "filed_at": "2026-08-11",
+  "forecast_period_end": "2027-08-31",
+  "rows": [
+    {
+      "customer_class": "RES",
+      "jurisdictional_revenue_requirement_usd": "1538974037",
+      "allocation_factor": "0.41937093",
+      "allocated_revenue_usd": "645400970",
+      "forecast_kwh": "28769954343",
+      "recovery_factor_usd_per_kwh": "0.02243316"
+    },
+    {
+      "customer_class": "GS-1",
+      "jurisdictional_revenue_requirement_usd": "1538974037",
+      "allocation_factor": "0.04403339",
+      "allocated_revenue_usd": "67766237",
+      "forecast_kwh": "3818077062",
+      "recovery_factor_usd_per_kwh": "0.01774879"
+    },
+    {
+      "customer_class": "GS-2",
+      "jurisdictional_revenue_requirement_usd": "1538974037",
+      "allocation_factor": "0.10656216",
+      "allocated_revenue_usd": "163996399",
+      "forecast_kwh": "9990273023",
+      "recovery_factor_usd_per_kwh": "0.01641561"
+    },
+    {
+      "customer_class": "GS-3",
+      "jurisdictional_revenue_requirement_usd": "1538974037",
+      "allocation_factor": "0.12876498",
+      "allocated_revenue_usd": "198165958",
+      "forecast_kwh": "13652001271",
+      "recovery_factor_usd_per_kwh": "0.01451552"
+    },
+    {
+      "customer_class": "GS-4",
+      "jurisdictional_revenue_requirement_usd": "1538974037",
+      "allocation_factor": "0.29837409",
+      "allocated_revenue_usd": "459189985",
+      "forecast_kwh": "31026132861",
+      "recovery_factor_usd_per_kwh": "0.01480010"
+    },
+    {
+      "customer_class": "CHURCH",
+      "jurisdictional_revenue_requirement_usd": "1538974037",
+      "allocation_factor": "0.00286251",
+      "allocated_revenue_usd": "4405323",
+      "forecast_kwh": "203078569",
+      "recovery_factor_usd_per_kwh": "0.02169270"
+    },
+    {
+      "customer_class": "OD LIGHT",
+      "jurisdictional_revenue_requirement_usd": "1538974037",
+      "allocation_factor": "0.00003195",
+      "allocated_revenue_usd": "49166",
+      "forecast_kwh": "120459624",
+      "recovery_factor_usd_per_kwh": "0.00040815"
+    }
+  ],
+  "printed_totals": {
+    "allocation_factor": "1.00000000",
+    "allocated_revenue_usd": "1538974037",
+    "forecast_kwh": "87579976754"
+  },
+  "class_sum_minus_printed_total": {
+    "allocation_factor": "0.00000001",
+    "allocated_revenue_usd": "1",
+    "forecast_kwh": "-1"
+  },
+  "validation": "Compatible with displayed rounding precision; printed differences retained, not corrected."
+}

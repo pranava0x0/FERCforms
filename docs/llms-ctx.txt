@@ -1,4 +1,4 @@
-<project title="FERC Audit Explorer" summary="529 structured records (127 FERC audits, 39 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
+<project title="FERC Audit Explorer" summary="532 structured records (127 FERC audits, 39 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
 Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-09). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
 <docs>
 <doc title="Idaho Power Company" collection="FERC Audits" docket="PA25-5-000" issued="2026-09-24" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&amp;optimized=false">
@@ -5855,6 +5855,10 @@ Finding 10: Information Technology
 Listed for reference (not machine-parsed into findings).
 NJ BPU audit: Audit of Affiliated Transactions between NJNG and New Jersey Resources and affiliates (N.J.S.A. 48:3-49) plus a Comprehensive Management Audit of NJNG. Docket GA13010008. 326 pp. Title page does not print a day -&gt; issued_date null (filed 2014). Page 1 verified.
 </doc>
+<doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00131" issued="2026-11-30" industry="electric" source="https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&amp;%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName">
+Listed for reference (not machine-parsed into findings).
+Filing date and caption read on physical pages 1–3. Page 5 anticipates continuing coordination toward potential FERC agreements following resolution of this matter; not a completed agreement or commission determination. Official API discovery, source hash and physical pages checked. Metadata-only; no automatic legal findings.
+</doc>
 <doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00131" issued="2026-11-24" industry="electric" source="https://www.scc.virginia.gov/docketsearch#caseDocs/147127">
 Listed for reference (not machine-parsed into findings).
 Ex Parte: In the matter of allocating transmission costs to large-load customers - Order for Notice and Comment - 11/24/2026 Case/Docket PUR-2026-00131. Source caption and date verified against PDF pages 1–3 on 2026-11-28; 11 PDF pages; fetched HTTP 200 with the pipeline User-Agent. Procedural order describing proposed changes; does not approve the proposed tariff amendments. Listed for reference; legal orders and testimony are not parsed into audit findings.
@@ -5889,6 +5893,14 @@ evaluate whether the credit should continue or cease.
 <doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00131" issued="2026-08-25" industry="electric" source="https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&amp;%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName">
 Listed for reference (not machine-parsed into findings).
 Caption date and procedural role read on physical PDF pages 1–2. Establishes the docket and continues the matter generally; does not adopt the later line-extension proposal. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.
+</doc>
+<doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00056" issued="2026-08-12" industry="electric" source="https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&amp;%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName">
+Listed for reference (not machine-parsed into findings).
+Staff letter dated August 12 on physical page 1; stamped tariff page 3 states effective for usage on and after September 1, 2026. Staff acknowledgment is not relabeled as a new commission approval or evidence of a current tariff. Public docket copy; unrelated to adoption of later direct-connect amendments. Official API discovery, source hash and physical pages checked. Metadata-only; no automatic legal findings.
+</doc>
+<doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00056" issued="2026-08-11" industry="electric" source="https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+146917&amp;%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName">
+Listed for reference (not machine-parsed into findings).
+Filing date read on physical pages 1–2; caption page 3. Workpaper page 10 contains seven customer classes and forecast sales for 12 months ended August 31, 2027. Forecast recovery factors are not actual project spend or data-center costs. Physical pages 15–16 have rotated/poor text and are not numerically parsed. Official API discovery, source hash and physical pages checked. Metadata-only; no automatic legal findings.
 </doc>
 <doc title="Georgia Power Company" collection="State Rate Cases (Reference)" docket="44280" issued="2026-08-04" industry="electric" source="https://psc.ga.gov/search/facts-document/?documentId=227446">
 Listed for reference (not machine-parsed into findings).

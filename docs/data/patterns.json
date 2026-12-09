@@ -1,10 +1,10 @@
 {
-  "report_count": 529,
+  "report_count": 532,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 357,
+    "electric": 360,
     "unknown": 94,
     "gas": 59,
     "oil": 18,
@@ -28,7 +28,7 @@
     "2023": 33,
     "2024": 63,
     "2025": 102,
-    "2026": 44
+    "2026": 47
   },
   "by_function": {
     "transmission": 72,
@@ -73,7 +73,7 @@
     },
     {
       "jurisdiction": "VA",
-      "report_count": 20,
+      "report_count": 23,
       "finding_count": 0
     },
     {
@@ -279,6 +279,60 @@
   ],
   "themes": [
     {
+      "theme": "Tariff administration & oversight",
+      "description": "Not following the utility's own FERC-approved tariff.",
+      "keywords": [
+        "tariff"
+      ],
+      "finding_count": 51,
+      "report_count": 106,
+      "example_titles": [
+        "Renewable Natural Gas Quality Specifications",
+        "Tariff Administration and Oversight",
+        "Creditworthiness Standards",
+        "Customer Service (continued)"
+      ],
+      "evidence_count": 69,
+      "evidence_report_count": 69,
+      "by_year": {
+        "2011": 1,
+        "2013": 2,
+        "2016": 6,
+        "2017": 1,
+        "2018": 7,
+        "2019": 3,
+        "2020": 4,
+        "2021": 3,
+        "2022": 6,
+        "2023": 5,
+        "2024": 16,
+        "2025": 28,
+        "2026": 12
+      },
+      "top_companies": [
+        {
+          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+          "report_count": 8
+        },
+        {
+          "company": "Montana-Dakota Utilities Co.",
+          "report_count": 3
+        },
+        {
+          "company": "Delmarva Power & Light Company",
+          "report_count": 3
+        },
+        {
+          "company": "Tucson Electric Power Company",
+          "report_count": 3
+        },
+        {
+          "company": "Union Electric Company d/b/a Ameren Missouri",
+          "report_count": 3
+        }
+      ]
+    },
+    {
       "theme": "Cost of service & rates",
       "description": "Errors in rate-base or return inputs to cost-of-service rates.",
       "keywords": [
@@ -335,60 +389,6 @@
         },
         {
           "company": "Potomac Electric Power Company (Pepco)",
-          "report_count": 3
-        }
-      ]
-    },
-    {
-      "theme": "Tariff administration & oversight",
-      "description": "Not following the utility's own FERC-approved tariff.",
-      "keywords": [
-        "tariff"
-      ],
-      "finding_count": 51,
-      "report_count": 104,
-      "example_titles": [
-        "Renewable Natural Gas Quality Specifications",
-        "Tariff Administration and Oversight",
-        "Creditworthiness Standards",
-        "Customer Service (continued)"
-      ],
-      "evidence_count": 69,
-      "evidence_report_count": 69,
-      "by_year": {
-        "2011": 1,
-        "2013": 2,
-        "2016": 6,
-        "2017": 1,
-        "2018": 7,
-        "2019": 3,
-        "2020": 4,
-        "2021": 3,
-        "2022": 6,
-        "2023": 5,
-        "2024": 16,
-        "2025": 28,
-        "2026": 10
-      },
-      "top_companies": [
-        {
-          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-          "report_count": 6
-        },
-        {
-          "company": "Montana-Dakota Utilities Co.",
-          "report_count": 3
-        },
-        {
-          "company": "Delmarva Power & Light Company",
-          "report_count": 3
-        },
-        {
-          "company": "Tucson Electric Power Company",
-          "report_count": 3
-        },
-        {
-          "company": "Union Electric Company d/b/a Ameren Missouri",
           "report_count": 3
         }
       ]

@@ -17,8 +17,8 @@ def test_baked_timeline_and_source_inventory():
     index,terms=inputs()
     actual=large_load.build(index,ROOT/'data/large_load_terms.json')
     assert actual==json.loads((ROOT/'docs/data/large_load.json').read_text())
-    assert len(actual['events'])==23
-    assert len({e['report_id'] for e in actual['events']})==10
+    assert len(actual['events'])==24
+    assert len({e['report_id'] for e in actual['events']})==11
     assert [e['issued_date'] for e in actual['events']]==sorted(e['issued_date'] for e in actual['events'])
     apco=next(e for e in actual['events'] if e['id']=='ll-apco-minimum-demand')
     assert apco['passage']['statement_role']=='recommendation'
