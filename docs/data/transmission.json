@@ -1733,12 +1733,12 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 527,
+  "corpus_documents": 529,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
-    "source_updated_at": "2026-12-04T10:16:17.711Z",
-    "captured_at": "2026-12-04",
-    "export_sha256": "567fa5d2c2895fb8040e90a435171b6da26de7129d51a4c1ddc739aaf39cc4cd",
+    "source_updated_at": "2026-12-09T10:16:57.013Z",
+    "captured_at": "2026-12-09",
+    "export_sha256": "01ce16e1d10bb08972d42c95528e6e65cb151316ee35496e5e05a2c86bee2305",
     "measure": "Transmission plant additions; nominal USD; latest matching filing per CID/year",
     "accounts": {
       "Total": "Total transmission plant additions",
@@ -2549,7 +2549,7 @@
     ],
     "filings_held": 2638,
     "validation": {
-      "validated_at": "2026-12-04T14:37:40.658065+00:00",
+      "validated_at": "2026-12-09T14:35:30.046463+00:00",
       "facts_compared": 18670,
       "snapshot_sha256": "6e9b738fdc902dfee54d2e696bf323f3e7cb9f16a67819e9c53a9f7b9497a3a4",
       "scope": "All held dataset-44 transmission-addition facts, all columns, all matching filing versions. Not all Form 1 schedules.",

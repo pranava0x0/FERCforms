@@ -1,6 +1,6 @@
 # FERC Audit Explorer — full structured corpus
 
-> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 527 records, 872 findings, 2158 recommendations. Generated 2026-12-08.
+> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 529 records, 872 findings, 2158 recommendations. Generated 2026-12-09.
 
 Primary source: https://www.ferc.gov/audits. Findings and recommendations are quoted verbatim; metadata-only documents (legal orders, testimony, settlements) carry their source note instead. Generated from the same data as data/reports.json.
 
@@ -9857,6 +9857,17 @@ Lastly, the Company states that it would reduce a customer’s required CLOA Col
 
 ---
 
+## Virginia Electric and Power Company (Dominion Energy Virginia)
+- Collection: State Rate Cases (Reference) | Source: Virginia State Corporation Commission
+- Docket: PUR-2026-00131 | Audit type: n/a
+- Issued: 2026-10-29 | Industry: electric | FERC Form: n/a
+- Source page: https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName
+- Status: listed for reference (not machine-parsed into findings)
+
+Application filing date read from the eFiling cover and transmittal, physical PDF pages 1–2; utility and requested relief read on page 3. Proposed redline policy in Exhibit 1, including pages 25–27, is not an effective tariff: its effective date is XX-XX-XX. All proposed terms remain party requests; no adoption or BAAJA applicability inferred. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.
+
+---
+
 ## Interstate Power and Light Company (Alliant Energy)
 - Collection: State Rate Cases (Reference) | Source: Iowa Utilities Commission
 - Docket: RPU-2023-0002 | Audit type: n/a
@@ -9885,6 +9896,17 @@ minimal cost because the TBR is already established in IPL's
 billing system. IPL would make a reconciliation filing at the
 end of the 12-month period to validate the adjustment and
 evaluate whether the credit should continue or cease.
+
+---
+
+## Virginia Electric and Power Company (Dominion Energy Virginia)
+- Collection: State Rate Cases (Reference) | Source: Virginia State Corporation Commission
+- Docket: PUR-2026-00131 | Audit type: n/a
+- Issued: 2026-08-25 | Industry: electric | FERC Form: n/a
+- Source page: https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName
+- Status: listed for reference (not machine-parsed into findings)
+
+Caption date and procedural role read on physical PDF pages 1–2. Establishes the docket and continues the matter generally; does not adopt the later line-extension proposal. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.
 
 ---
 

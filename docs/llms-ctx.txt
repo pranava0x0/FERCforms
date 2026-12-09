@@ -1,5 +1,5 @@
-<project title="FERC Audit Explorer" summary="527 structured records (127 FERC audits, 39 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
-Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-08). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
+<project title="FERC Audit Explorer" summary="529 structured records (127 FERC audits, 39 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
+Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-09). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
 <docs>
 <doc title="Idaho Power Company" collection="FERC Audits" docket="PA25-5-000" issued="2026-09-24" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&amp;optimized=false">
 Listed for reference (not machine-parsed into findings).
@@ -5862,6 +5862,10 @@ Source topic excerpts — ORDER FOR NOTICE AND COMMENT; topics do not imply adop
 Cost of service &amp; rates | keyword: collateral | PDF p. 3 | https://www.scc.virginia.gov/docketsearch/DOCS/8fy601%21.PDF
 Lastly, the Company states that it would reduce a customer’s required CLOA Collateral by the same percentage as the actual amount paid of the estimated capital cost to develop, permit. and construct the Direct Connect Transmission Facilities.’^
 </doc>
+<doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00131" issued="2026-10-29" industry="electric" source="https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&amp;%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName">
+Listed for reference (not machine-parsed into findings).
+Application filing date read from the eFiling cover and transmittal, physical PDF pages 1–2; utility and requested relief read on page 3. Proposed redline policy in Exhibit 1, including pages 25–27, is not an effective tariff: its effective date is XX-XX-XX. All proposed terms remain party requests; no adoption or BAAJA applicability inferred. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.
+</doc>
 <doc title="Interstate Power and Light Company (Alliant Energy)" collection="State Rate Cases (Reference)" docket="RPU-2023-0002" issued="2026-08-26" industry="n/a" source="https://iuc.iowa.gov/press-release/2026-08-26/iuc-reduces-ipl-gas-rates">
 Listed for reference (not machine-parsed into findings).
 Commission order with a concurrence in part and dissent in part, reviewing actual costs and revenues for electric and natural gas service during the verification period after the 2024 future-test-year rate case. Every page carries the filing stamp "Filed with the Iowa Utilities Commission on August 26, 2026, RPU-2023-0002". Ordering clauses (PDF pp. 34–35) order a residential natural gas rate reduction, find electric results within the band, and open Docket No. INU-2026-0002 to review management efficiency. Official PDF downloaded with the pipeline client and caption-checked on physical pages 1–3 on December 3, 2026 (SHA-256 7744596142…). Metadata-only; findings not inferred.
@@ -5881,6 +5885,10 @@ minimal cost because the TBR is already established in IPL's
 billing system. IPL would make a reconciliation filing at the
 end of the 12-month period to validate the adjustment and
 evaluate whether the credit should continue or cease.
+</doc>
+<doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00131" issued="2026-08-25" industry="electric" source="https://www.scc.virginia.gov/DocketSearchAPI/breeze/CaseDetails/GetDocuments?%24filter=MATTER_NO+eq+147127&amp;%24select=Document_Name%2CDate_Filed%2CDocID%2CFileName">
+Listed for reference (not machine-parsed into findings).
+Caption date and procedural role read on physical PDF pages 1–2. Establishes the docket and continues the matter generally; does not adopt the later line-extension proposal. Official public DocketSearch API discovery; PDF hash and pages checked December 9, 2026. Metadata-only; no automatic legal findings parser.
 </doc>
 <doc title="Georgia Power Company" collection="State Rate Cases (Reference)" docket="44280" issued="2026-08-04" industry="electric" source="https://psc.ga.gov/search/facts-document/?documentId=227446">
 Listed for reference (not machine-parsed into findings).

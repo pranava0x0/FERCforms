@@ -4,6 +4,26 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Implemented 2026-12-09 — sync, refresh and source expansion
+
+Sync from main and revalidate held Form 1, EIA, mileage, BAAJA and large-load
+sources. Prefer existing API/manifest collectors over ad hoc scraping. Preserve
+reviewed snapshots on drift; capture fresh numeric vintages only after exact
+comparison and full API checks. Expand the VA direct-connect pilot with the
+underlying application/policy exhibits and clearly attributed proposed terms,
+subject to caption/hash/page verification. Check SC/BAAJA follow-through and log
+bounded discovery outcomes. This targets the cost-allocation evidence gap rather
+than broad unrelated state ingestion. Regenerate, test, independently review and
+merge the complete source/output changes.
+
+Completed source work: fresh dataset-44 export and full JSON-API comparison of
+18,670 facts; unchanged EIA annual/quarterly values, 16 mileage PDFs and three
+BAAJA sources. Added two Virginia records, ten annotations and seven timeline
+entries. Three SC PDF checks and the docket lookup remain access-unverified after
+timeouts; preserve held evidence and retry those endpoints. Next evidence needs:
+final VA orders/compliance tariffs, project costs/security and later official
+BAAJA implementation sources. [Refresh results and resume points](docs/source-refresh-2026-12-09.md).
+
 ## Implemented 2026-12-08 — accounts, source expansion and BAAJA
 
 User requested all three follow-ups and an assessment of tools for BAAJA provisions.

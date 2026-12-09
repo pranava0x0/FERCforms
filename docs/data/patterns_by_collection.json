@@ -1095,7 +1095,7 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-12-08"
+    "generated_at": "2026-12-09"
   },
   "prudence_review": {
     "report_count": 39,
@@ -1997,7 +1997,7 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-08"
+    "generated_at": "2026-12-09"
   },
   "state_audit": {
     "report_count": 94,
@@ -3136,15 +3136,15 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-08"
+    "generated_at": "2026-12-09"
   },
   "state_rate_case": {
-    "report_count": 178,
+    "report_count": 180,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 159,
+      "electric": 161,
       "gas": 15,
       "unknown": 4
     },
@@ -3165,18 +3165,18 @@
       "2023": 9,
       "2024": 31,
       "2025": 63,
-      "2026": 15
+      "2026": 17
     },
     "by_function": {},
     "by_jurisdiction": [
       {
-        "jurisdiction": "SC",
-        "report_count": 16,
+        "jurisdiction": "VA",
+        "report_count": 17,
         "finding_count": 0
       },
       {
-        "jurisdiction": "VA",
-        "report_count": 15,
+        "jurisdiction": "SC",
+        "report_count": 16,
         "finding_count": 0
       },
       {
@@ -3518,7 +3518,7 @@
           "tariff"
         ],
         "finding_count": 0,
-        "report_count": 61,
+        "report_count": 62,
         "example_titles": [],
         "evidence_count": 56,
         "evidence_report_count": 56,
@@ -3533,12 +3533,12 @@
           "2023": 3,
           "2024": 10,
           "2025": 19,
-          "2026": 9
+          "2026": 10
         },
         "top_companies": [
           {
             "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 4
+            "report_count": 5
           },
           {
             "company": "Montana-Dakota Utilities Co.",
@@ -4264,7 +4264,7 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-08"
+    "generated_at": "2026-12-09"
   },
   "state_reference": {
     "report_count": 89,
@@ -4390,6 +4390,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-08"
+    "generated_at": "2026-12-09"
   }
 }
