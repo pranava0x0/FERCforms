@@ -1095,16 +1095,16 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-12-09"
+    "generated_at": "2026-12-11"
   },
   "prudence_review": {
-    "report_count": 39,
+    "report_count": 44,
     "finding_count": 37,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
       "electric": 32,
-      "gas": 6,
+      "gas": 11,
       "oil": 1
     },
     "by_year": {
@@ -1114,12 +1114,12 @@
       "2016": 2,
       "2017": 2,
       "2018": 2,
-      "2020": 1,
+      "2020": 2,
       "2021": 2,
       "2022": 1,
-      "2023": 6,
-      "2024": 4,
-      "2025": 10,
+      "2023": 7,
+      "2024": 5,
+      "2025": 12,
       "2026": 2
     },
     "by_function": {},
@@ -1132,6 +1132,11 @@
       {
         "jurisdiction": "FERC",
         "report_count": 14,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "TN",
+        "report_count": 5,
         "finding_count": 0
       },
       {
@@ -1221,18 +1226,24 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 17,
+        "report_count": 21,
         "example_titles": [],
-        "evidence_count": 7,
-        "evidence_report_count": 6,
+        "evidence_count": 11,
+        "evidence_report_count": 10,
         "by_year": {
+          "2020": 1,
           "2021": 2,
           "2022": 1,
-          "2024": 3,
-          "2025": 8,
+          "2023": 1,
+          "2024": 4,
+          "2025": 9,
           "2026": 2
         },
         "top_companies": [
+          {
+            "company": "Piedmont Natural Gas Company, Inc.",
+            "report_count": 4
+          },
           {
             "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
             "report_count": 3
@@ -1248,10 +1259,6 @@
           {
             "company": "Southern Indiana Gas and Electric Company d/b/a CenterPoint Energy Indiana South",
             "report_count": 1
-          },
-          {
-            "company": "Wisconsin Power and Light Company (Alliant Energy)",
-            "report_count": 1
           }
         ]
       },
@@ -1262,24 +1269,29 @@
           "tariff"
         ],
         "finding_count": 10,
-        "report_count": 9,
+        "report_count": 13,
         "example_titles": [
           "The extensive record in this proceeding provides a sufficient showing that PG…",
           "PG&E offers two Green Tariff Shared Renewables Programs, namely “PG&E’s Solar…",
           "In 2023, no customers took service under the Regional Renewable Choice progra…",
           "PG&E’s testimony demonstrated that its entries recorded in the Community Sola…"
         ],
-        "evidence_count": 8,
-        "evidence_report_count": 8,
+        "evidence_count": 12,
+        "evidence_report_count": 12,
         "by_year": {
           "2013": 1,
           "2016": 1,
           "2017": 1,
           "2020": 1,
-          "2024": 2,
-          "2025": 3
+          "2023": 1,
+          "2024": 3,
+          "2025": 5
         },
         "top_companies": [
+          {
+            "company": "Piedmont Natural Gas Company, Inc.",
+            "report_count": 4
+          },
           {
             "company": "ISO New England Inc. et al.",
             "report_count": 1
@@ -1294,10 +1306,6 @@
           },
           {
             "company": "Basin Electric Power Cooperative",
-            "report_count": 1
-          },
-          {
-            "company": "Constellation Mystic Power, LLC",
             "report_count": 1
           }
         ]
@@ -1997,7 +2005,7 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-09"
+    "generated_at": "2026-12-11"
   },
   "state_audit": {
     "report_count": 94,
@@ -3136,16 +3144,16 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-09"
+    "generated_at": "2026-12-11"
   },
   "state_rate_case": {
-    "report_count": 183,
+    "report_count": 189,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 164,
-      "gas": 15,
+      "electric": 167,
+      "gas": 18,
       "unknown": 4
     },
     "by_year": {
@@ -3162,8 +3170,8 @@
       "2020": 2,
       "2021": 6,
       "2022": 7,
-      "2023": 9,
-      "2024": 31,
+      "2023": 11,
+      "2024": 35,
       "2025": 63,
       "2026": 20
     },
@@ -3191,6 +3199,16 @@
       },
       {
         "jurisdiction": "TX",
+        "report_count": 7,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "ND",
+        "report_count": 7,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "SD",
         "report_count": 7,
         "finding_count": 0
       },
@@ -3266,16 +3284,6 @@
       },
       {
         "jurisdiction": "NJ",
-        "report_count": 4,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "ND",
-        "report_count": 4,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "SD",
         "report_count": 4,
         "finding_count": 0
       },
@@ -3388,10 +3396,10 @@
           "tariff"
         ],
         "finding_count": 0,
-        "report_count": 64,
+        "report_count": 67,
         "example_titles": [],
-        "evidence_count": 56,
-        "evidence_report_count": 56,
+        "evidence_count": 59,
+        "evidence_report_count": 59,
         "by_year": {
           "2011": 1,
           "2013": 1,
@@ -3401,7 +3409,7 @@
           "2021": 2,
           "2022": 3,
           "2023": 3,
-          "2024": 10,
+          "2024": 13,
           "2025": 19,
           "2026": 12
         },
@@ -3412,7 +3420,7 @@
           },
           {
             "company": "Montana-Dakota Utilities Co.",
-            "report_count": 3
+            "report_count": 5
           },
           {
             "company": "Appalachian Power Company",
@@ -3425,6 +3433,60 @@
           {
             "company": "Dominion Energy South Carolina, Inc.",
             "report_count": 2
+          }
+        ]
+      },
+      {
+        "theme": "Cost of service & rates",
+        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
+        "keywords": [
+          "cost of service",
+          "cost-of-service",
+          "rate base",
+          "rate of return",
+          "return on equity",
+          "rate design"
+        ],
+        "finding_count": 0,
+        "report_count": 66,
+        "example_titles": [],
+        "evidence_count": 65,
+        "evidence_report_count": 65,
+        "by_year": {
+          "2011": 1,
+          "2013": 1,
+          "2014": 1,
+          "2016": 1,
+          "2017": 1,
+          "2018": 1,
+          "2019": 1,
+          "2021": 1,
+          "2022": 1,
+          "2023": 6,
+          "2024": 12,
+          "2025": 20,
+          "2026": 9
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 5
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 4
+          },
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 3
+          },
+          {
+            "company": "Montana-Dakota Utilities Co.",
+            "report_count": 3
+          },
+          {
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 3
           }
         ]
       },
@@ -3463,10 +3525,10 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 64,
+        "report_count": 65,
         "example_titles": [],
-        "evidence_count": 45,
-        "evidence_report_count": 45,
+        "evidence_count": 46,
+        "evidence_report_count": 46,
         "by_year": {
           "2005": 2,
           "2012": 1,
@@ -3477,6 +3539,7 @@
           "2019": 1,
           "2021": 2,
           "2022": 3,
+          "2023": 1,
           "2024": 12,
           "2025": 27,
           "2026": 3
@@ -3501,60 +3564,6 @@
           {
             "company": "El Paso Electric Company",
             "report_count": 4
-          }
-        ]
-      },
-      {
-        "theme": "Cost of service & rates",
-        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
-        "keywords": [
-          "cost of service",
-          "cost-of-service",
-          "rate base",
-          "rate of return",
-          "return on equity",
-          "rate design"
-        ],
-        "finding_count": 0,
-        "report_count": 63,
-        "example_titles": [],
-        "evidence_count": 62,
-        "evidence_report_count": 62,
-        "by_year": {
-          "2011": 1,
-          "2013": 1,
-          "2014": 1,
-          "2016": 1,
-          "2017": 1,
-          "2018": 1,
-          "2019": 1,
-          "2021": 1,
-          "2022": 1,
-          "2023": 5,
-          "2024": 10,
-          "2025": 20,
-          "2026": 9
-        },
-        "top_companies": [
-          {
-            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 5
-          },
-          {
-            "company": "Appalachian Power Company",
-            "report_count": 4
-          },
-          {
-            "company": "Ameren Illinois Company",
-            "report_count": 3
-          },
-          {
-            "company": "Potomac Electric Power Company (Pepco)",
-            "report_count": 3
-          },
-          {
-            "company": "Delmarva Power & Light Company",
-            "report_count": 3
           }
         ]
       },
@@ -4264,7 +4273,7 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-09"
+    "generated_at": "2026-12-11"
   },
   "state_reference": {
     "report_count": 89,
@@ -4390,6 +4399,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-09"
+    "generated_at": "2026-12-11"
   }
 }
