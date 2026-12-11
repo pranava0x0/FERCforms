@@ -1689,14 +1689,15 @@
     {
       "title": "How are fuel costs passed through?",
       "pattern": "fuel cost|fuel factor|hedg|purchased power",
-      "documents": 37,
-      "passages": 43,
+      "documents": 38,
+      "passages": 44,
       "document_ids": [
         "2010-04-20_east-kentucky-power-cooperative_ky-management-audit",
         "2012-12-21_florida-iou_fl-120001-ei-psc-12-0664-fof-ei",
         "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
         "2016-08-18_uns-electric_az-e-04204a-15-0142-decision-75697",
         "2021-08-25_aes-indiana_in-38703-fac132",
+        "2023-06-06_montana-dakota-utilities_nd-pu-22-194-rate-case-order",
         "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
         "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
         "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
@@ -1733,7 +1734,7 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 532,
+  "corpus_documents": 543,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "source_updated_at": "2026-12-09T10:16:57.013Z",
