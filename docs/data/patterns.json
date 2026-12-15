@@ -1,12 +1,12 @@
 {
-  "report_count": 532,
+  "report_count": 543,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 360,
+    "electric": 363,
     "unknown": 94,
-    "gas": 59,
+    "gas": 67,
     "oil": 18,
     "other": 1
   },
@@ -22,12 +22,12 @@
     "2017": 13,
     "2018": 21,
     "2019": 16,
-    "2020": 17,
+    "2020": 18,
     "2021": 22,
     "2022": 25,
-    "2023": 33,
-    "2024": 63,
-    "2025": 102,
+    "2023": 36,
+    "2024": 68,
+    "2025": 104,
     "2026": 47
   },
   "by_function": {
@@ -102,6 +102,11 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "TN",
+      "report_count": 11,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "WV",
       "report_count": 10,
       "finding_count": 0
@@ -122,12 +127,22 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "ND",
+      "report_count": 7,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "MO",
       "report_count": 7,
       "finding_count": 0
     },
     {
       "jurisdiction": "MD",
+      "report_count": 7,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "SD",
       "report_count": 7,
       "finding_count": 0
     },
@@ -148,11 +163,6 @@
     },
     {
       "jurisdiction": "WI",
-      "report_count": 6,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "TN",
       "report_count": 6,
       "finding_count": 0
     },
@@ -187,17 +197,7 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "ND",
-      "report_count": 4,
-      "finding_count": 0
-    },
-    {
       "jurisdiction": "MI",
-      "report_count": 4,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "SD",
       "report_count": 4,
       "finding_count": 0
     },
@@ -285,15 +285,15 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 106,
+      "report_count": 113,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 69,
-      "evidence_report_count": 69,
+      "evidence_count": 76,
+      "evidence_report_count": 76,
       "by_year": {
         "2011": 1,
         "2013": 2,
@@ -304,9 +304,9 @@
         "2020": 4,
         "2021": 3,
         "2022": 6,
-        "2023": 5,
-        "2024": 16,
-        "2025": 28,
+        "2023": 6,
+        "2024": 20,
+        "2025": 30,
         "2026": 12
       },
       "top_companies": [
@@ -316,7 +316,11 @@
         },
         {
           "company": "Montana-Dakota Utilities Co.",
-          "report_count": 3
+          "report_count": 5
+        },
+        {
+          "company": "Piedmont Natural Gas Company, Inc.",
+          "report_count": 4
         },
         {
           "company": "Delmarva Power & Light Company",
@@ -324,10 +328,6 @@
         },
         {
           "company": "Tucson Electric Power Company",
-          "report_count": 3
-        },
-        {
-          "company": "Union Electric Company d/b/a Ameren Missouri",
           "report_count": 3
         }
       ]
@@ -344,15 +344,15 @@
         "rate design"
       ],
       "finding_count": 56,
-      "report_count": 105,
+      "report_count": 108,
       "example_titles": [
         "Zero Emission Credits and Renewable Energy Certificates",
         "Annual Membership Dues",
         "Annual Cost of Service Based Analysis Schedule",
         "Nonoperating and Operating Expenses"
       ],
-      "evidence_count": 75,
-      "evidence_report_count": 75,
+      "evidence_count": 78,
+      "evidence_report_count": 78,
       "by_year": {
         "2011": 1,
         "2013": 2,
@@ -365,8 +365,8 @@
         "2020": 4,
         "2021": 5,
         "2022": 5,
-        "2023": 9,
-        "2024": 14,
+        "2023": 10,
+        "2024": 16,
         "2025": 27,
         "2026": 10
       },
@@ -388,7 +388,7 @@
           "report_count": 3
         },
         {
-          "company": "Potomac Electric Power Company (Pepco)",
+          "company": "Montana-Dakota Utilities Co.",
           "report_count": 3
         }
       ]
@@ -428,15 +428,15 @@
         "energy cost recovery"
       ],
       "finding_count": 13,
-      "report_count": 96,
+      "report_count": 101,
       "example_titles": [
         "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
         "Accounting for Fuel Storage and Handling",
         "Auxiliary Fuel Costs in Nuclear Power Generation"
       ],
-      "evidence_count": 56,
-      "evidence_report_count": 55,
+      "evidence_count": 61,
+      "evidence_report_count": 60,
       "by_year": {
         "2005": 2,
         "2010": 1,
@@ -446,12 +446,12 @@
         "2016": 1,
         "2018": 3,
         "2019": 1,
-        "2020": 1,
+        "2020": 2,
         "2021": 5,
         "2022": 5,
-        "2023": 1,
-        "2024": 19,
-        "2025": 36,
+        "2023": 3,
+        "2024": 20,
+        "2025": 37,
         "2026": 6
       },
       "top_companies": [
@@ -1746,5 +1746,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-11"
 }

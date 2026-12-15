@@ -3726,6 +3726,54 @@
     "cost_to_customers": false
   },
   {
+    "collection": "prudence_review",
+    "jurisdiction": "TN",
+    "source": "Tennessee Public Utility Commission",
+    "doc_type": "actual cost adjustment (ACA) compliance audit report (staff notice of filing)",
+    "id": "2025-10-23_piedmont-natural-gas_tn-25-00067-aca-audit-report",
+    "company": "Piedmont Natural Gas Company, Inc.",
+    "company_raw": "Piedmont Natural Gas Company, Inc.",
+    "docket": "25-00067",
+    "docket_full": null,
+    "issued_date": "2025-10-23",
+    "source_page_url": "https://tpucdockets.tn.gov/dockets/2500067.htm",
+    "pdf_download_url": "https://tpucdockets.tn.gov/archive/filings/2025/2500067c.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Actual Cost Adjustment (ACA) Audit Notice of Filing by the Utilities Division of the Tennessee Public Utility Commission\", dated October 23, 2025, attaching as Exhibit A the Utilities Division's Compliance Audit Report of Piedmont's ACA filing for July 2024 through June 2025 (14 pp). The filing requests approval of the report's findings; no Commission order is included. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 14,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2025-10-23_piedmont-natural-gas_tn-25-00067-aca-audit-report",
+      "source_url": "https://tpucdockets.tn.gov/archive/filings/2025/2500067c.pdf",
+      "pdf_sha256": "4f22bf28feebfb9d058860410873ec5b19d4223d6972ac9e1fa264f3b0a82bf2",
+      "page_count": 14,
+      "captured_at": "2026-12-11",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff \nutilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material \ndiscrepancies would dictate a broadening of the scope of Staff’s review. \n5 Tariff No. 2025-0038. As of August 31, 2025, the net balance in the ACA Account was $5,205,796.79 in under-\nrecovered gas costs.",
+          "pdf_page": 8
+        }
+      ]
+    },
+    "themes": [
+      "Tariff administration & oversight"
+    ],
+    "cost_to_customers": false
+  },
+  {
     "collection": "state_rate_case",
     "jurisdiction": "KY",
     "source": "Kentucky Public Service Commission",
@@ -10443,6 +10491,63 @@
     "cost_to_customers": false
   },
   {
+    "collection": "prudence_review",
+    "jurisdiction": "TN",
+    "source": "Tennessee Public Utility Commission",
+    "doc_type": "order approving actual cost adjustment (ACA) staff audit report",
+    "id": "2025-01-16_piedmont-natural-gas_tn-24-00062-aca-audit-order",
+    "company": "Piedmont Natural Gas Company, Inc.",
+    "company_raw": "Piedmont Natural Gas Company, Inc.",
+    "docket": "24-00062",
+    "docket_full": null,
+    "issued_date": "2025-01-16",
+    "source_page_url": "https://tpucdockets.tn.gov/dockets/2400062.htm",
+    "pdf_download_url": "https://tpucdockets.tn.gov/archive/filings/2024/2400062c.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Order Approving Staff Audit Report\" dated January 16, 2025, following the December 16, 2024 Commission Conference, on Piedmont's ACA account for July 1, 2023 through June 30, 2024 (17 pp). The order states Staff \"reported three immaterial findings\"; the Utilities Division's audit report is attached as Exhibit 1. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 17,
+    "scanned_pages": [
+      3
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2025-01-16_piedmont-natural-gas_tn-24-00062-aca-audit-order",
+      "source_url": "https://tpucdockets.tn.gov/archive/filings/2024/2400062c.pdf",
+      "pdf_sha256": "414a3714f261aae31e61c7352a29feacf42f02eb9cce69da530f88a32b679efc",
+      "page_count": 17,
+      "captured_at": "2026-12-11",
+      "document_label": "ORDER APPROVING STAFF AUDIT REPORT",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff \nutilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material \ndiscrepancies would dictate a broadening of the scope of Staff’s review. \n5 Tariff No. 2024-0047. At July 31, 2024, the net balance in ACA Account was negative $6,825,453.",
+          "pdf_page": 11
+        },
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "gas cost adjustment",
+          "quote": "Each year, the Company shall file with the [Authority] an annual \nreport reflecting the transactions in the Deferred Gas Cost Account.  \nUnless the [Authority] provides written notification to the Company \nwithin one hundred eighty (180) days from the date of filing the \nreport, the Deferred Gas Cost Adjustment Account shall be deemed \nin compliance with the provisions of these Rules.  This 180-day \nnotification period may be extended by mutual consent of the \nCompany and the [Authority] Staff or by order of the [Authority]. \n \n \nPrudence Audit of Gas Purchases: \n \nSection 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the Authority, an \n“Audit of Prudence of Gas Purchases” by a qualified consultant.  This specialized audit \nevaluates and reports annually on the prudence of any gas costs included in the PGA.  In Docket \n96-00805, Nashville Gas was authorized to operate under a Performance-Based Ratemaking \nMechanism (“PBR” or “Incentive Plan”), beginning July 1, 1998, and continuing each year \nunless terminated by the Company or the Authority.  For each year that the mechanism is in \neffect, the requirements of Section 1220-4-7-.05 of the PGA Rule are waived.  On December \n14, 2007, the TRA issued an order in Docket 05-00165 approving a revised Incentive Plan for \nNashville Gas, effective July 1, 2006.  This revised Incentive Plan replaces the annual prudence \nreview of the Company’s gas purchasing activities. \n \nVI. \nSCOPE OF ACTUAL COST ADJUSTMENT AUDIT \n \nThe ACA audit is a limited compliance audit of PNG’s ACA Account.  The audit goal is to \nverify that the Company’s calculations of gas costs incurred and recovered are materially \ncorrect,4 and that the Company is following all Commission orders and directives with respect \nto its calculation of the ACA Account balance.  On August 28, 2024, Piedmont filed a PGA to \nchange the ACA factor to begin refunding the net unaudited balance in the ACA Account at \nJuly 31, 2024, effective October 1, 2024.5   \n \nTo accomplish the audit goal, Staff reviewed gas supply invoices, as well as supplemental \nschedules and other source documentation provided by the Company.  Where appropriate, Staff \nrequested additional information to clarify the filing.",
+          "pdf_page": 11
+        }
+      ]
+    },
+    "themes": [
+      "Fuel & purchased-power cost recovery",
+      "Tariff administration & oversight"
+    ],
+    "cost_to_customers": false
+  },
+  {
     "collection": "state_rate_case",
     "jurisdiction": "IL",
     "source": "Illinois Commerce Commission",
@@ -10866,6 +10971,54 @@
     "cost_to_customers": false
   },
   {
+    "collection": "state_rate_case",
+    "jurisdiction": "SD",
+    "source": "South Dakota Public Utilities Commission",
+    "doc_type": "order adopting rate case settlement stipulation",
+    "id": "2024-12-19_northwestern-energy_sd-ng24-005-settlement-order",
+    "company": "NorthWestern Energy Public Service Corporation d/b/a NorthWestern Energy",
+    "company_raw": "NorthWestern Energy Public Service Corporation d/b/a NorthWestern Energy",
+    "docket": "NG24-005",
+    "docket_full": null,
+    "issued_date": "2024-12-19",
+    "source_page_url": "https://puc.sd.gov/Dockets/NaturalGas/2024/NG24-005.aspx",
+    "pdf_download_url": "https://puc.sd.gov/commission/dockets/naturalgas/2024/NG24-005/NG24-005SettleStip.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Order Granting Joint Motion for Approval of Settlement Stipulation and Adopting Settlement Stipulation\" on NorthWestern's application to increase South Dakota natural gas rates by approximately $6.0 million (2 pp). Dated by hand \"19th day of December 2024\" on the scanned signature page; the Commission acted at its December 17, 2024 meeting. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 2,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2024-12-19_northwestern-energy_sd-ng24-005-settlement-order",
+      "source_url": "https://puc.sd.gov/commission/dockets/naturalgas/2024/NG24-005/NG24-005SettleStip.pdf",
+      "pdf_sha256": "49c0094f9254b9299bc3493c97292dfb447471d8c12b7ed0cf14e87f6560694e",
+      "page_count": 2,
+      "captured_at": "2026-12-11",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "The revised tariff sheets proposed by NorthWestern and filed as Exhibit 2 to the Settlement Stipulation, \neffective for service rendered on and after December 19, 2024, are as follows:",
+          "pdf_page": 1
+        }
+      ]
+    },
+    "themes": [
+      "Tariff administration & oversight"
+    ],
+    "cost_to_customers": false
+  },
+  {
     "collection": "ferc_audit",
     "jurisdiction": "FERC",
     "source": "FERC Office of Enforcement, Division of Audits & Accounting",
@@ -11117,6 +11270,54 @@
     },
     "themes": [
       "Fuel & purchased-power cost recovery"
+    ],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "ND",
+    "source": "North Dakota Public Service Commission",
+    "doc_type": "rate case findings of fact, conclusions of law and order (settlement)",
+    "id": "2024-11-07_northern-states-power_nd-pu-23-367-gas-rate-case-order",
+    "company": "Northern States Power Company",
+    "company_raw": "Northern States Power Company",
+    "docket": "PU-23-367",
+    "docket_full": null,
+    "issued_date": "2024-11-07",
+    "source_page_url": "https://apps.psc.nd.gov/cases/pscasedetail?getId=23&getId2=367",
+    "pdf_download_url": "https://www.psc.nd.gov/webdocs/case/23-0367/089-010.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Findings of Fact, Conclusions of Law and Order\" dated November 7, 2024, in Case No. PU-23-367, \"2024 Natural Gas Rate Increase Application\" (18 pp). The order states \"The Settlement Agreement, a copy of which is attached to this Order, is adopted and approved in its entirety.\" Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 18,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2024-11-07_northern-states-power_nd-pu-23-367-gas-rate-case-order",
+      "source_url": "https://www.psc.nd.gov/webdocs/case/23-0367/089-010.pdf",
+      "pdf_sha256": "912e26272fcd921667a676e03ce859c3bda59c15dcfbc4b3281e8daa03a1399c",
+      "page_count": 18,
+      "captured_at": "2026-12-11",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "cost of service",
+          "quote": "On August 14, 2024, NSP, AARP and Advocacy Staff filed with the Commission\na Settlement Agreement reflecting the parties’ negotiated agreement on revenue\nrequirements, class cost of service study, revenue apportionment, and rate design.",
+          "pdf_page": 2
+        }
+      ]
+    },
+    "themes": [
+      "Cost of service & rates"
     ],
     "cost_to_customers": false
   },
@@ -11440,6 +11641,61 @@
       "Workforce, training & succession planning"
     ],
     "cost_to_customers": true
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "ND",
+    "source": "North Dakota Public Service Commission",
+    "doc_type": "rate case findings of fact, conclusions of law and order (settlement)",
+    "id": "2024-11-07_montana-dakota-utilities_nd-pu-23-341-gas-rate-case-order",
+    "company": "Montana-Dakota Utilities Co.",
+    "company_raw": "Montana-Dakota Utilities Co.",
+    "docket": "PU-23-341",
+    "docket_full": null,
+    "issued_date": "2024-11-07",
+    "source_page_url": "https://apps.psc.nd.gov/cases/pscasedetail?getId=23&getId2=341",
+    "pdf_download_url": "https://www.psc.nd.gov/webdocs/case/23-0341/067-010.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Findings of Fact, Conclusions of Law and Order\" dated November 7, 2024, in Case No. PU-23-341, \"2023 Natural Gas Rate Increase Application\" (16 pp). The order adopts the settlement agreement \"in its entirety, with the exception of the effective date, which shall be for service rendered on or after December 1, 2024.\" Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 16,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2024-11-07_montana-dakota-utilities_nd-pu-23-341-gas-rate-case-order",
+      "source_url": "https://www.psc.nd.gov/webdocs/case/23-0341/067-010.pdf",
+      "pdf_sha256": "07d3322be6864a45f0cdedba7df5bdb9a8530549367e39b4209e372888ce43b8",
+      "page_count": 16,
+      "captured_at": "2026-12-11",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "The Settlement Agreement proposes that the revised rates and tariffs be effective\nNovember 1, 2024. At the public hearing on September 30, 2024, Montana-Dakota\nrequested the effective date of the rates and tariffs be set to December 1, 2024. There\nwas no objection to this request.",
+          "pdf_page": 4
+        },
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "cost of service",
+          "quote": "On September 16, 2024, MDU, AARP, the FEA and Advocacy Staff filed with the\nCommission a Settlement Agreement reflecting the parties’ negotiated agreement on\nrevenue requirements, class cost of service study, revenue apportionment, and rate\ndesign.",
+          "pdf_page": 2
+        }
+      ]
+    },
+    "themes": [
+      "Cost of service & rates",
+      "Tariff administration & oversight"
+    ],
+    "cost_to_customers": false
   },
   {
     "collection": "state_audit",
@@ -12849,6 +13105,54 @@
     "findings": [],
     "structured": false,
     "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "SD",
+    "source": "South Dakota Public Utilities Commission",
+    "doc_type": "order approving rate case settlement stipulation and refund plan",
+    "id": "2024-08-16_montana-dakota-utilities_sd-el23-020-settlement-order",
+    "company": "Montana-Dakota Utilities Co.",
+    "company_raw": "Montana-Dakota Utilities Co.",
+    "docket": "EL23-020",
+    "docket_full": null,
+    "issued_date": "2024-08-16",
+    "source_page_url": "https://puc.sd.gov/Dockets/Electric/2023/EL23-020.aspx",
+    "pdf_download_url": "https://puc.sd.gov/commission/dockets/electric/2023/EL23-020/EL23-020SettleStipRefPlan.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Order Granting Joint Motion for Approval of Settlement Stipulation; Order Approving Settlement Stipulation; Order Approving Refund Plan\" on MDU's application to increase South Dakota electric rates by approximately $3.0 million (5 pp). Dated by hand \"16th day of August 2024\" on the scanned signature page; the Commission acted at its August 13, 2024 meeting. Tariffs approved for service on and after September 1, 2024. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 5,
+    "scanned_pages": [],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2024-08-16_montana-dakota-utilities_sd-el23-020-settlement-order",
+      "source_url": "https://puc.sd.gov/commission/dockets/electric/2023/EL23-020/EL23-020SettleStipRefPlan.pdf",
+      "pdf_sha256": "9529bed6c0c995e23b288d012a635dbfb85a205ab4046d1a90ee86d9215cafa0",
+      "page_count": 5,
+      "captured_at": "2026-12-11",
+      "document_label": "ORDER APPROVING",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "The revised tariff sheets proposed by MDU, effective for service rendered on and after \nSeptember 1, 2024, cancel and replace the entirety of the tariff formerly designated as Electric \nRate Schedule - SDPUC Volume No. 2. The replacement tariff is titled Electric Rate Schedule -\nSDPUC No. 3. The tariff was filed as Exhibit A to the Settlement Stipulation. The revised tariff \nsheets are as follows:",
+          "pdf_page": 1
+        }
+      ]
+    },
+    "themes": [
+      "Tariff administration & oversight"
+    ],
     "cost_to_customers": false
   },
   {
@@ -15536,6 +15840,63 @@
       "Property & plant records",
       "Tariff administration & oversight",
       "Workforce, training & succession planning"
+    ],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "prudence_review",
+    "jurisdiction": "TN",
+    "source": "Tennessee Public Utility Commission",
+    "doc_type": "order adopting actual cost adjustment (ACA) audit report",
+    "id": "2024-03-15_piedmont-natural-gas_tn-23-00060-aca-audit-order",
+    "company": "Piedmont Natural Gas Company, Inc.",
+    "company_raw": "Piedmont Natural Gas Company, Inc.",
+    "docket": "23-00060",
+    "docket_full": null,
+    "issued_date": "2024-03-15",
+    "source_page_url": "https://tpucdockets.tn.gov/dockets/2300060.htm",
+    "pdf_download_url": "https://tpucdockets.tn.gov/archive/filings/2023/2300060c.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Order Adopting ACA Audit Report of Tennessee Public Utility Commission's Utilities Division\" dated March 15, 2024, following the February 20, 2024 Commission Conference, on Piedmont's ACA filing for July 1, 2022 through June 30, 2023 (18 pp). The order states \"The Report included two material findings\"; the audit report is attached as Exhibit 1. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 18,
+    "scanned_pages": [
+      4
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2024-03-15_piedmont-natural-gas_tn-23-00060-aca-audit-order",
+      "source_url": "https://tpucdockets.tn.gov/archive/filings/2023/2300060c.pdf",
+      "pdf_sha256": "307ee4adf1f0ee4815aba7881841ba620a18e3b072f92c3d1651a745c4305e21",
+      "page_count": 18,
+      "captured_at": "2026-12-11",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff \nutilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material \ndiscrepancies would dictate a broadening of the scope of Staff’s review. \n5 Tariff No. 2023-0074. At July 31, 2023, the net balance in ACA Account was negative  $19,480,067.",
+          "pdf_page": 12
+        },
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "gas cost adjustment",
+          "quote": "Each year, the Company shall file with the [Authority] an annual \nreport reflecting the transactions in the Deferred Gas Cost Account.  \nUnless the [Authority] provides written notification to the Company \nwithin one hundred eighty (180) days from the date of filing the \nreport, the Deferred Gas Cost Adjustment Account shall be deemed \nin compliance with the provisions of these Rules.  This 180-day \nnotification period may be extended by mutual consent of the \nCompany and the [Authority] Staff or by order of the [Authority]. \n \n \nPrudence Audit of Gas Purchases: \n \nSection 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the Authority, an \n“Audit of Prudence of Gas Purchases” by a qualified consultant.  This specialized audit \nevaluates and reports annually on the prudence of any gas costs included in the PGA.  In Docket \n96-00805, Nashville Gas was authorized to operate under a Performance-Based Ratemaking \nMechanism (“PBR” or “Incentive Plan”), beginning July 1, 1998, and continuing each year \nunless terminated by the Company or the Authority.  For each year that the mechanism is in \neffect, the requirements of Section 1220-4-7-.05 of the PGA Rule are waived.  On December \n14, 2007, the TRA issued an order in Docket 05-00165 approving a revised Incentive Plan for \nNashville Gas, effective July 1, 2006.  This revised Incentive Plan replaces the annual prudence \nreview of the Company’s gas purchasing activities. \n \nVI. \nSCOPE OF ACTUAL COST ADJUSTMENT AUDIT \n \nThe ACA audit is a limited compliance audit of PNG’s ACA Account.  The audit goal is to \nverify that the Company’s calculations of gas costs incurred and recovered are materially \ncorrect,4 and that the Company is following all Commission orders and directives with respect \nto its calculation of the ACA Account balance.  On August 21, 2023, Piedmont filed a PGA to \nchange the ACA factor to begin charging the net unaudited balance in the ACA Account at July \n31, 2023, effective October 1, 2023.5   \n \nTo accomplish the audit goal, Staff reviewed gas supply invoices, as well as supplemental \nschedules and other source documentation provided by the Company.  Where appropriate, Staff \nrequested additional information to clarify the filing.",
+          "pdf_page": 12
+        }
+      ]
+    },
+    "themes": [
+      "Fuel & purchased-power cost recovery",
+      "Tariff administration & oversight"
     ],
     "cost_to_customers": false
   },
@@ -19740,6 +20101,95 @@
     "cost_to_customers": true
   },
   {
+    "collection": "state_rate_case",
+    "jurisdiction": "SD",
+    "source": "South Dakota Public Utilities Commission",
+    "doc_type": "order approving rate case settlement stipulation and refund plan",
+    "id": "2023-06-08_northern-states-power_sd-el22-017-settlement-order",
+    "company": "Northern States Power Company d/b/a Xcel Energy",
+    "company_raw": "Northern States Power Company d/b/a Xcel Energy",
+    "docket": "EL22-017",
+    "docket_full": null,
+    "issued_date": "2023-06-08",
+    "source_page_url": "https://puc.sd.gov/Dockets/Electric/2022/EL22-017.aspx",
+    "pdf_download_url": "https://puc.sd.gov/commission/dockets/electric/2022/EL22-017/EL22-017SettleStip.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Order Granting Joint Motion for Approval of Settlement Stipulation; Order Approving Refund Plan\" on Xcel's application to increase South Dakota electric rates by approximately $44.1 million (3 pp). Dated by hand \"8th day of June 2023\" on the scanned signature page; the Commission considered the matter at its June 6, 2023 meeting. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 3,
+    "scanned_pages": [
+      3
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "state_rate_case",
+    "jurisdiction": "ND",
+    "source": "North Dakota Public Service Commission",
+    "doc_type": "rate case findings of fact, conclusions of law and order (settlement)",
+    "id": "2023-06-06_montana-dakota-utilities_nd-pu-22-194-rate-case-order",
+    "company": "Montana-Dakota Utilities Co.",
+    "company_raw": "Montana-Dakota Utilities Co.",
+    "docket": "PU-22-194",
+    "docket_full": null,
+    "issued_date": "2023-06-06",
+    "source_page_url": "https://apps.psc.nd.gov/cases/pscasedetail?getId=22&getId2=194",
+    "pdf_download_url": "https://www.psc.nd.gov/webdocs/case/22-0194/151-030.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Findings of Fact, Conclusions of Law and Order\" dated June 6, 2023, in Case No. PU-22-194, \"2022 Electric Rate Increase Application\" (49 pp, with the settlement agreement attached). The order states \"The Settlement Agreement attached to this Order, is adopted and approved in its entirety\". Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 49,
+    "scanned_pages": [
+      14
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "electric",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2023-06-06_montana-dakota-utilities_nd-pu-22-194-rate-case-order",
+      "source_url": "https://www.psc.nd.gov/webdocs/case/22-0194/151-030.pdf",
+      "pdf_sha256": "23ef652162d285640c963803d28344f945b37c12fd772acb484fd7ced6d1f278",
+      "page_count": 49,
+      "captured_at": "2026-12-11",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Cost of service & rates",
+          "keyword": "rate base",
+          "quote": "This ' Settlement Agreement is entered into by and between Montana-Dakota\nUtilities Co. (“Montana-Dakota” or “Company”), the Advocacy Staff of the North Dakota\nPublic Service Commission (“Advocacy Staff”), and Intervenors AARP, Walmart Inc.\n(“Walmart\"), and Marathon Petroleum Company LP (“Marathon”), collectively the “Settling\nParties”. The Settling Parties agree this Settlement Agreement, if approved by the Public\nService Commission (“Commission\"), would resolve all outstanding expense, revenue,\nrate base, return, and rate design issues in this case between the Settling Parties in a\nmanner consistent with the public interest and will result in just and reasonable rates for\nthe Company’s electric service in North Dakota.",
+          "pdf_page": 7
+        },
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "purchased power",
+          "quote": "10.\nThe Settlement Agreement provides that within nine months of the Commission approving\nthe settlement agreement in this case, Montana-Dakota will file with the Commission an\napplication regarding its fuel and purchased power cost rider that provides an alternative\nallocation option to the various classes using the E8760 allocation method.",
+          "pdf_page": 5
+        }
+      ]
+    },
+    "themes": [
+      "Cost of service & rates",
+      "Fuel & purchased-power cost recovery"
+    ],
+    "cost_to_customers": false
+  },
+  {
     "collection": "state_audit",
     "jurisdiction": "NY",
     "source": "New York State Public Service Commission",
@@ -19831,6 +20281,63 @@
     "findings": [],
     "structured": false,
     "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "prudence_review",
+    "jurisdiction": "TN",
+    "source": "Tennessee Public Utility Commission",
+    "doc_type": "order adopting actual cost adjustment (ACA) audit report",
+    "id": "2023-04-04_piedmont-natural-gas_tn-22-00085-aca-audit-order",
+    "company": "Piedmont Natural Gas Company, Inc.",
+    "company_raw": "Piedmont Natural Gas Company, Inc.",
+    "docket": "22-00085",
+    "docket_full": null,
+    "issued_date": "2023-04-04",
+    "source_page_url": "https://tpucdockets.tn.gov/dockets/2200085.htm",
+    "pdf_download_url": "https://tpucdockets.tn.gov/archive/filings/2022/2200085j.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Order Adopting ACA Audit Report of Tennessee Public Utility Commission's Utilities Division\" dated April 4, 2023, following the February 27, 2023 Commission Conference, on Piedmont's ACA filing for July 1, 2021 through June 30, 2022 (14 pp). The audit report is attached as Exhibit 1. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 14,
+    "scanned_pages": [
+      4
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2023-04-04_piedmont-natural-gas_tn-22-00085-aca-audit-order",
+      "source_url": "https://tpucdockets.tn.gov/archive/filings/2022/2200085j.pdf",
+      "pdf_sha256": "b3525239ec3b34ada12bb9eb0a588d28d92afb8c1cedd6d8308d81130752e0dc",
+      "page_count": 14,
+      "captured_at": "2026-12-11",
+      "document_label": "Document excerpt",
+      "excerpts": [
+        {
+          "theme": "Tariff administration & oversight",
+          "keyword": "tariff",
+          "quote": "4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff \nutilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material \ndiscrepancies would dictate a broadening of the scope of Staff’s review. \n5 Tariff No.2022-0079, At August 31, 2022, the net balance in the ACA Account was positive $15,671,314.",
+          "pdf_page": 9
+        },
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "gas cost adjustment",
+          "quote": "Each year, the Company shall file with the [Authority] an annual \nreport reflecting the transactions in the Deferred Gas Cost Account.  \nUnless the [Authority] provides written notification to the Company \nwithin one hundred eighty (180) days from the date of filing the \nreport, the Deferred Gas Cost Adjustment Account shall be deemed \nin compliance with the provisions of these Rules.  This 180-day \nnotification period may be extended by mutual consent of the \nCompany and the [Authority] Staff or by order of the [Authority]. \n \n \nPrudence Audit of Gas Purchases: \n \nSection 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the Authority, an \n“Audit of Prudence of Gas Purchases” by a qualified consultant.  This specialized audit \nevaluates and reports annually on the prudence of any gas costs included in the PGA.  In Docket \n96-00805, Nashville Gas was authorized to operate under a Performance-Based Ratemaking \nMechanism (“PBR” or “Incentive Plan”), beginning July 1, 1998, and continuing each year \nunless terminated by the Company or the Authority.  For each year that the mechanism is in \neffect, the requirements of Section 1220-4-7-.05 of the PGA Rule are waived.  On December \n14, 2007, the TRA issued an order in Docket 05-00165 approving a revised Incentive Plan for \nNashville Gas, effective July 1, 2006.  This revised Incentive Plan replaces the annual prudence \nreview of the Company’s gas purchasing activities. \n \nVI. \nSCOPE OF ACTUAL COST ADJUSTMENT AUDIT \n \nThe ACA audit is a limited compliance audit of PNG’s ACA Account.  The audit goal is to \nverify that the Company’s calculations of gas costs incurred and recovered are materially \ncorrect,4 and that the Company is following all Commission orders and directives with respect \nto its calculation of the ACA Account balance.  On September 30, 2022, Piedmont filed a PGA \nto change the ACA factor to begin charging the net unaudited balance in the ACA Account at \nAugust 31, 2022, effective November 1, 2022.5   \n \nTo accomplish the audit goal, Staff reviewed gas supply invoices, as well as supplemental \nschedules and other source documentation provided by the Company.  Where appropriate, Staff \nrequested additional information to clarify the filing.",
+          "pdf_page": 9
+        }
+      ]
+    },
+    "themes": [
+      "Fuel & purchased-power cost recovery",
+      "Tariff administration & oversight"
+    ],
     "cost_to_customers": false
   },
   {
@@ -29659,6 +30166,56 @@
     "findings": [],
     "structured": false,
     "themes": [],
+    "cost_to_customers": false
+  },
+  {
+    "collection": "prudence_review",
+    "jurisdiction": "TN",
+    "source": "Tennessee Public Utility Commission",
+    "doc_type": "order approving actual cost adjustment (ACA) compliance audit report",
+    "id": "2020-06-29_piedmont-natural-gas_tn-19-00079-aca-audit-order",
+    "company": "Piedmont Natural Gas Company, Inc.",
+    "company_raw": "Piedmont Natural Gas Company, Inc.",
+    "docket": "19-00079",
+    "docket_full": null,
+    "issued_date": "2020-06-29",
+    "source_page_url": "https://tpucdockets.tn.gov/dockets/1900079.htm",
+    "pdf_download_url": "https://tpucdockets.tn.gov/archive/filings/2019/1900079e.pdf",
+    "captured_at": "2026-12-11",
+    "source_note": "\"Order Approving Compliance Audit Report of Tennessee Public Utility Commission's Utilities Division\" dated June 29, 2020, following the May 11, 2020 Commission Conference, on Piedmont's ACA account for July 1, 2018 through June 30, 2019 (16 pp). The audit report is attached as Exhibit 1. Listed for reference (metadata-only).",
+    "archived_via": null,
+    "page_count": 16,
+    "scanned_pages": [
+      4
+    ],
+    "ocr_used": false,
+    "audit_period": null,
+    "industry": "gas",
+    "audit_type": null,
+    "functions": [],
+    "forms": [],
+    "finding_count": 0,
+    "findings": [],
+    "structured": false,
+    "topic_evidence": {
+      "id": "2020-06-29_piedmont-natural-gas_tn-19-00079-aca-audit-order",
+      "source_url": "https://tpucdockets.tn.gov/archive/filings/2019/1900079e.pdf",
+      "pdf_sha256": "0cf3a041c69d38fea705d3c631f1aea082876171686e10734528b2b134125958",
+      "page_count": 16,
+      "captured_at": "2026-12-11",
+      "document_label": "ORDER APPROVING COMPLIANCE AUDIT REPORT OF",
+      "excerpts": [
+        {
+          "theme": "Fuel & purchased-power cost recovery",
+          "keyword": "gas cost adjustment",
+          "quote": "Each year, the Company shall file with the [Authority] an annual \nreport reflecting the transactions in the Deferred Gas Cost Account. \nUnless the [Authority] provides written notification to the Company \nwithin one hundred eighty (180) days from the date of filing the \nreport, the Deferred Gas Cost Adjustment Account shall be deemed \nin compliance with the provisions of these Rules. This 180-day \nnotification period may be extended by mutual consent of the \nCompany and the [Authority] Staff or by order of the [Authority].",
+          "pdf_page": 12
+        }
+      ]
+    },
+    "themes": [
+      "Fuel & purchased-power cost recovery"
+    ],
     "cost_to_customers": false
   },
   {

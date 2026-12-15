@@ -1,5 +1,5 @@
-<project title="FERC Audit Explorer" summary="532 structured records (127 FERC audits, 39 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
-Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-09). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
+<project title="FERC Audit Explorer" summary="543 structured records (127 FERC audits, 44 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
+Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-11). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
 <docs>
 <doc title="Idaho Power Company" collection="FERC Audits" docket="PA25-5-000" issued="2026-09-24" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&amp;optimized=false">
 Listed for reference (not machine-parsed into findings).
@@ -3290,6 +3290,17 @@ WA UTC Order 01 on PSE Schedule 95 Power Cost Adjustment Clause revisions, Docke
 Listed for reference (not machine-parsed into findings).
 Indiana URC order on CenterPoint Energy Indiana South (SIGECO) gas cost adjustment, Cause No. 37366 GCA 168, issued 2025-10-29 (I.C. 8-1-2-42(g)/42.3). PDF: in.gov/iurc/files/ord_37366GCA168_102925.pdf.
 </doc>
+<doc title="Piedmont Natural Gas Company, Inc." collection="Prudence Reviews" docket="25-00067" issued="2025-10-23" industry="gas" source="https://tpucdockets.tn.gov/dockets/2500067.htm">
+Listed for reference (not machine-parsed into findings).
+"Actual Cost Adjustment (ACA) Audit Notice of Filing by the Utilities Division of the Tennessee Public Utility Commission", dated October 23, 2025, attaching as Exhibit A the Utilities Division's Compliance Audit Report of Piedmont's ACA filing for July 2024 through June 2025 (14 pp). The filing requests approval of the report's findings; no Commission order is included. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 8 | https://tpucdockets.tn.gov/archive/filings/2025/2500067c.pdf
+4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff
+utilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material
+discrepancies would dictate a broadening of the scope of Staff’s review.
+5 Tariff No. 2025-0038. As of August 31, 2025, the net balance in the ACA Account was $5,205,796.79 in under-
+recovered gas costs.
+</doc>
 <doc title="Puget Sound Energy" collection="Prudence Reviews" docket="UE-250318" issued="2025-09-29" industry="electric" source="https://www.utc.wa.gov/casedocket/2025/250318/docsets">
 Listed for reference (not machine-parsed into findings).
 WA UTC order on PSE's 2024 Power Cost Adjustment (PCA) Mechanism Report, Docket UE-250318, service date Sept 29, 2025. 10 pp. Page 1 verified.
@@ -3579,6 +3590,53 @@ No safety considerations were raised in the Application.
 Listed for reference (not machine-parsed into findings).
 Virginia SCC ORDER ESTABLISHING 2025-2026 FUEL FACTOR PROCEEDING, Case No. PUR-2025-00059, issued May 12, 2025. This procedural order opens the fuel-cost review; it is not the fuel-factor disposition. Caption verified against the source PDF on 2026-11-28. The separate February 3, 2026 fuel-factor order is held in va_scc_depth.json. PDF: scc.virginia.gov/docketsearch/DOCS/85$601!.PDF.
 </doc>
+<doc title="Piedmont Natural Gas Company, Inc." collection="Prudence Reviews" docket="24-00062" issued="2025-01-16" industry="gas" source="https://tpucdockets.tn.gov/dockets/2400062.htm">
+Listed for reference (not machine-parsed into findings).
+"Order Approving Staff Audit Report" dated January 16, 2025, following the December 16, 2024 Commission Conference, on Piedmont's ACA account for July 1, 2023 through June 30, 2024 (17 pp). The order states Staff "reported three immaterial findings"; the Utilities Division's audit report is attached as Exhibit 1. Listed for reference (metadata-only).
+Source topic excerpts — ORDER APPROVING STAFF AUDIT REPORT; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 11 | https://tpucdockets.tn.gov/archive/filings/2024/2400062c.pdf
+4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff
+utilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material
+discrepancies would dictate a broadening of the scope of Staff’s review.
+5 Tariff No. 2024-0047. At July 31, 2024, the net balance in ACA Account was negative $6,825,453.
+Fuel &amp; purchased-power cost recovery | keyword: gas cost adjustment | PDF p. 11 | https://tpucdockets.tn.gov/archive/filings/2024/2400062c.pdf
+Each year, the Company shall file with the [Authority] an annual
+report reflecting the transactions in the Deferred Gas Cost Account.
+Unless the [Authority] provides written notification to the Company
+within one hundred eighty (180) days from the date of filing the
+report, the Deferred Gas Cost Adjustment Account shall be deemed
+in compliance with the provisions of these Rules.  This 180-day
+notification period may be extended by mutual consent of the
+Company and the [Authority] Staff or by order of the [Authority].
+
+
+Prudence Audit of Gas Purchases:
+
+Section 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the Authority, an
+“Audit of Prudence of Gas Purchases” by a qualified consultant.  This specialized audit
+evaluates and reports annually on the prudence of any gas costs included in the PGA.  In Docket
+96-00805, Nashville Gas was authorized to operate under a Performance-Based Ratemaking
+Mechanism (“PBR” or “Incentive Plan”), beginning July 1, 1998, and continuing each year
+unless terminated by the Company or the Authority.  For each year that the mechanism is in
+effect, the requirements of Section 1220-4-7-.05 of the PGA Rule are waived.  On December
+14, 2007, the TRA issued an order in Docket 05-00165 approving a revised Incentive Plan for
+Nashville Gas, effective July 1, 2006.  This revised Incentive Plan replaces the annual prudence
+review of the Company’s gas purchasing activities.
+
+VI.
+SCOPE OF ACTUAL COST ADJUSTMENT AUDIT
+
+The ACA audit is a limited compliance audit of PNG’s ACA Account.  The audit goal is to
+verify that the Company’s calculations of gas costs incurred and recovered are materially
+correct,4 and that the Company is following all Commission orders and directives with respect
+to its calculation of the ACA Account balance.  On August 28, 2024, Piedmont filed a PGA to
+change the ACA factor to begin refunding the net unaudited balance in the ACA Account at
+July 31, 2024, effective October 1, 2024.5
+
+To accomplish the audit goal, Staff reviewed gas supply invoices, as well as supplemental
+schedules and other source documentation provided by the Company.  Where appropriate, Staff
+requested additional information to clarify the filing.
+</doc>
 <doc title="Basin Electric Power Cooperative" collection="Prudence Reviews" docket="ER20-2441" issued="2024-06-11" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20240611-3038&amp;optimized=false">
 Listed for reference (not machine-parsed into findings).
 FERC ALJ Initial Decision re Basin Electric Power Cooperative wholesale formula-rate / cost-of-service proceeding, Docket ER20-2441 (consolidated with ER20-2442 / ER21-426), issued 2024-06-11. Metadata-only (free-form legal order). Found via the eLibrary AdvancedSearch API (searchText=ER20-2441); accession 20240611-3038.
@@ -3769,6 +3827,53 @@ Order in Case No. 2023-00011, the Commission's examination of LG&amp;E's fuel ad
 Listed for reference (not machine-parsed into findings).
 Order in Case No. 2023-00012, the Commission's examination of Duke Energy Kentucky's fuel adjustment clause for November 1, 2020 through October 31, 2022: approves the FAC charges and credits for the period and a base fuel cost of $0.033780 per kWh (6 pp). The date is from the image-only "ENTERED MAY 06 2024" stamp on p. 5. Listed for reference (metadata-only).
 </doc>
+<doc title="Piedmont Natural Gas Company, Inc." collection="Prudence Reviews" docket="23-00060" issued="2024-03-15" industry="gas" source="https://tpucdockets.tn.gov/dockets/2300060.htm">
+Listed for reference (not machine-parsed into findings).
+"Order Adopting ACA Audit Report of Tennessee Public Utility Commission's Utilities Division" dated March 15, 2024, following the February 20, 2024 Commission Conference, on Piedmont's ACA filing for July 1, 2022 through June 30, 2023 (18 pp). The order states "The Report included two material findings"; the audit report is attached as Exhibit 1. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 12 | https://tpucdockets.tn.gov/archive/filings/2023/2300060c.pdf
+4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff
+utilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material
+discrepancies would dictate a broadening of the scope of Staff’s review.
+5 Tariff No. 2023-0074. At July 31, 2023, the net balance in ACA Account was negative  $19,480,067.
+Fuel &amp; purchased-power cost recovery | keyword: gas cost adjustment | PDF p. 12 | https://tpucdockets.tn.gov/archive/filings/2023/2300060c.pdf
+Each year, the Company shall file with the [Authority] an annual
+report reflecting the transactions in the Deferred Gas Cost Account.
+Unless the [Authority] provides written notification to the Company
+within one hundred eighty (180) days from the date of filing the
+report, the Deferred Gas Cost Adjustment Account shall be deemed
+in compliance with the provisions of these Rules.  This 180-day
+notification period may be extended by mutual consent of the
+Company and the [Authority] Staff or by order of the [Authority].
+
+
+Prudence Audit of Gas Purchases:
+
+Section 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the Authority, an
+“Audit of Prudence of Gas Purchases” by a qualified consultant.  This specialized audit
+evaluates and reports annually on the prudence of any gas costs included in the PGA.  In Docket
+96-00805, Nashville Gas was authorized to operate under a Performance-Based Ratemaking
+Mechanism (“PBR” or “Incentive Plan”), beginning July 1, 1998, and continuing each year
+unless terminated by the Company or the Authority.  For each year that the mechanism is in
+effect, the requirements of Section 1220-4-7-.05 of the PGA Rule are waived.  On December
+14, 2007, the TRA issued an order in Docket 05-00165 approving a revised Incentive Plan for
+Nashville Gas, effective July 1, 2006.  This revised Incentive Plan replaces the annual prudence
+review of the Company’s gas purchasing activities.
+
+VI.
+SCOPE OF ACTUAL COST ADJUSTMENT AUDIT
+
+The ACA audit is a limited compliance audit of PNG’s ACA Account.  The audit goal is to
+verify that the Company’s calculations of gas costs incurred and recovered are materially
+correct,4 and that the Company is following all Commission orders and directives with respect
+to its calculation of the ACA Account balance.  On August 21, 2023, Piedmont filed a PGA to
+change the ACA factor to begin charging the net unaudited balance in the ACA Account at July
+31, 2023, effective October 1, 2023.5
+
+To accomplish the audit goal, Staff reviewed gas supply invoices, as well as supplemental
+schedules and other source documentation provided by the Company.  Where appropriate, Staff
+requested additional information to clarify the filing.
+</doc>
 <doc title="Black Hills Nebraska Gas, LLC (Black Hills Energy)" collection="Prudence Reviews" docket="NG-119" issued="2023-12-12" industry="gas" source="https://psc.nebraska.gov/natural-gas/ng-119-black-hills-energy-gas-supply-cost-review">
 Listed for reference (not machine-parsed into findings).
 "Order Closing Review and Adopting the Findings of the Audit Report", Application No. NG-119, entered December 12, 2023 (6 pp), concluding the Commission's review of Black Hills Energy's gas supply cost adjustment schedules under Neb. Rev. Stat. § 66-1854. Listed for reference (metadata-only).
@@ -3817,6 +3922,53 @@ FERC Order on Complaint re CORE Electric Cooperative et al. v. Public Service Co
 <doc title="Louisiana Public Service Commission et al. v. System Energy Resources, Inc." collection="Prudence Reviews" docket="EL20-72" issued="2023-05-15" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20230515-3006&amp;optimized=false">
 Listed for reference (not machine-parsed into findings).
 FERC ALJ Initial Decision re Louisiana Public Service Commission et al. v. System Energy Resources, Inc., Docket EL20-72, issued 2023-05-15. The states' complaint challenges the prudence of costs System Energy recovers through the Unit Power Sales Agreement for the Grand Gulf nuclear plant (uprate, sale-leaseback, and related cost recovery). Metadata-only (free-form legal order). Found via the eLibrary AdvancedSearch API (searchText=EL20-72); accession 20230515-3006.
+</doc>
+<doc title="Piedmont Natural Gas Company, Inc." collection="Prudence Reviews" docket="22-00085" issued="2023-04-04" industry="gas" source="https://tpucdockets.tn.gov/dockets/2200085.htm">
+Listed for reference (not machine-parsed into findings).
+"Order Adopting ACA Audit Report of Tennessee Public Utility Commission's Utilities Division" dated April 4, 2023, following the February 27, 2023 Commission Conference, on Piedmont's ACA filing for July 1, 2021 through June 30, 2022 (14 pp). The audit report is attached as Exhibit 1. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 9 | https://tpucdockets.tn.gov/archive/filings/2022/2200085j.pdf
+4 The audit goal is not to guarantee that the Company’s results are 100% correct.  Where it is appropriate, Staff
+utilizes sampling techniques to determine whether the Company’s calculations are materially correct.  Material
+discrepancies would dictate a broadening of the scope of Staff’s review.
+5 Tariff No.2022-0079, At August 31, 2022, the net balance in the ACA Account was positive $15,671,314.
+Fuel &amp; purchased-power cost recovery | keyword: gas cost adjustment | PDF p. 9 | https://tpucdockets.tn.gov/archive/filings/2022/2200085j.pdf
+Each year, the Company shall file with the [Authority] an annual
+report reflecting the transactions in the Deferred Gas Cost Account.
+Unless the [Authority] provides written notification to the Company
+within one hundred eighty (180) days from the date of filing the
+report, the Deferred Gas Cost Adjustment Account shall be deemed
+in compliance with the provisions of these Rules.  This 180-day
+notification period may be extended by mutual consent of the
+Company and the [Authority] Staff or by order of the [Authority].
+
+
+Prudence Audit of Gas Purchases:
+
+Section 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the Authority, an
+“Audit of Prudence of Gas Purchases” by a qualified consultant.  This specialized audit
+evaluates and reports annually on the prudence of any gas costs included in the PGA.  In Docket
+96-00805, Nashville Gas was authorized to operate under a Performance-Based Ratemaking
+Mechanism (“PBR” or “Incentive Plan”), beginning July 1, 1998, and continuing each year
+unless terminated by the Company or the Authority.  For each year that the mechanism is in
+effect, the requirements of Section 1220-4-7-.05 of the PGA Rule are waived.  On December
+14, 2007, the TRA issued an order in Docket 05-00165 approving a revised Incentive Plan for
+Nashville Gas, effective July 1, 2006.  This revised Incentive Plan replaces the annual prudence
+review of the Company’s gas purchasing activities.
+
+VI.
+SCOPE OF ACTUAL COST ADJUSTMENT AUDIT
+
+The ACA audit is a limited compliance audit of PNG’s ACA Account.  The audit goal is to
+verify that the Company’s calculations of gas costs incurred and recovered are materially
+correct,4 and that the Company is following all Commission orders and directives with respect
+to its calculation of the ACA Account balance.  On September 30, 2022, Piedmont filed a PGA
+to change the ACA factor to begin charging the net unaudited balance in the ACA Account at
+August 31, 2022, effective November 1, 2022.5
+
+To accomplish the audit goal, Staff reviewed gas supply invoices, as well as supplemental
+schedules and other source documentation provided by the Company.  Where appropriate, Staff
+requested additional information to clarify the filing.
 </doc>
 <doc title="Evergy Kansas Metro and Evergy Kansas Central" collection="Prudence Reviews" docket="21-EKME-329-GIE" issued="2022-01-21" industry="electric" source="https://estar.kcc.ks.gov/">
 Listed for reference (not machine-parsed into findings).
@@ -3909,6 +4061,20 @@ details of the allocation factors and how they are calculated), order on reh’g
 (2004) (explaining that PPL Wallingford Energy LLC failed to provide in its compliance
 filing any analysis or support for the allocation factors it used in allocating corporate
 termination costs).
+</doc>
+<doc title="Piedmont Natural Gas Company, Inc." collection="Prudence Reviews" docket="19-00079" issued="2020-06-29" industry="gas" source="https://tpucdockets.tn.gov/dockets/1900079.htm">
+Listed for reference (not machine-parsed into findings).
+"Order Approving Compliance Audit Report of Tennessee Public Utility Commission's Utilities Division" dated June 29, 2020, following the May 11, 2020 Commission Conference, on Piedmont's ACA account for July 1, 2018 through June 30, 2019 (16 pp). The audit report is attached as Exhibit 1. Listed for reference (metadata-only).
+Source topic excerpts — ORDER APPROVING COMPLIANCE AUDIT REPORT OF; topics do not imply adoption.
+Fuel &amp; purchased-power cost recovery | keyword: gas cost adjustment | PDF p. 12 | https://tpucdockets.tn.gov/archive/filings/2019/1900079e.pdf
+Each year, the Company shall file with the [Authority] an annual
+report reflecting the transactions in the Deferred Gas Cost Account.
+Unless the [Authority] provides written notification to the Company
+within one hundred eighty (180) days from the date of filing the
+report, the Deferred Gas Cost Adjustment Account shall be deemed
+in compliance with the provisions of these Rules. This 180-day
+notification period may be extended by mutual consent of the
+Company and the [Authority] Staff or by order of the [Authority].
 </doc>
 <doc title="Pacific Gas and Electric Company" collection="Prudence Reviews" docket="ER16-2320" issued="2018-08-20" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20180820-3055&amp;optimized=false">
 Listed for reference (not machine-parsed into findings).
@@ -7744,6 +7910,14 @@ PDF pages 1–3 text verified. Entered December 20, 2024. Covers expense growth,
 Listed for reference (not machine-parsed into findings).
 PDF pages 1–3 text verified. Entered December 19, 2024. Covers general rate revision, wildfire restoration costs, financial risk and large-load cost allocation. Caption also lists UM 2116, UM 2220 and UM 2161. 129 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/or-pacificorp-20260924.json. Metadata-only.
 </doc>
+<doc title="NorthWestern Energy Public Service Corporation d/b/a NorthWestern Energy" collection="State Rate Cases (Reference)" docket="NG24-005" issued="2024-12-19" industry="gas" source="https://puc.sd.gov/Dockets/NaturalGas/2024/NG24-005.aspx">
+Listed for reference (not machine-parsed into findings).
+"Order Granting Joint Motion for Approval of Settlement Stipulation and Adopting Settlement Stipulation" on NorthWestern's application to increase South Dakota natural gas rates by approximately $6.0 million (2 pp). Dated by hand "19th day of December 2024" on the scanned signature page; the Commission acted at its December 17, 2024 meeting. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 1 | https://puc.sd.gov/commission/dockets/naturalgas/2024/NG24-005/NG24-005SettleStip.pdf
+The revised tariff sheets proposed by NorthWestern and filed as Exhibit 2 to the Settlement Stipulation,
+effective for service rendered on and after December 19, 2024, are as follows:
+</doc>
 <doc title="Potomac Electric Power Company (Pepco)" collection="State Rate Cases (Reference)" docket="FC 1176" issued="2024-11-26" industry="electric" source="https://dcpsc.org/Newsroom/HotTopics/Rate-Case-Applications/FC1176.aspx">
 Listed for reference (not machine-parsed into findings).
 Order and Opinion of the Public Service Commission of the District of Columbia in the application of Potomac Electric Power Company (Pepco) for authority to implement a Multiyear Rate Plan for electric distribution service, Formal Case No. 1176, issued November 26, 2024 (approved a modified plan well below the ~$190.7M request; later vacated/remanded by the DC Court of Appeals). Listed for reference (metadata-only). Source: DC PSC e-Docket, edocket.dcpsc.org (attachId 214935). The DC PSC publishes on dcpsc.org (an official US-government commission that uses .org, not .gov; admitted via the gov-guard's narrow .org allowlist — see ISSUES.md).
@@ -7849,6 +8023,30 @@ Fuel &amp; purchased-power cost recovery | keyword: fuel cost | PDF p. 10 | http
 Docket No . 38361 , Order , Finding of Fact No . 11 ( Jan . 27 , 201 1 )', Application of El Paso Electric Company to Change
 Rates, to Reconcile Fuel Costs, to Establish Formula-Based Fuel Factors, and to Establish an Energy Efficiency Cost
 Recovery Factor , Docket No . 37690 , Order , Finding of Fact No . 24 ( July 30 , 2010 )
+</doc>
+<doc title="Northern States Power Company" collection="State Rate Cases (Reference)" docket="PU-23-367" issued="2024-11-07" industry="gas" source="https://apps.psc.nd.gov/cases/pscasedetail?getId=23&amp;getId2=367">
+Listed for reference (not machine-parsed into findings).
+"Findings of Fact, Conclusions of Law and Order" dated November 7, 2024, in Case No. PU-23-367, "2024 Natural Gas Rate Increase Application" (18 pp). The order states "The Settlement Agreement, a copy of which is attached to this Order, is adopted and approved in its entirety." Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Cost of service &amp; rates | keyword: cost of service | PDF p. 2 | https://www.psc.nd.gov/webdocs/case/23-0367/089-010.pdf
+On August 14, 2024, NSP, AARP and Advocacy Staff filed with the Commission
+a Settlement Agreement reflecting the parties’ negotiated agreement on revenue
+requirements, class cost of service study, revenue apportionment, and rate design.
+</doc>
+<doc title="Montana-Dakota Utilities Co." collection="State Rate Cases (Reference)" docket="PU-23-341" issued="2024-11-07" industry="gas" source="https://apps.psc.nd.gov/cases/pscasedetail?getId=23&amp;getId2=341">
+Listed for reference (not machine-parsed into findings).
+"Findings of Fact, Conclusions of Law and Order" dated November 7, 2024, in Case No. PU-23-341, "2023 Natural Gas Rate Increase Application" (16 pp). The order adopts the settlement agreement "in its entirety, with the exception of the effective date, which shall be for service rendered on or after December 1, 2024." Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 4 | https://www.psc.nd.gov/webdocs/case/23-0341/067-010.pdf
+The Settlement Agreement proposes that the revised rates and tariffs be effective
+November 1, 2024. At the public hearing on September 30, 2024, Montana-Dakota
+requested the effective date of the rates and tariffs be set to December 1, 2024. There
+was no objection to this request.
+Cost of service &amp; rates | keyword: cost of service | PDF p. 2 | https://www.psc.nd.gov/webdocs/case/23-0341/067-010.pdf
+On September 16, 2024, MDU, AARP, the FEA and Advocacy Staff filed with the
+Commission a Settlement Agreement reflecting the parties’ negotiated agreement on
+revenue requirements, class cost of service study, revenue apportionment, and rate
+design.
 </doc>
 <doc title="Duke Energy Carolinas, LLC" collection="State Rate Cases (Reference)" docket="2024-3-E" issued="2024-10-30" industry="electric" source="https://dms.psc.sc.gov/Web/Dockets/Detail/118763">
 Listed for reference (not machine-parsed into findings).
@@ -8302,6 +8500,17 @@ Direct Testimony of Kevin Siebert (Staff Exhibit 1.0) on behalf of the Staff of 
 <doc title="Commonwealth Edison Company" collection="State Rate Cases (Reference)" docket="24-0087" issued="2024-08-20" industry="electric" source="https://www.icc.illinois.gov/docket/P2024-0087/documents/354464">
 Listed for reference (not machine-parsed into findings).
 Direct Testimony of Roger W. Turner (CICI Exhibit 1.0) on behalf of the Chemical Industry Council of Illinois (intervenor) in ComEd's Rider CFRA (Carbon-Free Resource Adjustment) reconciliation, ICC Docket 24-0087, filed August 20, 2024. Listed for reference (metadata-only). Source: ICC e-Docket, document 354464 / file 620780 (landing: www.icc.illinois.gov/docket/P2024-0087/documents/354464).
+</doc>
+<doc title="Montana-Dakota Utilities Co." collection="State Rate Cases (Reference)" docket="EL23-020" issued="2024-08-16" industry="electric" source="https://puc.sd.gov/Dockets/Electric/2023/EL23-020.aspx">
+Listed for reference (not machine-parsed into findings).
+"Order Granting Joint Motion for Approval of Settlement Stipulation; Order Approving Settlement Stipulation; Order Approving Refund Plan" on MDU's application to increase South Dakota electric rates by approximately $3.0 million (5 pp). Dated by hand "16th day of August 2024" on the scanned signature page; the Commission acted at its August 13, 2024 meeting. Tariffs approved for service on and after September 1, 2024. Listed for reference (metadata-only).
+Source topic excerpts — ORDER APPROVING; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 1 | https://puc.sd.gov/commission/dockets/electric/2023/EL23-020/EL23-020SettleStipRefPlan.pdf
+The revised tariff sheets proposed by MDU, effective for service rendered on and after
+September 1, 2024, cancel and replace the entirety of the tariff formerly designated as Electric
+Rate Schedule - SDPUC Volume No. 2. The replacement tariff is titled Electric Rate Schedule -
+SDPUC No. 3. The tariff was filed as Exhibit A to the Settlement Stipulation. The revised tariff
+sheets are as follows:
 </doc>
 <doc title="Minnesota Power (Allete)" collection="State Rate Cases (Reference)" docket="OAH 21-2500-39686 / MPUC E-015/GRE-23-155" issued="2024-08-15" industry="electric" source="https://mn.gov/oah/lawyers-and-litigants/administrative-law/opinion-archive.jsp">
 Listed for reference (not machine-parsed into findings).
@@ -8994,6 +9203,31 @@ ability to create the necessary irrevocable property right that must underlie th
 securities. Enabling legislation is necessary to create an irrevocable property right in a
 customer charge approved by the Commission that would fund repayment of a debt
 issuance in the context of a securitization transaction.
+</doc>
+<doc title="Northern States Power Company d/b/a Xcel Energy" collection="State Rate Cases (Reference)" docket="EL22-017" issued="2023-06-08" industry="electric" source="https://puc.sd.gov/Dockets/Electric/2022/EL22-017.aspx">
+Listed for reference (not machine-parsed into findings).
+"Order Granting Joint Motion for Approval of Settlement Stipulation; Order Approving Refund Plan" on Xcel's application to increase South Dakota electric rates by approximately $44.1 million (3 pp). Dated by hand "8th day of June 2023" on the scanned signature page; the Commission considered the matter at its June 6, 2023 meeting. Listed for reference (metadata-only).
+</doc>
+<doc title="Montana-Dakota Utilities Co." collection="State Rate Cases (Reference)" docket="PU-22-194" issued="2023-06-06" industry="electric" source="https://apps.psc.nd.gov/cases/pscasedetail?getId=22&amp;getId2=194">
+Listed for reference (not machine-parsed into findings).
+"Findings of Fact, Conclusions of Law and Order" dated June 6, 2023, in Case No. PU-22-194, "2022 Electric Rate Increase Application" (49 pp, with the settlement agreement attached). The order states "The Settlement Agreement attached to this Order, is adopted and approved in its entirety". Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Cost of service &amp; rates | keyword: rate base | PDF p. 7 | https://www.psc.nd.gov/webdocs/case/22-0194/151-030.pdf
+This ' Settlement Agreement is entered into by and between Montana-Dakota
+Utilities Co. (“Montana-Dakota” or “Company”), the Advocacy Staff of the North Dakota
+Public Service Commission (“Advocacy Staff”), and Intervenors AARP, Walmart Inc.
+(“Walmart"), and Marathon Petroleum Company LP (“Marathon”), collectively the “Settling
+Parties”. The Settling Parties agree this Settlement Agreement, if approved by the Public
+Service Commission (“Commission"), would resolve all outstanding expense, revenue,
+rate base, return, and rate design issues in this case between the Settling Parties in a
+manner consistent with the public interest and will result in just and reasonable rates for
+the Company’s electric service in North Dakota.
+Fuel &amp; purchased-power cost recovery | keyword: purchased power | PDF p. 5 | https://www.psc.nd.gov/webdocs/case/22-0194/151-030.pdf
+10.
+The Settlement Agreement provides that within nine months of the Commission approving
+the settlement agreement in this case, Montana-Dakota will file with the Commission an
+application regarding its fuel and purchased power cost rider that provides an alternative
+allocation option to the various classes using the E8760 allocation method.
 </doc>
 <doc title="Southern California Edison Company" collection="State Rate Cases (Reference)" docket="A.23-05-010" issued="2023-05-12" industry="electric" source="https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates/general-rate-case/southern-california-edison-grc-proceedings">
 Listed for reference (not machine-parsed into findings).
