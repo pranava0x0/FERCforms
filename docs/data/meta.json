@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-14",
   "jurisdictions_covered": [
     "AL",
     "AR",
@@ -54,18 +54,18 @@
   "scope": "FERC utility audits — electric, gas & oil",
   "reports_total_listed": 127,
   "by_industry_identified": {
-    "electric": 363,
+    "electric": 370,
     "other": 1,
     "unknown": 94,
-    "gas": 67,
+    "gas": 68,
     "oil": 18
   },
-  "reports_structured": 543,
+  "reports_structured": 551,
   "by_collection": {
     "ferc_audit": 127,
     "prudence_review": 44,
-    "state_audit": 94,
-    "state_rate_case": 189,
+    "state_audit": 95,
+    "state_rate_case": 196,
     "state_reference": 89
   },
   "listing_captured_at": "2026-11-28"

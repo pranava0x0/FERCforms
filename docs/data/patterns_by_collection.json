@@ -1095,7 +1095,7 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-12-11"
+    "generated_at": "2026-12-14"
   },
   "prudence_review": {
     "report_count": 44,
@@ -2005,16 +2005,16 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-11"
+    "generated_at": "2026-12-14"
   },
   "state_audit": {
-    "report_count": 94,
+    "report_count": 95,
     "finding_count": 146,
     "other_matter_count": 0,
     "recommendation_count": 547,
     "by_industry": {
       "electric": 68,
-      "gas": 23,
+      "gas": 24,
       "unknown": 3
     },
     "by_year": {
@@ -2032,7 +2032,7 @@
       "2022": 5,
       "2023": 9,
       "2024": 18,
-      "2025": 19,
+      "2025": 20,
       "2026": 14
     },
     "by_function": {},
@@ -2114,6 +2114,11 @@
       },
       {
         "jurisdiction": "RI",
+        "report_count": 1,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "OK",
         "report_count": 1,
         "finding_count": 0
       },
@@ -2509,6 +2514,49 @@
         ]
       },
       {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 4,
+        "report_count": 10,
+        "example_titles": [
+          "Customer Service (continued)",
+          "Customer Operations",
+          "Customer Service",
+          "Customer Operations And Communication"
+        ],
+        "evidence_count": 6,
+        "evidence_report_count": 6,
+        "by_year": {
+          "2024": 2,
+          "2025": 5
+        },
+        "top_companies": [
+          {
+            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "report_count": 2
+          },
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Oklahoma Natural Gas Company",
+            "report_count": 1
+          },
+          {
+            "company": "Atmos Energy Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
         "theme": "Service reliability & vegetation management",
         "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
         "keywords": [
@@ -2559,49 +2607,6 @@
           },
           {
             "company": "PECO Energy Company",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
-        "keywords": [
-          "tariff"
-        ],
-        "finding_count": 4,
-        "report_count": 9,
-        "example_titles": [
-          "Customer Service (continued)",
-          "Customer Operations",
-          "Customer Service",
-          "Customer Operations And Communication"
-        ],
-        "evidence_count": 5,
-        "evidence_report_count": 5,
-        "by_year": {
-          "2024": 2,
-          "2025": 4
-        },
-        "top_companies": [
-          {
-            "company": "Union Electric Company d/b/a Ameren Missouri",
-            "report_count": 2
-          },
-          {
-            "company": "FirstEnergy Pennsylvania Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Atmos Energy Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
-            "report_count": 1
-          },
-          {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
             "report_count": 1
           }
         ]
@@ -2720,20 +2725,24 @@
           "securitization"
         ],
         "finding_count": 2,
-        "report_count": 6,
+        "report_count": 7,
         "example_titles": [
           "Electric Operations",
           "Deferral of Costs"
         ],
-        "evidence_count": 3,
-        "evidence_report_count": 3,
+        "evidence_count": 4,
+        "evidence_report_count": 4,
         "by_year": {
           "2024": 2,
-          "2025": 2
+          "2025": 3
         },
         "top_companies": [
           {
             "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Oklahoma Natural Gas Company",
             "report_count": 1
           },
           {
@@ -2746,10 +2755,6 @@
           },
           {
             "company": "Tampa Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "The Connecticut Light and Power Company (Eversource) and United Illuminating Company",
             "report_count": 1
           }
         ]
@@ -3144,15 +3149,15 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-11"
+    "generated_at": "2026-12-14"
   },
   "state_rate_case": {
-    "report_count": 189,
+    "report_count": 196,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 167,
+      "electric": 174,
       "gas": 18,
       "unknown": 4
     },
@@ -3172,8 +3177,8 @@
       "2022": 7,
       "2023": 11,
       "2024": 35,
-      "2025": 63,
-      "2026": 20
+      "2025": 69,
+      "2026": 21
     },
     "by_function": {},
     "by_jurisdiction": [
@@ -3185,6 +3190,11 @@
       {
         "jurisdiction": "SC",
         "report_count": 16,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "IN",
+        "report_count": 10,
         "finding_count": 0
       },
       {
@@ -3293,11 +3303,6 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "IN",
-        "report_count": 3,
-        "finding_count": 0
-      },
-      {
         "jurisdiction": "UT",
         "report_count": 3,
         "finding_count": 0
@@ -3396,10 +3401,10 @@
           "tariff"
         ],
         "finding_count": 0,
-        "report_count": 67,
+        "report_count": 72,
         "example_titles": [],
-        "evidence_count": 59,
-        "evidence_report_count": 59,
+        "evidence_count": 64,
+        "evidence_report_count": 64,
         "by_year": {
           "2011": 1,
           "2013": 1,
@@ -3410,8 +3415,8 @@
           "2022": 3,
           "2023": 3,
           "2024": 13,
-          "2025": 19,
-          "2026": 12
+          "2025": 23,
+          "2026": 13
         },
         "top_companies": [
           {
@@ -3423,15 +3428,15 @@
             "report_count": 5
           },
           {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 3
+          },
+          {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 2
+          },
+          {
             "company": "Appalachian Power Company",
-            "report_count": 2
-          },
-          {
-            "company": "Ameren Illinois Company",
-            "report_count": 2
-          },
-          {
-            "company": "Dominion Energy South Carolina, Inc.",
             "report_count": 2
           }
         ]
@@ -3448,10 +3453,10 @@
           "rate design"
         ],
         "finding_count": 0,
-        "report_count": 66,
+        "report_count": 70,
         "example_titles": [],
-        "evidence_count": 65,
-        "evidence_report_count": 65,
+        "evidence_count": 69,
+        "evidence_report_count": 69,
         "by_year": {
           "2011": 1,
           "2013": 1,
@@ -3464,8 +3469,8 @@
           "2022": 1,
           "2023": 6,
           "2024": 12,
-          "2025": 20,
-          "2026": 9
+          "2025": 23,
+          "2026": 10
         },
         "top_companies": [
           {
@@ -3525,10 +3530,10 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 65,
+        "report_count": 69,
         "example_titles": [],
-        "evidence_count": 46,
-        "evidence_report_count": 46,
+        "evidence_count": 50,
+        "evidence_report_count": 50,
         "by_year": {
           "2005": 2,
           "2012": 1,
@@ -3541,8 +3546,8 @@
           "2022": 3,
           "2023": 1,
           "2024": 12,
-          "2025": 27,
-          "2026": 3
+          "2025": 30,
+          "2026": 4
         },
         "top_companies": [
           {
@@ -3587,16 +3592,16 @@
           "outage response"
         ],
         "finding_count": 0,
-        "report_count": 19,
+        "report_count": 22,
         "example_titles": [],
-        "evidence_count": 18,
-        "evidence_report_count": 18,
+        "evidence_count": 21,
+        "evidence_report_count": 21,
         "by_year": {
           "2013": 1,
           "2017": 1,
           "2024": 6,
-          "2025": 5,
-          "2026": 3
+          "2025": 7,
+          "2026": 4
         },
         "top_companies": [
           {
@@ -3608,15 +3613,15 @@
             "report_count": 2
           },
           {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 1
+          },
+          {
             "company": "Kentucky Power Company",
             "report_count": 1
           },
           {
             "company": "Louisville Gas and Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Ameren Illinois Company",
             "report_count": 1
           }
         ]
@@ -3628,23 +3633,27 @@
           "depreciation"
         ],
         "finding_count": 0,
-        "report_count": 18,
+        "report_count": 21,
         "example_titles": [],
-        "evidence_count": 18,
-        "evidence_report_count": 18,
+        "evidence_count": 21,
+        "evidence_report_count": 21,
         "by_year": {
           "2013": 1,
           "2017": 1,
           "2019": 1,
           "2023": 4,
           "2024": 2,
-          "2025": 6,
-          "2026": 2
+          "2025": 8,
+          "2026": 3
         },
         "top_companies": [
           {
             "company": "Tucson Electric Power Company",
             "report_count": 2
+          },
+          {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 1
           },
           {
             "company": "Kentucky Power Company",
@@ -3656,10 +3665,6 @@
           },
           {
             "company": "Ameren Illinois Company",
-            "report_count": 1
-          },
-          {
-            "company": "New Jersey electric distribution utilities (ACE, JCP&L, PSE&G, Rockland Electric)",
             "report_count": 1
           }
         ]
@@ -3681,17 +3686,17 @@
           "securitization"
         ],
         "finding_count": 0,
-        "report_count": 18,
+        "report_count": 20,
         "example_titles": [],
-        "evidence_count": 17,
-        "evidence_report_count": 16,
+        "evidence_count": 19,
+        "evidence_report_count": 18,
         "by_year": {
           "2017": 1,
           "2022": 1,
           "2023": 3,
           "2024": 5,
-          "2025": 5,
-          "2026": 3
+          "2025": 6,
+          "2026": 4
         },
         "top_companies": [
           {
@@ -3725,17 +3730,21 @@
           "inter-company"
         ],
         "finding_count": 0,
-        "report_count": 13,
+        "report_count": 15,
         "example_titles": [],
-        "evidence_count": 12,
-        "evidence_report_count": 12,
+        "evidence_count": 14,
+        "evidence_report_count": 14,
         "by_year": {
           "2011": 1,
           "2024": 2,
-          "2025": 5,
-          "2026": 3
+          "2025": 6,
+          "2026": 4
         },
         "top_companies": [
+          {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 1
+          },
           {
             "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
             "report_count": 1
@@ -3750,10 +3759,6 @@
           },
           {
             "company": "Ameren Illinois Company",
-            "report_count": 1
-          },
-          {
-            "company": "Duke Energy Kentucky, Inc.",
             "report_count": 1
           }
         ]
@@ -3774,15 +3779,15 @@
           "customer experience"
         ],
         "finding_count": 0,
-        "report_count": 13,
+        "report_count": 14,
         "example_titles": [],
-        "evidence_count": 12,
-        "evidence_report_count": 12,
+        "evidence_count": 13,
+        "evidence_report_count": 13,
         "by_year": {
           "2013": 1,
           "2023": 1,
           "2024": 3,
-          "2025": 7
+          "2025": 8
         },
         "top_companies": [
           {
@@ -3814,15 +3819,15 @@
           "capitaliz"
         ],
         "finding_count": 0,
-        "report_count": 11,
+        "report_count": 13,
         "example_titles": [],
-        "evidence_count": 11,
-        "evidence_report_count": 11,
+        "evidence_count": 13,
+        "evidence_report_count": 13,
         "by_year": {
           "2013": 1,
           "2023": 1,
           "2024": 2,
-          "2025": 4,
+          "2025": 6,
           "2026": 2
         },
         "top_companies": [
@@ -3843,7 +3848,7 @@
             "report_count": 1
           },
           {
-            "company": "Niagara Mohawk Power Corporation d/b/a National Grid",
+            "company": "Northern Indiana Public Service Company LLC",
             "report_count": 1
           }
         ]
@@ -3860,19 +3865,24 @@
           "learning management"
         ],
         "finding_count": 0,
-        "report_count": 9,
+        "report_count": 10,
         "example_titles": [],
-        "evidence_count": 9,
-        "evidence_report_count": 9,
+        "evidence_count": 10,
+        "evidence_report_count": 10,
         "by_year": {
           "2013": 1,
           "2023": 2,
-          "2025": 4
+          "2025": 4,
+          "2026": 1
         },
         "top_companies": [
           {
             "company": "Tucson Electric Power Company",
             "report_count": 2
+          },
+          {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 1
           },
           {
             "company": "Ameren Illinois Company",
@@ -3884,84 +3894,6 @@
           },
           {
             "company": "El Paso Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Massachusetts gas and electric energy-efficiency program administrators",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Cybersecurity & physical security",
-        "description": "Gaps in cyber defenses or physical security of facilities and systems.",
-        "keywords": [
-          "cyber",
-          "physical security"
-        ],
-        "finding_count": 0,
-        "report_count": 5,
-        "example_titles": [],
-        "evidence_count": 5,
-        "evidence_report_count": 5,
-        "by_year": {
-          "2024": 2,
-          "2025": 3
-        },
-        "top_companies": [
-          {
-            "company": "Ameren Illinois Company",
-            "report_count": 1
-          },
-          {
-            "company": "Appalachian Power Company",
-            "report_count": 1
-          },
-          {
-            "company": "The Narragansett Electric Company d/b/a Rhode Island Energy",
-            "report_count": 1
-          },
-          {
-            "company": "Potomac Electric Power Company (Pepco)",
-            "report_count": 1
-          },
-          {
-            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Below-the-line costs (lobbying, charitable, etc.)",
-        "description": "Non-recoverable costs (lobbying, charity, ads) charged to ratepayers.",
-        "keywords": [
-          "lobbying",
-          "charitable",
-          "below-the-line",
-          "nonoperating",
-          "non-operating"
-        ],
-        "finding_count": 0,
-        "report_count": 4,
-        "example_titles": [],
-        "evidence_count": 2,
-        "evidence_report_count": 2,
-        "by_year": {
-          "2023": 2,
-          "2025": 1,
-          "2026": 1
-        },
-        "top_companies": [
-          {
-            "company": "FirstEnergy Ohio (Ohio Edison, Cleveland Electric Illuminating, Toledo Edison)",
-            "report_count": 2
-          },
-          {
-            "company": "Baltimore Gas and Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "The Potomac Edison Company",
             "report_count": 1
           }
         ]
@@ -3977,15 +3909,15 @@
           "property record"
         ],
         "finding_count": 0,
-        "report_count": 4,
+        "report_count": 6,
         "example_titles": [],
-        "evidence_count": 4,
-        "evidence_report_count": 4,
+        "evidence_count": 6,
+        "evidence_report_count": 6,
         "by_year": {
           "2013": 1,
           "2023": 1,
           "2024": 1,
-          "2025": 1
+          "2025": 3
         },
         "top_companies": [
           {
@@ -3993,7 +3925,54 @@
             "report_count": 2
           },
           {
+            "company": "Northern Indiana Public Service Company LLC",
+            "report_count": 1
+          },
+          {
             "company": "Georgia Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Cybersecurity & physical security",
+        "description": "Gaps in cyber defenses or physical security of facilities and systems.",
+        "keywords": [
+          "cyber",
+          "physical security"
+        ],
+        "finding_count": 0,
+        "report_count": 6,
+        "example_titles": [],
+        "evidence_count": 6,
+        "evidence_report_count": 6,
+        "by_year": {
+          "2024": 2,
+          "2025": 4
+        },
+        "top_companies": [
+          {
+            "company": "Ameren Illinois Company",
+            "report_count": 1
+          },
+          {
+            "company": "Appalachian Power Company",
+            "report_count": 1
+          },
+          {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 1
+          },
+          {
+            "company": "The Narragansett Electric Company d/b/a Rhode Island Energy",
             "report_count": 1
           },
           {
@@ -4014,15 +3993,17 @@
           "it governance"
         ],
         "finding_count": 0,
-        "report_count": 4,
+        "report_count": 6,
         "example_titles": [],
-        "evidence_count": 4,
-        "evidence_report_count": 4,
+        "evidence_count": 6,
+        "evidence_report_count": 6,
         "by_year": {
           "2013": 1,
           "2022": 1,
           "2023": 1,
-          "2024": 1
+          "2024": 1,
+          "2025": 1,
+          "2026": 1
         },
         "top_companies": [
           {
@@ -4030,11 +4011,58 @@
             "report_count": 2
           },
           {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 1
+          },
+          {
+            "company": "Northern Indiana Public Service Company LLC",
+            "report_count": 1
+          },
+          {
             "company": "NSTAR Electric; Massachusetts Electric and Nantucket Electric; Fitchburg Gas and Electric Light",
             "report_count": 1
           },
           {
             "company": "Public Service Company of Colorado",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Below-the-line costs (lobbying, charitable, etc.)",
+        "description": "Non-recoverable costs (lobbying, charity, ads) charged to ratepayers.",
+        "keywords": [
+          "lobbying",
+          "charitable",
+          "below-the-line",
+          "nonoperating",
+          "non-operating"
+        ],
+        "finding_count": 0,
+        "report_count": 5,
+        "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2023": 2,
+          "2025": 2,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Ohio (Ohio Edison, Cleveland Electric Illuminating, Toledo Edison)",
+            "report_count": 2
+          },
+          {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 1
+          },
+          {
+            "company": "Baltimore Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "The Potomac Edison Company",
             "report_count": 1
           }
         ]
@@ -4124,6 +4152,42 @@
         ]
       },
       {
+        "theme": "Inventory, materials & fleet",
+        "description": "Inventory accuracy, materials management, or fleet/vehicle management gaps.",
+        "keywords": [
+          "inventory accuracy",
+          "inventory turnover",
+          "inventory tracking",
+          "inventory balance",
+          "physical inventory",
+          "inventory optimization",
+          "inventory accounting",
+          "inventory count",
+          "supplies inventory",
+          "materials management",
+          "fleet management",
+          "vehicle replacement"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2025": 2
+        },
+        "top_companies": [
+          {
+            "company": "Northern Indiana Public Service Company LLC",
+            "report_count": 1
+          },
+          {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
         "theme": "Gas safety & pipeline integrity",
         "description": "Gas leak backlogs, corrosion control, or pipeline-integrity practices.",
         "keywords": [
@@ -4151,6 +4215,34 @@
           },
           {
             "company": "Public Service Electric and Gas Company",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Dividend policy & capital management",
+        "description": "Dividend-policy or capital-management practices flagged by auditors.",
+        "keywords": [
+          "dividend policy",
+          "dividend payment",
+          "dividend payout"
+        ],
+        "finding_count": 0,
+        "report_count": 2,
+        "example_titles": [],
+        "evidence_count": 2,
+        "evidence_report_count": 2,
+        "by_year": {
+          "2025": 1,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 1
+          },
+          {
+            "company": "Rocky Mountain Power (PacifiCorp)",
             "report_count": 1
           }
         ]
@@ -4247,33 +4339,10 @@
             "report_count": 1
           }
         ]
-      },
-      {
-        "theme": "Dividend policy & capital management",
-        "description": "Dividend-policy or capital-management practices flagged by auditors.",
-        "keywords": [
-          "dividend policy",
-          "dividend payment",
-          "dividend payout"
-        ],
-        "finding_count": 0,
-        "report_count": 1,
-        "example_titles": [],
-        "evidence_count": 1,
-        "evidence_report_count": 1,
-        "by_year": {
-          "2025": 1
-        },
-        "top_companies": [
-          {
-            "company": "Rocky Mountain Power (PacifiCorp)",
-            "report_count": 1
-          }
-        ]
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-11"
+    "generated_at": "2026-12-14"
   },
   "state_reference": {
     "report_count": 89,
@@ -4399,6 +4468,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-11"
+    "generated_at": "2026-12-14"
   }
 }
