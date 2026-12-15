@@ -19,12 +19,14 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build and deploy are separate jobs on purpose. When one job uploaded and then
+# deployed, deploy-pages looked the upload up about half a second after it
+# finished and GitHub sometimes did not list it yet ("No artifacts named
+# github-pages"). Re-running that job uploads a second copy, which can then fail
+# on "Multiple artifacts". A second job looks it up seconds later. See ISSUES.md.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,6 +36,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
