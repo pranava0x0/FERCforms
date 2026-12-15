@@ -1,5 +1,5 @@
-<project title="FERC Audit Explorer" summary="543 structured records (127 FERC audits, 44 prudence reviews, 94 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
-Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-11). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
+<project title="FERC Audit Explorer" summary="551 structured records (127 FERC audits, 44 prudence reviews, 95 state PUC audits); 872 verbatim findings of noncompliance + staff recommendations. Independent public-interest tool, not affiliated with FERC.">
+Machine-readable context generated from the FERC Audit Explorer corpus (2026-12-14). Verbatim findings from FERC audits, FERC prudence reviews, and state PUC/PSC/SCC audits. Primary source: https://www.ferc.gov/audits. Themes are transparent keyword tags, never LLM judgement. The same data backs data/reports.json and llms-full.txt.
 <docs>
 <doc title="Idaho Power Company" collection="FERC Audits" docket="PA25-5-000" issued="2026-09-24" industry="electric" source="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20260924-3015&amp;optimized=false">
 Listed for reference (not machine-parsed into findings).
@@ -4568,6 +4568,77 @@ from 2020 – 2024.
 Listed for reference (not machine-parsed into findings).
 CPUC Utility Audits Branch Affiliate Transaction Rules Performance Audit of Pacific Gas and Electric Company (review period Jan 1, 2022 – Dec 31, 2023), dated September 16, 2025 (20 pp). PG&amp;E is a combined electric+gas utility; tagged electric (primary Form-1 filer). Page 1 verified 2026-07-10: 'AFFILIATE TRANSACTION RULES PERFORMANCE AUDIT Pacific Gas &amp; Electric Company January 1, 2022, through December 31, 2023 ... Utility Audits Branch September 16, 2025'. Listed for reference (metadata-only).
 </doc>
+<doc title="Oklahoma Natural Gas Company" collection="State PUC Audits" docket="PUD2025-000011" issued="2025-09-10" industry="gas" source="https://oklahoma.gov/occ/divisions/public-utility/pudreports/securitization-reports.html">
+Listed for reference (not machine-parsed into findings).
+Letter of the Chairman of the Oklahoma Corporation Commission dated September 10, 2025, to the Governor, legislative leaders and the Oklahoma Development Finance Authority, "Re: Oklahoma Natural Gas Company – Audit pursuant to 74 O.S. § 9078", Case No. PUD2025-000011 (28 pp). It forwards the audit of amounts collected for the ratepayer-backed bonds that financed ONG's February 2021 Winter Storm Uri costs, with PricewaterhouseCoopers' report for the year ended December 31, 2024 attached. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 2 | https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/ong/2025-09-10-ong-audit-report-25-011.pdf
+1.
+Total amount of the original securitization bond
+
+$1,354,200,000
+2.
+Annual interest rate on the securitization bond
+4.523%
+3.
+Total annual interest expense paid
+$57,156,513
+4.
+Total interest expense paid to date
+$126,664,959
+5.
+Total annual revenue collected per the utility tariff
+$76,661,821
+6.
+Total revenue collected to date per the utility tariff
+$210,063,271
+7.
+Remaining repayment term
+23 years
+8.
+Outstanding principal balance
+$1,258,822,514
+
+On June 12, 2025, an Administrative Law Judge (“ALJ”) heard the merits of ONG’s PBRC case.
+After hearing sworn testimony from the witnesses and allowing cross-examination of each
+witness, the ALJ recommended approval of the Joint Stipulation and Settlement Agreement
+entered into by ONG, PUD, and the Office of the Attorney General. On July 23, 2025, the
+Commission adopted the recommendation of the ALJ with modifications and issued Final Order
+No. 750859 in this matter.
+Storm cost recovery &amp; securitization | keyword: securitization | PDF p. 2 | https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/ong/2025-09-10-ong-audit-report-25-011.pdf
+1.
+Total amount of the original securitization bond
+
+$1,354,200,000
+2.
+Annual interest rate on the securitization bond
+4.523%
+3.
+Total annual interest expense paid
+$57,156,513
+4.
+Total interest expense paid to date
+$126,664,959
+5.
+Total annual revenue collected per the utility tariff
+$76,661,821
+6.
+Total revenue collected to date per the utility tariff
+$210,063,271
+7.
+Remaining repayment term
+23 years
+8.
+Outstanding principal balance
+$1,258,822,514
+
+On June 12, 2025, an Administrative Law Judge (“ALJ”) heard the merits of ONG’s PBRC case.
+After hearing sworn testimony from the witnesses and allowing cross-examination of each
+witness, the ALJ recommended approval of the Joint Stipulation and Settlement Agreement
+entered into by ONG, PUD, and the Office of the Attorney General. On July 23, 2025, the
+Commission adopted the recommendation of the ALJ with modifications and issued Final Order
+No. 750859 in this matter.
+</doc>
 <doc title="Southern California Edison Company" collection="State PUC Audits" docket="n/a" issued="2025-08-27" industry="electric" source="https://www.cpuc.ca.gov/about-cpuc/divisions/utility-audits-risk-and-compliance-division/utility-audits-branch/audit-reports-by-industry/audit-reports-energy-industry">
 Listed for reference (not machine-parsed into findings).
 CPUC Utility Audits Branch Affiliate Transaction Rules Performance Audit of Southern California Edison Company, dated 2025-08-27 (34 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
@@ -6085,6 +6156,226 @@ The Commission recognizes that over the last two years it has explored and appro
 Listed for reference (not machine-parsed into findings).
 Discovered from the regulator's docket Orders table. Caption, utility, docket and date verified against PDF pages 1–3 (all pages for the two-page scheduling order). HTTP 200; 2 pages; SHA256 b188f32e2fb7e9b4239d076b9064c4c584c4892dd354464678e2964683e0985a. Large-load passages annotated separately with explicit attribution and disposition. Metadata-only; no audit findings inferred.
 </doc>
+<doc title="Indianapolis Power &amp; Light Company d/b/a AES Indiana" collection="State Rate Cases (Reference)" docket="46258" issued="2026-06-17" industry="electric" source="https://www.in.gov/oucc/electric/key-cases-by-utility/ipl-rates/aes-2025-rate-case">
+Listed for reference (not machine-parsed into findings).
+"Order of the Commission" in IURC Cause No. 46258 on AES Indiana's petition to increase electric rates through a phase-in rate adjustment (77 pp, with the settlement agreement). The order states "The Settlement Agreement, a copy of which is attached to this order, is approved as modified." Approval date JUN 17 2026 from the certification on page 61. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 14 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+11.
+Walmart. Mr. Lyon recommended a close examination of AES Indiana’s proposed
+revenue requirement increase and the associated proposed increase in ROE. If Petitioner’s
+proposed revenue requirement is approved, Mr. Lyon testified that Walmart does not oppose AES
+Indiana’s revenue allocation proposal. Mr. Lyon testified that during 2023, 2024, and up until the
+filing of his testimony, the Commission issued orders with stated ROEs in six causes, with the
+average of the ROEs approved equal to 9.81%. Mr. Lyon testified that the range of reported
+authorized ROEs nationally for the recent period is 8.63% to 11.45%, and the median authorized
+ROE for all electric utilities is 9.70% and 9.77% for vertically integrated electric utilities.
+
+
+Walmart advocated that rates be set based on AES Indiana’s cost of service for each rate
+class to produce equitable rates that reflect cost causation, send proper price signals, and minimize
+price distortions. If the Commission approves a lower revenue requirement for Petitioner, Mr. Lyon
+recommended the Commission increase the proposed increase cap factor above 1.3 times the
+overall system increase to further reduce subsidies while also ensuring that no class receives an
+increase greater than that proposed by AES Indiana. Walmart supports Petitioner’s decision to
+retire its existing self-supplied electric vehicle (“EV”) program and recommended that AES
+Indiana offer an EV tariff for third-party owned public direct current fast charging (“DCFC”)
+stations. Walmart recommended denial of AES Indiana’s request to recover additional costs
+through riders, and if not, the Commission should require a base rate case stay out.
+Depreciation | keyword: depreciation | PDF p. 13 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+9.
+City of Indianapolis. Mr. Sommer recommended that the AES Indiana cost of
+service methodology be based on 4CP. Mr. Sommer contended Petitioner’s 12CP and Non-
+Coincident Peak (“NCP”) cost of service methods unfairly allocates costs to the street lighting
+class; and improperly allocated operating and maintenance (“O&amp;M”) costs to the MU-1 rate,
+which minimizes savings from LED lighting conversion. Mr. Sommer also recommended the ALG
+method for depreciation be used, since the ELG method does not account for the differences in
+types of lighting. Additionally, Mr. Sommer recommended AES Indiana continue to record the
+installation of LED fixtures associated with the City of Indianapolis. He also recommended AES
+Indiana be required to complete the analyses it agreed to in Cause No. 45911. He recommended
+the Commission limit any increase to the street lighting class to the lesser of system average or the
+overall residential class increase. Mr. Sommer also recommended AES Indiana continue to replace
+its own obsolete lighting technology with LED lights and continue to work with area municipalities
+to assist them with their own lighting replacement.
+Affiliate / intercompany transactions | keyword: affiliate | PDF p. 6 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+2.
+AES Indiana’s Organization and Business. AES Indiana is a public utility with
+its principal place of business located at One Monument Circle, Indianapolis, Indiana. AES Indiana
+is part of the AES Corporation, a US-based energy company with global operations. AES Services
+is the service company that supports AES Indiana and other AES affiliates.
+
+
+AES Indiana provides retail electric utility service to approximately 532,000 retail
+customers located principally in and near Indianapolis, Indiana, and in portions of the following
+Indiana counties: Boone, Hamilton, Hancock, Hendricks, Johnson, Marion, Morgan, Owen,
+Putnam, and Shelby.
+
+
+AES Indiana renders electric service by means of electric production, transmission and
+distribution plant, as well as general property, equipment and related facilities, including office
+buildings, service buildings, and other property, all of which are used and useful for the
+convenience of the public in the production, transmission, delivery, and furnishing of electric
+energy, heat, light, and power. AES Indiana’s property is classified in accordance with the Uniform
+System of Accounts as prescribed by the Federal Energy Regulatory Commission (“FERC”) and
+approved and adopted by this Commission.
+
+
+AES Indiana is subject to the jurisdiction of FERC and is a member of the Midcontinent
+Independent System Operator, Inc. (“MISO”), a regional transmission organization (“RTO”)
+operated under the authority of FERC, which controls the use of AES Indiana’s transmission
+system, as well as the dispatching of AES Indiana’s generating units. As a member of MISO,
+charges and credits are billed to AES Indiana for functional operation of the transmission system,
+management of the MISO markets, and general administration of the RTO.
+Cost of service &amp; rates | keyword: cost of service | PDF p. 10 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+4.
+Cost of Service (“COS”) and Rate Design.
+
+
+
+
+
+a.
+Revenue Allocation. Mr. Deupree recommended the
+Commission adopt a revenue distribution allocation method based on his allocated cost of service
+study (“ACOSS”) results. Mr. Deupree testified AES Indiana’s ACOSS incorrectly classifies fixed
+costs associated with production plant assets as exclusively demand-related. He disagreed with
+Petitioner’s reliance on the results of its minimum system study (“MSS”) to classify a portion of
+its distribution plant assets as being customer-related because large customers with relatively
+higher load factors are favored over residential and small commercial customers with lower load
+factors. He recommended any rate increase to any single rate class be limited to no more than 1.15
+times the overall system average increase. Mr. Deupree recommended that if a rate decrease is
+determined to be appropriate, the classes currently earning a relative rate of return of less than 0.90
+receive a rate decrease equal to 50% of the overall system decrease, with the remainder being
+equally allocated among the remaining classes.
+
+
+
+
+
+
+i.
+Customer Charges. The OUCC recommended
+denial of AES Indiana’s proposed increase to monthly customer charges for residential and small
+commercial customers and recommended a reduction in the current residential customer charge
+from $17.00 per month to $11.25 per month for a customer using more than 325 kWh per month,
+and a decrease from $12.50 per month to $8.25 per month for a customer using less than 325 kWh
+per month. He also recommended a reduction to the customer charges for SS customers and SH
+customers, depending on usage.
+Workforce, training &amp; succession planning | keyword: training | PDF p. 47 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+We repeatedly hear the expression that it is the duty of the commission to represent
+the public alone. If, by this remark, it is meant that the commission is organized but
+for one purpose, that of antagonistic action toward utilities under any and all
+circumstances, then one of the great purposes of the law, adequate service by the
+utility at the least cost to the consumer, might be entirely defeated. The theory of
+the law creating the commission is that it shall be conscientiously and impartially
+administered by a body composed of a personnel especially qualified by
+knowledge, training, and experience pertaining to the subject-matter committed to
+it for award consonant with reasonable fairness and substantial justice according to
+legislative mandate, and the circumstances shown relative to its effect in the future
+on the utility’s ability to serve the interest and convenience of the public; the cost
+and expense to the parties interested being an element for consideration.
+
+In re NW. Ind. Tel. Co., 201 Ind. 667, 674-75, 171 N.E. 65, 68 (1930).
+
+
+In the current Cause, the Commission has before it substantial evidence from which to
+judge the reasonableness of the Settlement Agreement and to evaluate whether it is in the public
+interest. We have summarized the evidence and contested issues raised in this case prior to the
+filing of the Settlement Agreement. We have also summarized both the evidence supporting the
+Settlement Agreement, and the evidence opposing it. All parties had an opportunity to participate
+in settlement negotiations. Because not all the parties entered into the Settlement Agreement, we
+find it is appropriate to address the outstanding concerns of the non-settling parties. Our review
+and findings upon the respective issues are set forth below.
+Information technology &amp; systems | keyword: customer information system | PDF p. 16 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+B.
+ACE Billing System Project. Ms. Davis-Handy acknowledged the billing
+issues stemming from the ACE Project and subsequent customer frustrations, but disagreed with
+CAC witness Inskeep’s contention that AES Indiana has attempted to downplay the issues and has
+not been transparent. She testified that the billing system matters have been resolved and the
+associated cost of resolving these matters is not reflected in the Test Year in this Cause.
+
+
+Messrs. Orr and Bramley addressed technical matters related to the ACE Project raised by
+the OUCC and CAC. Mr. Orr testified that Petitioner relied on the Accenture, who was contracted
+by AES Indiana to execute the ACE Project, Readiness Wheel showing a fully green status across
+all readiness categories to determine to go-live with the customer information system (“CIS”)
+Service reliability &amp; vegetation management | keyword: vegetation | PDF p. 8 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+AES Indiana provides that it works individually with customers who fall behind on bill
+payments to work out a plan to get their account current, offers a preferred billing date if a
+particular time of the month is more convenient for a customer, and also offers budget billing to
+help reduce volatility in monthly bills. In this case, Petitioner proposes to maintain the customer
+support practices implemented as a result of the settlement approved in Cause No. 45911.
+
+
+AES Indiana provides that to balance the interests of all customer classes, Petitioner’s rate
+proposals rest on principles of cost causation as discussed by Mr. Rimal. Mr. Rimal explained that
+gradualism is another objective reflected in Petitioner’s proposed rate design. AES Indiana
+considered affordability for each of the customer classes, and determined that the percentage rate
+increases experienced by individual rate schedules should be mitigated to moderate the impact on
+individual rate schedules.
+
+
+AES Indiana also stated that it considered reliability, resiliency, stability and environmental
+sustainability in its ongoing investment in production plant, and transmission and distribution
+(“T&amp;D”) systems. Petitioner considered its proposals regarding vegetation management and storm
+restoration to be consistent with the Five Pillars of Indiana energy policy as set forth in Ind. Code
+§ 8-1-2-0.6 (reliability, resiliency, stability, environmental sustainability, and affordability;
+collectively, “Five Pillars”).
+
+
+6.
+OUCC. The OUCC calculated a proposed revenue requirement, which supported
+a decrease in Petitioner’s rates. Based on this calculation, the OUCC recommended the
+Commission order a $21.2 million decrease from Petitioner’s current rates. The OUCC’s analysis
+reflected the following:
+Dividend policy &amp; capital management | keyword: dividend payment | PDF p. 50 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+AES Indiana witness Illyes testified that Petitioner would fail to attract capital for
+investment if AES Indiana is not awarded a fair ROE. He testified that a downward adjustment to
+ROE would negatively impact AES Indiana’s credit rating.  The Commission notes that while the
+cost of equity is determined primarily by various methodologies, which can be weighed to varying
+degrees, the mathematical metrics utilized by various credit rating agencies are less subjective.
+AES Indiana’s confidential response to the Commission’s docket entry leads to the finding that a
+moderately lower authorized ROE can support positive credit quality and access to capital needed
+by AES Indiana.  Further, at the hearing, Petitioner acknowledged that additional options, such as
+dividend payment discipline, could also help support its credit quality.  Based on the foregoing,
+the Commission finds adjusting the authorized ROE downward would not unreasonably jeopardize
+AES Indiana’s access to capital.
+
+
+The Commission’s determination of an authorized ROE is integral in balancing the Five
+Pillars.  In this proceeding, we consider the competing objectives of ensuring the utility has access
+to the capital required to maintain reliability, while working to provide service to its customers at
+affordable rates.  While acknowledging that AES Indiana is in an elevated capital investment cycle
+and attraction of capital is critical, we also must consider how to reasonably manage customer
+affordability.  The Commission has previously elected to address the ‘return of’ effects of the
+elevated capital cycle the industry is currently in by supporting the alteration of its precedent on
+depreciation expense methodology. The Settlement Agreement adopts this same methodology,
+which reduces the revenue requirement by $37.758 million. We now find it appropriate to address
+the ‘return on’ effects.  We find this can be addressed by altering the weight applied to the
+competing objectives: investment support and customer affordability.  Accordingly, we find that
+the evidence of record warrants a modification of the Settlement Agreement ROE of 9.75% to
+9.50%.
+Fuel &amp; purchased-power cost recovery | keyword: fuel cost | PDF p. 19 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+C.
+OUCC Revenue Requirement Correction. AES Indiana witness Aliff
+testified that the OUCC’s revenue requirement calculation did not include an adjustment for the
+revenue impact of the OUCC’s proposed change in the base cost of fuel. She asserted the OUCC’s
+calculated revenue requirement is flawed because fuel costs are recovered 100% through the FAC,
+and total forecasted fuel revenue should match total forecasted fuel expense. She testified that the
+OUCC revenue requirement, if accurately calculated, would reflect a $14.7 million increase in
+revenue as opposed to the $21.3 million decrease described by OUCC witness Eckert.
+Storm cost recovery &amp; securitization | keyword: storm damage | PDF p. 53 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf
+G.
+Major Storm Damage Restoration Reserve. Section I.A.9 of the
+Settlement Agreement sets forth the Settling Parties’ agreement to amortize the Major Storm
+Damage Restoration Reserve regulatory asset balance of $14.1 million over four years instead of
+three years, resulting in a $1.2 million reduction in the revenue requirement. The Settlement
+Agreement accepted AES Indiana’s proposed amount of $7.3 million for ongoing major storm
+expense (excluding base labor) to be included in the revenue requirement. The actual major storms
+from 2025 support the prudence of embedding $5.0 million in the revenue requirement as reflected
+in the Settlement Agreement. Accordingly, the Commission accepts this portion of the Settlement
+Agreement.
+</doc>
 <doc title="Virginia Electric and Power Company (Dominion Energy Virginia)" collection="State Rate Cases (Reference)" docket="PUR-2026-00056" issued="2026-06-16" industry="electric" source="https://www.scc.virginia.gov/docketsearch#caseDocs/146917">
 Listed for reference (not machine-parsed into findings).
 Virginia Electric and Power Company - Prefiled Staff Testimony of Brian S. Pratt, Division of Public Utility Regulation. Case/Docket PUR-2026-00056. Source caption and date verified against PDF pages 1–3 on 2026-11-28; 215 PDF pages; fetched HTTP 200 with the pipeline User-Agent. Public version only. Listed for reference; legal orders and testimony are not parsed into audit findings.
@@ -7290,6 +7581,217 @@ Balancing Account, Docket No. 24-035-01, Order issued Feb. 25, 2025, at 23-24).
 Agreement, Docket No. 19-035-42, RMP’s Application filed Dec. 3, 2019, at Ex.
 RMP_(JRS-1)(2020 Protocol).
 </doc>
+<doc title="Northern Indiana Public Service Company LLC" collection="State Rate Cases (Reference)" docket="46120" issued="2025-06-26" industry="electric" source="https://iurc.portal.in.gov/searchlegalcase/">
+Listed for reference (not machine-parsed into findings).
+"Order of the Commission" in IURC Cause No. 46120 on NIPSCO's petition to modify its retail electric rates through a phase-in of rates (97 pp, with addenda). The order states "The Settlement Agreement, a copy of which is attached to this Order, is approved." Approval date JUN 26 2025 from the certification on page 45. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 20 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+K.
+Data Center Sub-docket. Certain parties requested the creation of a sub-
+docket for purposes of developing a standard tariff offering and addressing other pertinent issues
+related to new large load customers that may locate in NIPSCO’s electric service territory. The
+Settlement recognizes that since the filing of NIPSCO’s case-in-chief and the OUCC’s and
+intervenors’ cases-in-chief, a filing was made related to NIPSCO’s proposed overall strategy to
+serve large load customers, in which it was acknowledged that NIPSCO has not entered into any
+special contract or equivalent agreement for energy services for a large load customer. NIPSCO
+expressed its intention that any large load customer that may enter into a contract for electric
+service will commit to pay the direct, incremental costs associated with serving their load and some
+portion of the costs of NIPSCO’s existing electric system. Accordingly, NIPSCO agreed that to
+the extent it enters into such contract(s), NIPSCO commits to timely file a proposal with the
+Commission to pass back to NIPSCO’s current electric customers the revenues collected that are
+related to payment for recovery of some portion of the costs of NIPSCO’s existing electric system
+paid by the large load customer(s). Under the Settlement, no party waives or is otherwise limited
+in making any argument in pending Cause No. 46183 or related dockets surrounding large load
+customers, but NIPSCO is precluded from requesting that any portion of the above identified
+revenues not be passed to NIPSCO’s then current electric customers.
+Depreciation | keyword: depreciation | PDF p. 15 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+In the event Fairbanks and/or Gibson are not in service by the general rate base cutoff for
+Step 1 (May 31, 2025) but come into service on or before the general rate base cutoff for Step 2
+(December 31, 2025), the Settling Parties agree to up to two additional steps to include these
+projects in rates earlier than Step 2 (end of the Forward Test Year). The compliance filing(s) for
+the additional step(s) will be based on the addition to rate base and associated depreciation expense
+for Fairbanks or Gibson (whichever the case may be) upon the filing of a certification that the plant
+is in service. The rates will use the capital structure used for Step 1 rates. NIPSCO shall file a
+certification that the asset is in service, with a copy to all parties. The rates would take effect on
+the same interim-subject-to-refund basis as Step 1 and Step 2 rates, with the same period for other
+parties to raise objections. To the extent Fairbanks and/or Gibson are not in service by May 31,
+2025, but are in service by the time of the Step 1 compliance filing in this Cause, NIPSCO may
+include the plant in Step 1 rates calculated as provided in this paragraph.
+Property &amp; plant records | keyword: plant in service | PDF p. 15 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+Step 2 rates shall be implemented on a services rendered basis as soon as possible after the
+end of the Forward Test Year and will be based on actual net plant certified to have been completed
+and placed in service no later than December 31, 2025. The Settling Parties agree that Step 2 rates
+are subject to refund in the event the Commission determines that less than the certified amount
+of plant additions were placed in service as of December 31, 2025. Prior to implementation of Step
+2 rates, NIPSCO will certify the net original cost rate base and current capital structure as of
+December 31, 2025 and calculate the Step 2 rates using those certified figures. For purposes of
+Step 2 rates, “certify” means NIPSCO states in a filing with the Commission the amount of
+forecasted net plant it has completed and verifies that those forecasted additions have been placed
+in service and are used and useful in providing utility service as of December 31, 2025. NIPSCO
+will provide all parties with its certification. The Settling Parties, and other interested parties to
+this proceeding, will have 60 days to verify or state any objection to the net plant in service
+numbers from those which NIPSCO certifies. The Settling Parties shall be permitted to conduct
+discovery to verify relevant construction costs and service dates. If any objections are stated, a
+hearing will be held to determine NIPSCO’s actual test-year-end net plant in service, and rates will
+be trued up, with carrying charges, retroactive to the date Step 2 rates were put into place.
+Capitalization vs. expense | keyword: capitaliz | PDF p. 46 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+PETITION OF NORTHERN INDIANA PUBLIC SERVICE
+)
+COMPANY LLC PURSUANT TO IND. CODE§§ 8-1-2-42.7,
+)
+8-1-2-61 AND 8-1-2.5-6 FOR (1) AUTHORITY TO MODIFY
+)
+ITS RETAIL RA TES AND CHARGES FOR ELECTRIC
+)
+UTILITY SERVICE THROUGH A PHASE IN OF RA TES; (2)
+)
+APPROVAL OF NEW SCHEDULES OF RATES AND
+)
+CHARGES, GENERAL RULES AND REGULATIONS, AND
+)
+RIDERS (BOTH EXISTING AND NEW); (3) APPROVAL OF
+)
+REVISED COMMON AND ELECTRIC DEPRECIATION
+)
+RA TES APPLICABLE TO ITS ELECTRIC PLANT IN )
+SERVICE;
+(4)
+APPROVAL
+OF
+NECESSARY
+AND )
+APPROPRIATE ACCOUNTING RELIEF, INCLUDING,
+)
+CAUSE NO. 46120
+BUT LIMITED TO, AUTHORITY TO CAPITALIZE AS
+)
+RA TE BASE ALL EXPENDITURES FOR IMPROVEMENTS
+)
+TO
+PETITIONER'S
+INFORMATION
+TECHNOLOGY
+)
+SYSTEMS THROUGH THE DESIGN, DEVELOPMENT,
+)
+AND IMPLEMENTATION OF A WORK AND ASSET
+)
+MANAGEMENT ("WAM") PROGRAM, TO THE EXTENT
+)
+NECESSARY; AND (5) APPROVAL OF ALTERNATIVE
+)
+REGULATORY PLANS FOR THE PARTIAL WAIVER OF
+)
+170
+IAC
+4-1-16(£)
+AND
+PROPOSED
+REMOTE
+)
+DISCONNECTION AND RECONNECTION PROCESS
+)
+AND,
+TO
+THE
+EXTENT
+NECESSARY,
+)
+IMPLEMENTATION OF A LOW INCOME PROGRAM.
+)
+Cost of service &amp; rates | keyword: cost of service | PDF p. 8 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+6.
+Opposition, Rebuttal, and Cross-Answering. The OUCC and intervenors raised
+numerous challenges to NIPSCO’s filing, including, but not limited to, challenging rate base, rate
+of return, operation and maintenance (“O&amp;M”) expenses, depreciation rates, cost of service
+allocation, and rate design. The extent to which these parties disagreed with each other is reflected
+in their cross-answering testimony. The extent to which NIPSCO disagreed or agreed with the
+OUCC and intervenors was addressed in NIPSCO’s rebuttal evidence.
+Information technology &amp; systems | keyword: information technology | PDF p. 46 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+PETITION OF NORTHERN INDIANA PUBLIC SERVICE
+)
+COMPANY LLC PURSUANT TO IND. CODE§§ 8-1-2-42.7,
+)
+8-1-2-61 AND 8-1-2.5-6 FOR (1) AUTHORITY TO MODIFY
+)
+ITS RETAIL RA TES AND CHARGES FOR ELECTRIC
+)
+UTILITY SERVICE THROUGH A PHASE IN OF RA TES; (2)
+)
+APPROVAL OF NEW SCHEDULES OF RATES AND
+)
+CHARGES, GENERAL RULES AND REGULATIONS, AND
+)
+RIDERS (BOTH EXISTING AND NEW); (3) APPROVAL OF
+)
+REVISED COMMON AND ELECTRIC DEPRECIATION
+)
+RA TES APPLICABLE TO ITS ELECTRIC PLANT IN )
+SERVICE;
+(4)
+APPROVAL
+OF
+NECESSARY
+AND )
+APPROPRIATE ACCOUNTING RELIEF, INCLUDING,
+)
+CAUSE NO. 46120
+BUT LIMITED TO, AUTHORITY TO CAPITALIZE AS
+)
+RA TE BASE ALL EXPENDITURES FOR IMPROVEMENTS
+)
+TO
+PETITIONER'S
+INFORMATION
+TECHNOLOGY
+)
+SYSTEMS THROUGH THE DESIGN, DEVELOPMENT,
+)
+AND IMPLEMENTATION OF A WORK AND ASSET
+)
+MANAGEMENT ("WAM") PROGRAM, TO THE EXTENT
+)
+NECESSARY; AND (5) APPROVAL OF ALTERNATIVE
+)
+REGULATORY PLANS FOR THE PARTIAL WAIVER OF
+)
+170
+IAC
+4-1-16(£)
+AND
+PROPOSED
+REMOTE
+)
+DISCONNECTION AND RECONNECTION PROCESS
+)
+AND,
+TO
+THE
+EXTENT
+NECESSARY,
+)
+IMPLEMENTATION OF A LOW INCOME PROGRAM.
+)
+Service reliability &amp; vegetation management | keyword: vegetation | PDF p. 13 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+E.
+Pro Forma Net Operating Income at Present Rates. The Settlement
+Agreement resolved issues raised by the parties concerning pro forma net operating income at
+present rates for fuel costs and O&amp;M expenses. The Settling Parties agreed that the base cost of
+fuel proposed in NIPSCO’s case-in-chief will be reduced by $8,970,840 and agreed to a $20
+million reduction to total O&amp;M. This reduction is a compromise to resolve numerous disputed
+issues, including NIPSCO labor vacancies (generation and non-generation related), NCSC labor
+vacancies, vegetation management expense, and costs incurred to execute NIPSCO’s rate case.
+Fuel &amp; purchased-power cost recovery | keyword: fuel adjustment | PDF p. 16 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/05bff4f4-a952-f011-877a-001dd80b1717/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46120_062625.pdf
+The Settlement Agreement provides that, in light of issues raised by the OUCC, the
+Industrial Group, U.S. Steel, and the CAC, NIPSCO will study its cost of service production,
+transmission, and distribution classification and allocation (“Allocation Study”) before filing its
+next general electric rate case. This will include the study of the classification and allocation of
+production, transmission, and distribution customer, demand, and energy related costs both in base
+rates as well as in the fuel adjustment clause (“FAC”) and resource adequacy (“RA”) trackers. In
+its next general rate case, NIPSCO will file testimony addressing the results of the Allocation
+Study and supporting its decision regarding whether to make changes to the classification and
+allocation of production, transmission, and distribution costs.
+</doc>
 <doc title="Rocky Mountain Power (PacifiCorp)" collection="State Rate Cases (Reference)" docket="24-035-04" issued="2025-06-24" industry="electric" source="https://psc.utah.gov/electric/orders-notices/electric-2025/">
 Listed for reference (not machine-parsed into findings).
 Order Memorializing Decision of the Public Service Commission of Utah (issued June 24, 2025), Docket No. 24-035-04 — records approval of the December 10, 2024 partial settlement stipulation between Rocky Mountain Power and the Utah Large Customer Group in the rate case (6 pp). Listed for reference (metadata-only). Source: Utah PSC electric orders and notices, 2025.
@@ -7484,6 +7986,40 @@ Direct Testimony of Maria Roumpani, PhD on behalf of Georgia Conservation Voters
 Listed for reference (not machine-parsed into findings).
 Final order on Dominion petition for Rider DIST and consolidation of Riders GT and U. Page 1 confirms company, case, and May 1, 2025. Listed for reference; no findings parsed. PDF hash and caption evidence: data/sources/eastern-va-pur-2024-00137.json.
 </doc>
+<doc title="Northern Indiana Public Service Company LLC" collection="State Rate Cases (Reference)" docket="38706 FAC 146" issued="2025-04-30" industry="electric" source="https://iurc.portal.in.gov/searchlegalcase/">
+Listed for reference (not machine-parsed into findings).
+"Order of the Commission" in IURC Cause No. 38706 FAC 146 on NIPSCO's verified petition, filed February 18, 2025, for approval of a fuel cost adjustment for May, June and July 2025 (24 pp). The NIPSCO Industrial Group intervened and the OUCC filed its case-in-chief March 25, 2025. Approval date APR 30 2025 from the certification on page 24. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 8 | https://www.in.gov/iurc/files/ord_38706FAC146_043025.pdf
+Ms. Hook stated that during the reconciliation period, NIPSCO had 27 approved solar and
+wind customers with facilities registered in M-RETS, with nameplate capacities ranging between
+0.05 MW and 2.0 MW. Solar and wind generation volumes are uploaded to M-RETS monthly.
+During this FAC period, Ms. Hook testified no current vintage solar and wind feed-in tariff (“FIT”)
+RECs were sold.
+Inventory, materials &amp; fleet | keyword: fleet management | PDF p. 14 | https://www.in.gov/iurc/files/ord_38706FAC146_043025.pdf
+Mr. Wagner stated he is aware that some large utilities continue to hold “excess” railcars
+out of concern that it may be difficult and/or more expensive to lease cars if demand improves and
+that one industry expert indicated that there are essentially no rapid discharge coal railcars
+available in the market and very few, if any, rotary dump coal gondolas (railcars NIPSCO requires)
+available. In addition, NIPSCO had a recent discussion with a railcar lessor confirmed that several
+large utilities are retaining “excess” railcars as they are concerned about potential railcar
+availability and potential increases in coal unit demand. Overall, the total number of railcars
+available in the market has decreased substantially over the last few years because scrap rates of
+coal railcars have been aggressive, and this dynamic has reduced railcar availability and caused
+lease rates to increase. He stated uncertainty in railcar availability has driven several utilities to
+hold and store railcars even with decline of coal demand. Therefore, uncertainty in railcar supply
+and variability in demand requires a conservative approach to fleet management to ensure supply
+reliability.
+Fuel &amp; purchased-power cost recovery | keyword: fuel cost | PDF p. 5 | https://www.in.gov/iurc/files/ord_38706FAC146_043025.pdf
+Mr. Wagner stated that NIPSCO’s offer strategies and actions taken were consistent with
+the FAC (d)(1) test which directs the electric utility to make “every reasonable effort to acquire
+fuel and generate or purchase power or both so as to provide electricity to its retail customers at
+the lowest fuel cost reasonably possible.” Furthermore, NIPSCO did not focus only on the coal
+units, but considered all reasonable supply options as market conditions change, including its other
+generation resources and purchased power options. Ultimately, paying liquidated damages under
+its coal supply contract was the lowest cost option and provided NIPSCO’s customers with the
+lowest fuel cost reasonably possible.
+</doc>
 <doc title="Dominion Energy South Carolina, Inc." collection="State Rate Cases (Reference)" docket="2025-2-E" issued="2025-04-30" industry="electric" source="https://dms.psc.sc.gov/Web/Dockets/Detail/118835">
 Listed for reference (not machine-parsed into findings).
 2025-242 Order Order Approving Settlement Agreement and Adopting Adjustment in Fuel Costs Recovery Factors - 4/30/2025 4/14/2025 Case/Docket 2025-2-E. Source caption and date verified against PDF pages 1–3 on 2026-11-28; 71 PDF pages; fetched HTTP 200 with the pipeline User-Agent. Listed for reference; legal orders and testimony are not parsed into audit findings.
@@ -7578,9 +8114,30 @@ the “Pipeline Integrity-IMP-PL-E18-ILI Enable Launch and Putnam Road to Vley R
 Integrity-IMP-PL-E18 Pipeline ILI Enable (Mohawk River and I890 HDD)” projects are included in
 the revenue requirement as they are not related to the PHMSA MAOP determination.
 </doc>
+<doc title="Duke Energy Indiana, LLC" collection="State Rate Cases (Reference)" docket="46038" issued="2025-04-16" industry="electric" source="https://www.in.gov/oucc/electric/key-cases-by-utility/duke-energy-rates/duke-energy-rate-case">
+Listed for reference (not machine-parsed into findings).
+"Order of the Commission on Reconsideration" in IURC Cause No. 46038 (3 pp), approved APR 16 2025, on Duke's February 18, 2025 Verified Petition for Rehearing and Reconsideration or, Alternatively, Commission Clarification and/or Modification of the January 29, 2025 order. Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 2 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/60e6c4f8-cd1a-f011-998a-001dd803db57/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_041625.pdf
+Based on the record evidence, it is clear that although Nucor is a special contract customer
+and not taking service under a class-specific tariff rate, Duke considered Nucor as a separate rate
+class in conducting its cost-of-service study. See Petitioner’s Exhibit 32 at 9; Tr. at C-38.
+Accordingly, the Commission’s determination that no specific rate class should experience an
+increase that is more than 25% higher than the overall authorized increase applies to Nucor.
+Cost of service &amp; rates | keyword: cost-of-service | PDF p. 2 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/60e6c4f8-cd1a-f011-998a-001dd803db57/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_041625.pdf
+Based on the record evidence, it is clear that although Nucor is a special contract customer
+and not taking service under a class-specific tariff rate, Duke considered Nucor as a separate rate
+class in conducting its cost-of-service study. See Petitioner’s Exhibit 32 at 9; Tr. at C-38.
+Accordingly, the Commission’s determination that no specific rate class should experience an
+increase that is more than 25% higher than the overall authorized increase applies to Nucor.
+</doc>
 <doc title="PacifiCorp" collection="State Rate Cases (Reference)" docket="UE 433" issued="2025-04-11" industry="electric" source="https://apps.puc.state.or.us/edockets/docket.asp?DocketID=24006">
 Listed for reference (not machine-parsed into findings).
 Pages 1–3 visually inspected because the PDF lacks a text layer. Entered April 11, 2025. Reconsideration of Order 24-447 denied; page 2 discusses wildfire investment prudence and Gateway South. Caption also lists UM 2116, UM 2220 and UM 2161. 13 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/or-pacificorp-20260924.json. Metadata-only.
+</doc>
+<doc title="Duke Energy Indiana, LLC" collection="State Rate Cases (Reference)" docket="46038" issued="2025-04-09" industry="electric" source="https://www.in.gov/oucc/electric/key-cases-by-utility/duke-energy-rates/duke-energy-rate-case">
+Listed for reference (not machine-parsed into findings).
+Second "Nunc Pro Tunc Order of the Commission" in IURC Cause No. 46038 (3 pp), approved APR 09 2025. It further corrects the January 29, 2025 order to resolve an apparent inconsistency in the Commission's decision on Duke's "proposed revenue rate migration adjustment." Listed for reference (metadata-only).
 </doc>
 <doc title="El Paso Electric Company" collection="State Rate Cases (Reference)" docket="57149" issued="2025-04-01" industry="electric" source="https://interchange.puc.texas.gov/search/documents/?controlNumber=57149&amp;itemNumber=118">
 Listed for reference (not machine-parsed into findings).
@@ -7746,6 +8303,10 @@ delivered fuel costs using a model that simulates the operation of the New Engla
 wholesale energy and capacity markets.  The AESC Study is conducted on a three-year
 cycle.  2022-2024 Three-Year Plans Order, at 157 n.109.
 </doc>
+<doc title="Duke Energy Indiana, LLC" collection="State Rate Cases (Reference)" docket="46038" issued="2025-02-03" industry="electric" source="https://www.in.gov/oucc/electric/key-cases-by-utility/duke-energy-rates/duke-energy-rate-case">
+Listed for reference (not machine-parsed into findings).
+"Nunc Pro Tunc Order of the Commission" in IURC Cause No. 46038 (3 pp), approved FEB 03 2025. It states the table in Section 12 on page 83 of the January 29, 2025 Final Order "incorrectly totaled the estimated operating expenses under present rates as $2,542,402,000" and replaces it. Listed for reference (metadata-only).
+</doc>
 <doc title="Northern Indiana Public Service Company LLC" collection="State Rate Cases (Reference)" docket="38706 FAC 145" issued="2025-01-29" industry="electric" source="https://iurc.portal.in.gov/searchlegalcase/">
 Listed for reference (not machine-parsed into findings).
 Order of the Indiana Utility Regulatory Commission on the verified petition of Northern Indiana Public Service Company LLC (NIPSCO) for approval of a fuel cost adjustment for the February–April 2025 billing cycles under Ind. Code 8-1-2-42, IURC Cause No. 38706 FAC 145, issued January 29, 2025. Listed for reference (metadata-only). PDF at www.in.gov/iurc/files/; case search iurc.portal.in.gov.
@@ -7783,6 +8344,163 @@ recovered through the authority granted in the 45194, 45195, 45310, 45462, 45524
 45936 Orders and any other future renewable purchases. NIPSCO shall also continue to
 incorporate forecasted REC sales and quarterly JV cash distributions using the forecasting
 methodology employed in this Cause.
+</doc>
+<doc title="Duke Energy Indiana, LLC" collection="State Rate Cases (Reference)" docket="46038" issued="2025-01-29" industry="electric" source="https://www.in.gov/oucc/electric/key-cases-by-utility/duke-energy-rates/duke-energy-rate-case">
+Listed for reference (not machine-parsed into findings).
+Final "Order of the Commission" in IURC Cause No. 46038 on Duke Energy Indiana's petition to modify its electric rates through a multi-step implementation using a forecasted test period (139 pp). Digitally signed 2025.01.29. Corrected by nunc pro tunc orders of February 3 and April 9, 2025, and addressed on reconsideration April 16, 2025 (listed separately). Listed for reference (metadata-only).
+Source topic excerpts — Document excerpt; topics do not imply adoption.
+Tariff administration &amp; oversight | keyword: tariff | PDF p. 102 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+He then explained that the Company proposes to refresh all its previously defined TOU
+periods as follows: On-peak, Non-Winter – 5:00 p.m. to 9:00 p.m. On-peak, Winter – 6:00 a.m. to
+8:00 a.m. and 5:00 p.m. to 9:00 p.m. On-peak periods do not apply to weekends and designated
+holidays. Discount – 12:00 a.m. to 4:00 a.m., year-round. Off-peak – All other hours not designated
+On-peak or Discount. Mr. Flick explained that Non-Winter months are Mid-March through
+October and winter months are November through Mid-March, and further explained that the
+Company is also proposing to shift tariff TOU rate administration from Eastern Standard Time to
+Daylight Savings Time to reflect Indiana’s use of daylight savings time. He described the basis for
+the proposed TOU changes, the company’s approach to designing the new TOU periods, and how
+the company determined the duration and pricing. Finally, he testified that the revised TOU periods
+that the Company is proposing in this case were derived from the Company’s cost duration model.
+Depreciation | keyword: depreciation | PDF p. 38 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+We are not persuaded Mr. McKenzie appropriately considered the risk mitigation
+associated with various regulatory mechanisms and ratemaking components, including Duke’s use
+of a future test year in this proceeding; the riders and/or trackers approved for Duke; and the current
+recovery of future costs (prepayments), resulting from including such costs (like CCR costs and
+post-closure maintenance costs), upon which Duke requests additional contingency and escalation,
+in net salvage for purposes of the depreciation rates. His recommendations are also inconsistent
+with recent ROE decisions approved nationwide for investor-owned electric utilities, as presented
+by Walmart witness Perry’s testimony, and inconsistent with recent Commission orders. While the
+Commission does not base its ROE conclusion on national averages, the evidence presented
+demonstrates the trend in approved ROEs for vertically-integrated utilities, both in Indiana and
+nationwide, is lower than Duke’s requested ROE. We recognize financial strength is important for
+a utility to attract capital at a reasonable cost in order to make the investment necessary to fulfill
+its service obligations, but the evidence demonstrates investor-owned utilities similar to Duke and
+located in similar regulatory jurisdictions have been awarded reasonable and fair ROEs that are
+below Duke’s requested range.
+Affiliate / intercompany transactions | keyword: affiliate | PDF p. 125 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+Mr. Hoeflich testified these factors collectively create a favorable context for moving
+forward with the FEED Study at Edwardsport. Mr. Hoeflich also responded to OUCC witness
+Wright’s argument that a portion of the study’s costs should be allocated to other Duke Energy
+jurisdictions. Mr. Hoeflich testified that allocating the costs to other jurisdictions would not be
+appropriate, as the benefits of the FEED Study are specific to Edwardsport due to its unique
+geological location in the Illinois Basin and operational characteristics, and Company affiliates
+will not have access to FEED Study results that differ from those study results that are available
+to other utilities. Further, regarding the OUCC and intervenors’ recommendations that the
+Commission should not approve the Company’s request to defer the FEED Study costs due to
+feasibility and affordability concerns, Mr. Hoeflich testified the Commission retains the authority
+to review the outcomes of the FEED Study and to determine the appropriateness of cost recovery
+in a future case.
+Below-the-line costs (lobbying, charitable, etc.) | keyword: lobbying | PDF p. 71 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+Ms. Sieferman admitted on cross examination that she made no personal effort to verify
+whether EEI activities that EEI deems as non-lobbying are used for advocating for the interests of
+electric utilities. Similarly, she did not to verify whether IEA activities that IEA deems as non-
+lobbying are used for advocating for the interests of electric or gas utilities. Although an EEI
+publication describes the organization’s activities as including “lobbying, advocacy, and regulatory
+proceedings,” Ms. Sieferman was not aware of any examples of EEI’s “advocacy” or “regulatory
+proceedings” as used in that text. Tr. H-61 – H-63; CAC Ex. CX-15 at 2.
+Property &amp; plant records | keyword: plant in service | PDF p. 84 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+A.
+Rate Implementation Process. Company witness Graft described Duke’s
+proposed rate implementation in this proceeding. With respect to the Step 1 rate adjustment, Ms.
+Graft explained the Company will calculate revenue requirements reflecting the June 30, 2024
+capital structure, June 30, 2024 net plant in service and the associated annualized depreciation
+expense, and the 2025 forecasted amounts for other components of rate base. Ms. Graft testified
+the output of the Step 1 revenue requirements calculation will be provided to Company witness
+Diaz, who will calculate the Step 1 jurisdictional revenues by retail rate group. She explained the
+difference between jurisdictional revenues approved in the Commission’s Order in this proceeding
+and the Step 1 jurisdictional revenues will be credited to customers in Rider No. 67 rates. Ms.
+Graft further explained the Company has forecasted the June 30, 2024 capital structure and net
+plant in service balance and the associated annualized depreciation expense for purposes of
+estimating the Step 1 impact in the case-in-chief. On rebuttal, the Company updated these
+estimated amounts to the actual June 30, 2024 capital structure and net plant in service balance
+and the associated annualized depreciation expense.
+Capitalization vs. expense | keyword: capitaliz | PDF p. 45 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+We disagree with Duke’s argument that its recovery of the January 1, 2019 and November
+3, 2021 CCR costs is mandatory pursuant to the language of Ind. Code §§ 8-1-2-19 through -21.
+In OUCC v. Duke I, the Court considered “whether a utility can recover past costs, adjudicated
+under a prior rate order, by treating the costs as a capitalized asset.” OUCC v. Duke I at 267. In
+2004, the Commission issued an Order in Duke’s prior base rate case (Cause No. 42359) in which
+the Commission “adjudicated depreciation rates for the cost of decommissioning its plant assets,
+including coal-ash costs.” Id. at 270. In Duke’s next rate case (Cause No. 45253), Duke in part
+sought recovery of CCR costs through 2018 which had increased more than Duke had anticipated
+in Cause No. 42359. The Commission granted this recovery, which the Indiana Supreme Court
+reversed, finding that the Commission’s Order violated the prohibition against retroactive
+ratemaking. To reach this decision, the Indiana Supreme Court relied, in part, upon Ind. Code § 8-
+1-2-68 which provides that “Whenever ... the commission shall find any rates ... to be unjust,
+unreasonable, [or] insufficient …, the commission shall determine and by order fix just and
+reasonable rates ... to be imposed, observed, and followed in the future.” Id. at 268 (emphasis added
+by the Court). The Court also noted that “[p]ast losses of a utility cannot be recovered from
+consumers nor can consumers claim a return of profits and earnings which may appear excessive”
+(Public Service Commission of Indiana v. City of Indianapolis, 1311 N.E.2d 308, 315 (Ind. 1956))
+and a prohibition against “recoupment of actual operating losses not foreseen in the original rate-
+making process” (City of Muncie v. Public Service Commission of Indiana, 396 N.E.2d 927 (Ind.
+Ct. App. 1979). Therefore, because Duke had not first gained Commission approval for these costs,
+the Court found the Commission lacked the statutory authority to grant Duke’s relief.
+Cost of service &amp; rates | keyword: cost of service | PDF p. 10 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+6.
+Opposition, Rebuttal, and Cross-Answering. The OUCC and Intervenors
+disputed several components of Duke’s filing, including challenging depreciation and amortization
+expenses, operating revenues, rate of return, operating and maintenance (“O&amp;M”) expenses, tariff
+changes, cost of service allocations, and rate design. The extent to which these parties disagreed
+with each other is shown in their cross-answering testimony. The extent to which Duke disagreed
+with the OUCC and Intervenors was addressed in the Company’s rebuttal evidence.
+Cybersecurity &amp; physical security | keyword: cyber | PDF p. 121 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+H.
+Federally Mandated Cost Adjustment (Rider 72). In its case-in-chief, the
+Company testified Rider 72 rates are currently at $0 and will remain there until future federally
+mandated costs are approved for recovery. Despite having no costs, Company witness Lilly
+testified the Company is proposing to continue Rider 72 to have a ready mechanism via which to
+track likely future North American Electric Reliability Corporation cybersecurity costs, as well as
+any other federally mandated costs. The OUCC testified it did not oppose this request, and no other
+party took issue with the Company’s proposal. Ms. Lilly also testified that Duke proposed to reset
+its Rider 72 tariff numbering and to update the allocation factor pages of the tariffs to reflect the
+approved cost of service study allocations to be used for the tracker. No party expressed a position
+regarding this proposal. We find the Company’s proposal to continue Rider 72, as well as its
+proposed other changes to be reasonable and are approved.
+Customer service &amp; billing | keyword: customer experience | PDF p. 102 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+Increasingly, intermittent and non-dispatchable supply resources (e.g., wind and solar) are
+changing the supply/demand relationship, calling for changes in operational capabilities for the
+other supply resources, but also creating greater opportunities for price responsive demand. He
+stated the following perspective and goals were considered in crafting the new TOU periods: (1)
+better reflection of cost causation and the growing impact of renewable generation; (2)
+accommodating the changing consumption patterns caused by distributed energy technologies
+such as EV charging, energy storage, rooftop solar and other distributed energy technologies; (3)
+Facilitating customer modification of energy consumption patterns to create bill savings; and (4)
+customer experience (e.g. reduced need to modify TOU periods).
+Inventory, materials &amp; fleet | keyword: inventory balance | PDF p. 26 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+F.
+Materials and Supplies Inventory. Duke’s forecasted materials and
+supplies (“M&amp;S”) inventory balance is set forth on Duke’s Exhibit 26, Attachment 26-C, Schedule
+RB4. No party took issue with the Company’s forecasted M&amp;S inventory balance, and we find the
+forecasted amount is reasonable and is approved.
+Service reliability &amp; vegetation management | keyword: reliability metric | PDF p. 18 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+Further, Mr. Luke disagreed with the parties’ positions that Edwardsport has diminished
+capacity and is not operating reliably. He asserted that the use of coal plants is changing as they
+spend more time operating than they have historically, due to the increased use of intermittent
+resources, but at lower output levels so they are ready to raise output at any time. As such, he said
+the units’ service factors have increased over the past few years while the units’ capacity factors
+have decreased. Further, he noted the 2023 equivalent forced outage rate on the Company’s coal
+units overall decreased by 48% from the period average. He further stated the units’ service factors,
+another informative reliability metric (that is, the percentage of all available hours in which a plant
+operated), are increasing. Mr. Luke testified this indicates that while the total energy output of the
+coal fleet continues a slow decline, the importance of the service of the coal units to system
+reliability is increasing, as the units are spending more relative time on-line. He added that in 2022,
+the Edwardsport plant set a record of continuous grid generation for achieving a 363 consecutive
+day run during which time there were both planned and unplanned interruptions of gasification
+operations.
+Fuel &amp; purchased-power cost recovery | keyword: fuel cost | PDF p. 113 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+We agree with the Company that the cost of purchased power and natural gas prices are
+only two of the many inputs to be considered as part of the Company’s base cost of fuel evaluation.
+While the OUCC’s recommendation only considers two of these inputs, the record demonstrates
+that the Company uses a robust stochastic production cost model considering numerous inputs to
+forecast its generation and fuel costs. As such, we find the Company’s model is a more reliable
+approach for purposes of forecasting fuel costs in this proceeding.
+Storm cost recovery &amp; securitization | keyword: storm damage | PDF p. 72 | https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/245d050d-5bde-ef11-8eea-001dd808c9d7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46038_012925.pdf
+We find that to remove the 2023 storm expense in its entirety from the 5-year average
+would not recognize the variability in storm damage from year to year, as the two years prior were
+below average. Given that storms are unpredictable year to year, especially regarding the severity
+and therefore costs incurred, we agree with Duke that a 5-year average continues to be a reasonable
+way to account for variability in storm expense.
 </doc>
 <doc title="Potomac Electric Power Company (Pepco)" collection="State Rate Cases (Reference)" docket="FC 1176" issued="2025-01-28" industry="electric" source="https://dcpsc.org/Newsroom/HotTopics/Rate-Case-Applications/FC1176.aspx">
 Listed for reference (not machine-parsed into findings).
