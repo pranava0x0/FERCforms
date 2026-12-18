@@ -1359,6 +1359,32 @@
       "pdf_sha256": "d05e9e230c815ea0f65ec866efa21984b74975824613ec23ea775168a50573ff"
     },
     {
+      "id": "2023-08-30_evergy-missouri-west_mo-eo-2023-0277-fac-prudence-review",
+      "company": "Evergy Missouri West, Inc. d/b/a Evergy Missouri West",
+      "docket": "EO-2023-0277",
+      "collection": "state_audit",
+      "doc_type": "staff report, fuel adjustment clause prudence review",
+      "issued_date": "2023-08-30",
+      "quote": "3 Effective January 9, 2023, these tariff sheets became 1st Revised Sheet No’s. 127.13 through 127.22. \n4 Accumulation periods are June through November and December through May. \n5 J is defined on Original Sheet No. 127.21 as Missouri Retail Energy Ratio = Retail kWh sales/total system kWh, \nwhere total system kWh equals retail and full and partial requirement sales associated with GMO. \n6 Actual Net Energy Costs are equal to fuel costs (FC) plus net emission costs (E) plus purchased power costs (PP) \nplus transmission costs (TC) minus off-system sales revenue (OSSR) and renewable energy credit revenue (R) as \ndefined on Evergy Missouri West’s Original Sheet No. 127.14.",
+      "pdf_page": 5,
+      "source_url": "https://efis.psc.mo.gov/Document/Display/58062",
+      "captured_at": "2026-12-17",
+      "pdf_sha256": "912a43481d7630ffe5f312308180eedce0798a33499a53f9545577195e04a07f"
+    },
+    {
+      "id": "2023-08-30_evergy-missouri-west_mo-eo-2023-0277-fac-prudence-review",
+      "company": "Evergy Missouri West, Inc. d/b/a Evergy Missouri West",
+      "docket": "EO-2023-0277",
+      "collection": "state_audit",
+      "doc_type": "staff report, fuel adjustment clause prudence review",
+      "issued_date": "2023-08-30",
+      "quote": "3 Effective January 9, 2023, these tariff sheets became 1st Revised Sheet No’s. 127.13 through 127.22. \n4 Accumulation periods are June through November and December through May. \n5 J is defined on Original Sheet No. 127.21 as Missouri Retail Energy Ratio = Retail kWh sales/total system kWh, \nwhere total system kWh equals retail and full and partial requirement sales associated with GMO. \n6 Actual Net Energy Costs are equal to fuel costs (FC) plus net emission costs (E) plus purchased power costs (PP) \nplus transmission costs (TC) minus off-system sales revenue (OSSR) and renewable energy credit revenue (R) as \ndefined on Evergy Missouri West’s Original Sheet No. 127.14.",
+      "pdf_page": 5,
+      "source_url": "https://efis.psc.mo.gov/Document/Display/58062",
+      "captured_at": "2026-12-17",
+      "pdf_sha256": "912a43481d7630ffe5f312308180eedce0798a33499a53f9545577195e04a07f"
+    },
+    {
       "id": "2022-11-30_public-service-company-colorado_co-22al-0530e-advice-letter-1906",
       "company": "Public Service Company of Colorado",
       "docket": "22AL-0530E",
@@ -1623,8 +1649,8 @@
     {
       "title": "Who pays for large loads?",
       "pattern": "large.load|cost allocation|collateral|minimum demand",
-      "documents": 25,
-      "passages": 37,
+      "documents": 26,
+      "passages": 38,
       "document_ids": [
         "2011-08-09_delmarva-power-light_de-09-414-order-8011",
         "2015-09-14_potomac-appalachian-transmission-highline_er09-1256",
@@ -1633,6 +1659,7 @@
         "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
         "2024-06-11_basin-electric-power-cooperative_er20-2441",
         "2024-09_rhode-island-energy_ri-24-29-ng-gas-cost-recovery",
+        "2025-06-05_public-service-company-of-oklahoma_ok-pud2023-000086-securitization-audit",
         "2025-06-26_northern-indiana-public-service_in-46120-rate-case-order",
         "2025-07-03_rocky-mountain-power_ut-24-035-04-order-denying-review",
         "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
@@ -1690,8 +1717,8 @@
     {
       "title": "What did reliability spending deliver?",
       "pattern": "reliability|outage|storm|resilien",
-      "documents": 35,
-      "passages": 66,
+      "documents": 37,
+      "passages": 68,
       "document_ids": [
         "2010-04-20_east-kentucky-power-cooperative_ky-management-audit",
         "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
@@ -1701,6 +1728,7 @@
         "2023-11-29_florida-iou_fl-20230010-ei-psc-2023-0364-fof-ei",
         "2023-12-14_baltimore-gas-electric_md-9692",
         "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
+        "2024-03-27_public-service-company-of-oklahoma_ok-pud2022-000093-securitization-audit",
         "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
         "2024-04-18_delmarva-power-light_de-22-0897",
         "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
@@ -1714,6 +1742,7 @@
         "2025-04-30_dominion-energy-south-carolina_sc-2025-2-e-fuel-final-order",
         "2025-04-30_northern-indiana-public-service_in-38706-fac146",
         "2025-05-27_duke-energy-progress_sc-2025-1-e-ors-fuel-review-testimony",
+        "2025-06-05_public-service-company-of-oklahoma_ok-pud2023-000086-securitization-audit",
         "2025-07-15_montana-dakota-utilities_nd-pu-25-225-tca",
         "2025-07-28_cleco-power_la-x-36644-fac-audit-report",
         "2025-07-30_dominion-energy-virginia_va-pur-2025-00059-fuel-biennial-staff-testimony",
@@ -1734,16 +1763,18 @@
     {
       "title": "How are fuel costs passed through?",
       "pattern": "fuel cost|fuel factor|hedg|purchased power",
-      "documents": 42,
-      "passages": 48,
+      "documents": 44,
+      "passages": 51,
       "document_ids": [
         "2010-04-20_east-kentucky-power-cooperative_ky-management-audit",
         "2012-12-21_florida-iou_fl-120001-ei-psc-12-0664-fof-ei",
         "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
         "2016-08-18_uns-electric_az-e-04204a-15-0142-decision-75697",
+        "2021-02-26_union-electric-ameren-missouri_mo-eo-2021-0060-fac-prudence-review",
         "2021-08-25_aes-indiana_in-38703-fac132",
         "2023-06-06_montana-dakota-utilities_nd-pu-22-194-rate-case-order",
         "2023-08-28_black-hills-nebraska-gas_ne-ng-119-bates-white-audit",
+        "2023-08-30_evergy-missouri-west_mo-eo-2023-0277-fac-prudence-review",
         "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
         "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
         "2024-06-11_basin-electric-power-cooperative_er20-2441",
@@ -1783,7 +1814,7 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 551,
+  "corpus_documents": 567,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "source_updated_at": "2026-12-09T10:16:57.013Z",
