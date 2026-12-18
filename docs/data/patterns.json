@@ -1,12 +1,12 @@
 {
-  "report_count": 551,
+  "report_count": 567,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 370,
+    "electric": 378,
     "unknown": 94,
-    "gas": 68,
+    "gas": 76,
     "oil": 18,
     "other": 1
   },
@@ -21,14 +21,14 @@
     "2016": 16,
     "2017": 13,
     "2018": 21,
-    "2019": 16,
+    "2019": 17,
     "2020": 18,
-    "2021": 22,
+    "2021": 23,
     "2022": 25,
-    "2023": 36,
-    "2024": 68,
-    "2025": 111,
-    "2026": 48
+    "2023": 39,
+    "2024": 71,
+    "2025": 116,
+    "2026": 51
   },
   "by_function": {
     "transmission": 72,
@@ -82,6 +82,11 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "TN",
+      "report_count": 15,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "IL",
       "report_count": 15,
       "finding_count": 0
@@ -107,17 +112,27 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "TN",
+      "jurisdiction": "OK",
       "report_count": 11,
       "finding_count": 0
     },
     {
       "jurisdiction": "WV",
+      "report_count": 11,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "MO",
       "report_count": 10,
       "finding_count": 0
     },
     {
       "jurisdiction": "ID",
+      "report_count": 9,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "SD",
       "report_count": 9,
       "finding_count": 0
     },
@@ -137,17 +152,7 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "MO",
-      "report_count": 7,
-      "finding_count": 0
-    },
-    {
       "jurisdiction": "MD",
-      "report_count": 7,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "SD",
       "report_count": 7,
       "finding_count": 0
     },
@@ -178,11 +183,6 @@
     },
     {
       "jurisdiction": "OH",
-      "report_count": 5,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "OK",
       "report_count": 5,
       "finding_count": 0
     },
@@ -285,15 +285,15 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 119,
+      "report_count": 127,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 82,
-      "evidence_report_count": 82,
+      "evidence_count": 90,
+      "evidence_report_count": 90,
       "by_year": {
         "2011": 1,
         "2013": 2,
@@ -302,12 +302,12 @@
         "2018": 7,
         "2019": 3,
         "2020": 4,
-        "2021": 3,
+        "2021": 4,
         "2022": 6,
-        "2023": 6,
-        "2024": 20,
-        "2025": 35,
-        "2026": 13
+        "2023": 8,
+        "2024": 21,
+        "2025": 37,
+        "2026": 15
       },
       "top_companies": [
         {
@@ -323,11 +323,11 @@
           "report_count": 4
         },
         {
-          "company": "Duke Energy Indiana, LLC",
-          "report_count": 3
+          "company": "Union Electric Company d/b/a Ameren Missouri",
+          "report_count": 4
         },
         {
-          "company": "Delmarva Power & Light Company",
+          "company": "Duke Energy Indiana, LLC",
           "report_count": 3
         }
       ]
@@ -344,15 +344,15 @@
         "rate design"
       ],
       "finding_count": 56,
-      "report_count": 112,
+      "report_count": 114,
       "example_titles": [
         "Zero Emission Credits and Renewable Energy Certificates",
         "Annual Membership Dues",
         "Annual Cost of Service Based Analysis Schedule",
         "Nonoperating and Operating Expenses"
       ],
-      "evidence_count": 82,
-      "evidence_report_count": 82,
+      "evidence_count": 83,
+      "evidence_report_count": 83,
       "by_year": {
         "2011": 1,
         "2013": 2,
@@ -361,13 +361,13 @@
         "2016": 2,
         "2017": 3,
         "2018": 4,
-        "2019": 3,
+        "2019": 4,
         "2020": 4,
         "2021": 5,
         "2022": 5,
         "2023": 10,
         "2024": 16,
-        "2025": 30,
+        "2025": 31,
         "2026": 11
       },
       "top_companies": [
@@ -428,15 +428,15 @@
         "energy cost recovery"
       ],
       "finding_count": 13,
-      "report_count": 105,
+      "report_count": 112,
       "example_titles": [
         "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
         "Accounting for Fuel Storage and Handling",
         "Auxiliary Fuel Costs in Nuclear Power Generation"
       ],
-      "evidence_count": 65,
-      "evidence_report_count": 64,
+      "evidence_count": 70,
+      "evidence_report_count": 69,
       "by_year": {
         "2005": 2,
         "2010": 1,
@@ -447,12 +447,12 @@
         "2018": 3,
         "2019": 1,
         "2020": 2,
-        "2021": 5,
+        "2021": 6,
         "2022": 5,
-        "2023": 3,
-        "2024": 20,
-        "2025": 40,
-        "2026": 7
+        "2023": 5,
+        "2024": 21,
+        "2025": 41,
+        "2026": 9
       },
       "top_companies": [
         {
@@ -535,6 +535,64 @@
       ]
     },
     {
+      "theme": "Affiliate / intercompany transactions",
+      "description": "Transactions with affiliated companies mis-priced or mis-reported.",
+      "keywords": [
+        "affiliate",
+        "intercompany",
+        "inter-company"
+      ],
+      "finding_count": 55,
+      "report_count": 76,
+      "example_titles": [
+        "Accounting for Distribution and Meter-Related Costs",
+        "Cost Allocations and Affiliated Interests",
+        "Budget And Finance",
+        "Affiliated Interests and Cost Allocations"
+      ],
+      "evidence_count": 30,
+      "evidence_report_count": 30,
+      "by_year": {
+        "2010": 1,
+        "2011": 1,
+        "2013": 1,
+        "2015": 2,
+        "2016": 2,
+        "2017": 3,
+        "2018": 5,
+        "2019": 2,
+        "2020": 7,
+        "2021": 5,
+        "2022": 3,
+        "2023": 6,
+        "2024": 8,
+        "2025": 20,
+        "2026": 4
+      },
+      "top_companies": [
+        {
+          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+          "report_count": 2
+        },
+        {
+          "company": "Cleco Power LLC",
+          "report_count": 2
+        },
+        {
+          "company": "Georgia Power Company",
+          "report_count": 2
+        },
+        {
+          "company": "UGI Utilities, Inc.",
+          "report_count": 2
+        },
+        {
+          "company": "Delmarva Power & Light Company",
+          "report_count": 2
+        }
+      ]
+    },
+    {
       "theme": "Depreciation",
       "description": "Unapproved or incorrect depreciation rates applied to plant.",
       "keywords": [
@@ -585,64 +643,6 @@
         {
           "company": "Kentucky Power Company",
           "report_count": 1
-        }
-      ]
-    },
-    {
-      "theme": "Affiliate / intercompany transactions",
-      "description": "Transactions with affiliated companies mis-priced or mis-reported.",
-      "keywords": [
-        "affiliate",
-        "intercompany",
-        "inter-company"
-      ],
-      "finding_count": 55,
-      "report_count": 72,
-      "example_titles": [
-        "Accounting for Distribution and Meter-Related Costs",
-        "Cost Allocations and Affiliated Interests",
-        "Budget And Finance",
-        "Affiliated Interests and Cost Allocations"
-      ],
-      "evidence_count": 26,
-      "evidence_report_count": 26,
-      "by_year": {
-        "2010": 1,
-        "2011": 1,
-        "2013": 1,
-        "2015": 2,
-        "2016": 2,
-        "2017": 3,
-        "2018": 5,
-        "2019": 2,
-        "2020": 7,
-        "2021": 5,
-        "2022": 3,
-        "2023": 5,
-        "2024": 8,
-        "2025": 17,
-        "2026": 4
-      },
-      "top_companies": [
-        {
-          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-          "report_count": 2
-        },
-        {
-          "company": "Cleco Power LLC",
-          "report_count": 2
-        },
-        {
-          "company": "Georgia Power Company",
-          "report_count": 2
-        },
-        {
-          "company": "UGI Utilities, Inc.",
-          "report_count": 2
-        },
-        {
-          "company": "Delmarva Power & Light Company",
-          "report_count": 2
         }
       ]
     },
@@ -882,15 +882,15 @@
         "compliance program"
       ],
       "finding_count": 29,
-      "report_count": 43,
+      "report_count": 45,
       "example_titles": [
         "Corporate Governance",
         "Cost Allocations and Affiliated Interests",
         "Governance And Management",
         "Rg&E."
       ],
-      "evidence_count": 5,
-      "evidence_report_count": 5,
+      "evidence_count": 7,
+      "evidence_report_count": 7,
       "by_year": {
         "2010": 1,
         "2014": 1,
@@ -901,8 +901,8 @@
         "2021": 1,
         "2022": 1,
         "2023": 2,
-        "2024": 4,
-        "2025": 6,
+        "2024": 5,
+        "2025": 7,
         "2026": 1
       },
       "top_companies": [
@@ -923,8 +923,65 @@
           "report_count": 1
         },
         {
-          "company": "Eversource Energy's Connecticut Companies (Connecticut Light and Power Company, Yankee Gas Services Company, Aquarion Water Company)",
+          "company": "Public Service Company of Oklahoma",
           "report_count": 1
+        }
+      ]
+    },
+    {
+      "theme": "Storm cost recovery & securitization",
+      "description": "Storm restoration costs, storm riders/reserves, or securitization.",
+      "keywords": [
+        "storm cost",
+        "storm protection plan",
+        "storm restoration",
+        "storm damage",
+        "storm rider",
+        "storm expense",
+        "storm recovery",
+        "storm deferral",
+        "storm revenue",
+        "storm reserve",
+        "securitization"
+      ],
+      "finding_count": 9,
+      "report_count": 40,
+      "example_titles": [
+        "Electric Operations",
+        "Wholesale Storm Damage Revenues",
+        "Other Special Funds Related To Storm Damages",
+        "Regulatory Assets"
+      ],
+      "evidence_count": 31,
+      "evidence_report_count": 30,
+      "by_year": {
+        "2017": 6,
+        "2022": 1,
+        "2023": 3,
+        "2024": 9,
+        "2025": 14,
+        "2026": 5
+      },
+      "top_companies": [
+        {
+          "company": "Georgia Power Company",
+          "report_count": 2
+        },
+        {
+          "company": "Summit Utilities Oklahoma, Inc.",
+          "report_count": 2
+        },
+        {
+          "company": "Oklahoma Natural Gas Company",
+          "report_count": 2
+        },
+        {
+          "company": "Appalachian Power Company and Wheeling Power Company",
+          "report_count": 2
+        },
+        {
+          "company": "Public Service Company of Oklahoma",
+          "report_count": 2
         }
       ]
     },
@@ -1037,63 +1094,6 @@
         {
           "company": "Kentucky Power Company",
           "report_count": 1
-        }
-      ]
-    },
-    {
-      "theme": "Storm cost recovery & securitization",
-      "description": "Storm restoration costs, storm riders/reserves, or securitization.",
-      "keywords": [
-        "storm cost",
-        "storm protection plan",
-        "storm restoration",
-        "storm damage",
-        "storm rider",
-        "storm expense",
-        "storm recovery",
-        "storm deferral",
-        "storm revenue",
-        "storm reserve",
-        "securitization"
-      ],
-      "finding_count": 9,
-      "report_count": 34,
-      "example_titles": [
-        "Electric Operations",
-        "Wholesale Storm Damage Revenues",
-        "Other Special Funds Related To Storm Damages",
-        "Regulatory Assets"
-      ],
-      "evidence_count": 25,
-      "evidence_report_count": 24,
-      "by_year": {
-        "2017": 6,
-        "2022": 1,
-        "2023": 3,
-        "2024": 7,
-        "2025": 11,
-        "2026": 4
-      },
-      "top_companies": [
-        {
-          "company": "Georgia Power Company",
-          "report_count": 2
-        },
-        {
-          "company": "Appalachian Power Company and Wheeling Power Company",
-          "report_count": 2
-        },
-        {
-          "company": "Dominion Energy South Carolina, Inc.",
-          "report_count": 2
-        },
-        {
-          "company": "Florida investor-owned electric utilities (storm protection plan cost recovery)",
-          "report_count": 2
-        },
-        {
-          "company": "Delmarva Power & Light Company",
-          "report_count": 2
         }
       ]
     },
@@ -1269,15 +1269,15 @@
         "it governance"
       ],
       "finding_count": 10,
-      "report_count": 17,
+      "report_count": 19,
       "example_titles": [
         "Information Systems",
         "Information Technology",
         "Information Technology And Cyber Security",
         "Customer Service"
       ],
-      "evidence_count": 8,
-      "evidence_report_count": 8,
+      "evidence_count": 10,
+      "evidence_report_count": 10,
       "by_year": {
         "2013": 1,
         "2019": 1,
@@ -1285,7 +1285,7 @@
         "2022": 1,
         "2023": 2,
         "2024": 5,
-        "2025": 3,
+        "2025": 5,
         "2026": 1
       },
       "top_companies": [
@@ -1306,7 +1306,7 @@
           "report_count": 1
         },
         {
-          "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+          "company": "Public Service Company of Oklahoma",
           "report_count": 1
         }
       ]
@@ -1749,5 +1749,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-14"
+  "generated_at": "2026-12-17"
 }
