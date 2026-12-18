@@ -1,6 +1,6 @@
 # FERC Audit Explorer — full structured corpus
 
-> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 567 records, 872 findings, 2158 recommendations. Generated 2026-12-17.
+> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 584 records, 872 findings, 2158 recommendations. Generated 2026-12-18.
 
 Primary source: https://www.ferc.gov/audits. Findings and recommendations are quoted verbatim; metadata-only documents (legal orders, testimony, settlements) carry their source note instead. Generated from the same data as data/reports.json.
 
@@ -7124,6 +7124,26 @@ FERC Order on Remand, Granting Motion Consolidating Proceedings, and Establishin
 
 ---
 
+## Dominion Energy Utah (now Enbridge Gas Utah)
+- Collection: Prudence Reviews | Source: Public Service Commission of Utah
+- Docket: 17-057-20 | Audit type: n/a
+- Issued: 2018-07-13 | Industry: gas | FERC Form: n/a
+- Source page: https://psc.utah.gov/gas/orders-notices/gas-2018/
+- Status: listed for reference (not machine-parsed into findings)
+
+"REPORT AND ORDER", issued July 13, 2018, in DEU's pass-through docket, on two firm peaking services agreements (20 pp). Synopsis: "The PSC finds and concludes that DEU’s modeling of wind speeds was unreasonable and imprudent, and orders a ratepayer refund based on a disallowance of $262,000 per year of one of those contracts." Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 2 | source: https://pscdocs.utah.gov/gas/17docs/1705720/3034821705720rao7-13-2018.pdf
+1 100,008 Dth is currently the maximum capacity KRGT will provide, using line pack on its pipeline.
+2 Peak hour contract costs have also been the subject of PSC consideration in Docket No. 17-057-09, Application of
+Dominion Energy Utah to Make Tariff Modifications to Charge Transportation Customers for Peak Hour Services.
+3 See DEU Direct Testimony of Schwarzenbach at lines 212-215.
+
+---
+
 ## Northern Illinois Gas Company d/b/a Nicor Gas Company
 - Collection: Prudence Reviews | Source: Illinois Commerce Commission
 - Docket: 15-0519 | Audit type: n/a
@@ -7712,6 +7732,17 @@ CPUC Utility Audits Branch Affiliate Transaction Rules Performance Audit of San 
 - Status: listed for reference (not machine-parsed into findings)
 
 Rhode Island Energy Billing System Evaluation (Redacted), Final Report for RIPUC Docket No. 25-08-GE, 109 pp, prepared by Guidehouse Inc. and Van Reen Accounting LLC for the Rhode Island PUC, issued November 14, 2025. Docket 25-08-GE opened March 2025 after billing discrepancies (delayed net-metering credit application causing customer overpayments); the Commission ordered an independent evaluation of RIE's electric and gas billing and related systems, operational status, accuracy, and effectiveness. Listed for reference (metadata-only). Source: Rhode Island PUC (ripuc.ri.gov/sites/g/files/xkgbur841/files/2025-11/RIE-BillingEval_Report_2025-11-14-REDACTED.pdf).
+
+---
+
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State PUC Audits | Source: Public Service Commission of Utah
+- Docket: 25-035-01 | Audit type: n/a
+- Issued: 2025-11-05 | Industry: electric | FERC Form: n/a
+- Source page: https://psc.utah.gov/2025/01/02/docket-no-25-035-01/
+- Status: listed for reference (not machine-parsed into findings)
+
+"ENERGY BALANCING ACCOUNT AUDIT FOR ROCKY MOUNTAIN POWER FOR CALENDAR YEAR 2024 (DOCKET NO. 25-035-01) PUBLIC EXECUTIVE SUMMARY", November 5, 2025, prepared by Daymark Energy Advisors for the Utah Division of Public Utilities and filed as a DPU exhibit (7 pp; the full report is confidential). Scope: "to ascertain whether the actual costs included in the EBA filing were incurred pursuant to an in-place policy or plan, were prudent, and were in the public interest." Listed for reference (metadata-only).
 
 ---
 
@@ -9763,6 +9794,17 @@ Recommendations:
 
 ---
 
+## Arizona Public Service Company
+- Collection: State PUC Audits | Source: Arizona Corporation Commission
+- Docket: E-01345A-19-0003 | Audit type: n/a
+- Issued: 2019-06-27 | Industry: electric | FERC Form: n/a
+- Source page: https://edocket.azcc.gov/search/docket-search
+- Status: listed for reference (not machine-parsed into findings)
+
+Decision No. 77270, "IN THE MATTER OF THE RATE REVIEW AND EXAMINATION OF THE BOOKS AND RECORDS OF ARIZONA PUBLIC SERVICE COMPANY" (13 pp; scanned with an OCR text layer). Docketed June 27, 2019; the Executive Director's attestation is dated by hand "27" day of "June" 2019 (read from the page image). Staff used Overland Consulting for the rate review audit; the Commission concludes "it is in the public interest to adopt the recommendations contained therein" and orders APS to file a new rate case. A rate review does not itself change rates. Listed for reference (metadata-only).
+
+---
+
 ## Washington Gas Light Company
 - Collection: State PUC Audits | Source: DC Public Service Commission
 - Docket: FC 1115 | Audit type: n/a
@@ -11657,6 +11699,17 @@ Discovered from the regulator's docket Orders table. Caption, utility, docket an
 
 ---
 
+## Intermountain Gas Company
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: INT-G-25-02 | Audit type: n/a
+- Issued: 2025-12-30 | Industry: gas | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/GAS/INT/INTG2502/OrdNotc/20251230Final_Order_No_36889.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 36889 (service date December 30, 2025) on Intermountain Gas's application "FOR AUTHORITY TO INCREASE ITS RATES AND CHARGES FOR GAS SERVICE IN THE STATE OF IDAHO" (7 pp). Ordering paragraph: "IT IS HEREBY ORDERED that the Proposed Settlement is approved, effective January 1, 2026." Listed for reference (metadata-only).
+
+---
+
 ## FirstEnergy Ohio (Ohio Edison, Cleveland Electric Illuminating, Toledo Edison)
 - Collection: State Rate Cases (Reference) | Source: Public Utilities Commission of Ohio
 - Docket: 20-1502-EL-UNC | Audit type: n/a
@@ -12233,6 +12286,17 @@ Other Required Approvals and Relief (Ky. PSC Jan. 13, 2024).
 
 ---
 
+## Avista Corporation
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: AVU-E-25-07 | Audit type: n/a
+- Issued: 2025-09-29 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/AVU/AVUE2507/OrdNotc/20250929Final_Order_No_36777.pdf
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 36777 (service date September 29, 2025) on Avista's Power Cost Adjustment (PCA) annual rate adjustment filing (5 pp), which requested "approval of recovery of power costs deferred for the period July 1, 2024 through June 30, 2025" and a PCA rebate rate of 0.301¢ per kWh; issued under modified procedure with Staff the only commenter. Listed for reference (metadata-only).
+
+---
+
 ## Appalachian Power Company
 - Collection: State Rate Cases (Reference) | Source: Virginia State Corporation Commission
 - Docket: PUR-2025-00098 | Audit type: n/a
@@ -12509,6 +12573,17 @@ related to impacts to disadvantaged communities in the service territory.
 - Status: listed for reference (not machine-parsed into findings)
 
 PSC order adopting terms of a joint proposal and setting National Grid electric and gas rate plans, Cases 24-E-0322 and 24-G-0323. Seeded under the electric case; the same PDF covers gas. Listed for reference; no findings parsed. PDF hash and caption evidence: data/sources/eastern-ny-24-e-0322.json.
+
+---
+
+## Enbridge Gas Utah (formerly Dominion Energy Utah)
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Utah
+- Docket: 22-057-16; 22-057-17; 23-057-03; 23-057-04 | Audit type: n/a
+- Issued: 2025-08-12 | Industry: gas | FERC Form: n/a
+- Source page: https://psc.utah.gov/2022/09/30/docket-no-22-057-16/
+- Status: listed for reference (not machine-parsed into findings)
+
+"ORDER SETTING FINAL RATES", issued August 12, 2025, on Account 191 pass-through and transportation imbalance charge rates (8 pp). "The PSC’s approval of the proposed rates in the 2022 Docket and the 2023 Docket was conditioned on an audit by the Division of Public Utilities (DPU)." The order makes the interim rate changes final. An errata order of March 6, 2026 is listed on the docket page (not reviewed here). Listed for reference (metadata-only).
 
 ---
 
@@ -13745,6 +13820,25 @@ cycle.  2022-2024 Three-Year Plans Order, at 157 n.109.
 
 ---
 
+## Rocky Mountain Power (PacifiCorp)
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: PAC-E-24-04 | Audit type: n/a
+- Issued: 2025-01-31 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/case/Details/7285
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 36452 (service date January 31, 2025) on Rocky Mountain Power's "APPLICATION FOR AUTHORITY TO INCREASE ITS RATES AND CHARGES IN IDAHO" (8 pp). The Company had applied "to increase its Idaho jurisdictional revenue requirement by $92.4 million, or approximately 26.8 percent"; the order rules on a proposed stipulation and settlement filed December 6, 2024. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 2 | source: https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/PAC/PACE2404/OrdNotc/20250131Final_Order_No_36452.pdf
+2 During the January 9, 2025, technical hearing, the Company noted that it had mistakenly omitted a copy of its
+proposed Tariff Schedule 74 from the exhibits associated with its testimony. The Company indicated that it would
+submit a copy of its proposed Schedule 74 as a compliance filing.
+
+---
+
 ## Northern Indiana Public Service Company LLC
 - Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
 - Docket: 38706 FAC 145 | Audit type: n/a
@@ -14132,6 +14226,17 @@ AND AUTOMATED METER READING OPT-OUT
 
 ---
 
+## Idaho Power Company
+- Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
+- Docket: IPC-E-24-07 | Audit type: n/a
+- Issued: 2024-12-31 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.idaho.gov/case/Details/7268
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 36438 (service date December 31, 2024) on Idaho Power's application "TO INCREASE RATES FOR ELECTRIC SERVICE TO RECOVER COSTS ASSOCIATED WITH INCREMENTAL CAPITAL INVESTMENTS AND CERTAIN ONGOING OPERATIONS AND MAINTENANCE EXPENSES" (12 pp). As issued, page 1 approves "an increase to the Company’s annual Idaho jurisdictional revenues of $50,605,147"; an Errata to Order No. 36438 (service date January 21, 2025) changes that sentence to "$50,100,414, an overall increase to adjusted base revenue of 3.68%." Listed for reference (metadata-only).
+
+---
+
 ## Portland General Electric Company
 - Collection: State Rate Cases (Reference) | Source: Oregon Public Utility Commission
 - Docket: UE 435 | Audit type: n/a
@@ -14140,6 +14245,34 @@ AND AUTOMATED METER READING OPT-OUT
 - Status: listed for reference (not machine-parsed into findings)
 
 PDF pages 1–3 text verified. Entered December 20, 2024. Covers expense growth, capital investment, return on equity and customer affordability. Rate-case order, not a standalone audit. 126 pages. PDF SHA-256, discovery chain and caption evidence: data/sources/or-pge-20260924.json. Metadata-only.
+
+---
+
+## Wisconsin Electric Power Company and Wisconsin Gas LLC
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Wisconsin
+- Docket: 5-UR-111 | Audit type: n/a
+- Issued: 2024-12-19 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.psc.wi.gov/ERF/ERFsearch/content/documentInfo.aspx?docid=527450
+- Status: listed for reference (not machine-parsed into findings)
+
+"FINAL DECISION" in docket 5-UR-111 on the application for authority to adjust electric, natural gas, and steam rates for the 2025 and 2026 test years (345 pp). Date from the signature line: "Dated at Madison, Wisconsin, the 19th day of December, 2024." Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Cost of service & rates | keyword: cost of service | PDF p. 3 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=527450
+A.
+Should the Commission grant in whole or in part the applicants’
+request for electric, natural gas, and steam utility rate increases, and if
+so, under what terms and conditions?
+1.
+What are the applicants’ revenue requirements for electric,
+natural gas, and steam service?
+2.
+What is the cost of service as related to each customer class?
+3.
+What is the appropriate rate design, including service rules,
+for each customer class?
 
 ---
 
@@ -15628,6 +15761,17 @@ Enumerated from official SCE GRC index; downloaded and verified PDF pages 1–3;
 
 ---
 
+## Portland General Electric Company
+- Collection: State Rate Cases (Reference) | Source: Public Utility Commission of Oregon
+- Docket: UE 423 | Audit type: n/a
+- Issued: 2023-11-29 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.puc.state.or.us/edockets/orders.asp?OrderNumber=23-462
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 23-462 on PGE's 2022 Annual Power Cost Adjustment Mechanism (7 pp). The order number and "ENTERED Nov 29, 2023" appear only in the page image, not the text layer. Disposition: "STIPULATION ADOPTED". The order states PGE calculated "a 2022 variance between forecast and actual power costs of approximately $23.2 million" and that "the 2022 variance is within the positive deadband." Listed for reference (metadata-only).
+
+---
+
 ## Florida investor-owned electric utilities (storm protection plan cost recovery)
 - Collection: State Rate Cases (Reference) | Source: Florida Public Service Commission
 - Docket: 20230010-EI | Audit type: n/a
@@ -15959,6 +16103,30 @@ are as follows:
 
 ---
 
+## Wisconsin Public Service Corporation
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Wisconsin
+- Docket: 6690-UR-127 | Audit type: n/a
+- Issued: 2022-12-22 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.psc.wi.gov/ERF/ERFsearch/content/documentInfo.aspx?docid=455196
+- Status: listed for reference (not machine-parsed into findings)
+
+"FINAL DECISION" in docket 6690-UR-127 on the application for authority to adjust electric and natural gas rates on January 1, 2023 (124 pp). Date from the signature line: "Dated at Madison, Wisconsin, the 22nd day of December, 2022." Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Cost of service & rates | keyword: cost of service | PDF p. 94 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=455196
+This document cross references revenues derived from the proposed rate design into corresponding Cost of Service Study categories for comparison purposes.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 79 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=455196
+10 Ex.-PSC-Mylotta-2, Schedule 1, $20,645,957 for “WEPCO & WPSC Coal Rail Constraints” (PSC REF#:
+453778)
+11 I note that if fuel costs do come in below the amount set in this fuel cost plan, ratepayers will get a refund, but a)
+not until late 2024 at the earliest, and b) they will not be able to recoup the first 2 percent, or approximately $7.27
+million of the $363,538,901 fuel cost plan identified Appendix D of the Final Decision.
+
+---
+
 ## Puget Sound Energy
 - Collection: State Rate Cases (Reference) | Source: Washington Utilities and Transportation Commission
 - Docket: UE-220066/UG-220067 | Audit type: n/a
@@ -16133,6 +16301,96 @@ Joint Motion to Approve Non-Unanimous Stipulation and Agreement (filed April 22,
 
 ---
 
+## Madison Gas and Electric Company
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Wisconsin
+- Docket: 3270-UR-124 | Audit type: n/a
+- Issued: 2021-12-21 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.psc.wi.gov/ERF/ERFsearch/content/documentInfo.aspx?docid=427687
+- Status: listed for reference (not machine-parsed into findings)
+
+"FINAL DECISION" in docket 3270-UR-124 on the application for approval of a settlement agreement to adjust Wisconsin retail electric and natural gas base rates for the 2022 test year (238 pp). Date from the signature line: "Dated at Madison, Wisconsin, this 21st day of December, 2021." Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 21 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=427687
+7 Final Decision, Application of Wisconsin Power and Light Company for Authority to Adjust Electric and Natural Gas Rates,
+No. 6680-UR-121 (Wis. PSC Dec. 20, 2018) (PSC REF#: 355884) (authorizing electric and natural gas base rate freeze for
+test years 2019 and 2020); Final Decision, Application of Madison Gas and Electric Company for Authority to Change
+Electric and Natural Gas Rates, No. 3270-UR-122 (Wis. PSC Dec. 20, 2018) (PSC REF#: 355887) (authorizing electric base
+rate decrease and a natural gas base rate increase); Final Decision, Application of Kaukauna Utilities, as an Electric Public
+Utility, for Approval of a Standby Service Tariff, No. 2800-TE-103 and Final Decision, Application of the City of Kaukauna,
+Outagamie County, Wisconsin, as an Electric Public Utility, for Authority to Adjust Electric Rates, No. 2800-ER-108 (Wis.
+PSC Jan. 30, 2019) (PSC REF#: 358621) (authorizing rate decrease); Final Decision, Application of Northern States Power
+Company-Wisconsin for Authority to Adjust Electric and Natural Gas Rates, No. 4220-UR-124 (Wis. PSC Dec. 12, 2019)
+(PSC REF#: 380611) (maintaining base electric rates and decreasing natural gas rates); Final Decision, Joint Application of
+Wisconsin Electric Power Company and Wisconsin Gas LLC for Authority to Adjust Electric, Natural Gas, and Steam Rates,
+No. 5-UR-109 (Wis. PSC Dec. 19, 2019) (PSC REF#: 381305)(contested partial settlement resolving revenue requirement);
+Final Decision, Application of Wisconsin Public Service Corporation for Authority to Adjust Electric and Natural Gas Rates,
+No. 6690-UR-126 (Wis. PSC Dec. 19, 2019) (PSC REF#: 381325) (contested partial settlement); Final Decision, Application
+of Madison Gas and Electric Company for Authority to Change Electric and Natural Gas Rates, docket 3270-UR-123 (Wis.
+PSC Dec. 29, 2020) (PSC REF#: 402247) (authorized no change to base electric rates and increase to natural gas rates).
+
+- Cost of service & rates | keyword: cost of service | PDF p. 93 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=427687
+1.
+Settlement Terms.  The settlement terms contained in Attachments A, B (electric cost of
+service study and rate design), C (natural gas cost of service study and rate design), and D (Basic
+Customer Charge Methodology) attached hereto (Settlement Terms) comprise the Parties’
+substantive agreement as to MGE’s base revenue requirements and rate design for test year 2022
+for electric rates and for test years 2022 and 2023 for natural gas rates, except that SIERRA CLUB
+opposes the terms reflected in Attachment A, Section G, Paragraphs 1 and 2; and as a result does
+not join the other parties as to the terms reflected in Attachment A, Section G or Attachments B or
+C.  The Settlement Terms include MGE’s monitored fuel costs for 2022 pursuant to Wis. Admin
+Code ch. PSC 116, subject to the standard updates made for a utility fuel plan (see Attachment A,
+Section C.1.).  The Settlement Terms represent the Parties’ negotiated settlement of issues
+outstanding in the Proceeding, and are incorporated into, and are part of, this Agreement.  The
+Settlement Terms are intended to address all issues in the Proceeding, subject to the standard
+updates made for a utility fuel plan (see Attachment A, Section C.1.).  Further, the Settlement
+Terms include a provision that electric retail rates for 2023 will be subject to a limited reopener
+filing for generation assets, including purchased power agreements (PPA), and any changes that
+may occur in the federal tax code.  MGE will propose the Settlement Terms as support for the
+Commission’s findings of fact, conclusions of law, order points, and opinion (as applicable) in the
+Proceeding.
+
+- Customer service & billing | keyword: billing adjustment | PDF p. 158 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=427687
+Customers who do not qualify for service under the mandatory provision of this service, or service
+availability requirements of other rate schedules (such as Cg-2 or Cg-6 for example), who wish to select this
+rate schedule as a service option may do so. All such customers (including those who qualify for Cg-5
+service or are on closed Cg-3, Cg-7 or Cg-8 service) who opt in this rate schedule will be required to have
+meters installed that are capable of measuring KW demand and will be required to pay all charges on this
+rate schedule including demand charges. A customer selecting this rate schedule under this option thereby
+waives all rights to any billing adjustments arising from a claim that the bill for the customer's service would
+be cheaper on any alternative rate schedule for any period of time, including any rights under Wis. Admin.
+Code § PSC 113.0406(4), Reg. January 2004, No. 577.
+
+- Service reliability & vegetation management | keyword: electric reliability | PDF p. 162 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=427687
+The Company will only dispatch a Mandatory Event if the North American Electric Reliability Corporation
+("NERC") declares Level 2 Alerts for the Company's service territory, as defined by NERC's Reliability
+Standard EOP-002-2.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 93 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=427687
+1.
+Settlement Terms.  The settlement terms contained in Attachments A, B (electric cost of
+service study and rate design), C (natural gas cost of service study and rate design), and D (Basic
+Customer Charge Methodology) attached hereto (Settlement Terms) comprise the Parties’
+substantive agreement as to MGE’s base revenue requirements and rate design for test year 2022
+for electric rates and for test years 2022 and 2023 for natural gas rates, except that SIERRA CLUB
+opposes the terms reflected in Attachment A, Section G, Paragraphs 1 and 2; and as a result does
+not join the other parties as to the terms reflected in Attachment A, Section G or Attachments B or
+C.  The Settlement Terms include MGE’s monitored fuel costs for 2022 pursuant to Wis. Admin
+Code ch. PSC 116, subject to the standard updates made for a utility fuel plan (see Attachment A,
+Section C.1.).  The Settlement Terms represent the Parties’ negotiated settlement of issues
+outstanding in the Proceeding, and are incorporated into, and are part of, this Agreement.  The
+Settlement Terms are intended to address all issues in the Proceeding, subject to the standard
+updates made for a utility fuel plan (see Attachment A, Section C.1.).  Further, the Settlement
+Terms include a provision that electric retail rates for 2023 will be subject to a limited reopener
+filing for generation assets, including purchased power agreements (PPA), and any changes that
+may occur in the federal tax code.  MGE will propose the Settlement Terms as support for the
+Commission’s findings of fact, conclusions of law, order points, and opinion (as applicable) in the
+Proceeding.
+
+---
+
 ## Entergy Louisiana, LLC
 - Collection: State Rate Cases (Reference) | Source: Louisiana Public Service Commission
 - Docket: n/a | Audit type: n/a
@@ -16244,6 +16502,92 @@ currently in effect.
 - Status: listed for reference (not machine-parsed into findings)
 
 Order Approving Stipulation and Settlement Agreement in Black Hills Nebraska Gas general rate increase, NE PSC Application No. NG-109; 14 pp. PDF: psc.nebraska.gov/sites/psc.nebraska.gov/files/doc/2021-01-26 NG-109 Order Approving Stipulation And Settlement Agreement.pdf. Listed for reference (metadata-only).
+
+---
+
+## Madison Gas and Electric Company
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of Wisconsin
+- Docket: 3270-UR-123 | Audit type: n/a
+- Issued: 2020-12-29 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.psc.wi.gov/ERF/ERFsearch/content/documentInfo.aspx?docid=402247
+- Status: listed for reference (not machine-parsed into findings)
+
+"FINAL DECISION" in docket 3270-UR-123 on the application for approval of a Settlement Agreement to adjust Wisconsin retail electric and natural gas base rates for test year 2021 (249 pp). Date from the signature line: "Dated at Madison, Wisconsin, the 29th day of December, 2020." Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- AFUDC / cost of capital | keyword: allowance for funds used during construction | PDF p. 99 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=402247
+7.
+It is reasonable for MGE to accrue Allowance for Funds Used During Construction
+(AFUDC) on 100 percent of Construction Work in Progress (CWIP) associated
+with projects requiring a Certificate of Authority (CA) or a Certificate of Public
+Convenience and Necessity (CPCN) that were not reflected as current return CWIP
+projects in this proceeding upon approval of a CA or CPCN by the Commission.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 19 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=402247
+5 Final Decision, Application of Wisconsin Power and Light Company for Authority to Adjust Electric and Natural
+Gas Rates, No. 6680-UR-121 (Wis. PSC Dec. 20, 2018) (PSC REF#: 355884) (authorizing electric and natural gas
+base rate freeze for test years 2019 and 2020); Final Decision, Application of Madison Gas and Electric Company
+for Authority to Change Electric and Natural Gas Rates, No. 3270-UR-122 (Wis. PSC Dec. 20, 2018) (PSC REF#:
+355887) (authorizing electric base rate decrease and a natural gas base rate increase); Final Decision, Application of
+Kaukauna Utilities, as an Electric Public Utility, for Approval of a Standby Service Tariff, No. 2800-TE-103 and
+Final Decision, Application of the City of Kaukauna, Outagamie County, Wisconsin, as an Electric Public Utility,
+for Authority to Adjust Electric Rates, No. 2800-ER-108 (Wis. PSC Jan. 30, 2019) (PSC REF#: 358621)
+(authorizing rate decrease); Final Decision, Application of Northern States Power Company-Wisconsin for Authority
+to Adjust Electric and Natural Gas Rates, No. 4220-UR-124 (Wis. PSC Dec. 12, 2019) (PSC REF#:
+380611)(maintaining base electric rates and decreasing natural gas rates); Final Decision, Joint Application of
+Wisconsin Electric Power Company and Wisconsin Gas LLC for Authority to Adjust Electric, Natural Gas, and
+Steam Rates, No. 5-UR-109 (Wis. PSC Dec. 19, 2019) (PSC REF#: 381305)(contested partial settlement resolving
+revenue requirement); Final Decision, Application of Wisconsin Public Service Corporation for Authority to Adjust
+Electric and Natural Gas Rates, No. 6690-UR-126 (Wis. PSC Dec. 19, 2019) (PSC REF#: 381325) (contested
+partial settlement).
+
+- Cost of service & rates | keyword: rate base | PDF p. 175 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=402247
+The unbundled cost study from the last rate proceeding was used to guide rate design for the new
+time of use rate class. As noted in Schedule 4, the company is moving towards rate designs with
+cost-based components while desired use changes are encouraged through rewards. A new Time of
+Use rate schedule (Rg-2A) has a base energy rate based on average variable energy costs plus a
+portion of fixed generation and transmission costs allocated in a manner similar to the basis of the
+Time of Use cost study (40%). The cost adders for the peak periods are based on the difference of
+average market energy in those periods from annual average costs (average LMPs during the
+different periods) plus and allocation of the remaining (60%) fixed generation and transmission costs.
+The resulting costs per pricing period are more cost based and more comparable to time of use
+designs throughout the state.
+
+- Customer service & billing | keyword: billing adjustment | PDF p. 146 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=402247
+Customers with Company-metered CATV amplifiers that wish to be served on Rate Schedule Cg-3 but
+lack a time-of-use meter and would otherwise qualify for service on Rate Schedule Cg-3 may instead
+receive a billing adjustment. This adjustment will be designed to compensate the customer the difference
+between what the customer was charged under this service and what they would have been charged
+under Rate Schedule Cg-3. This adjustment will be estimated annually by the Company and will use the
+most recent year of time-of-use consumption from a representative sample of customer-owned CATV
+amplifiers to develop a scalable time-of-use profile for a CATV amplifier. Availability of service under this
+provision is further limited to the availability of such a sample provided that such sample also
+demonstrates each CATV amplifier to have usage that is constant and relatively consistent. This service
+option will be closed to new customers as of January 1, 2021.
+
+- Service reliability & vegetation management | keyword: electric reliability | PDF p. 133 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=402247
+Customers enrolled in this program will have their thermostats controlled by the Company in
+order to reduce electrical demand during high electricity demand periods (“Events”). These
+events will typically take place during peak hours in the months of June, July, August, and
+September. The program is limited to 20 events per year and 4 hours per event. Customers
+will be able to opt-out of an event at any time unless the event is a Mandatory Event which will
+occur when the North American Electric Reliability Corporation (“NERC”) declares a Level 2
+Alert for the Company’s service territory.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 97 | source: https://apps.psc.wi.gov/ERF/ERFview/viewdoc.aspx?docid=402247
+1.
+Overall rate changes for the test year ending December 31, 2021, are authorized
+consisting of a $0.00 rate change for retail electric operations, a 0.00 percent
+change.  To achieve a 0% rate increase for electric rates, the deferred account
+balance credit associated with MGE’s 2019 fuel cost plan reconciliation has been
+incorporated into the settlement agreement.  In addition, the settlement agreement
+contains  escrow  treatment  for  bad  debt  expense  and  pension  and  other  post-
+employment benefit (OPEB) costs.  Any adjustments for fuel that bring the overall
+revenue request below or above zero shall be offset by reducing or increasing,
+respectively, the amount of bad debt expense or pension and OPEB costs escrowed
+to 2022.
 
 ---
 
@@ -16400,6 +16744,41 @@ PAA-EI and PSC-2016-0535-FOF-EI.
 - Status: listed for reference (not machine-parsed into findings)
 
 Commission order on the Rate RSE (Rate Stabilization and Equalization) results for the 12 months ended December 31, 2018, after an Electricity Policy Division staff report. Directs part of the required refund to customer bill credits and applies the remainder to under-collected Rate ECR (Energy Cost Recovery) costs; the order states the refund amounts as estimates. Signature page reads "DONE at Montgomery, Alabama, this the 5th day of February, 2019." Official PDF from the Commission's public-access docket system, located through search (no docket index page captured); downloaded with the pipeline client and caption-checked on all 3 physical pages on December 3, 2026 (SHA-256 f19f63ccf5…). Metadata-only; findings not inferred.
+
+---
+
+## Portland General Electric Company
+- Collection: State Rate Cases (Reference) | Source: Public Utility Commission of Oregon
+- Docket: UE 346 | Audit type: n/a
+- Issued: 2018-12-17 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.puc.state.or.us/edockets/orders.asp?OrderNumber=18-466
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 18-466, entered Dec 17, 2018, on PGE's 2017 Annual Power Cost Variance Mechanism (10 pp). Disposition: "STIPULATION ADOPTED; GUIDANCE INCLUDED"; the Commission adopts the parties' agreement "that the 2017 actual power costs for Portland General Electric Company (PGE) were within the deadband of the company's power cost variance (PCV) mechanism and that there should be no change in customer rates." Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Cost of service & rates | keyword: return on equity | PDF p. 2 | source: https://apps.puc.state.or.us/orders/2018ords/18-466.pdf
+The sharing mechanism provides PGE the incentive to manage costs effectively by allocating
+90 percent of the remaining variance to customers and 10 percent to PGE. The earnings test,
+which helps guard against over- and under-earning, eliminates any power cost adjustment if
+the company earns within plus or minus 100 basis points of its allowed return on equity
+(ROE). Finally, an amortization cap limits amortization of deferred amounts under the
+PCAM in any year to 6 percent of PGE's revenues for the preceding calendar year.
+
+- Fuel & purchased-power cost recovery | keyword: power cost update | PDF p. 3 | source: https://apps.puc.state.or.us/orders/2018ords/18-466.pdf
+We take this opportunity to provide guidance on future PCAM testimony for PGE, Staff and
+stakeholders. Next year, we ask PGE to include in its initial testimony an explanation of the
+significant variations between its forecast and actual power costs. PacifiCorp, dba Pacific
+Power, has recently started including explanations of its power cost variations. 4 For PGE, an
+explanation of the variation will provide helpful context for understanding PGE's PCV filing
+and may provide a useful connection to proposals made in the company's annual power cost
+update filing. Similarly, for Staff and stakeholders, when a stipulation is filed before
+responsive testimony is filed, we ask for the parties to include in their joint supporting
+testimony or supporting brief a description of any issues they identified and evaluated. We
+make these requests not due to any concerns in this docket, but to help provide additional
+context to the proceeding to better inform Commission decision-making.
 
 ---
 
@@ -16637,6 +17016,66 @@ Findings, Opinion and Order No. 8589 in Delmarva Power & Light's electric distri
 
 ---
 
+## PacifiCorp d/b/a Pacific Power
+- Collection: State Rate Cases (Reference) | Source: Public Utility Commission of Oregon
+- Docket: UE 263 | Audit type: n/a
+- Issued: 2013-12-18 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.puc.state.or.us/edockets/orders.asp?OrderNumber=13-474
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 13-474 on Pacific Power's request for a general rate revision (47 pp; scanned with an OCR text layer). Order number and "ENTERED DEC 18 2013" read from the stamped page image. Disposition: "STIPULATION ADOPTED", including "an overall revenue requirement increase of $23.7 million, or an overall rate increase of 1.9 percent, effective January 1, 2014." Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 3 | source: https://apps.puc.state.or.us/orders/2013ords/13-474.pdf
+7 See In the Matter ofPacifiCorp. dba Pacific Power, Docket No. UM 1647, Order No. 13-347 at 2 (Sept.
+25, 2013). Pacific Power's initial filing explained that it was simultaneously proposing revised
+depreciation rates in UM 1647, aud incorporating the proposed depreciation rates in this rate filing.
+Subsequently, the Commission adopted the parties' stipulated depreciation rates, which reflected a $1.6
+million reduction to the filed rates. Thus, the $1.6 million reduction is also carried over to this docket.
+8 In the Matter ofPacifiCorp, dba Pacific Power, Docket No. UE 246, Order No. 13-195 (May 23, 2013);
+Advice No. 13-011 (approving the M20 tariffrider effective June I, 2013). In its last general rate case in
+docket UE 246, Pacific Power requested a tariff rider for M20 transmission project. Pacific Power also
+included that increase in its filing in this case, pending Commission approval of the tariff rider in docket
+UE246.
+
+- Depreciation | keyword: depreciation | PDF p. 3 | source: https://apps.puc.state.or.us/orders/2013ords/13-474.pdf
+7 See In the Matter ofPacifiCorp. dba Pacific Power, Docket No. UM 1647, Order No. 13-347 at 2 (Sept.
+25, 2013). Pacific Power's initial filing explained that it was simultaneously proposing revised
+depreciation rates in UM 1647, aud incorporating the proposed depreciation rates in this rate filing.
+Subsequently, the Commission adopted the parties' stipulated depreciation rates, which reflected a $1.6
+million reduction to the filed rates. Thus, the $1.6 million reduction is also carried over to this docket.
+8 In the Matter ofPacifiCorp, dba Pacific Power, Docket No. UE 246, Order No. 13-195 (May 23, 2013);
+Advice No. 13-011 (approving the M20 tariffrider effective June I, 2013). In its last general rate case in
+docket UE 246, Pacific Power requested a tariff rider for M20 transmission project. Pacific Power also
+included that increase in its filing in this case, pending Commission approval of the tariff rider in docket
+UE246.
+
+- Cost of service & rates | keyword: rate of return | PDF p. 3 | source: https://apps.puc.state.or.us/orders/2013ords/13-474.pdf
+Pacific Power stated that it is keenly aware of financial pressures faced by its customers
+and that it took several steps to mitigate its rate increase request. First, Pacific Power
+stated that it aggressively controls its operations and maintenance expense, and that it
+applied a normalizing adjustment to reduce this cost. Second, Pacific Power stated that it
+has prudently controlled labor costs and made adjustments to control increasing health
+care costs. Finally, because Pacific Power made this filing less than tlnee months after an
+order was issued addressing its last request for a general rate increase, it did not seek to
+change its authorized rate of return. Pacific Power stated that its revenue requirement
+calculations used its current authorized rate of return of 7.655 percent and return on
+equity of9.8 percent.
+
+- Fuel & purchased-power cost recovery | keyword: net power cost | PDF p. 6 | source: https://apps.puc.state.or.us/orders/2013ords/13-474.pdf
+14 Pacific Power's TAM guidelines explain that the TAM is an annual filing with the objective to update the
+forecast net power costs to account for changes in market conditions, with the fmal forecast update close to
+the direct access window to capture costs associated with direct access, and to correctly identify the proper
+amount for the transition adjustment. See In the Matter ofPacifiCorp, Docket No. UE 199, Order No. 09-
+274 at 16 (July 16, 2009).
+15 !d. at 20.
+16 The parties indicate that this provision is in section 14(b) of the stipulation approved in Order No. I 0-
+363.
+
+---
+
 ## Delmarva Power & Light Company
 - Collection: State Rate Cases (Reference) | Source: Delaware Public Service Commission
 - Docket: 12-546 | Audit type: n/a
@@ -16815,6 +17254,83 @@ months regardless of when the fuel factors became effective.
 
 ---
 
+## PacifiCorp d/b/a Pacific Power
+- Collection: State Rate Cases (Reference) | Source: Public Utility Commission of Oregon
+- Docket: UE 246 | Audit type: n/a
+- Issued: 2012-12-20 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.puc.state.or.us/edockets/orders.asp?OrderNumber=12-493
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 12-493 on Pacific Power's request for a general rate revision (72 pp; scanned with an OCR text layer). Order number and "ENTERED: DEC 20 2012" read from the stamped page image (the OCR text misreads both). Disposition: partial stipulation adopted; tariff rider granted; "REQUEST FOR PCAM GRANTED WITH MODIFICATION"; rate recovery for coal plant investments allowed in part. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 4 | source: https://apps.puc.state.or.us/orders/2012ords/12-493.pdf
+The stipulating parties agree not to contest the prudence of Pacific Power's decision to
+build the Mona-to-Oquirrh transmission project, which is scheduled to be placed in
+service in May 2013. ICNU, CUB, and Staff oppose Pacific Power's request for
+Commission approval of a tariff rider to include the costs of the project in rate base after
+January 1, 2013. If the Commission approves Pacific Power's proposed tariff rider, the
+stipulation provides that all parties will have the opportunity to review Pacific Power's
+actual costs for the project and challenge any cost as imprudent or exceeding the amount
+included in the initial filing of this case.
+
+- Depreciation | keyword: depreciation | PDF p. 53 | source: https://apps.puc.state.or.us/orders/2012ords/12-493.pdf
+Description of Exhibit:
+This exhibit adds the Mona to Oqu[rrh trensmissfon capital project to rate base, as discussed in detail in Exhlbit PACJ700. The
+figures above represent the capital investment, depreciation expense, accumulated depreciation, O&M, and tax impacts
+associated with the segment of the line that will be placed into service in May 2013. The total Oregon-allocated annual revenue
+requirement associated with this segment of the transmission line is shown on page two.
+
+- Cost of service & rates | keyword: rate base | PDF p. 15 | source: https://apps.puc.state.or.us/orders/2012ords/12-493.pdf
+1.
+Deadband. We adopt a deadband to require Pacific Power to
+absorb some normal variation of power costs. If the power cost
+variation falls within this deadband, there will be no power cost
+rate adjustment. To ensure the PCAM is revenue neutral, we
+adopt an asymmetric deadband, with a negative annual power cost
+variance deadband of $15 million, and a positive annual power
+cost variance deadband of $30 million. We base our adopted
+power cost deadband on Pacific Power's authorized rate base,
+rather than on the utility's net power costs. In determining an
+appropriate power cost deadband, we look to the size of the
+utility's rate base and to the utility's authorized ROE. Although
+Pacific Power's rate base is slightly larger than PGE's we find
+these amounts to be reasonable for use in the PCAM.
+
+- Internal audit & internal controls | keyword: compliance program | PDF p. 22 | source: https://apps.puc.state.or.us/orders/2012ords/12-493.pdf
+Sierra Club argues that, contrary to Pacific Power's assertions, the trading program does
+not require source owners to take any action other than monitoring and reporting their
+emissions, and that as a result, mere participation in the program did not trigger any
+specific SOz emissions limit or unit-specific pollution controls for Pacific Power. Sierra
+Club notes part of the SIP submittal under this alternative compliance program is a better-
+than-BART demonstration, but that this demonstration does not require that each and
+every unit to adopt emissions controls that are better than BART. Rather, the
+demonstration is a regional demonstration. Sierra Club states that Pacific Power was not
+subject to any unit-specific emission limits for S02 for the years 2006 to 2009. Sierra
+Club argued that Pacific Power never considered whether the flexibility inherent in the
+regional Backstop Trading Program combined with excess or unanticipated reductions
+from other sources would have allowed it to operate some of its units unscrubbed and still
+stay below the milestones.
+
+- Fuel & purchased-power cost recovery | keyword: power cost adjustment | PDF p. 14 | source: https://apps.puc.state.or.us/orders/2012ords/12-493.pdf
+Third, we applied an earnings test to determine whether the utility is earning an
+acceptable ROE. As noted, an earnings test serves to protect customers from paying for
+higher-than-expected power costs when the utility's earnings are reasonable, while
+protecting the utility from refunding power cost savings when it is under-earning. We
+established an earnings test of +I- 100 basis points around the utility's allowed ROE.
+Thus, ifPGE is earning within+/- 100 basis points of this authorized ROE, then there
+would be no power cost adjustment for that year. If the utility's earnings are more than
+1 00 basis points below its authorized ROE, then it would be allowed to recover excess
+power costs, after application of the deadband and 90/10 sharing, up to an earnings level
+that is 100 basis points less than its authorized ROE. If the utility's earnings are more
+than 100 basis points above its authorized ROE, then it would be required to refund to
+customers power cost savings, after application of the deadband and sharing, down to the
+ROE plus 100 basis points threshold.
+
+---
+
 ## Delmarva Power & Light Company
 - Collection: State Rate Cases (Reference) | Source: Delaware Public Service Commission
 - Docket: 09-414 | Audit type: n/a
@@ -16930,6 +17446,78 @@ $20 million; and
 11.
 Annual reporting to address the status of Delmarva‟s compliance with
 each of the ring fencing requirements.
+
+---
+
+## Portland General Electric Company
+- Collection: State Rate Cases (Reference) | Source: Public Utility Commission of Oregon
+- Docket: UE 215 | Audit type: n/a
+- Issued: 2010-12-17 | Industry: electric | FERC Form: n/a
+- Source page: https://apps.puc.state.or.us/edockets/orders.asp?OrderNumber=10-478
+- Status: listed for reference (not machine-parsed into findings)
+
+Order No. 10-478, "ENTERED 12/17/10", on PGE's request for a general rate revision (67 pp). Disposition: "STIPULATIONS ADOPTED"; the order "adopts six uncontested stipulations resolving all issues raised by a request for a general rate revision" and states an overall revenue requirement increase of "approximately $65.2 million". Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Cost of service & rates | keyword: rate of return | PDF p. 1 | source: https://apps.puc.state.or.us/orders/2010ords/10-478.pdf
+DISPOSITION:  STIPULATIONS ADOPTED
+
+I.
+INTRODUCTION
+
+In this order, the Public Utility Commission of Oregon (Commission) adopts
+six uncontested stipulations resolving all issues raised by a request for a general rate revision
+filed by Portland General Electric Company (PGE).  Adoption of these stipulations results
+in an increase in PGE’s revenue requirement of about $100.2 million (5.9 percent), excluding
+power costs.  Including power costs, which were reduced by about $35 million based on final
+forecasts, the overall increase in PGE’s revenue requirement is approximately $65.2 million.
+This equates to an overall increase in PGE’s rates of approximately 3.9 percent.1  This order
+also extends PGE’s existing decoupling mechanism for a period of three years.
+
+II.
+BACKGROUND AND PROCEDURAL HISTORY
+
+PGE is an electric company and a public utility in Oregon as defined in
+ORS 757.005, and is subject to the Commission’s jurisdiction over the prices and terms of
+electric service to its Oregon retail customers.  PGE provides service to approximately
+816,000 retail customers in Oregon.
+
+PGE filed its request for a general rate revision on February 16, 2010.  PGE
+proposed an increase in its revenue requirement of $157.8 million (9.4 percent), excluding
+power costs.  PGE also proposed a 10.5 percent rate of return on equity, modifications to its
+power cost adjustment mechanism (PCAM), an extension of its decoupling mechanism, and
+implementation of various accounting mechanisms.
+
+- Fuel & purchased-power cost recovery | keyword: power cost adjustment | PDF p. 1 | source: https://apps.puc.state.or.us/orders/2010ords/10-478.pdf
+DISPOSITION:  STIPULATIONS ADOPTED
+
+I.
+INTRODUCTION
+
+In this order, the Public Utility Commission of Oregon (Commission) adopts
+six uncontested stipulations resolving all issues raised by a request for a general rate revision
+filed by Portland General Electric Company (PGE).  Adoption of these stipulations results
+in an increase in PGE’s revenue requirement of about $100.2 million (5.9 percent), excluding
+power costs.  Including power costs, which were reduced by about $35 million based on final
+forecasts, the overall increase in PGE’s revenue requirement is approximately $65.2 million.
+This equates to an overall increase in PGE’s rates of approximately 3.9 percent.1  This order
+also extends PGE’s existing decoupling mechanism for a period of three years.
+
+II.
+BACKGROUND AND PROCEDURAL HISTORY
+
+PGE is an electric company and a public utility in Oregon as defined in
+ORS 757.005, and is subject to the Commission’s jurisdiction over the prices and terms of
+electric service to its Oregon retail customers.  PGE provides service to approximately
+816,000 retail customers in Oregon.
+
+PGE filed its request for a general rate revision on February 16, 2010.  PGE
+proposed an increase in its revenue requirement of $157.8 million (9.4 percent), excluding
+power costs.  PGE also proposed a 10.5 percent rate of return on equity, modifications to its
+power cost adjustment mechanism (PCAM), an extension of its decoupling mechanism, and
+implementation of various accounting mechanisms.
 
 ---
 
