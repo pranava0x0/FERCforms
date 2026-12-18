@@ -1095,16 +1095,16 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-12-17"
+    "generated_at": "2026-12-18"
   },
   "prudence_review": {
-    "report_count": 48,
+    "report_count": 49,
     "finding_count": 37,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
       "electric": 32,
-      "gas": 15,
+      "gas": 16,
       "oil": 1
     },
     "by_year": {
@@ -1113,7 +1113,7 @@
       "2015": 1,
       "2016": 2,
       "2017": 2,
-      "2018": 2,
+      "2018": 3,
       "2020": 2,
       "2021": 2,
       "2022": 1,
@@ -1186,6 +1186,11 @@
       },
       {
         "jurisdiction": "KS",
+        "report_count": 1,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "UT",
         "report_count": 1,
         "finding_count": 0
       }
@@ -1269,19 +1274,20 @@
           "tariff"
         ],
         "finding_count": 10,
-        "report_count": 17,
+        "report_count": 18,
         "example_titles": [
           "The extensive record in this proceeding provides a sufficient showing that PG…",
           "PG&E offers two Green Tariff Shared Renewables Programs, namely “PG&E’s Solar…",
           "In 2023, no customers took service under the Regional Renewable Choice progra…",
           "PG&E’s testimony demonstrated that its entries recorded in the Community Sola…"
         ],
-        "evidence_count": 16,
-        "evidence_report_count": 16,
+        "evidence_count": 17,
+        "evidence_report_count": 17,
         "by_year": {
           "2013": 1,
           "2016": 1,
           "2017": 1,
+          "2018": 1,
           "2020": 1,
           "2023": 1,
           "2024": 3,
@@ -2006,15 +2012,15 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-17"
+    "generated_at": "2026-12-18"
   },
   "state_audit": {
-    "report_count": 104,
+    "report_count": 106,
     "finding_count": 146,
     "other_matter_count": 0,
     "recommendation_count": 547,
     "by_industry": {
-      "electric": 74,
+      "electric": 76,
       "gas": 27,
       "unknown": 3
     },
@@ -2027,13 +2033,13 @@
       "2015": 1,
       "2017": 1,
       "2018": 1,
-      "2019": 3,
+      "2019": 4,
       "2020": 2,
       "2021": 5,
       "2022": 5,
       "2023": 10,
       "2024": 21,
-      "2025": 23,
+      "2025": 24,
       "2026": 15
     },
     "by_function": {},
@@ -2094,6 +2100,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "UT",
+        "report_count": 3,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "CT",
         "report_count": 3,
         "finding_count": 0
@@ -2104,12 +2115,12 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "UT",
+        "jurisdiction": "OH",
         "report_count": 2,
         "finding_count": 0
       },
       {
-        "jurisdiction": "OH",
+        "jurisdiction": "AZ",
         "report_count": 2,
         "finding_count": 0
       },
@@ -2130,11 +2141,6 @@
       },
       {
         "jurisdiction": "MD",
-        "report_count": 1,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "AZ",
         "report_count": 1,
         "finding_count": 0
       },
@@ -2662,6 +2668,75 @@
         ]
       },
       {
+        "theme": "Fuel & purchased-power cost recovery",
+        "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
+        "keywords": [
+          "fuel cost",
+          "fuel adjustment",
+          "fuel factor",
+          "fuel clause",
+          "fuel reconciliation",
+          "fuel expense",
+          "fuel recovery",
+          "fuel procurement",
+          "fuel rider",
+          "fuel forecast",
+          "fuel contract",
+          "fuel storage",
+          "fuel retention",
+          "fuel retainage",
+          "fuel mechanism",
+          "auxiliary fuel",
+          "purchased power",
+          "purchased-power",
+          "power cost adjustment",
+          "power cost update",
+          "net power cost",
+          "deferred energy",
+          "energy balancing account",
+          "energy resource recovery account",
+          "erra compliance",
+          "erra reasonableness",
+          "gas cost recovery",
+          "gas cost adjustment",
+          "energy cost recovery"
+        ],
+        "finding_count": 0,
+        "report_count": 10,
+        "example_titles": [],
+        "evidence_count": 6,
+        "evidence_report_count": 6,
+        "by_year": {
+          "2010": 1,
+          "2021": 1,
+          "2023": 2,
+          "2024": 3,
+          "2025": 1
+        },
+        "top_companies": [
+          {
+            "company": "Rocky Mountain Power (PacifiCorp)",
+            "report_count": 3
+          },
+          {
+            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "report_count": 2
+          },
+          {
+            "company": "The Empire District Electric Company d/b/a Liberty",
+            "report_count": 1
+          },
+          {
+            "company": "Mississippi Public Utilities Staff",
+            "report_count": 1
+          },
+          {
+            "company": "Evergy Missouri West, Inc. d/b/a Evergy Missouri West",
+            "report_count": 1
+          }
+        ]
+      },
+      {
         "theme": "Service reliability & vegetation management",
         "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
         "keywords": [
@@ -2712,74 +2787,6 @@
           },
           {
             "company": "PECO Energy Company",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Fuel & purchased-power cost recovery",
-        "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
-        "keywords": [
-          "fuel cost",
-          "fuel adjustment",
-          "fuel factor",
-          "fuel clause",
-          "fuel reconciliation",
-          "fuel expense",
-          "fuel recovery",
-          "fuel procurement",
-          "fuel rider",
-          "fuel forecast",
-          "fuel contract",
-          "fuel storage",
-          "fuel retention",
-          "fuel retainage",
-          "fuel mechanism",
-          "auxiliary fuel",
-          "purchased power",
-          "purchased-power",
-          "power cost adjustment",
-          "power cost update",
-          "net power cost",
-          "deferred energy",
-          "energy balancing account",
-          "energy resource recovery account",
-          "erra compliance",
-          "erra reasonableness",
-          "gas cost recovery",
-          "gas cost adjustment",
-          "energy cost recovery"
-        ],
-        "finding_count": 0,
-        "report_count": 9,
-        "example_titles": [],
-        "evidence_count": 6,
-        "evidence_report_count": 6,
-        "by_year": {
-          "2010": 1,
-          "2021": 1,
-          "2023": 2,
-          "2024": 3
-        },
-        "top_companies": [
-          {
-            "company": "Rocky Mountain Power (PacifiCorp)",
-            "report_count": 2
-          },
-          {
-            "company": "Union Electric Company d/b/a Ameren Missouri",
-            "report_count": 2
-          },
-          {
-            "company": "The Empire District Electric Company d/b/a Liberty",
-            "report_count": 1
-          },
-          {
-            "company": "Mississippi Public Utilities Staff",
-            "report_count": 1
-          },
-          {
-            "company": "Evergy Missouri West, Inc. d/b/a Evergy Missouri West",
             "report_count": 1
           }
         ]
@@ -3154,35 +3161,35 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-17"
+    "generated_at": "2026-12-18"
   },
   "state_rate_case": {
-    "report_count": 199,
+    "report_count": 213,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 176,
-      "gas": 19,
+      "electric": 188,
+      "gas": 21,
       "unknown": 4
     },
     "by_year": {
       "2005": 2,
-      "2010": 1,
+      "2010": 2,
       "2011": 1,
-      "2012": 1,
-      "2013": 3,
+      "2012": 2,
+      "2013": 4,
       "2014": 2,
       "2016": 1,
       "2017": 1,
-      "2018": 3,
+      "2018": 4,
       "2019": 4,
-      "2020": 2,
-      "2021": 6,
-      "2022": 7,
-      "2023": 13,
-      "2024": 35,
-      "2025": 69,
+      "2020": 3,
+      "2021": 7,
+      "2022": 8,
+      "2023": 14,
+      "2024": 37,
+      "2025": 73,
       "2026": 21
     },
     "by_function": {},
@@ -3198,7 +3205,17 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "OR",
+        "report_count": 11,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "IN",
+        "report_count": 10,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "ID",
         "report_count": 10,
         "finding_count": 0
       },
@@ -3228,22 +3245,17 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "WI",
+        "report_count": 7,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "GA",
         "report_count": 6,
         "finding_count": 0
       },
       {
         "jurisdiction": "MN",
-        "report_count": 6,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "ID",
-        "report_count": 6,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "OR",
         "report_count": 6,
         "finding_count": 0
       },
@@ -3303,6 +3315,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "UT",
+        "report_count": 4,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "AZ",
         "report_count": 4,
         "finding_count": 0
@@ -3313,17 +3330,7 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "UT",
-        "report_count": 3,
-        "finding_count": 0
-      },
-      {
         "jurisdiction": "CO",
-        "report_count": 3,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "WI",
         "report_count": 3,
         "finding_count": 0
       },
@@ -3400,53 +3407,6 @@
     ],
     "themes": [
       {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
-        "keywords": [
-          "tariff"
-        ],
-        "finding_count": 0,
-        "report_count": 73,
-        "example_titles": [],
-        "evidence_count": 65,
-        "evidence_report_count": 65,
-        "by_year": {
-          "2011": 1,
-          "2013": 1,
-          "2016": 1,
-          "2018": 1,
-          "2019": 2,
-          "2021": 2,
-          "2022": 3,
-          "2023": 4,
-          "2024": 13,
-          "2025": 23,
-          "2026": 13
-        },
-        "top_companies": [
-          {
-            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 7
-          },
-          {
-            "company": "Montana-Dakota Utilities Co.",
-            "report_count": 5
-          },
-          {
-            "company": "Duke Energy Indiana, LLC",
-            "report_count": 3
-          },
-          {
-            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
-            "report_count": 2
-          },
-          {
-            "company": "Appalachian Power Company",
-            "report_count": 2
-          }
-        ]
-      },
-      {
         "theme": "Cost of service & rates",
         "description": "Errors in rate-base or return inputs to cost-of-service rates.",
         "keywords": [
@@ -3458,22 +3418,25 @@
           "rate design"
         ],
         "finding_count": 0,
-        "report_count": 71,
+        "report_count": 79,
         "example_titles": [],
-        "evidence_count": 69,
-        "evidence_report_count": 69,
+        "evidence_count": 77,
+        "evidence_report_count": 77,
         "by_year": {
+          "2010": 1,
           "2011": 1,
-          "2013": 1,
+          "2012": 1,
+          "2013": 2,
           "2014": 1,
           "2016": 1,
           "2017": 1,
-          "2018": 1,
+          "2018": 2,
           "2019": 2,
-          "2021": 1,
-          "2022": 1,
+          "2020": 1,
+          "2021": 2,
+          "2022": 2,
           "2023": 6,
-          "2024": 12,
+          "2024": 13,
           "2025": 23,
           "2026": 10
         },
@@ -3487,15 +3450,15 @@
             "report_count": 4
           },
           {
+            "company": "Portland General Electric Company",
+            "report_count": 4
+          },
+          {
             "company": "Ameren Illinois Company",
             "report_count": 3
           },
           {
             "company": "Montana-Dakota Utilities Co.",
-            "report_count": 3
-          },
-          {
-            "company": "Potomac Electric Power Company (Pepco)",
             "report_count": 3
           }
         ]
@@ -3535,23 +3498,25 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 70,
+        "report_count": 79,
         "example_titles": [],
-        "evidence_count": 50,
-        "evidence_report_count": 50,
+        "evidence_count": 57,
+        "evidence_report_count": 57,
         "by_year": {
           "2005": 2,
-          "2012": 1,
-          "2013": 1,
+          "2010": 1,
+          "2012": 2,
+          "2013": 2,
           "2014": 1,
           "2016": 1,
-          "2018": 1,
+          "2018": 2,
           "2019": 1,
-          "2021": 2,
-          "2022": 3,
-          "2023": 2,
+          "2020": 1,
+          "2021": 3,
+          "2022": 4,
+          "2023": 3,
           "2024": 12,
-          "2025": 30,
+          "2025": 31,
           "2026": 4
         },
         "top_companies": [
@@ -3578,6 +3543,55 @@
         ]
       },
       {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 0,
+        "report_count": 78,
+        "example_titles": [],
+        "evidence_count": 70,
+        "evidence_report_count": 70,
+        "by_year": {
+          "2011": 1,
+          "2012": 1,
+          "2013": 2,
+          "2016": 1,
+          "2018": 1,
+          "2019": 2,
+          "2020": 1,
+          "2021": 3,
+          "2022": 3,
+          "2023": 4,
+          "2024": 13,
+          "2025": 24,
+          "2026": 13
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 7
+          },
+          {
+            "company": "Montana-Dakota Utilities Co.",
+            "report_count": 5
+          },
+          {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 3
+          },
+          {
+            "company": "PacifiCorp d/b/a Pacific Power",
+            "report_count": 3
+          },
+          {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 2
+          }
+        ]
+      },
+      {
         "theme": "Service reliability & vegetation management",
         "description": "Electric reliability (SAIDI/CAIDI), outages, or vegetation-management programs.",
         "keywords": [
@@ -3597,13 +3611,15 @@
           "outage response"
         ],
         "finding_count": 0,
-        "report_count": 22,
+        "report_count": 24,
         "example_titles": [],
-        "evidence_count": 21,
-        "evidence_report_count": 21,
+        "evidence_count": 23,
+        "evidence_report_count": 23,
         "by_year": {
           "2013": 1,
           "2017": 1,
+          "2020": 1,
+          "2021": 1,
           "2024": 6,
           "2025": 7,
           "2026": 4
@@ -3618,15 +3634,15 @@
             "report_count": 2
           },
           {
+            "company": "Madison Gas and Electric Company",
+            "report_count": 2
+          },
+          {
             "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
             "report_count": 1
           },
           {
             "company": "Kentucky Power Company",
-            "report_count": 1
-          },
-          {
-            "company": "Louisville Gas and Electric Company",
             "report_count": 1
           }
         ]
@@ -3638,12 +3654,13 @@
           "depreciation"
         ],
         "finding_count": 0,
-        "report_count": 21,
+        "report_count": 23,
         "example_titles": [],
-        "evidence_count": 21,
-        "evidence_report_count": 21,
+        "evidence_count": 23,
+        "evidence_report_count": 23,
         "by_year": {
-          "2013": 1,
+          "2012": 1,
+          "2013": 2,
           "2017": 1,
           "2019": 1,
           "2023": 4,
@@ -3657,6 +3674,10 @@
             "report_count": 2
           },
           {
+            "company": "PacifiCorp d/b/a Pacific Power",
+            "report_count": 2
+          },
+          {
             "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
             "report_count": 1
           },
@@ -3666,10 +3687,6 @@
           },
           {
             "company": "Louisville Gas and Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Ameren Illinois Company",
             "report_count": 1
           }
         ]
@@ -3785,17 +3802,23 @@
           "customer experience"
         ],
         "finding_count": 0,
-        "report_count": 14,
+        "report_count": 16,
         "example_titles": [],
-        "evidence_count": 13,
-        "evidence_report_count": 13,
+        "evidence_count": 15,
+        "evidence_report_count": 15,
         "by_year": {
           "2013": 1,
+          "2020": 1,
+          "2021": 1,
           "2023": 1,
           "2024": 3,
           "2025": 8
         },
         "top_companies": [
+          {
+            "company": "Madison Gas and Electric Company",
+            "report_count": 2
+          },
           {
             "company": "Ameren Illinois Company",
             "report_count": 1
@@ -3810,10 +3833,6 @@
           },
           {
             "company": "Niagara Mohawk Power Corporation d/b/a National Grid",
-            "report_count": 1
-          },
-          {
-            "company": "Duke Energy Progress, LLC",
             "report_count": 1
           }
         ]
@@ -4081,12 +4100,13 @@
           "afudc"
         ],
         "finding_count": 0,
-        "report_count": 3,
+        "report_count": 4,
         "example_titles": [],
-        "evidence_count": 3,
-        "evidence_report_count": 3,
+        "evidence_count": 4,
+        "evidence_report_count": 4,
         "by_year": {
           "2014": 1,
+          "2020": 1,
           "2025": 1
         },
         "top_companies": [
@@ -4095,11 +4115,50 @@
             "report_count": 1
           },
           {
+            "company": "Madison Gas and Electric Company",
+            "report_count": 1
+          },
+          {
             "company": "Florida Power & Light Company and Duke Energy Florida (nuclear cost recovery)",
             "report_count": 1
           },
           {
             "company": "Wisconsin Electric Power Company (We Energies)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Internal audit & internal controls",
+        "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
+        "keywords": [
+          "internal audit",
+          "internal control",
+          "delegation of authority",
+          "code of business conduct",
+          "compliance program"
+        ],
+        "finding_count": 0,
+        "report_count": 3,
+        "example_titles": [],
+        "evidence_count": 3,
+        "evidence_report_count": 3,
+        "by_year": {
+          "2012": 1,
+          "2025": 1,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "Louisville Gas and Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Potomac Electric Power Company (Pepco)",
+            "report_count": 1
+          },
+          {
+            "company": "PacifiCorp d/b/a Pacific Power",
             "report_count": 1
           }
         ]
@@ -4124,36 +4183,6 @@
           {
             "company": "Tucson Electric Power Company",
             "report_count": 2
-          }
-        ]
-      },
-      {
-        "theme": "Internal audit & internal controls",
-        "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
-        "keywords": [
-          "internal audit",
-          "internal control",
-          "delegation of authority",
-          "code of business conduct",
-          "compliance program"
-        ],
-        "finding_count": 0,
-        "report_count": 2,
-        "example_titles": [],
-        "evidence_count": 2,
-        "evidence_report_count": 2,
-        "by_year": {
-          "2025": 1,
-          "2026": 1
-        },
-        "top_companies": [
-          {
-            "company": "Louisville Gas and Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Potomac Electric Power Company (Pepco)",
-            "report_count": 1
           }
         ]
       },
@@ -4348,7 +4377,7 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-17"
+    "generated_at": "2026-12-18"
   },
   "state_reference": {
     "report_count": 89,
@@ -4474,6 +4503,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-17"
+    "generated_at": "2026-12-18"
   }
 }

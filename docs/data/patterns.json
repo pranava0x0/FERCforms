@@ -1,33 +1,33 @@
 {
-  "report_count": 567,
+  "report_count": 584,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 378,
+    "electric": 392,
     "unknown": 94,
-    "gas": 76,
+    "gas": 79,
     "oil": 18,
     "other": 1
   },
   "by_year": {
     "2005": 2,
-    "2010": 2,
+    "2010": 3,
     "2011": 2,
-    "2012": 2,
-    "2013": 5,
+    "2012": 3,
+    "2013": 6,
     "2014": 6,
     "2015": 11,
     "2016": 16,
     "2017": 13,
-    "2018": 21,
-    "2019": 17,
-    "2020": 18,
-    "2021": 23,
-    "2022": 25,
-    "2023": 39,
-    "2024": 71,
-    "2025": 116,
+    "2018": 23,
+    "2019": 18,
+    "2020": 19,
+    "2021": 24,
+    "2022": 26,
+    "2023": 40,
+    "2024": 73,
+    "2025": 121,
     "2026": 51
   },
   "by_function": {
@@ -97,6 +97,11 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "ID",
+      "report_count": 13,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "GA",
       "report_count": 11,
       "finding_count": 0
@@ -122,13 +127,18 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "OR",
+      "report_count": 11,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "MO",
       "report_count": 10,
       "finding_count": 0
     },
     {
-      "jurisdiction": "ID",
-      "report_count": 9,
+      "jurisdiction": "WI",
+      "report_count": 10,
       "finding_count": 0
     },
     {
@@ -143,6 +153,11 @@
     },
     {
       "jurisdiction": "LA",
+      "report_count": 8,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "UT",
       "report_count": 8,
       "finding_count": 0
     },
@@ -172,12 +187,7 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "WI",
-      "report_count": 6,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "OR",
+      "jurisdiction": "AZ",
       "report_count": 6,
       "finding_count": 0
     },
@@ -187,17 +197,7 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "UT",
-      "report_count": 5,
-      "finding_count": 0
-    },
-    {
       "jurisdiction": "DE",
-      "report_count": 5,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "AZ",
       "report_count": 5,
       "finding_count": 0
     },
@@ -285,28 +285,29 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 127,
+      "report_count": 133,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 90,
-      "evidence_report_count": 90,
+      "evidence_count": 96,
+      "evidence_report_count": 96,
       "by_year": {
         "2011": 1,
-        "2013": 2,
+        "2012": 1,
+        "2013": 3,
         "2016": 6,
         "2017": 1,
-        "2018": 7,
+        "2018": 8,
         "2019": 3,
-        "2020": 4,
-        "2021": 4,
+        "2020": 5,
+        "2021": 5,
         "2022": 6,
         "2023": 8,
         "2024": 21,
-        "2025": 37,
+        "2025": 38,
         "2026": 15
       },
       "top_companies": [
@@ -344,29 +345,31 @@
         "rate design"
       ],
       "finding_count": 56,
-      "report_count": 114,
+      "report_count": 122,
       "example_titles": [
         "Zero Emission Credits and Renewable Energy Certificates",
         "Annual Membership Dues",
         "Annual Cost of Service Based Analysis Schedule",
         "Nonoperating and Operating Expenses"
       ],
-      "evidence_count": 83,
-      "evidence_report_count": 83,
+      "evidence_count": 91,
+      "evidence_report_count": 91,
       "by_year": {
+        "2010": 1,
         "2011": 1,
-        "2013": 2,
+        "2012": 1,
+        "2013": 3,
         "2014": 1,
         "2015": 2,
         "2016": 2,
         "2017": 3,
-        "2018": 4,
+        "2018": 5,
         "2019": 4,
-        "2020": 4,
-        "2021": 5,
-        "2022": 5,
+        "2020": 5,
+        "2021": 6,
+        "2022": 6,
         "2023": 10,
-        "2024": 16,
+        "2024": 17,
         "2025": 31,
         "2026": 11
       },
@@ -380,15 +383,15 @@
           "report_count": 4
         },
         {
+          "company": "Portland General Electric Company",
+          "report_count": 4
+        },
+        {
           "company": "Delmarva Power & Light Company",
           "report_count": 4
         },
         {
           "company": "Ameren Illinois Company",
-          "report_count": 3
-        },
-        {
-          "company": "Montana-Dakota Utilities Co.",
           "report_count": 3
         }
       ]
@@ -428,36 +431,36 @@
         "energy cost recovery"
       ],
       "finding_count": 13,
-      "report_count": 112,
+      "report_count": 122,
       "example_titles": [
         "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
         "Accounting for Fuel Storage and Handling",
         "Auxiliary Fuel Costs in Nuclear Power Generation"
       ],
-      "evidence_count": 70,
-      "evidence_report_count": 69,
+      "evidence_count": 77,
+      "evidence_report_count": 76,
       "by_year": {
         "2005": 2,
-        "2010": 1,
-        "2012": 1,
-        "2013": 1,
+        "2010": 2,
+        "2012": 2,
+        "2013": 2,
         "2014": 1,
         "2016": 1,
-        "2018": 3,
+        "2018": 4,
         "2019": 1,
-        "2020": 2,
-        "2021": 6,
-        "2022": 5,
-        "2023": 5,
+        "2020": 3,
+        "2021": 7,
+        "2022": 6,
+        "2023": 6,
         "2024": 21,
-        "2025": 41,
+        "2025": 43,
         "2026": 9
       },
       "top_companies": [
         {
           "company": "Rocky Mountain Power (PacifiCorp)",
-          "report_count": 6
+          "report_count": 7
         },
         {
           "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
@@ -599,18 +602,19 @@
         "depreciation"
       ],
       "finding_count": 63,
-      "report_count": 72,
+      "report_count": 74,
       "example_titles": [
         "Computation of Depreciation Rates",
         "Allowance for Funds Used During Construction",
         "Depreciation Rates and Study",
         "Allocation of Overhead Costs to CWIP"
       ],
-      "evidence_count": 26,
-      "evidence_report_count": 26,
+      "evidence_count": 28,
+      "evidence_report_count": 28,
       "by_year": {
         "2010": 1,
-        "2013": 1,
+        "2012": 1,
+        "2013": 2,
         "2016": 5,
         "2017": 6,
         "2018": 4,
@@ -633,15 +637,15 @@
           "report_count": 2
         },
         {
+          "company": "PacifiCorp d/b/a Pacific Power",
+          "report_count": 2
+        },
+        {
           "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
           "report_count": 1
         },
         {
           "company": "Southern Electric Generating Company",
-          "report_count": 1
-        },
-        {
-          "company": "Kentucky Power Company",
           "report_count": 1
         }
       ]
@@ -824,15 +828,15 @@
         "afudc"
       ],
       "finding_count": 58,
-      "report_count": 50,
+      "report_count": 51,
       "example_titles": [
         "Allowance for Funds Used During Construction (AFUDC)",
         "Accounting for Equity AFUDC ADIT",
         "Allowance for Funds Used During Construction",
         "Capitalization of Vegetation Management Costs"
       ],
-      "evidence_count": 5,
-      "evidence_report_count": 5,
+      "evidence_count": 6,
+      "evidence_report_count": 6,
       "by_year": {
         "2010": 1,
         "2014": 1,
@@ -840,7 +844,7 @@
         "2017": 5,
         "2018": 3,
         "2019": 4,
-        "2020": 7,
+        "2020": 8,
         "2021": 4,
         "2022": 6,
         "2023": 5,
@@ -882,17 +886,18 @@
         "compliance program"
       ],
       "finding_count": 29,
-      "report_count": 45,
+      "report_count": 46,
       "example_titles": [
         "Corporate Governance",
         "Cost Allocations and Affiliated Interests",
         "Governance And Management",
         "Rg&E."
       ],
-      "evidence_count": 7,
-      "evidence_report_count": 7,
+      "evidence_count": 8,
+      "evidence_report_count": 8,
       "by_year": {
         "2010": 1,
+        "2012": 1,
         "2014": 1,
         "2015": 1,
         "2016": 1,
@@ -1057,18 +1062,20 @@
         "outage response"
       ],
       "finding_count": 10,
-      "report_count": 35,
+      "report_count": 37,
       "example_titles": [
         "Capitalization of Vegetation Management Costs",
         "Electric Operations",
         "Accounting for Vegetation Management Costs",
         "Accounting for Amortization of Regulatory Assets"
       ],
-      "evidence_count": 25,
-      "evidence_report_count": 25,
+      "evidence_count": 27,
+      "evidence_report_count": 27,
       "by_year": {
         "2013": 1,
         "2017": 2,
+        "2020": 1,
+        "2021": 1,
         "2022": 3,
         "2024": 8,
         "2025": 10,
@@ -1084,15 +1091,15 @@
           "report_count": 2
         },
         {
+          "company": "Madison Gas and Electric Company",
+          "report_count": 2
+        },
+        {
           "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
           "report_count": 1
         },
         {
           "company": "Southwestern Electric Power Company",
-          "report_count": 1
-        },
-        {
-          "company": "Kentucky Power Company",
           "report_count": 1
         }
       ]
@@ -1113,25 +1120,29 @@
         "customer experience"
       ],
       "finding_count": 17,
-      "report_count": 30,
+      "report_count": 32,
       "example_titles": [
         "Customer Service",
         "Customer Service (continued)",
         "Customer Operations",
         "Financial Management"
       ],
-      "evidence_count": 16,
-      "evidence_report_count": 16,
+      "evidence_count": 18,
+      "evidence_report_count": 18,
       "by_year": {
         "2013": 1,
-        "2020": 1,
-        "2021": 1,
+        "2020": 2,
+        "2021": 2,
         "2022": 2,
         "2023": 2,
         "2024": 6,
         "2025": 12
       },
       "top_companies": [
+        {
+          "company": "Madison Gas and Electric Company",
+          "report_count": 2
+        },
         {
           "company": "Ameren Illinois Company",
           "report_count": 1
@@ -1146,10 +1157,6 @@
         },
         {
           "company": "Appalachian Power Company",
-          "report_count": 1
-        },
-        {
-          "company": "Niagara Mohawk Power Corporation d/b/a National Grid",
           "report_count": 1
         }
       ]
@@ -1749,5 +1756,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-17"
+  "generated_at": "2026-12-18"
 }
