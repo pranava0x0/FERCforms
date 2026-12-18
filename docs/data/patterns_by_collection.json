@@ -1095,16 +1095,16 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-12-14"
+    "generated_at": "2026-12-17"
   },
   "prudence_review": {
-    "report_count": 44,
+    "report_count": 48,
     "finding_count": 37,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
       "electric": 32,
-      "gas": 11,
+      "gas": 15,
       "oil": 1
     },
     "by_year": {
@@ -1119,8 +1119,8 @@
       "2022": 1,
       "2023": 7,
       "2024": 5,
-      "2025": 12,
-      "2026": 2
+      "2025": 14,
+      "2026": 4
     },
     "by_function": {},
     "by_jurisdiction": [
@@ -1136,7 +1136,7 @@
       },
       {
         "jurisdiction": "TN",
-        "report_count": 5,
+        "report_count": 9,
         "finding_count": 0
       },
       {
@@ -1226,18 +1226,18 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 21,
+        "report_count": 24,
         "example_titles": [],
-        "evidence_count": 11,
-        "evidence_report_count": 10,
+        "evidence_count": 14,
+        "evidence_report_count": 13,
         "by_year": {
           "2020": 1,
           "2021": 2,
           "2022": 1,
           "2023": 1,
           "2024": 4,
-          "2025": 9,
-          "2026": 2
+          "2025": 10,
+          "2026": 4
         },
         "top_companies": [
           {
@@ -1249,16 +1249,16 @@
             "report_count": 3
           },
           {
+            "company": "Chattanooga Gas Company",
+            "report_count": 2
+          },
+          {
             "company": "Cleco Power LLC",
             "report_count": 2
           },
           {
             "company": "Puget Sound Energy",
             "report_count": 2
-          },
-          {
-            "company": "Southern Indiana Gas and Electric Company d/b/a CenterPoint Energy Indiana South",
-            "report_count": 1
           }
         ]
       },
@@ -1269,15 +1269,15 @@
           "tariff"
         ],
         "finding_count": 10,
-        "report_count": 13,
+        "report_count": 17,
         "example_titles": [
           "The extensive record in this proceeding provides a sufficient showing that PG…",
           "PG&E offers two Green Tariff Shared Renewables Programs, namely “PG&E’s Solar…",
           "In 2023, no customers took service under the Regional Renewable Choice progra…",
           "PG&E’s testimony demonstrated that its entries recorded in the Community Sola…"
         ],
-        "evidence_count": 12,
-        "evidence_report_count": 12,
+        "evidence_count": 16,
+        "evidence_report_count": 16,
         "by_year": {
           "2013": 1,
           "2016": 1,
@@ -1285,12 +1285,17 @@
           "2020": 1,
           "2023": 1,
           "2024": 3,
-          "2025": 5
+          "2025": 7,
+          "2026": 2
         },
         "top_companies": [
           {
             "company": "Piedmont Natural Gas Company, Inc.",
             "report_count": 4
+          },
+          {
+            "company": "Chattanooga Gas Company",
+            "report_count": 2
           },
           {
             "company": "ISO New England Inc. et al.",
@@ -1301,11 +1306,7 @@
             "report_count": 1
           },
           {
-            "company": "Pacific Gas and Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Basin Electric Power Cooperative",
+            "company": "Counce Natural Gas Company, Inc.",
             "report_count": 1
           }
         ]
@@ -1319,10 +1320,10 @@
           "inter-company"
         ],
         "finding_count": 0,
-        "report_count": 9,
+        "report_count": 11,
         "example_titles": [],
-        "evidence_count": 9,
-        "evidence_report_count": 9,
+        "evidence_count": 11,
+        "evidence_report_count": 11,
         "by_year": {
           "2013": 1,
           "2015": 1,
@@ -1331,7 +1332,7 @@
           "2020": 1,
           "2023": 1,
           "2024": 1,
-          "2025": 2
+          "2025": 4
         },
         "top_companies": [
           {
@@ -1343,15 +1344,15 @@
             "report_count": 1
           },
           {
+            "company": "Counce Natural Gas Company, Inc.",
+            "report_count": 1
+          },
+          {
+            "company": "Atmos Energy Corporation",
+            "report_count": 1
+          },
+          {
             "company": "Basin Electric Power Cooperative",
-            "report_count": 1
-          },
-          {
-            "company": "Black Hills Nebraska Gas, LLC (Black Hills Energy)",
-            "report_count": 1
-          },
-          {
-            "company": "Delmarva Power & Light Company",
             "report_count": 1
           }
         ]
@@ -2005,16 +2006,16 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-14"
+    "generated_at": "2026-12-17"
   },
   "state_audit": {
-    "report_count": 95,
+    "report_count": 104,
     "finding_count": 146,
     "other_matter_count": 0,
     "recommendation_count": 547,
     "by_industry": {
-      "electric": 68,
-      "gas": 24,
+      "electric": 74,
+      "gas": 27,
       "unknown": 3
     },
     "by_year": {
@@ -2028,12 +2029,12 @@
       "2018": 1,
       "2019": 3,
       "2020": 2,
-      "2021": 4,
+      "2021": 5,
       "2022": 5,
-      "2023": 9,
-      "2024": 18,
-      "2025": 20,
-      "2026": 14
+      "2023": 10,
+      "2024": 21,
+      "2025": 23,
+      "2026": 15
     },
     "by_function": {},
     "by_jurisdiction": [
@@ -2058,8 +2059,18 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "OK",
+        "report_count": 7,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "FL",
         "report_count": 6,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "MO",
+        "report_count": 5,
         "finding_count": 0
       },
       {
@@ -2103,22 +2114,12 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "MO",
-        "report_count": 2,
-        "finding_count": 0
-      },
-      {
         "jurisdiction": "AR",
         "report_count": 2,
         "finding_count": 0
       },
       {
         "jurisdiction": "RI",
-        "report_count": 1,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "OK",
         "report_count": 1,
         "finding_count": 0
       },
@@ -2153,15 +2154,15 @@
           "inter-company"
         ],
         "finding_count": 14,
-        "report_count": 21,
+        "report_count": 22,
         "example_titles": [
           "Cost Allocations and Affiliated Interests",
           "Budget And Finance",
           "Affiliated Interests and Cost Allocations",
           "Affiliated Interests and Cost Allocations (continued)"
         ],
-        "evidence_count": 3,
-        "evidence_report_count": 3,
+        "evidence_count": 4,
+        "evidence_report_count": 4,
         "by_year": {
           "2010": 1,
           "2020": 2,
@@ -2169,7 +2170,7 @@
           "2022": 2,
           "2023": 1,
           "2024": 2,
-          "2025": 8
+          "2025": 9
         },
         "top_companies": [
           {
@@ -2205,15 +2206,15 @@
           "compliance program"
         ],
         "finding_count": 25,
-        "report_count": 18,
+        "report_count": 20,
         "example_titles": [
           "Corporate Governance",
           "Cost Allocations and Affiliated Interests",
           "Governance And Management",
           "Rg&E."
         ],
-        "evidence_count": 2,
-        "evidence_report_count": 2,
+        "evidence_count": 4,
+        "evidence_report_count": 4,
         "by_year": {
           "2010": 1,
           "2014": 1,
@@ -2221,8 +2222,8 @@
           "2021": 1,
           "2022": 1,
           "2023": 2,
-          "2024": 4,
-          "2025": 4
+          "2024": 5,
+          "2025": 5
         },
         "top_companies": [
           {
@@ -2234,15 +2235,15 @@
             "report_count": 1
           },
           {
+            "company": "Public Service Company of Oklahoma",
+            "report_count": 1
+          },
+          {
             "company": "Eversource Energy's Connecticut Companies (Connecticut Light and Power Company, Yankee Gas Services Company, Aquarion Water Company)",
             "report_count": 1
           },
           {
             "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "National Fuel Gas Distribution Corporation",
             "report_count": 1
           }
         ]
@@ -2352,6 +2353,103 @@
           },
           {
             "company": "PPL Electric Utilities Corporation",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 4,
+        "report_count": 13,
+        "example_titles": [
+          "Customer Service (continued)",
+          "Customer Operations",
+          "Customer Service",
+          "Customer Operations And Communication"
+        ],
+        "evidence_count": 9,
+        "evidence_report_count": 9,
+        "by_year": {
+          "2021": 1,
+          "2023": 1,
+          "2024": 3,
+          "2025": 5
+        },
+        "top_companies": [
+          {
+            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "report_count": 3
+          },
+          {
+            "company": "Oklahoma Natural Gas Company",
+            "report_count": 2
+          },
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Atmos Energy Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "description": "Storm restoration costs, storm riders/reserves, or securitization.",
+        "keywords": [
+          "storm cost",
+          "storm protection plan",
+          "storm restoration",
+          "storm damage",
+          "storm rider",
+          "storm expense",
+          "storm recovery",
+          "storm deferral",
+          "storm revenue",
+          "storm reserve",
+          "securitization"
+        ],
+        "finding_count": 2,
+        "report_count": 13,
+        "example_titles": [
+          "Electric Operations",
+          "Deferral of Costs"
+        ],
+        "evidence_count": 10,
+        "evidence_report_count": 10,
+        "by_year": {
+          "2024": 4,
+          "2025": 6,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "Summit Utilities Oklahoma, Inc.",
+            "report_count": 2
+          },
+          {
+            "company": "Oklahoma Natural Gas Company",
+            "report_count": 2
+          },
+          {
+            "company": "Public Service Company of Oklahoma",
+            "report_count": 2
+          },
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Oklahoma Gas and Electric Company",
             "report_count": 1
           }
         ]
@@ -2514,44 +2612,51 @@
         ]
       },
       {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
+        "theme": "Information technology & systems",
+        "description": "IT governance, systems, budgets, or project-management deficiencies.",
         "keywords": [
-          "tariff"
+          "information technology",
+          "customer information system",
+          "it budget",
+          "it project",
+          "it backlog",
+          "it governance"
         ],
-        "finding_count": 4,
+        "finding_count": 9,
         "report_count": 10,
         "example_titles": [
-          "Customer Service (continued)",
-          "Customer Operations",
-          "Customer Service",
-          "Customer Operations And Communication"
+          "Information Systems",
+          "Information Technology",
+          "Information Technology And Cyber Security",
+          "Customer Service"
         ],
-        "evidence_count": 6,
-        "evidence_report_count": 6,
+        "evidence_count": 2,
+        "evidence_report_count": 2,
         "by_year": {
-          "2024": 2,
-          "2025": 5
+          "2021": 1,
+          "2023": 1,
+          "2024": 3,
+          "2025": 3
         },
         "top_companies": [
           {
-            "company": "Union Electric Company d/b/a Ameren Missouri",
-            "report_count": 2
-          },
-          {
-            "company": "FirstEnergy Pennsylvania Electric Company",
+            "company": "Public Service Company of Oklahoma",
             "report_count": 1
           },
           {
-            "company": "Oklahoma Natural Gas Company",
+            "company": "Summit Utilities Oklahoma, Inc.",
             "report_count": 1
           },
           {
-            "company": "Atmos Energy Corporation",
+            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
             "report_count": 1
           },
           {
-            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
+            "company": "National Fuel Gas Distribution Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "PPL Electric Utilities Corporation",
             "report_count": 1
           }
         ]
@@ -2612,154 +2717,6 @@
         ]
       },
       {
-        "theme": "Information technology & systems",
-        "description": "IT governance, systems, budgets, or project-management deficiencies.",
-        "keywords": [
-          "information technology",
-          "customer information system",
-          "it budget",
-          "it project",
-          "it backlog",
-          "it governance"
-        ],
-        "finding_count": 9,
-        "report_count": 8,
-        "example_titles": [
-          "Information Systems",
-          "Information Technology",
-          "Information Technology And Cyber Security",
-          "Customer Service"
-        ],
-        "evidence_count": 0,
-        "evidence_report_count": 0,
-        "by_year": {
-          "2021": 1,
-          "2023": 1,
-          "2024": 3,
-          "2025": 1
-        },
-        "top_companies": [
-          {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "National Fuel Gas Distribution Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "PPL Electric Utilities Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "Long Island Power Authority and PSEG Long Island, LLC",
-            "report_count": 1
-          },
-          {
-            "company": "Philadelphia Gas Works",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Cost of service & rates",
-        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
-        "keywords": [
-          "cost of service",
-          "cost-of-service",
-          "rate base",
-          "rate of return",
-          "return on equity",
-          "rate design"
-        ],
-        "finding_count": 3,
-        "report_count": 7,
-        "example_titles": [
-          "Cost Allocations and Affiliated Interests",
-          "Affiliated Interests and Cost Allocations"
-        ],
-        "evidence_count": 4,
-        "evidence_report_count": 4,
-        "by_year": {
-          "2022": 1,
-          "2024": 1,
-          "2025": 2
-        },
-        "top_companies": [
-          {
-            "company": "FirstEnergy Pennsylvania Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Atmos Energy Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "PPL Electric Utilities Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "FirstEnergy Pennsylvania Companies (Met-Ed, Penelec, Penn Power, West Penn Power)",
-            "report_count": 1
-          },
-          {
-            "company": "The Connecticut Light and Power Company (Eversource) and United Illuminating Company",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Storm cost recovery & securitization",
-        "description": "Storm restoration costs, storm riders/reserves, or securitization.",
-        "keywords": [
-          "storm cost",
-          "storm protection plan",
-          "storm restoration",
-          "storm damage",
-          "storm rider",
-          "storm expense",
-          "storm recovery",
-          "storm deferral",
-          "storm revenue",
-          "storm reserve",
-          "securitization"
-        ],
-        "finding_count": 2,
-        "report_count": 7,
-        "example_titles": [
-          "Electric Operations",
-          "Deferral of Costs"
-        ],
-        "evidence_count": 4,
-        "evidence_report_count": 4,
-        "by_year": {
-          "2024": 2,
-          "2025": 3
-        },
-        "top_companies": [
-          {
-            "company": "FirstEnergy Pennsylvania Electric Company",
-            "report_count": 1
-          },
-          {
-            "company": "Oklahoma Natural Gas Company",
-            "report_count": 1
-          },
-          {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
-            "report_count": 1
-          },
-          {
-            "company": "Mississippi Public Utilities Staff",
-            "report_count": 1
-          },
-          {
-            "company": "Tampa Electric Company",
-            "report_count": 1
-          }
-        ]
-      },
-      {
         "theme": "Fuel & purchased-power cost recovery",
         "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
         "keywords": [
@@ -2794,14 +2751,15 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 6,
+        "report_count": 9,
         "example_titles": [],
-        "evidence_count": 4,
-        "evidence_report_count": 4,
+        "evidence_count": 6,
+        "evidence_report_count": 6,
         "by_year": {
           "2010": 1,
-          "2023": 1,
-          "2024": 2
+          "2021": 1,
+          "2023": 2,
+          "2024": 3
         },
         "top_companies": [
           {
@@ -2809,19 +2767,66 @@
             "report_count": 2
           },
           {
+            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "report_count": 2
+          },
+          {
+            "company": "The Empire District Electric Company d/b/a Liberty",
+            "report_count": 1
+          },
+          {
             "company": "Mississippi Public Utilities Staff",
             "report_count": 1
           },
           {
-            "company": "East Kentucky Power Cooperative, Inc.",
+            "company": "Evergy Missouri West, Inc. d/b/a Evergy Missouri West",
+            "report_count": 1
+          }
+        ]
+      },
+      {
+        "theme": "Cost of service & rates",
+        "description": "Errors in rate-base or return inputs to cost-of-service rates.",
+        "keywords": [
+          "cost of service",
+          "cost-of-service",
+          "rate base",
+          "rate of return",
+          "return on equity",
+          "rate design"
+        ],
+        "finding_count": 3,
+        "report_count": 8,
+        "example_titles": [
+          "Cost Allocations and Affiliated Interests",
+          "Affiliated Interests and Cost Allocations"
+        ],
+        "evidence_count": 5,
+        "evidence_report_count": 5,
+        "by_year": {
+          "2022": 1,
+          "2024": 1,
+          "2025": 3
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
             "report_count": 1
           },
           {
-            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "company": "Atmos Energy Corporation",
             "report_count": 1
           },
           {
-            "company": "The Connecticut Light and Power Company (Eversource) and United Illuminating Company",
+            "company": "Public Service Company of Oklahoma",
+            "report_count": 1
+          },
+          {
+            "company": "PPL Electric Utilities Corporation",
+            "report_count": 1
+          },
+          {
+            "company": "FirstEnergy Pennsylvania Companies (Met-Ed, Penelec, Penn Power, West Penn Power)",
             "report_count": 1
           }
         ]
@@ -3149,16 +3154,16 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-14"
+    "generated_at": "2026-12-17"
   },
   "state_rate_case": {
-    "report_count": 196,
+    "report_count": 199,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 174,
-      "gas": 18,
+      "electric": 176,
+      "gas": 19,
       "unknown": 4
     },
     "by_year": {
@@ -3171,11 +3176,11 @@
       "2016": 1,
       "2017": 1,
       "2018": 3,
-      "2019": 3,
+      "2019": 4,
       "2020": 2,
       "2021": 6,
       "2022": 7,
-      "2023": 11,
+      "2023": 13,
       "2024": 35,
       "2025": 69,
       "2026": 21
@@ -3198,6 +3203,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "SD",
+        "report_count": 9,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "IL",
         "report_count": 8,
         "finding_count": 0
@@ -3214,11 +3224,6 @@
       },
       {
         "jurisdiction": "ND",
-        "report_count": 7,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "SD",
         "report_count": 7,
         "finding_count": 0
       },
@@ -3303,6 +3308,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "WV",
+        "report_count": 3,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "UT",
         "report_count": 3,
         "finding_count": 0
@@ -3324,11 +3334,6 @@
       },
       {
         "jurisdiction": "OH",
-        "report_count": 2,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "WV",
         "report_count": 2,
         "finding_count": 0
       },
@@ -3401,10 +3406,10 @@
           "tariff"
         ],
         "finding_count": 0,
-        "report_count": 72,
+        "report_count": 73,
         "example_titles": [],
-        "evidence_count": 64,
-        "evidence_report_count": 64,
+        "evidence_count": 65,
+        "evidence_report_count": 65,
         "by_year": {
           "2011": 1,
           "2013": 1,
@@ -3413,7 +3418,7 @@
           "2019": 2,
           "2021": 2,
           "2022": 3,
-          "2023": 3,
+          "2023": 4,
           "2024": 13,
           "2025": 23,
           "2026": 13
@@ -3453,7 +3458,7 @@
           "rate design"
         ],
         "finding_count": 0,
-        "report_count": 70,
+        "report_count": 71,
         "example_titles": [],
         "evidence_count": 69,
         "evidence_report_count": 69,
@@ -3464,7 +3469,7 @@
           "2016": 1,
           "2017": 1,
           "2018": 1,
-          "2019": 1,
+          "2019": 2,
           "2021": 1,
           "2022": 1,
           "2023": 6,
@@ -3530,7 +3535,7 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 69,
+        "report_count": 70,
         "example_titles": [],
         "evidence_count": 50,
         "evidence_report_count": 50,
@@ -3544,7 +3549,7 @@
           "2019": 1,
           "2021": 2,
           "2022": 3,
-          "2023": 1,
+          "2023": 2,
           "2024": 12,
           "2025": 30,
           "2026": 4
@@ -3730,12 +3735,13 @@
           "inter-company"
         ],
         "finding_count": 0,
-        "report_count": 15,
+        "report_count": 16,
         "example_titles": [],
-        "evidence_count": 14,
-        "evidence_report_count": 14,
+        "evidence_count": 15,
+        "evidence_report_count": 15,
         "by_year": {
           "2011": 1,
+          "2023": 1,
           "2024": 2,
           "2025": 6,
           "2026": 4
@@ -4342,7 +4348,7 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-14"
+    "generated_at": "2026-12-17"
   },
   "state_reference": {
     "report_count": 89,
@@ -4468,6 +4474,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-14"
+    "generated_at": "2026-12-17"
   }
 }
