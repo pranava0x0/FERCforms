@@ -1,6 +1,6 @@
 # FERC Audit Explorer — full structured corpus
 
-> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 551 records, 872 findings, 2158 recommendations. Generated 2026-12-14.
+> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 567 records, 872 findings, 2158 recommendations. Generated 2026-12-17.
 
 Primary source: https://www.ferc.gov/audits. Findings and recommendations are quoted verbatim; metadata-only documents (legal orders, testimony, settlements) carry their source note instead. Generated from the same data as data/reports.json.
 
@@ -5718,6 +5718,182 @@ Cargill incorrectly reported certain nonreportable purchase and sales volumes as
 
 ---
 
+## Chattanooga Gas Company
+- Collection: Prudence Reviews | Source: Tennessee Public Utility Commission
+- Docket: 25-00070 | Audit type: n/a
+- Issued: 2026-05-21 | Industry: gas | FERC Form: n/a
+- Source page: https://tpucdockets.tn.gov/dockets/2500070.htm
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Staff Audit Report" dated May 21, 2026, following the April 28, 2026 Commission Conference, on the Compliance Audit Report of Chattanooga Gas Company's ACA component of the Purchased Gas Adjustment Rule for the 12-month period ended June 30, 2025 (19 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — ORDER APPROVING STAFF AUDIT REPORT
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 13 | source: https://tpucdockets.tn.gov/archive/filings/2025/2500070d.pdf
+Each year, the Company shall file with the [Commission] an annual report
+reflecting the transactions in the Deferred Gas Cost Account.  Unless the
+[Commission]  provides written notification to the Company within one hundred
+eighty (180) days from the date of filing the report, the Deferred Gas Cost
+Adjustment Account shall be deemed in compliance with the provisions of these
+Rules.  This 180-day notification period may be extended by mutual consent of the
+Company and the [Commission] Staff or by order of the [Commission].
+
+Prudence Audit of Gas Purchases:
+
+Section 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the
+Commission, an audit of Prudence of Gas Purchases by a qualified consultant.  This
+specialized audit evaluates and reports annually on the prudence of any gas costs included
+in the PGA.  At its September 11, 2001, Authority Conference, the Directors voted to
+approve a Performance-Based Ratemaking Mechanism (“PBRM”) for Chattanooga
+(Docket No. 01-00619).  The mechanism affects all plan years ending after June 30, 2000,
+and continues each year unless terminated by the Company or the Commission.  For each
+year that the mechanism is in effect, CGC’s purchases are deemed prudent and the
+requirements of Section 1220-4-7-.05 of the PGA Rule are waived if CGC’s total
+commodity gas purchases are less than 1% above the total annual benchmark.  Staff
+reviewed these gas purchases as part of the Compliance Audit in Docket No. 25-00071.
+Staff’s Audit Report, which was filed under the docket on August 29, 2025, states that the
+Company met the requirements of its tariff and recommends that the Company be released
+from the prudence audit.
+
+
+VII.
+SCOPE OF ACTUAL COST ADJUSTMENT AUDIT
+
+The ACA audit is a compliance audit of the Company’s ACA Account.  The audit goal is
+to verify that the Company’s calculations of gas costs incurred and recovered are
+materially correct5 and that the Company is following all Commission rules, orders, and
+directives with respect to its calculation of the ACA Account balance.  On August 29,
+2025, the Company filed a PGA6 to change the ACA factor to begin refunding the
+unaudited balance in the ACA Account as of June 30, 2025, effective October 1, 2025.
+
+- Fuel & purchased-power cost recovery | keyword: gas cost adjustment | PDF p. 13 | source: https://tpucdockets.tn.gov/archive/filings/2025/2500070d.pdf
+Each year, the Company shall file with the [Commission] an annual report
+reflecting the transactions in the Deferred Gas Cost Account.  Unless the
+[Commission]  provides written notification to the Company within one hundred
+eighty (180) days from the date of filing the report, the Deferred Gas Cost
+Adjustment Account shall be deemed in compliance with the provisions of these
+Rules.  This 180-day notification period may be extended by mutual consent of the
+Company and the [Commission] Staff or by order of the [Commission].
+
+Prudence Audit of Gas Purchases:
+
+Section 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the
+Commission, an audit of Prudence of Gas Purchases by a qualified consultant.  This
+specialized audit evaluates and reports annually on the prudence of any gas costs included
+in the PGA.  At its September 11, 2001, Authority Conference, the Directors voted to
+approve a Performance-Based Ratemaking Mechanism (“PBRM”) for Chattanooga
+(Docket No. 01-00619).  The mechanism affects all plan years ending after June 30, 2000,
+and continues each year unless terminated by the Company or the Commission.  For each
+year that the mechanism is in effect, CGC’s purchases are deemed prudent and the
+requirements of Section 1220-4-7-.05 of the PGA Rule are waived if CGC’s total
+commodity gas purchases are less than 1% above the total annual benchmark.  Staff
+reviewed these gas purchases as part of the Compliance Audit in Docket No. 25-00071.
+Staff’s Audit Report, which was filed under the docket on August 29, 2025, states that the
+Company met the requirements of its tariff and recommends that the Company be released
+from the prudence audit.
+
+
+VII.
+SCOPE OF ACTUAL COST ADJUSTMENT AUDIT
+
+The ACA audit is a compliance audit of the Company’s ACA Account.  The audit goal is
+to verify that the Company’s calculations of gas costs incurred and recovered are
+materially correct5 and that the Company is following all Commission rules, orders, and
+directives with respect to its calculation of the ACA Account balance.  On August 29,
+2025, the Company filed a PGA6 to change the ACA factor to begin refunding the
+unaudited balance in the ACA Account as of June 30, 2025, effective October 1, 2025.
+
+---
+
+## Chattanooga Gas Company
+- Collection: Prudence Reviews | Source: Tennessee Public Utility Commission
+- Docket: 25-00070 | Audit type: n/a
+- Issued: 2026-03-25 | Industry: gas | FERC Form: n/a
+- Source page: https://tpucdockets.tn.gov/dockets/2500070.htm
+- Status: listed for reference (not machine-parsed into findings)
+
+Utilities Division "Notice of Filing" dated March 25, 2026, attaching as Exhibit A the Compliance Audit Report of Chattanooga Gas Company's ACA filing for July 1, 2024 through June 30, 2025 (15 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 9 | source: https://tpucdockets.tn.gov/archive/filings/2025/2500070c.pdf
+Each year, the Company shall file with the [Commission] an annual report
+reflecting the transactions in the Deferred Gas Cost Account.  Unless the
+[Commission]  provides written notification to the Company within one hundred
+eighty (180) days from the date of filing the report, the Deferred Gas Cost
+Adjustment Account shall be deemed in compliance with the provisions of these
+Rules.  This 180-day notification period may be extended by mutual consent of the
+Company and the [Commission] Staff or by order of the [Commission].
+
+Prudence Audit of Gas Purchases:
+
+Section 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the
+Commission, an audit of Prudence of Gas Purchases by a qualified consultant.  This
+specialized audit evaluates and reports annually on the prudence of any gas costs included
+in the PGA.  At its September 11, 2001, Authority Conference, the Directors voted to
+approve a Performance-Based Ratemaking Mechanism (“PBRM”) for Chattanooga
+(Docket No. 01-00619).  The mechanism affects all plan years ending after June 30, 2000,
+and continues each year unless terminated by the Company or the Commission.  For each
+year that the mechanism is in effect, CGC’s purchases are deemed prudent and the
+requirements of Section 1220-4-7-.05 of the PGA Rule are waived if CGC’s total
+commodity gas purchases are less than 1% above the total annual benchmark.  Staff
+reviewed these gas purchases as part of the Compliance Audit in Docket No. 25-00071.
+Staff’s Audit Report, which was filed under the docket on August 29, 2025, states that the
+Company met the requirements of its tariff and recommends that the Company be released
+from the prudence audit.
+
+
+VII.
+SCOPE OF ACTUAL COST ADJUSTMENT AUDIT
+
+The ACA audit is a compliance audit of the Company’s ACA Account.  The audit goal is
+to verify that the Company’s calculations of gas costs incurred and recovered are
+materially correct5 and that the Company is following all Commission rules, orders, and
+directives with respect to its calculation of the ACA Account balance.  On August 29,
+2025, the Company filed a PGA6 to change the ACA factor to begin refunding the
+unaudited balance in the ACA Account as of June 30, 2025, effective October 1, 2025.
+
+- Fuel & purchased-power cost recovery | keyword: gas cost adjustment | PDF p. 9 | source: https://tpucdockets.tn.gov/archive/filings/2025/2500070c.pdf
+Each year, the Company shall file with the [Commission] an annual report
+reflecting the transactions in the Deferred Gas Cost Account.  Unless the
+[Commission]  provides written notification to the Company within one hundred
+eighty (180) days from the date of filing the report, the Deferred Gas Cost
+Adjustment Account shall be deemed in compliance with the provisions of these
+Rules.  This 180-day notification period may be extended by mutual consent of the
+Company and the [Commission] Staff or by order of the [Commission].
+
+Prudence Audit of Gas Purchases:
+
+Section 1220-4-7-.05 of the PGA Rule requires, unless otherwise ordered by the
+Commission, an audit of Prudence of Gas Purchases by a qualified consultant.  This
+specialized audit evaluates and reports annually on the prudence of any gas costs included
+in the PGA.  At its September 11, 2001, Authority Conference, the Directors voted to
+approve a Performance-Based Ratemaking Mechanism (“PBRM”) for Chattanooga
+(Docket No. 01-00619).  The mechanism affects all plan years ending after June 30, 2000,
+and continues each year unless terminated by the Company or the Commission.  For each
+year that the mechanism is in effect, CGC’s purchases are deemed prudent and the
+requirements of Section 1220-4-7-.05 of the PGA Rule are waived if CGC’s total
+commodity gas purchases are less than 1% above the total annual benchmark.  Staff
+reviewed these gas purchases as part of the Compliance Audit in Docket No. 25-00071.
+Staff’s Audit Report, which was filed under the docket on August 29, 2025, states that the
+Company met the requirements of its tariff and recommends that the Company be released
+from the prudence audit.
+
+
+VII.
+SCOPE OF ACTUAL COST ADJUSTMENT AUDIT
+
+The ACA audit is a compliance audit of the Company’s ACA Account.  The audit goal is
+to verify that the Company’s calculations of gas costs incurred and recovered are
+materially correct5 and that the Company is following all Commission rules, orders, and
+directives with respect to its calculation of the ACA Account balance.  On August 29,
+2025, the Company filed a PGA6 to change the ACA factor to begin refunding the
+unaudited balance in the ACA Account as of June 30, 2025, effective October 1, 2025.
+
+---
+
 ## Virginia Electric and Power Company (Dominion Energy Virginia)
 - Collection: Prudence Reviews | Source: Virginia State Corporation Commission
 - Docket: PUR-2025-00059 | Audit type: n/a
@@ -6070,6 +6246,50 @@ Hurricanes Laura, Delta, Zeta, and Ida, as well as Winter Storms Uri and Viola."
 
 ---
 
+## Counce Natural Gas Company, Inc.
+- Collection: Prudence Reviews | Source: Tennessee Public Utility Commission
+- Docket: 24-00081 | Audit type: n/a
+- Issued: 2025-07-10 | Industry: gas | FERC Form: n/a
+- Source page: https://tpucdockets.tn.gov/dockets/2400081.htm
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving and Adopting the ACA Audit Report of the Tennessee Public Utility Commission's Utilities Division" dated July 10, 2025, following the May 29, 2025 Commission Conference, on Counce Natural Gas's ACA audit filing for October 1, 2023 through September 30, 2024 (24 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — ORDER APPROVING AND ADOPTING THE ACA AUDIT REPORT OF THE
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 10 | source: https://tpucdockets.tn.gov/archive/filings/2024/2400081c.pdf
+Audit Staff (“Staff”) reviewed the Company’s ACA filing and supporting documentation for its
+calculation of the ending ACA account balance. Staff’s audit, which included a random sampling
+of bills, resulted in four total findings: three monetary and one non-monetary. The first finding
+identified an incorrect beginning balance in the Company’s current 2023-2024 ACA filing,
+resulting in a $7,938.50 under-collection from customers. The second finding reflects a $723.29
+over-collection due to an overstatement of ACA refunds. The third finding, which stems from the
+misstatements in findings #1 and #2, resulted in a $669.58 under-collection related to understated
+interests due from customers. The fourth finding concerns noncompliance with the Company’s
+approved tariff, specifically, the Company’s billed PGA and ACA rates were not supported by its
+tariff. Although this finding does not affect the overall ACA balance, billing customers at an
+unauthorized rate is a violation of the Commission-approved tariff. Each finding is explained more
+fully in Section VIII.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 11 | source: https://tpucdockets.tn.gov/archive/filings/2024/2400081c.pdf
+The natural gas used to serve this area is purchased from Horton Enterprises, Inc (an affiliate),
+which is owned by Mike Horton. Horton Enterprises, Inc. operates as a reseller of gas from Atmos
+Energy Marketing.
+
+- Fuel & purchased-power cost recovery | keyword: gas cost adjustment | PDF p. 13 | source: https://tpucdockets.tn.gov/archive/filings/2024/2400081c.pdf
+Each year, the Company shall file with the [Commission] an annual
+report reflecting the transactions in the Deferred Gas Cost Account.
+Unless the [Commission] provides written notification to the
+Company within one hundred eighty (180) days from the date of filing
+the report, the Deferred Gas Cost Adjustment Account shall be
+deemed in compliance with the provisions of these Rules. This 180-
+day notification period may be extended by mutual consent of the
+Company and the [Commission] Staff or by order of the
+[Commission].
+
+---
+
 ## Pacific Gas and Electric Company
 - Collection: Prudence Reviews | Source: California Public Utilities Commission
 - Docket: A.24-02-012 | Audit type: n/a
@@ -6186,6 +6406,36 @@ PG&E’s testimony demonstrated that its recorded costs in the Centralized Local
 
 ### Finding 37: No safety considerations were raised in the Application.
 No safety considerations were raised in the Application.
+
+---
+
+## Atmos Energy Corporation
+- Collection: Prudence Reviews | Source: Tennessee Public Utility Commission
+- Docket: 24-00063 | Audit type: n/a
+- Issued: 2025-06-09 | Industry: gas | FERC Form: n/a
+- Source page: https://tpucdockets.tn.gov/dockets/2400063.htm
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Adopting the ACA Audit Report of the Tennessee Public Utility Commission's Utilities Division" dated June 9, 2025, following the May 29, 2025 Commission Conference, on Atmos Energy's ACA filings for Tennessee (excluding Union City) and for Union City for July 1, 2023 through June 30, 2024 (19 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 13 | source: https://tpucdockets.tn.gov/archive/filings/2024/2400063f.pdf
+5 In Commission Docket No. 21-00104, Atmos successfully petitioned to remove the section of its PBRM
+tariff related to RFP Procedures for the Selection of Asset Manager and/or Gas Provider. Since Atmos sold
+its gas marketing affiliate and has no plans currently to acquire another affiliated marketing entity, the
+Commission agreed that the protections provided by the RFP Procedures are no longer necessary. Atmos,
+therefore, is no longer required to file its RFP to select an asset manager with the Commission for prior
+approval.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 13 | source: https://tpucdockets.tn.gov/archive/filings/2024/2400063f.pdf
+5 In Commission Docket No. 21-00104, Atmos successfully petitioned to remove the section of its PBRM
+tariff related to RFP Procedures for the Selection of Asset Manager and/or Gas Provider. Since Atmos sold
+its gas marketing affiliate and has no plans currently to acquire another affiliated marketing entity, the
+Commission agreed that the protections provided by the RFP Procedures are no longer necessary. Atmos,
+therefore, is no longer required to file its RFP to select an asset manager with the Commission for prior
+approval.
 
 ---
 
@@ -7367,6 +7617,27 @@ Final agreed-upon procedures report for Southern California Edison quarterly ene
 
 ---
 
+## Summit Utilities Oklahoma, Inc.
+- Collection: State PUC Audits | Source: Oklahoma Corporation Commission
+- Docket: PUD2025-000028 | Audit type: n/a
+- Issued: 2026-03-05 | Industry: gas | FERC Form: n/a
+- Source page: https://oklahoma.gov/occ/divisions/public-utility/pudreports/securitization-reports.html
+- Status: listed for reference (not machine-parsed into findings)
+
+Letter of the Chairman of the Oklahoma Corporation Commission dated March 5, 2026, "Re: Summit Utilities Oklahoma, Inc. – Audit pursuant to 74 O.S. § 9078 Case No. PUD2025-000028 – General Rate Case Review", forwarding audit documentation on amounts collected for Summit's securitization (30 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Storm cost recovery & securitization | keyword: securitization | PDF p. 5 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/summit/2026-03-05-suo-audit-report.pdf
+The undersigned hereby certifies that he is the duly elected and acting Executive Vice President
+and Chief Financial Officer of SUMMIT UTILITIES OKLAHOMA, INC., as servicer (the
+“Servicer”) under the Securitization Property Servicing Agreement dated as of October 19, 2022,
+as amended on February 19, 2025, (the “Servicing Agreement”) between the Servicer and The
+Oklahoma Development Finance Authority (the “Issuer”) and further that:
+
+---
+
 ## Pacific Gas and Electric Company
 - Collection: State PUC Audits | Source: CPUC Utility Audits, Risk and Compliance Division
 - Docket: AL 7746-E | Audit type: n/a
@@ -7909,6 +8180,90 @@ CPUC Utility Audits Branch Balancing Accounts Performance Audit of San Diego Gas
 
 ---
 
+## Public Service Company of Oklahoma
+- Collection: State PUC Audits | Source: Oklahoma Corporation Commission
+- Docket: PUD2023-000086 | Audit type: n/a
+- Issued: 2025-06-05 | Industry: electric | FERC Form: n/a
+- Source page: https://oklahoma.gov/occ/divisions/public-utility/pudreports/securitization-reports.html
+- Status: listed for reference (not machine-parsed into findings)
+
+Letter of the Chairman of the Oklahoma Corporation Commission dated June 5, 2025, "Re: Public Service Company of Oklahoma – Audit pursuant to 74 O.S. § 9078 Case No. PUD2023-000086 – General Rate Case Review", forwarding audit documentation on amounts collected for PSO's securitization (50 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 5 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/pso/2025-06-05-pso-audit-report.pdf
+1122(d)(3)(i)(B), instances were identified where monthly servicer certificates did not provide
+information calculated in accordance with the terms specified in the transaction agreements.
+
+In our opinion, except for the material noncompliance described in the preceding paragraph,
+American Electric Power Service Corporation, as service corporation affiliate of Appalachian Power
+Company and AEP Texas Inc., complied with the aforementioned applicable servicing criteria as of
+and for the year ended December 31, 2022 for the Platform, in all material respects.
+
+- Cost of service & rates | keyword: collateral | PDF p. 10 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/pso/2025-06-05-pso-audit-report.pdf
+Securitization Property held by the Servicer is maintained as required by the transaction
+agreements or related Securitization Bond Collateral documents.
+
+- Internal audit & internal controls | keyword: internal control | PDF p. 8 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/pso/2025-06-05-pso-audit-report.pdf
+“Material Weakness” - A deficiency, or a combination of deficiencies, in internal control, such that there
+is a reasonable possibility that a material misstatement of the entity’s financial statements will not be
+prevented, or detected and corrected, on a timely basis. Also see significant deficiency.
+
+- Information technology & systems | keyword: customer information system | PDF p. 9 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/pso/2025-06-05-pso-audit-report.pdf
+Payments of WES Charges (or estimates thereof) are remitted to the Trustee no more than
+two business days of receipt & posted to customer accounts in its customer information
+system, or such other number of days specified in the transaction agreements.  Estimated
+Daily Remittances of WES Charges are calculated in accordance with the Servicing
+Agreement.
+
+- Storm cost recovery & securitization | keyword: storm cost | PDF p. 2 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/pso/2025-06-05-pso-audit-report.pdf
+1. Issued a data request for this information;
+2. Reviewed the monthly servicer certificates during the test year and six-month post test
+year;
+3. Held multiple audit conferences with PSO to discuss their accounting process regarding
+collection and repayment of the bonds; and
+4. Validated numbers reported in the monthly servicer certificates and Winter Storm Cost
+(“WSC”) Rider true-up work papers to PSO’s internal accounting system and banking
+records.
+
+To further confirm PSO’s information, each month PUD reviews the monthly servicer certificate
+from PSO, which outlines the amount of money that has been collected from customers, as well
+as the amount of money that has been remitted to the trustee. Additionally, PUD receives PSO’s
+WSC Rider true-up and supporting work papers from PSO on a semi-annual basis. The following
+figures are as of June 1, 2024:
+
+---
+
+## Oklahoma Gas and Electric Company
+- Collection: State PUC Audits | Source: Oklahoma Corporation Commission
+- Docket: PUD2023-000087 | Audit type: n/a
+- Issued: 2025-06-05 | Industry: electric | FERC Form: n/a
+- Source page: https://oklahoma.gov/occ/divisions/public-utility/pudreports/securitization-reports.html
+- Status: listed for reference (not machine-parsed into findings)
+
+Letter of the Chairman of the Oklahoma Corporation Commission dated June 5, 2025, "Re: Oklahoma Gas and Electric Company – Audit pursuant to 74 O.S. § 9078 Case No. PUD2023-000087 – General Rate Case Review", forwarding audit documentation on amounts collected for OG&E's securitization (80 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Storm cost recovery & securitization | keyword: securitization | PDF p. 8 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/oge/2025-06-05-oge-audit-report.pdf
+OGE Energy Corp (“OGE”) (the “Engaging Party”) and BOKF NA, as Indenture Trustee
+(representative of the Oklahoma Development Finance Authority, the Oklahoma Corporation
+Commission, Standard and Poor Rating Services, and Fitch Ratings, Inc.) (together, “Specified
+Parties”) have agreed to and acknowledged that the procedures performed are appropriate for the
+intended purpose of the Securitization Property Servicing Agreement Annual Report Requirement in
+relation to the calculation and remittance of the Winter Event Securitization charges. No other party
+acknowledged the appropriateness of the procedures. This report may not be suitable for any other
+purpose. We did not perform any other procedures other than those reported herein. The
+procedures performed may not address all of the items of interest to a user of the report and may
+not meet the needs of all users of the report and, as such, users are responsible for determining
+whether the procedures performed are appropriate for their purposes. We make no representation
+regarding the appropriateness of the procedures described below either for the purpose for which
+this report has been requested or for any other purpose.
+
+---
+
 ## New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation
 - Collection: State PUC Audits | Source: New York State Public Service Commission
 - Docket: 23-M-0103 | Audit type: n/a
@@ -7928,6 +8283,52 @@ NY PSC Order Releasing Audit Report, Case 23-M-0103 (24 pp) — releases NorthSt
 - Status: listed for reference (not machine-parsed into findings)
 
 MD PSC Order No. 91643, Case No. 9791 (issued May 8, 2025) — initiates an investigation into BGE gas-system inspection issues, documenting the PSC Engineering Division (PSCED) Investigation Report findings/recommendations (falsified-records pattern, QA/compliance-oversight gaps). 9 pp. Page 1 verified.
+
+---
+
+## Summit Utilities Oklahoma, Inc.
+- Collection: State PUC Audits | Source: Oklahoma Corporation Commission
+- Docket: PUD2024-000022 | Audit type: n/a
+- Issued: 2025-03-06 | Industry: gas | FERC Form: n/a
+- Source page: https://oklahoma.gov/occ/divisions/public-utility/pudreports/securitization-reports.html
+- Status: listed for reference (not machine-parsed into findings)
+
+Letter of the Chairman of the Oklahoma Corporation Commission dated March 6, 2025, "Re: Summit Utilities Oklahoma, Inc. – Audit pursuant to 74 O.S. § 9078 Case No. PUD2024-000022 – Annual Performance Based Rate Change Proceeding", forwarding audit documentation on amounts collected for Summit's securitization (33 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Information technology & systems | keyword: customer information system | PDF p. 5 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/summit/2025-03-06-suo-audit-report.pdf
+Servicing Criteria
+General Servicing Considerations
+
+Policies and procedures are instituted to monitor any performance or other triggers and events
+of default in accordance with the Servicing Agreement.
+
+Aggregation of information, as applicable, is mathematically accurate and the information
+conveyed accurately reflects the information.
+
+Remittance, Reporting and Reconciliation of WES Charge Collections
+
+Payments of WES Charges (or estimates thereof) are remitted to the Trustee no more than two
+business days of receipt & posted to customer accounts in its customer information system, or
+such other number of days specified in the transaction agreements. Estimated Daily
+Remittances of WES Charges are calculated in accordance with the Servicing Agreement.
+
+Reports of remittances of WES Charges (or estimates thereof) in monthly or semi-annual
+reports required by the Servicing Agreement are prepared on a timely basis, and consistent
+with accounting records and transaction documents.
+
+Semi-annual reconciliations of WES Charges pursuant to Section 6.11 of the Servicing
+Agreement are prepared on a timely basis, based upon a review of custodial accounts and
+related bank clearing accounts. These reconciliations (A) are mathematically accurate;
+
+- Storm cost recovery & securitization | keyword: securitization | PDF p. 5 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/summit/2025-03-06-suo-audit-report.pdf
+The undersigned hereby certifies that he is the duly elected and acting Executive Vice President
+and Chief Financial Officer of SUMMIT UTILITIES OKLAHOMA, INC., as servicer (the
+“Servicer”) under the Securitization Property Servicing Agreement dated as of October 19, 2022
+(the “Servicing Agreement”) between the Servicer and The Oklahoma Development Finance
+Authority (the “Issuer”) and further that:
 
 ---
 
@@ -8133,6 +8534,53 @@ Recommendations:
 
 ---
 
+## Oklahoma Natural Gas Company
+- Collection: State PUC Audits | Source: Oklahoma Corporation Commission
+- Docket: PUD2024-000010 | Audit type: n/a
+- Issued: 2024-11-26 | Industry: gas | FERC Form: n/a
+- Source page: https://oklahoma.gov/occ/divisions/public-utility/pudreports/securitization-reports.html
+- Status: listed for reference (not machine-parsed into findings)
+
+Letter of the Chairman of the Oklahoma Corporation Commission dated November 26, 2024, to the Governor, legislative leaders and the Oklahoma Development Finance Authority, "Re: Oklahoma Natural Gas Company – Audit pursuant to 74 O.S. § 9078", attaching the Public Utility Division's audit conducted during ONG's annual performance-based rate case review in Case No. PUD2024-000010 (41 pp). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 9 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/ong/2024-11-26-ong-audit-report.pdf
+2 Oklahoma Natural tariff on file with the Commission, Rate Schedule 1141, Section 1 – Definition.
+3 Id. at Section 2 – Applicability.
+4 Exhibit ELC-1 to the Direct Testimony of Elizabeth Chandler.
+
+- Internal audit & internal controls | keyword: internal control | PDF p. 23 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/ong/2024-11-26-ong-audit-report.pdf
+15 East Fifth Street
+Tulsa, OK  74103
+918-947-7000 • onegas.com
+
+March 29, 2024
+
+PricewaterhouseCoopers LLP
+6120 S. Yale Ave Suite #1850
+Tulsa, OK 74136
+
+We are providing this letter in connection with your examination related to management’s assertion that
+Oklahoma Natural Gas (the “Company”) complied with the servicing criteria described in the Form of
+Annual Servicing Criteria Compliance Certificate as of December 31, 2023. We confirm that we are
+responsible for the design, implementation, and maintenance of internal controls relevant to the
+preparation of the subject matter that is free from material misstatement, whether due to fraud or error.
+
+Certain representations in this letter are described as being limited to those matters that are material.
+Items are considered material if there is a substantial likelihood that, individually or in the aggregate, they
+would influence the judgment made by intended users based on the subject matter.
+
+- Storm cost recovery & securitization | keyword: securitization | PDF p. 2 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/ong/2024-11-26-ong-audit-report.pdf
+CHANGE  Case No. PUD2024-000010
+
+Pursuant to 74 O.S. § 9078, the Public Utility Division (“PUD”) of the Oklahoma Corporation
+Commission (“Commission”) is required to perform audits of the amounts received from
+customers, and paid to the holders of the securitization property:
+
+---
+
 ## National Fuel Gas Distribution Corporation
 - Collection: State PUC Audits | Source: PA PUC Bureau of Audits
 - Docket: D-2023-3040107 | Audit type: n/a
@@ -8260,6 +8708,17 @@ Final Report — Utility Distribution Audit of Consumers Energy, Part Two, by Th
 - Status: listed for reference (not machine-parsed into findings)
 
 Final Report — Utility Distribution Audit of Consumers Energy, Part One, by The Liberty Consulting Group for the Michigan PSC (Case U-21305); results released 2024-09-23. (Metadata-only: Liberty Consulting audit uses narrative-based findings format, not consolidated findings list. See docs/MI_PARSER_REFINEMENT_PHASED_PLAN.md Phase 1 analysis.)
+
+---
+
+## The Empire District Electric Company d/b/a Liberty
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2024-0241 | Audit type: n/a
+- Issued: 2024-09-11 | Industry: electric | FERC Form: n/a
+- Source page: https://efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Staff's Prudence Audit Report" in File No. EO-2024-0241, the eleventh fuel adjustment clause prudence review of Empire District Electric d/b/a Liberty; Issue Date: September 11, 2024, Effective Date: October 11, 2024 (4 pp). Listed for reference (metadata-only).
 
 ---
 
@@ -8436,6 +8895,35 @@ CPUC Utility Audits Branch Balancing Accounts Performance Audit of PacifiCorp, d
 - Status: listed for reference (not machine-parsed into findings)
 
 CPUC Utility Audits Branch Balancing Accounts Performance Audit of Pacific Gas and Electric Company, dated April 10, 2024 (44 pp). PG&E is a combined electric+gas utility; tagged electric (primary Form-1 filer). Page 1 (title page) verified 2026-07-10: 'Pacific Gas & Electric Company Balancing Accounts ... California Public Utilities Commission, Utility Audits, Risk and Compliance Division, Sacramento, CA'. Listed for reference (metadata-only).
+
+---
+
+## Public Service Company of Oklahoma
+- Collection: State PUC Audits | Source: Oklahoma Corporation Commission
+- Docket: PUD2022-000093 | Audit type: n/a
+- Issued: 2024-03-27 | Industry: electric | FERC Form: n/a
+- Source page: https://oklahoma.gov/occ/divisions/public-utility/pudreports/securitization-reports.html
+- Status: listed for reference (not machine-parsed into findings)
+
+Public Utility Division audit pursuant to 74 O.S. § 9078 in "PUBLIC SERVICE COMPANY OF OKLAHOMA’S RATE CASE APPLICATION Case No. PUD2022-000093" (3 pp), filed in the OCC Court Clerk's Office on 03/27/2024 as Entry No. 343. Undated in the body; the date is the court clerk's filing stamp. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Storm cost recovery & securitization | keyword: storm cost | PDF p. 2 | source: https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/pso/2024-03-27-pso-audit-report.pdf
+1. Issued a data request for this information;
+2. Reviewed the monthly servicer certificates during the calendar year;
+3. Held an audit conference with the Company to discuss PSO’s accounting process
+regarding collection and repayment of the bonds; and
+4. Validated numbers reported in the monthly servicer certificates and Winter Storm Cost
+(“WSC”) Rider true-up work papers to PSO’s internal accounting system and banking
+records.
+
+On a monthly basis, PUD receives a monthly servicer certificate from the Company, which
+outlines the amount of money that has been collected from customers, as well as the amount of
+money that has been remitted to the trustee.  In addition, PUD receives PSO’s WSC Rider true-up
+and supporting work papers from PSO on a semi-annual basis.   The following figures are as of
+December 1, 2023:
 
 ---
 
@@ -8663,6 +9151,38 @@ Energy Balancing Account (EBA) Audit for Rocky Mountain Power for Calendar Year 
 - Status: listed for reference (not machine-parsed into findings)
 
 Management Efficiency Investigation of Duquesne Light Company, PA PUC Bureau of Audits; PUC publication 2023-09-21, Docket No. D-2023-3037425. Follow-up review; recommendations in Exhibit II-1. PDF: puc.pa.gov/pcdocs/1799646.pdf. Listed for reference (metadata-only; MEI Exhibit II-1 format not yet parsed).
+
+---
+
+## Evergy Missouri West, Inc. d/b/a Evergy Missouri West
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2023-0277 | Audit type: n/a
+- Issued: 2023-08-30 | Industry: electric | FERC Form: n/a
+- Source page: https://efis.psc.mo.gov/Case/FilingDisplay/111022
+- Status: listed for reference (not machine-parsed into findings)
+
+Missouri PSC Staff Report (Appendix A), "ELEVENTH PRUDENCE REVIEW OF COSTS RELATED TO THE FUEL ADJUSTMENT CLAUSE" for Evergy Missouri West, Case No. EO-2023-0277, covering June 1, 2021 through November 30, 2022, dated August 30, 2023 (43 pp, public version). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 5 | source: https://efis.psc.mo.gov/Document/Display/58062
+3 Effective January 9, 2023, these tariff sheets became 1st Revised Sheet No’s. 127.13 through 127.22.
+4 Accumulation periods are June through November and December through May.
+5 J is defined on Original Sheet No. 127.21 as Missouri Retail Energy Ratio = Retail kWh sales/total system kWh,
+where total system kWh equals retail and full and partial requirement sales associated with GMO.
+6 Actual Net Energy Costs are equal to fuel costs (FC) plus net emission costs (E) plus purchased power costs (PP)
+plus transmission costs (TC) minus off-system sales revenue (OSSR) and renewable energy credit revenue (R) as
+defined on Evergy Missouri West’s Original Sheet No. 127.14.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 5 | source: https://efis.psc.mo.gov/Document/Display/58062
+3 Effective January 9, 2023, these tariff sheets became 1st Revised Sheet No’s. 127.13 through 127.22.
+4 Accumulation periods are June through November and December through May.
+5 J is defined on Original Sheet No. 127.21 as Missouri Retail Energy Ratio = Retail kWh sales/total system kWh,
+where total system kWh equals retail and full and partial requirement sales associated with GMO.
+6 Actual Net Energy Costs are equal to fuel costs (FC) plus net emission costs (E) plus purchased power costs (PP)
+plus transmission costs (TC) minus off-system sales revenue (OSSR) and renewable energy credit revenue (R) as
+defined on Evergy Missouri West’s Original Sheet No. 127.14.
 
 ---
 
@@ -9111,6 +9631,37 @@ Recommendations:
 - Status: listed for reference (not machine-parsed into findings)
 
 CPUC Utility Audits Branch Balancing Accounts Performance Audit of Southern California Gas Company, dated 2021-04-27 (18 pp). Enumerated from the UAB energy audit-reports index and page-content-verified 2026-07-10 (verify_sources --live: company token present). Listed for reference (metadata-only).
+
+---
+
+## Union Electric Company d/b/a Ameren Missouri
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2021-0060 | Audit type: n/a
+- Issued: 2021-02-26 | Industry: electric | FERC Form: n/a
+- Source page: https://efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+Missouri PSC Staff Report, "EIGHTH PRUDENCE REVIEW OF COSTS RELATED TO THE FUEL ADJUSTMENT CLAUSE" for Ameren Missouri's electric operations, File No. EO-2021-0060, covering October 1, 2018 through May 31, 2020, dated February 26, 2021 (55 pp, public version). Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 10 | source: https://efis.psc.mo.gov/Document/Display/300322
+16 According to the tariff, component R for net insurance recoveries could be an addition (cost) or subtraction
+(revenue) to the ANEC computation. Factor R includes net insurance recoveries and settlement proceeds related
+to costs/revenues included in the FAC, as well as the insurance premiums paid to maintain that insurance.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 6 | source: https://efis.psc.mo.gov/Document/Display/300322
+3 954 S.W.2d 520, 528-29 (Mo. App. W.D., 1997) (citations omitted).
+4 “Actual Net Energy Cost” (ANEC) are equal to fuel costs (FC) plus costs of purchased power (PP) plus net
+emissions allowances (E) plus or minus net (R ) insurance recoveries minus off-system sales revenue (OSSR) as
+defined on Ameren Missouri’s Original Sheet No. 71.1 through Original Sheet No. 71.5.
+5 Accumulation periods are: February through May, June through September and October through January.
+6 Recovery periods are: October through May for each immediately preceding February through May accumulation
+period; February through September for each immediately preceding June through September accumulation
+period; and June through January for each immediately preceding October through January accumulation period.
+7 “Net Base Energy Cost” (B) as defined on Ameren Missouri’s Sheet No. 71.6.
+8 True-up of FAC is defined on Ameren Missouri’s Original Sheet No. 71.9.
 
 ---
 
@@ -15365,6 +15916,49 @@ Enumerated from official SCE GRC index; downloaded and verified PDF pages 1–3;
 
 ---
 
+## Monongahela Power Company and The Potomac Edison Company
+- Collection: State Rate Cases (Reference) | Source: Public Service Commission of West Virginia
+- Docket: 22-0793-E-ENEC | Audit type: n/a
+- Issued: 2023-04-24 | Industry: electric | FERC Form: n/a
+- Source page: http://www.psc.state.wv.us/scripts/WebDocket/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Commission Order" of April 24, 2023 in Case No. 22-0793-E-ENEC, Mon Power and Potomac Edison's petition and general investigation of rates on and after January 1, 2023 (14 pp). It authorizes the Companies to continue negotiating a Letter of Intent with a demolition company that would result in an agreement to maintain a plant; it is not the ENEC rate decision. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Affiliate / intercompany transactions | keyword: affiliate | PDF p. 1 | source: http://www.psc.state.wv.us/scripts/WebDocket/ViewDocument.cfm?CaseActivityID=603537&NotType=WebDocket
+Pleasants is a 1300 megawatt (MW) two-unit coal power plant located on
+the Ohio River in Pleasants County, West Virginia. The plant began operations in
+1979 and was built and jointly owned by the Companies and West Penn Power.
+With deregulation in Maryland and Pennsylvania, Allegheny Energy Supply
+Company, LLC (AE Supply), a merchant affiliate, became a partial owner in the
+early 2000s. In 201 3, Mon Power sold its remaining interest to AE Supply, causing
+Pleasants to be solely owned by AE Supply, while Mon Power acquired the
+remaining interest in Harrison Power Station (Harrison or HAR) from AE Supply.
+
+---
+
+## MidAmerican Energy Company
+- Collection: State Rate Cases (Reference) | Source: South Dakota Public Utilities Commission
+- Docket: NG22-005 | Audit type: n/a
+- Issued: 2023-03-31 | Industry: gas | FERC Form: n/a
+- Source page: https://puc.sd.gov/Dockets/NaturalGas/2022/NG22-005.aspx
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Granting Joint Motion for Approval of Settlement Stipulation; Order Approving Settlement Stipulation; Order Approving Refund Plan" on MidAmerican's application to increase South Dakota natural gas rates by approximately $7.037 million (3 pp). Dated by hand "31st day of March 2023" on the scanned signature page. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 1 | source: https://puc.sd.gov/commission/dockets/naturalgas/2022/NG22-005/NG22-005SettlStipRefPlan.pdf
+The revised tariff sheets proposed by MidAmerican, effective for service rendered on and
+after April 1, 2023, were filed as Exhibit 1 to the Settlement Stipulation. The revised tariff sheets
+are as follows:
+
+---
+
 ## Puget Sound Energy
 - Collection: State Rate Cases (Reference) | Source: Washington Utilities and Transportation Commission
 - Docket: UE-220066/UG-220067 | Audit type: n/a
@@ -15784,6 +16378,17 @@ in DEF’s 2020 Projection Filing?
 Yes. DEF’s proposed treatment for the Avon Park and Higgins assets is consistent
 with prior Commission Order Nos PSC-2011-0553-FOF-EI, PSC-2013-0381-
 PAA-EI and PSC-2016-0535-FOF-EI.
+
+---
+
+## Otter Tail Power Company
+- Collection: State Rate Cases (Reference) | Source: South Dakota Public Utilities Commission
+- Docket: EL18-021 | Audit type: n/a
+- Issued: 2019-05-30 | Industry: electric | FERC Form: n/a
+- Source page: https://puc.sd.gov/Dockets/Electric/2018/EL18-021.aspx
+- Status: listed for reference (not machine-parsed into findings)
+
+"Final Decision and Order; Notice of Entry" on Otter Tail's application to increase South Dakota electric rates (11 pp, image-only scan with no text layer). Read from the page images: dated by hand "30th day of May 2019"; it approves a 7.09% rate of return and a net revenue deficiency and rate increase of $2,211,286. Listed for reference (metadata-only).
 
 ---
 
