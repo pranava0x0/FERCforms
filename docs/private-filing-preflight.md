@@ -34,6 +34,12 @@ Limits are 50 MiB input bytes, 500 PDF/supplied pages, 8 million extracted chara
 
 Large packets can take tens of seconds to validate on import and export because each action rechecks the review. A near-limit synthetic text review took about 24 seconds per action on the tested machine; timings vary. Keep the viewer open while it reports validation in progress, or use Clear to discard the pending import.
 
+## Questions and audit history
+
+Each catalog topic has its own suggested question. The wording names the checks that recur in held FERC audit findings on that topic, such as Commission approval of depreciation rates or the split of membership dues between lobbying and other activities. [Recurring FERC audit failure patterns](audit-failure-patterns.md) lists the counts behind them; regenerate it with `python -m pipeline.failure_patterns` after the corpus changes.
+
+When eligible sources include audit findings on a matched topic, the question card shows how many audit findings and audit reports have a verified passage on that topic, and their issue-date range. The count uses the same jurisdiction, form and as-of scope as the review. It is context for the reviewer, not a score, risk estimate or prediction, and the server rejects a packet whose counts were edited.
+
 ## Edit and save
 
 Edit questions, reviewer status and notes in the viewer. Source quotes, dates, roles, outcomes, hashes and draft citations are read-only. Negation/exception terms are flagged as context; they are not interpreted as a violation. Repeated exact draft segments share one question per topic and show an occurrence count. Unsupported questions are omitted rather than supplied with an invented citation.
