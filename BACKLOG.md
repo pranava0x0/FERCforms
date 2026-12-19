@@ -4,6 +4,19 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 ---
 
+## Implemented 2026-12-19 — expand the transmission and large-load tools
+
+User asked for new ideas and to expand the existing tools. Built from data the site already holds (no new sources): utility rankings by account and year, a three-utility comparison in the account explorer, and a utility × term grid in the large-load timeline. Shared links, CSV for rankings, deferred loading and honest-gap wording are kept. See [transmission methods](docs/transmission-methodology.md) and [large-load methods](docs/large-load-methodology.md).
+
+New ideas filed, not built (need curator decisions or new sources):
+
+| Priority | Idea | Gate |
+| --- | --- | --- |
+| Med | One page per utility linking its audits, rate cases and transmission filings | Curator-reviewed name/CID crosswalk; no fuzzy joins in public views |
+| Med | Recommendation follow-through tracker | Official later orders or compliance filings tied to a specific recommendation; no inferred implementation |
+| Low | New FERC audit watch | Browser-captured index refresh only; no access-challenge bypass |
+| Low | Account mix per utility (stacked shares by year) | Same paired-denominator rules as the explorer |
+
 ## Implemented 2026-12-09 — follow-through evidence
 
 Continue the official-source expansion: inspect VA direct-connect and Rider T1
