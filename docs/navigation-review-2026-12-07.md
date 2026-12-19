@@ -56,3 +56,7 @@ On phones the vertical list (7) now beats the select (8), because the Filters bu
 **Kept:** collection keys and labels on every card; other collections' finding text loads only once a search runs; per-tab facets (year, topic, form and so on) still reset on a tab switch; topic counts are plain document counts, with the "not a finding of noncompliance" note beside the select.
 
 **Not done:** a single "All" scope listing every collection in one stream.
+
+## Follow-up, 2026-12-19: shorter phone header and simpler controls
+
+At 375×812, short tab labels in three columns fit the five tabs in two rows instead of three (each still 44 px or taller). The page title is hidden visually because the header already names the site, but screen readers still read it. The trust line uses a short date. The first report moved from 491 px to 384 px (0.60 → 0.47 screens), and keyword → matched finding went from 6 to 4 steps on phones. First paint no longer requests `patterns.json`: it was used only for the document total, which is now summed from `meta.json`. The Topic dropdown now looks like Jurisdiction, with a 44 px target and a shorter caution. An empty tab reads "Nothing in this tab. Found in: …", and a tab with no matches drops its outlined count. Tablet and desktop layouts did not change.

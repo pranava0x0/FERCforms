@@ -155,3 +155,27 @@ def test_topic_list_is_vertical_on_phones(page_factory):
     assert len(set(geo["lefts"])) == 1 and geo["tops"] == sorted(geo["tops"])
     assert geo["minH"] >= 44
     assert p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
+
+
+def test_phone_header_is_shorter_and_skips_the_global_patterns_file(page_factory):
+    """Navigation review Med item (shipped 2026-12-19): short tab labels fit five
+    tabs in two rows at 375px, and first paint no longer fetches patterns.json."""
+    requested = []
+    p = page_factory(width=375, height=812)
+    p.on("request", lambda r: requested.append(r.url))
+    p.reload(wait_until="networkidle")
+    p.wait_for_selector("#stream .card")
+    geo = p.evaluate(
+        """(() => { const t = [...document.querySelectorAll('#tabs .tab')];
+             return { rows: new Set(t.map(x => Math.round(x.getBoundingClientRect().top))).size,
+                      minH: Math.min(...t.map(x => x.getBoundingClientRect().height)),
+                      first: document.querySelector('#stream .card').getBoundingClientRect().top + scrollY,
+                      names: t.map(x => x.textContent) }; })()"""
+    )
+    assert geo["rows"] == 2
+    assert geo["minH"] >= 44
+    assert geo["first"] < 0.5 * 812, f"first report {geo['first']}px down"
+    # The full label stays in each tab's accessible text.
+    assert "State Rate Cases (Reference)" in " ".join(geo["names"])
+    assert not any(u.endswith("/data/patterns.json") for u in requested)
+    assert p.locator("#trust-line strong").inner_text().endswith("public documents")

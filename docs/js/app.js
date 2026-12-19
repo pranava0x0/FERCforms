@@ -10,12 +10,14 @@
 const COLLECTIONS = [
   {
     key: "ferc_audit",
+    short: "FERC audits",   // phone tab label
     label: "FERC Audits",
     lead: "Findings from <strong><span class=\"intro-count\">—</span> FERC utility audits</strong> — electric, gas &amp; oil. Tap a <strong>pattern</strong> below to see an issue across companies, or open any card to read the findings, quoted verbatim.",
     empty: "No FERC audit reports in this build yet.",
   },
   {
     key: "prudence_review",
+    short: "Prudence",   // phone tab label
     label: "Prudence Reviews",
     // Mixed collection (FERC + state prudence/reasonableness reviews, e.g. CPUC
     // ERRA decisions) — "FERC" was inaccurate before this label even accounted
@@ -27,18 +29,21 @@ const COLLECTIONS = [
   },
   {
     key: "state_audit",
+    short: "State audits",   // phone tab label
     label: "State PUC Audits",
     lead: "<strong><span class=\"intro-count\">—</span> state utility-commission audits &amp; prudence reviews</strong> (PUC / PSC / SCC). Management and focused audits are parsed into findings; orders &amp; testimony are listed with their source.",
     empty: "No state PUC audits in this build yet — coming soon.",
   },
   {
     key: "state_rate_case",
+    short: "Rate cases",   // phone tab label
     label: "State Rate Cases (Reference)",
     lead: "<strong><span class=\"intro-count\">—</span> state regulatory rate-case documents</strong> — base-rate orders, fuel-cost decisions, settlements, and testimony. These are cost-recovery proceedings showing commission-approved/denied costs; listed with their source for regulatory reference.",
     empty: "No state rate-case documents in this build yet.",
   },
   {
     key: "state_reference",
+    short: "Reference",   // phone tab label
     label: "State Reference Docs",
     lead: "<strong><span class=\"intro-count\">—</span> state PUC reference &amp; administrative documents</strong> — a commission's own internal/self-audits, recurring compliance or informational filings, and administrative reference pages. These are not audits of a regulated utility; listed with their source for reference.",
     empty: "No state reference documents in this build yet.",
@@ -83,7 +88,6 @@ const state = {
   reports: [],             // index entries (no findings — see CARD_FIELDS)
   details: {},             // { collection: { report_id: {findings, ...thread fields} } }
   detailFetches: {},       // { collection: Promise } — in-flight/settled, dedupes fetches
-  patterns: null,          // global summary (all collections)
   patternsByCollection: {}, // { key: PatternsSummary }
   meta: null,
   sort: "newest",
@@ -364,14 +368,14 @@ const getJSON = (path) =>
   });
 
 async function load() {
-  const [meta, patterns, byCollection, index] = await Promise.all([
+  // patterns.json (the all-collection summary) is no longer fetched: first paint
+  // used it for one number, the document total, which meta.by_collection holds.
+  const [meta, byCollection, index] = await Promise.all([
     getJSON("data/meta.json"),
-    getJSON("data/patterns.json"),
     getJSON("data/patterns_by_collection.json"),
     getJSON("data/reports_index.json"),
   ]);
   state.meta = meta;
-  state.patterns = patterns;
   state.patternsByCollection = byCollection;
   state.reports = index;
 }
@@ -402,7 +406,9 @@ function renderTabs() {
         "aria-selected": c.key === state.collection ? "true" : "false",
         "data-collection": c.key,
       }, [
-        el("span", { text: c.label }),
+        // Phones show the short label; the full one stays for screen readers.
+        el("span", { class: "tab-label", text: c.label }),
+        el("span", { class: "tab-short", "aria-hidden": "true", text: c.short }),
         el("span", { class: "tab-count", text: String(counts[c.key] != null ? counts[c.key] : 0) }),
       ]);
       tab.addEventListener("click", () => switchCollection(c.key));
@@ -441,6 +447,7 @@ function updateTabCounts() {
     // the collection's size ("FERC Audits, 8").
     node.replaceChildren(text, ...(filtered ? [el("span", { class: "sr-only", text: " matching" })] : []));
     node.classList.toggle("is-match", filtered);
+    tab.classList.toggle("no-match", filtered && text === "0");
     node.title = label;
   });
 }
@@ -1791,7 +1798,7 @@ function applyFilters() {
       .map((c) => [c, state.reports.filter((r) => r.collection === c.key && matchesCarried(r)).length])
       .filter(([c, n]) => n > 0 && !(state.filters.search && !state.details[c.key]));
     if (elsewhere.length) {
-      emptyMsg.append(" Matches in: ");
+      emptyMsg.replaceChildren("Nothing in this tab. Found in: ");
       elsewhere.forEach(([c, n], i) => {
         if (i) emptyMsg.append(", ");
         emptyMsg.append(el("button", { type: "button", class: "link-btn", text: `${c.label} (${n})`,
@@ -1822,11 +1829,11 @@ function applyFilters() {
 function renderTrustLine() {
   const host = document.getElementById("trust-line");
   if (!host) return;
-  const p = state.patterns || {};
   const m = state.meta || {};
+  const total = Object.values(m.by_collection || {}).reduce((a, b) => a + b, 0);
   host.replaceChildren(
-    el("strong", { text: `${p.report_count || 0} public documents` }),
-    document.createTextNode(` · Updated ${fmtDate(m.generated_at)}`)
+    el("strong", { text: `${total} public documents` }),
+    document.createTextNode(` · Updated ${fmtDate(m.generated_at, true)}`)
   );
 }
 
