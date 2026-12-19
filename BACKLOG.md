@@ -198,7 +198,7 @@ Shipped the same day: per-finding source links, source actions first, document d
 | **Med** | An "All" scope: one stream across every collection | — (per-tab counts now show where matches are) | Collection label on every card |
 | **Done Dec 18** | Show which finding matched a search, linking to it | keyword → finding + source 11/7/7 → 6/4/4 | Verbatim text |
 | **Done Dec 18** | Topic select next to State; vertical list on touch | topic pattern 16/6/4 → select 8/5/2, vertical list 7/4/4 | Plain counts, never scores; non-compliance caveat |
-| **Med** | Shorter above-results area on phones: short tab labels, move summary/trends/how-to/coverage to About, drop `patterns.json` from first paint | first report 0.62 screens down on phones | Honesty labels |
+| **Done Dec 19** | Shorter above-results area on phones: short tab labels (3 rows → 2), page title left to screen readers, short date; `patterns.json` dropped from first paint. Summary/trends/how-to/coverage already sit in the closed overview section, so they were not moved to About | first report 491 → 384 px (0.60 → 0.47 screens) on phones; keyword → matched finding 6 → 4 on phones | Honesty labels; full tab names for screen readers |
 | **Med** | Results before the filter rail in the desktop DOM | 77 Tab presses to the first report on desktop | Visual layout |
 | **Med** | One shared header and product name on every page (name is a curator decision) | Transmission 5/3/5 | — |
 | **Low** | Source column in the ledger | ~4–5 interactions from a ledger row to its source | One line per row |
