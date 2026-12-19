@@ -187,15 +187,18 @@ This earlier 427-document checkpoint precedes integration with PR #19. The brief
 ## ⭐ Prioritized queue (reprioritized 2026-06-22)
 ## Navigation review follow-ups — filed 2026-12-07
 
+2026-12-18: the three High items shipped; [before/after](docs/navigation-review-2026-12-07.md#follow-up-2026-12-18-the-three-high-items). `tests/test_themes.py` now reads the committed `docs/data/patterns.json` instead of a gitignored local file, so it passes on a fresh clone. `scripts/interaction_cost.py` accepts `IC_CHANNEL=chrome` when Playwright's own browser build is missing.
+
 From [the 2026-12-07 navigation review](docs/navigation-review-2026-12-07.md); re-measure each with `scripts/interaction_cost.py` (before/after, all three widths).
 Shipped the same day: per-finding source links, source actions first, document details collapsed, jurisdiction/eLibrary label fix, inert closed filter sheet, 44px tablet targets.
 
 | Priority | Change | Measured now (mobile / tablet / desktop) | Keep |
 | --- | --- | --- | --- |
-| **High** | Search, state and company carry across collections; an "All" scope with per-tab match counts | Dominion across 3 collections 8/8/8; all VA documents 14/12/6 | Collection keys, labels on every card; load other collections' findings only when searching |
-| **High** | Show which finding matched a search, linking to it | keyword → finding + source 11/7/7 | Verbatim text |
-| **High** | Topic select next to State; vertical list on touch | topic pattern 16/6/4 (10 sideways swipes on phones) | Plain counts, never scores; non-compliance caveat |
-| **Med** | Shorter above-results area on phones: short tab labels, move summary/trends/how-to/coverage to About, drop `patterns.json` from first paint | first report 0.62 screens down on phones | Honesty labels |
+| **Done Dec 18** | Search, state and company carry across collections, with per-tab match counts and an empty-tab pointer to tabs that match | Dominion 8/8/8 → 4/4/4; all VA documents 14/12/6 → 8/7/4 | Collection keys, labels on every card; other collections' findings load only when searching |
+| **Med** | An "All" scope: one stream across every collection | — (per-tab counts now show where matches are) | Collection label on every card |
+| **Done Dec 18** | Show which finding matched a search, linking to it | keyword → finding + source 11/7/7 → 6/4/4 | Verbatim text |
+| **Done Dec 18** | Topic select next to State; vertical list on touch | topic pattern 16/6/4 → select 8/5/2, vertical list 7/4/4 | Plain counts, never scores; non-compliance caveat |
+| **Done Dec 19** | Shorter above-results area on phones: short tab labels (3 rows → 2), page title left to screen readers, short date; `patterns.json` dropped from first paint. Summary/trends/how-to/coverage already sit in the closed overview section, so they were not moved to About | first report 491 → 384 px (0.60 → 0.47 screens) on phones; keyword → matched finding 6 → 4 on phones | Honesty labels; full tab names for screen readers |
 | **Med** | Results before the filter rail in the desktop DOM | 77 Tab presses to the first report on desktop | Visual layout |
 | **Med** | One shared header and product name on every page (name is a curator decision) | Transmission 5/3/5 | — |
 | **Low** | Source column in the ledger | ~4–5 interactions from a ledger row to its source | One line per row |
