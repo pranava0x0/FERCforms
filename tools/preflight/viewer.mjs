@@ -46,9 +46,11 @@ function updateCount(){
 }
 function renderItems(){
   get("items").replaceChildren();
-  const docs=new Map(packet.documents.map(d=>[d.id,d])),evidence=new Map(packet.evidence.map(e=>[e.id,e]));
+  const docs=new Map(packet.documents.map(d=>[d.id,d])),evidence=new Map(packet.evidence.map(e=>[e.id,e])),history=new Map((packet.audit_history||[]).map(h=>[h.theme,h]));
   for(const item of filteredItems()){
     const card=node("article",null,"question");card.dataset.questionId=item.id;card.id=item.id;card.tabIndex=-1;card.append(node("h3",item.theme));
+    const h=history.get(item.theme);
+    if(h)card.append(node("p",`Audit history in eligible sources: ${h.findings} finding(s) in ${h.audits} audit report(s) issued ${h.first_issued} to ${h.last_issued} have a verified passage on this topic. Context, not a score or prediction.`,"audit-history muted"));
     const question=node("textarea");question.id=`edit-${item.id}`;question.value=item.question;question.maxLength=2000;question.spellcheck=false;question.autocomplete="off";question.setAttribute("autocapitalize","off");question.setAttribute("autocorrect","off");
     const qlabel=node("label","Reviewer question");qlabel.htmlFor=question.id;question.addEventListener("input",()=>{item.question=question.value;markEdited();});card.append(qlabel,question);
     const original=node("details");original.append(node("summary","Original suggested question"),node("p",item.original_question));card.append(original);
