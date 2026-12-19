@@ -19,3 +19,16 @@
 .ll-empty { padding:24px; background:var(--surface-2); }
 #ll-error { padding:16px; border:2px solid var(--status-finding); }
 @media(max-width:640px) { .site-header { flex-wrap:wrap; gap:12px; } .ll-event { padding-left:16px; } .ll-intro { font-size:18px; } .ll-event h2 { font-size:23px; } }
+.ll-grid { margin:16px 0; border-top:1px solid var(--rule); }
+.ll-grid summary { min-height:44px; padding:10px 0; cursor:pointer; font-weight:600; }
+.ll-grid-scroll { overflow-x:auto; }
+#ll-matrix { border-collapse:collapse; font-size:14px; min-width:100%; }
+#ll-matrix caption { text-align:left; color:var(--text-muted); padding:8px 0; }
+#ll-matrix th, #ll-matrix td { border-bottom:1px solid var(--rule); padding:6px 8px; text-align:left; vertical-align:top; }
+#ll-matrix tbody th { font-weight:600; min-width:180px; }
+#ll-matrix thead th { color:var(--text-muted); font-weight:600; white-space:nowrap; }
+.ll-cell { font:inherit; display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:44px; min-width:120px; padding:6px 8px; border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-align:left; }
+.ll-cell:hover { background:var(--surface-2); }
+.ll-cell span { color:var(--text-muted); font-size:13px; }
+.ll-cell span:first-of-type { white-space:nowrap; }
+.ll-cell strong { color:var(--accent); }

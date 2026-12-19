@@ -140,3 +140,7 @@ cannot replace a later selection; failures clear the old values and remain visib
 This is an accounting view, not a fixed panel, project ledger or construction-cost
 estimate. [BAAJA tool assessment](baaja-tool-assessment.md) identifies the additional
 project, tariff and engineering evidence needed for statutory questions.
+
+## Utility rankings and side-by-side comparison (December 19, 2026)
+
+The account explorer now ranks utilities for one account and year, and compares up to three utilities across 2011–2025. Both views reuse the deferred `transmission_utilities.json` (its SHA-256 is still checked) and load only on request or from a shared link (`?rank=YEAR`, `?compare=CID,CID`). Only filings with a value for the account are ranked; the caption states how many filings in that year lack it. Missing values stay dashes, negative values are kept, and share is of the utility's own reported total. A ranking is a size ordering, not a finding, a cost per customer or a project count. The ranking CSV keeps exact reported dollars. Pure helpers live in `docs/js/account-rankings.mjs`; checks are in `tests/test_tool_views.py` and `tests/e2e/test_tool_views_browser.py`.
