@@ -1,6 +1,6 @@
 # FERC Audit Explorer — full structured corpus
 
-> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 584 records, 872 findings, 2158 recommendations. Generated 2026-12-18.
+> All structured records across FERC audits, FERC prudence reviews, and state PUC audits: findings (verbatim) plus staff recommendations, with a provenance note for documents listed for reference. 599 records, 872 findings, 2158 recommendations. Generated 2026-12-20.
 
 Primary source: https://www.ferc.gov/audits. Findings and recommendations are quoted verbatim; metadata-only documents (legal orders, testimony, settlements) carry their source note instead. Generated from the same data as data/reports.json.
 
@@ -6956,6 +6956,32 @@ requested additional information to clarify the filing.
 
 ---
 
+## Evergy Missouri West, Inc. and Evergy Metro, Inc.
+- Collection: Prudence Reviews | Source: Missouri Public Service Commission
+- Docket: EO-2020-0262; EO-2020-0263 | Audit type: n/a
+- Issued: 2022-05-04 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+Report and Order in consolidated File Nos. EO-2020-0262 (ninth FAC prudence review, Evergy Missouri West) and EO-2020-0263 (third FAC prudence review, Evergy Missouri Metro); Issue Date: May 4, 2022, Effective Date: June 3, 2022 (46 pp). OPC and Sierra Club requested a hearing; contested issues concerned Evergy's management of demand response programs. The Commission found that "due to Evergy's imprudent decision not to utilize its demand response programs to save energy costs for its customers, those customers paid $313,057 more for energy than they should have" and ordered Evergy Metro to refund $152,165 and Evergy West $160,892 plus interest. Earlier stipulated disallowances (Sibley retirement costs, Montrose costs) are described in the procedural history. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 11 | source: https://www.efis.psc.mo.gov/Document/Display/71121
+24 Exhibit No. 204, Evergy Metro Tariff, P.S.C. Mo. No. 2, Section 22.13 Programmable Thermostat
+(Frozen), Sheet Nos. 1.93 and 1.94 (both effective January 1, 2016); Section 23.08 Business
+Programmable Thermostat, Sheet Nos. 2.07 (effective June 3, 2018) and 2.08 (effective April 1, 2016);
+Section 23.09 Demand Response Incentive, Sheet Nos. 2.09 through 2.14 (all effective June 3, 2018);
+Section 23.24 Residential Programmable Thermostat, Sheet Nos. 2.32 (effective June 3, 2018) and 2.33
+(effective April 1, 2016); Evergy West Tariff, P.S.C. Mo. No. 1, Section 15.08 Business Programmable
+Thermostat, Sheet Nos. R-84 (effective June 3, 2018) and R-85 (effective June 3, 2018); Section 15.09
+Demand Response Incentive, Sheet Nos. R-86 through R-90 (all effective June 3, 2018); and Section 15.22
+Residential Programmable Thermostat, Sheet Nos. R-107 (effective June 3, 2018) and R-108 (effective
+April 1, 2016).
+
+---
+
 ## Evergy Kansas Metro and Evergy Kansas Central
 - Collection: Prudence Reviews | Source: Kansas Corporation Commission
 - Docket: 21-EKME-329-GIE | Audit type: n/a
@@ -8010,6 +8036,40 @@ No. 750859 in this matter.
 
 ---
 
+## Union Electric Company d/b/a Ameren Missouri
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2025-0236 | Audit type: n/a
+- Issued: 2025-09-09 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Accepting Staff's Report on Eleventh Prudence Review" in Case No. EO-2025-0236 (Ameren Missouri fuel adjustment clause); Issue Date: September 9, 2025, Effective Date: October 9, 2025 (4 pp). Issued by a Regulatory Law Judge by delegation of authority. The order states Staff filed its report on August 29, 2025 covering June 1, 2023 through September 30, 2024 and found no evidence of imprudence; no hearing was requested. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Internal audit & internal controls | keyword: delegation of authority | PDF p. 2 | source: https://www.efis.psc.mo.gov/Document/Display/848763
+BY THE COMMISSION
+
+
+
+
+
+
+Nancy Dippell
+
+Secretary
+
+
+Riley G. Fewell, Regulatory Law Judge,
+by delegation of authority pursuant to
+Section 386.240, RSMo 2016.
+
+Dated at Jefferson City, Missouri,
+on this 9th day of September, 2025.
+
+---
+
 ## Southern California Edison Company
 - Collection: State PUC Audits | Source: CPUC Utility Audits, Risk and Compliance Division
 - Docket: n/a | Audit type: n/a
@@ -8317,6 +8377,28 @@ MD PSC Order No. 91643, Case No. 9791 (issued May 8, 2025) — initiates an inve
 
 ---
 
+## Evergy Missouri West, Inc. d/b/a Evergy Missouri West
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2025-0074 | Audit type: n/a
+- Issued: 2025-03-19 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Staff's Prudence Audit Report" in File No. EO-2025-0074, the twelfth fuel adjustment clause prudence review of Evergy Missouri West; Issue Date: March 19, 2025, Effective Date: April 18, 2025 (5 pp). The order states Staff's February 28, 2025 report "found no incidence or evidence of imprudence by Evergy West for the period of December 1, 2022, through May 31, 2024." Listed for reference (metadata-only).
+
+---
+
+## Evergy Metro, Inc. d/b/a Evergy Missouri Metro
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2025-0073 | Audit type: n/a
+- Issued: 2025-03-19 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Staff's Prudence Audit Report" in File No. EO-2025-0073, the sixth fuel adjustment clause prudence review of Evergy Missouri Metro; Issue Date: March 19, 2025, Effective Date: April 18, 2025 (4 pp). The order states Staff's February 28, 2025 report "found no incidence or evidence of imprudence by Evergy Metro for the period of January 1, 2023, through June 30, 2024." Listed for reference (metadata-only).
+
+---
+
 ## Summit Utilities Oklahoma, Inc.
 - Collection: State PUC Audits | Source: Oklahoma Corporation Commission
 - Docket: PUD2024-000022 | Audit type: n/a
@@ -8562,6 +8644,33 @@ Recommendations:
 126. Develop individual goals and career paths for union employees.
 127. Pursue additional training and oversight to ensure individual goals are appropriately structured and focused on customer benefits.
 128. Discontinue discretionary assessments in incentive compensation plans to ensure that all employees are evaluated based on consistent and measurable performance metrics. NORTHSTAR On May 18, 2023, the NYSPSC issued a Request for Proposal (RFP) in Case 23-M-0103 for a consultant to perform a Comprehensive Management and Operations Audit of New York State Electric & Gas Corporation (NYSEG) and Rochester Gas and Electric Corporation (RG&E). NorthStar Consulting Group, Inc. (NorthStar) was selected by the NYSPSC on September 15, 2023, to perform the audit. Pursuant to Public Service Law §66(19)1, the NYSPSC is authorized to engage a consulting firm to perform comprehensive management and operations audits. These audits, managed by DPS, provide an opportunity to gain valuable insight into utility operations and management. NorthStar conducted this audit in a manner characterized by frank and open discussion of findings, conclusions and recommendations. NorthStar’s final report provides a comprehensive, independent and objective evaluation of current performance, specifically with respect to Avangrid’s governance and executive management, budgeting and finance, electric and gas operations
+
+---
+
+## Evergy Missouri West, Inc. d/b/a Evergy Missouri West
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: ER-2024-0189 | Audit type: n/a
+- Issued: 2025-01-14 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Accepting Staff's Report on Fifth Prudence Review" of Evergy Missouri West's Renewable Energy Standard Rate Adjustment Mechanism (RESRAM), filed in File No. ER-2024-0189; Issue Date: January 14, 2025, Effective Date: February 14, 2025 (6 pp). The order gives the review period as January 1, 2022 through December 31, 2023 when describing Staff's notice, but later says "For the review period of January 1, 2023, through December 31, 2024"; both are left as written. Staff found no evidence that RES compliance cost management was imprudent. Listed for reference (metadata-only).
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Internal audit & internal controls | keyword: delegation of authority | PDF p. 3 | source: https://www.efis.psc.mo.gov/Document/Display/813859
+Nancy Dippell
+
+Secretary
+
+Ronald D. Pridgin, Deputy Chief
+Regulatory Law Judge, by delegation
+of authority pursuant to
+Section 386.240, RSMo 2016.
+
+Dated at Jefferson City, Missouri,
+on this 14th day of January, 2025.
 
 ---
 
@@ -9827,6 +9936,17 @@ NY PSC Order Releasing Audit Report, Case 16-M-0610 — Comprehensive Management
 
 ---
 
+## Union Electric Company d/b/a Ameren Missouri
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2018-0067 | Audit type: n/a
+- Issued: 2018-03-21 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Staff's Prudence Review" in File No. EO-2018-0067, the sixth prudence review of costs subject to Ameren Missouri's fuel adjustment clause; Issue Date: March 21, 2018, Effective Date: March 31, 2018 (5 pp incl. certification and service list). No party requested a hearing; the Commission approved Staff's report. Listed for reference (metadata-only).
+
+---
+
 ## The Peoples Gas Light and Coke Company
 - Collection: State PUC Audits | Source: Illinois Commerce Commission
 - Docket: 16-0376 | Audit type: n/a
@@ -9849,6 +9969,17 @@ NY PSC Order Releasing Audit Report, Case 16-M-0001 — Comprehensive Management
 
 ---
 
+## Union Electric Company d/b/a Ameren Missouri
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2016-0228 | Audit type: n/a
+- Issued: 2016-09-22 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Staff's Prudence Review" in File No. EO-2016-0228, the fifth prudence review of costs subject to Ameren Missouri's fuel adjustment clause; Issue Date: September 22, 2016, Effective Date: October 1, 2016 (5 pp incl. certification and service list). No party requested a hearing; the Commission approved Staff's report. Listed for reference (metadata-only).
+
+---
+
 ## Peoples Gas System
 - Collection: State PUC Audits | Source: Florida PSC Office of Auditing and Performance Analysis
 - Docket: n/a | Audit type: n/a
@@ -9857,6 +9988,17 @@ NY PSC Order Releasing Audit Report, Case 16-M-0001 — Comprehensive Management
 - Status: listed for reference (not machine-parsed into findings)
 
 Florida PSC Office of Auditing and Performance Analysis — 'Peoples Gas System — Distribution Facility Inspections Follow-up Audit' (November 2015, 37 pp). Staff operations follow-up audit of Peoples Gas System's distribution facility inspections. issued_date set to the month (2015-11-01). Page 1 verified 2026-07-10: 'Peoples Gas System Distribution Facility Inspections Follow-up Audit NOVEMBER 2015 BY AUTHORITY OF The Florida Public Service Commission, Office of Auditing and Performance Analysis'. Listed for reference (metadata-only).
+
+---
+
+## Union Electric Company d/b/a Ameren Missouri
+- Collection: State PUC Audits | Source: Missouri Public Service Commission
+- Docket: EO-2015-0060 | Audit type: n/a
+- Issued: 2015-03-19 | Industry: electric | FERC Form: n/a
+- Source page: https://www.efis.psc.mo.gov/
+- Status: listed for reference (not machine-parsed into findings)
+
+"Order Approving Staff's Prudence Review" in File No. EO-2015-0060, the fourth prudence review of costs subject to Ameren Missouri's fuel adjustment clause; Issue Date: March 19, 2015, Effective Date: March 29, 2015 (2 pp). The order states Staff filed its report on February 27, 2015 and "does not identify any imprudence by Ameren Missouri that would result in harm to the utility's ratepayers"; no party requested a hearing. Listed for reference (metadata-only).
 
 ---
 
@@ -10868,6 +11010,49 @@ The Commission recognizes that over the last two years it has explored and appro
 
 ---
 
+## Duke Energy Indiana, LLC
+- Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
+- Docket: 38707 FAC 148 | Audit type: n/a
+- Issued: 2026-06-30 | Industry: electric | FERC Form: n/a
+- Source page: https://iurc.portal.in.gov/searchlegalcase/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order of the Commission on Duke Energy Indiana's April 29, 2026 application for a change in its fuel cost adjustment for July through September 2026 billing, IURC Cause No. 38707 FAC 148; certified approved JUN 30 2026 (13 pp, with a concurring opinion of Chairman Anthony F. Swinger). The order spreads recovery of under-collected winter-storm fuel costs over July through December 2026 rather than the typical three months, and allows $9,301,243 of net gains from native gas and power hedges. Listed for reference (metadata-only). PDF at the deterministic IURC order path www.in.gov/iurc/files/; case search iurc.portal.in.gov.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 11 | source: https://www.in.gov/iurc/files/ord_38707FAC148_063026.pdf
+4.
+Prior to implementing the authorized rates, Applicant shall file the tariff and
+applicable rate schedules under this Cause for approval by the Commission’s Energy Division.
+Such rates shall be effective on or after the date of approval for all bills rendered.
+
+
+5.
+Applicant shall provide an update on the status of its coal inventory levels, 2026
+projected coal burn, coal purchases, and how it is addressing coal transportation issues in its next
+FAC filing.
+
+- Fuel & purchased-power cost recovery | keyword: fuel adjustment | PDF p. 13 | source: https://www.in.gov/iurc/files/ord_38707FAC148_063026.pdf
+Fuel adjustment orders such as this one for Duke Energy Indiana (“DEI”) are issued
+regularly for all Indiana electric utilities. More specifically, they are issued every three months for
+most electric utilities including DEI. A fuel adjustment order can increase or decrease customer
+bills. It allows a utility to recover costs for natural gas, coal, and purchased power on a dollar-for-
+dollar basis. Each utility has the legal obligation to show that it does not profit on these pass-
+throughs and that it acts prudently when buying the fuel and making steps to meet its generation
+needs.
+
+- Storm cost recovery & securitization | keyword: storm cost | PDF p. 13 | source: https://www.in.gov/iurc/files/ord_38707FAC148_063026.pdf
+This order explains how DEI met its burden of proof along those lines. It also notes we are
+at the point where increased costs from Winter Storms Fern and Gianna are catching up in FAC
+pass-throughs and pushing overall costs higher. Winter storm costs are affecting all Indiana energy
+utilities to some degree. It is worth noting that this order spreads recovery of the
+storm-related fuel costs over a six-month period instead of the usual three-month period, which
+will help mitigate the impact on customer bills.
+
+---
+
 ## Duke Energy Carolinas, LLC and Duke Energy Progress, LLC
 - Collection: State Rate Cases (Reference) | Source: Public Service Commission of South Carolina
 - Docket: 2026-138-E | Audit type: n/a
@@ -11224,6 +11409,54 @@ The collateral requirements, as set forth in the Partial Stipulation and its Att
 - Status: listed for reference (not machine-parsed into findings)
 
 Minnesota Court of Administrative Hearings (the renamed OAH) ALJ report — Findings of Fact, Conclusions of Law, and Recommendation — in the application of Xcel Energy (Northern States Power) for authority to increase rates for electric service in Minnesota, MPUC E-002/GR-24-320 and E-002/GS-24-321 (CAH 28-2500-40515), dated April 29, 2026 (213 pp). PDF: mn.gov/oah/assets/2500-37994-xcel-energy-puc-rate-increase-report. Page-1 + 'Dated' page verified 2026-06-10.
+
+---
+
+## Northern Indiana Public Service Company LLC
+- Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
+- Docket: 38706 FAC 150 | Audit type: n/a
+- Issued: 2026-04-29 | Industry: electric | FERC Form: n/a
+- Source page: https://iurc.portal.in.gov/searchlegalcase/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order of the Commission on NIPSCO's February 16, 2026 verified petition for a fuel cost adjustment for electric service rendered May through July 2026 (under Cause No. 46120) and ratemaking treatment of wind and solar purchase agreements, IURC Cause No. 38706 FAC 150; certified approved APR 29 2026 (19 pp). Listed for reference (metadata-only). PDF at the deterministic IURC order path www.in.gov/iurc/files/; case search iurc.portal.in.gov.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 5 | source: https://www.in.gov/iurc/files/ord_38706FAC150_042926.pdf
+Ms. Hook stated that during the reconciliation period, NIPSCO had 26 approved solar and
+wind customers with facilities registered in M-RETS, with nameplate capacities ranging between
+0.05 and 2.0 megawatts. Solar and wind generation volumes are uploaded to M-RETS monthly.
+During this FAC period, Ms. Hook testified one current vintage solar and wind feed-in tariff
+(“FIT”) RECs were sold.
+
+- Inventory, materials & fleet | keyword: fleet management | PDF p. 11 | source: https://www.in.gov/iurc/files/ord_38706FAC150_042926.pdf
+Mr. Wagner stated NIPSCO also consults with industry experts and is aware that some
+large utilities continue to hold “excess” railcars out of concern that it may be difficult and/or more
+expensive to lease cars if demand improves. Through discussions with industry experts, Mr.
+Wagner is aware that the market for coal cars is tight and lease rates have increased dramatically.
+He said that one industry expert expects that utilities may need to build railcars as the age of the
+fleet approaches end of life and as coal railcars continue to attrite. Therefore, NIPSCO’s fleet must
+have sufficient capacity to react to increases in demand or decreases in railroad performance
+without depending on the market for railcars. For reference, NIPSCO’s fleet size at the end of the
+reconciliation period can provide 76% of NIPSCO’s maximum coal unit demand and at average
+railroad cycle times. He said that given the tight supply of railcars in the market and the uncertainty
+in demand and railroad performance, NIPSCO has taken a conservative approach to fleet
+management to ensure supply reliability.
+
+- Fuel & purchased-power cost recovery | keyword: fuel adjustment | PDF p. 9 | source: https://www.in.gov/iurc/files/ord_38706FAC150_042926.pdf
+Mr. Wagner testified that NIPSCO’s estimate for the cost of coal consumed for generation
+in the forecast period is $50.98 per ton or $2.673 per million Btu. He testified that in developing
+the estimate for the forecast period, NIPSCO’s fuel supply group incorporates coal contract prices
+inclusive of adjustments specified in the agreement, dust treatment costs, freeze conditioning costs
+(seasonal), railcar lease cost, railcar maintenance costs, estimates of contract prices (fixed prices
+and indexed contract rates using forward locational marginal pricing (“LMP”) forecasts),
+transportation fuel surcharges using the monthly average price of U.S. On-Highway Diesel Fuel
+(“HDF”), the Association of American Railroad’s All Inclusive Index Less Fuel adjustments and
+estimates of future coal purchase prices. He testified that the fuel supply group also provides a
+forecast of beginning inventory values in dollars and quantities in tons for each generating station,
+which are provided to NIPSCO’s energy supply and optimization group to develop the forecast.
 
 ---
 
@@ -12283,6 +12516,50 @@ March 24, 2022).
 Adjustment of Its Rates for Electric Service; (2) Approval of Tariffs and Riders; (3) Approval of Accounting
 Practices to Establish Regulatory Assets and Liabilities; (4) A Securitization Financing Order; and (5) All
 Other Required Approvals and Relief (Ky. PSC Jan. 13, 2024).
+
+---
+
+## Duke Energy Indiana, LLC
+- Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
+- Docket: 38707 FAC 145 | Audit type: n/a
+- Issued: 2025-09-30 | Industry: electric | FERC Form: n/a
+- Source page: https://iurc.portal.in.gov/searchlegalcase/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order of the Commission on Duke Energy Indiana's July 30, 2025 application for a change in its fuel cost adjustment, IURC Cause No. 38707 FAC 145; certified approved SEP 30 2025 (14 pp). Sierra Club's witness asked the Commission to disallow the fuel cost portion of May 2025 losses at Gibson and Cayuga; the order finds "it is not reasonable to rely entirely on price-based signals at Edwardsport and Applicant's other plants in making its unit commitment and dispatch decisions" and that Applicant made every reasonable effort to acquire fuel at the lowest cost reasonably possible. Listed for reference (metadata-only). PDF at the deterministic IURC order path www.in.gov/iurc/files/; case search iurc.portal.in.gov.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 13 | source: https://www.in.gov/iurc/files/ord_38707FAC145_093025.pdf
+2.
+Applicant’s inclusion of Energy and Ancillary Services Markets charges and credits
+in its cost of fuel, as described in Finding No. 6 of this Order, is approved.
+
+
+3.
+Prior to implementing the authorized rates, Applicant shall file the tariff and
+applicable rate schedules under this Cause for approval by the Commission’s Energy Division.
+Such rates shall be effective on or after the date of approval for all bills rendered.
+
+
+4.
+Applicant shall provide an update on the status of its coal inventory levels, 2025
+projected coal burn, coal purchases, and how it is addressing coal transportation issues in its next
+FAC filing, as described in Finding No. 4 of this Order.
+
+- Fuel & purchased-power cost recovery | keyword: fuel adjustment | PDF p. 4 | source: https://www.in.gov/iurc/files/ord_38707FAC145_093025.pdf
+Cayuga Unit 1 and Gibson Units 2, 3, and 4 during a two-week period at the end of May when
+Applicant projected sustained net revenue losses and committed those units regularly with a must-
+run status. Ms. Glick testified that Applicant committed Edwardsport as must-run on gas 100% of
+the time it was available since the gasifiers were in outage during the entire Reporting Period,
+resulting in significant savings for ratepayers. She testified that it is unclear how the unit would
+have actually performed on coal, but projected that it likely would have incurred losses. She stated
+that Applicant does not provide detailed justification for why it is not reasonable to operate
+Edwardsport primarily or exclusively on natural gas. Ms. Glick recommends that Applicant follow
+price-based signals at all of its plants, including Edwardsport, in making unit commitment
+decisions and that the Commission disallow recovery of losses incurred as part of the fuel
+adjustment charge if it does not follow those signals or the results of its own price-based process.
 
 ---
 
@@ -14648,6 +14925,57 @@ each rate class are as follows:
 
 ---
 
+## Northern Indiana Public Service Company LLC
+- Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
+- Docket: 38706 FAC 144 | Audit type: n/a
+- Issued: 2024-10-23 | Industry: electric | FERC Form: n/a
+- Source page: https://iurc.portal.in.gov/searchlegalcase/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order of the Commission on NIPSCO's August 20, 2024 verified petition for a fuel cost adjustment for the November and December 2024 and January 2025 billing cycles and ratemaking treatment of wind and solar purchase agreements, IURC Cause No. 38706 FAC 144; certified approved OCT 23 2024 (17 pp). Listed for reference (metadata-only). PDF at the deterministic IURC order path www.in.gov/iurc/files/; case search iurc.portal.in.gov.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 11 | source: https://www.in.gov/iurc/files/ord_38706FAC144_102324.pdf
+Mr. Wagner testified there are two key factors that could impact coal transportation costs
+during the forecast period. One factor, power prices, may impact coal transportation costs under
+two transportation contracts that are indexed to station LMPs. Contract transportation rates are
+forecasted using forward energy prices and have maximum rates that ultimately hedge price
+exposure. A second factor is the price of HDF. Two coal transportation agreements have mileage-
+based fuel surcharges (governed by each carrier’s fuel surcharge tariff) that are calculated monthly
+using the average weekly spot price of HDF. Fuel surcharge estimates are included in rate
+projections used to develop comprehensive transportation costs for the forecast period. He stated
+that, for reference, the spot price of HDF as of July 29, 2024 was $3.779 per gallon. This is an 8%
+year-over-year decrease. The EIA expects global oil inventories to decrease during the second
+quarter of 2024 due to flat production and increasing demand, driving the forecast for the
+remainder of 2024 and they expect HDF prices to average $3.84 per gal during 2024 and expects
+OPEC+ to hold production at or below their announced target.  This supply demand balance is
+expected to keep global inventories at the bottom of the five-year average; however, increased
+production from non-OPEC+ countries and as the voluntary OPEC+ cuts unwind in 2025 that
+should limit the increase in pricing to an average of $3.87 per gallon in 2025. Based on this outlook,
+fuel surcharges under NIPSCO’s transportation agreements are expected to increase modestly
+during the forecast period but remain below 2023 levels.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 14 | source: https://www.in.gov/iurc/files/ord_38706FAC144_102324.pdf
+11.
+OUCC Report. Mr. Guerrettaz testified the fuel cost element of the proposed fuel
+cost adjustment has been calculated in conformity with Ind. Code §§ 8-1-2-42 and previous
+Commission orders; and the fuel cost adjustment for the quarter ending June 30, 2024 has been
+properly applied in conformity with the requirements of Cause No. 38706 FAC 141 and 142. Mr.
+Guerrettaz recommended the Commission approve NIPSCO’s factor of 0.690 mills per kWh, and
+recommends the Commission order NIPSCO to (1) continue to provide the monthly railcar
+inventory, explain any deviations that occur from the Plan as represented during the audit, and
+present all information impacting the cost per ton for the railcar maintenance; (2) continue to
+provide detailed coal cost charts from each supplier to each station for the three actual months on
+a going forward basis setting forth the components of coal and transportation; (3) provide
+testimony in the next FAC covering the incremental increase in coal prices, the contract
+amendments (if any), and the amount sought for recovery and an economic analysis showing the
+benefit to the customer of the lower purchased power as compared to the offer price into MISO
+that NIPSCO is using.
+
+---
+
 ## Rocky Mountain Power (PacifiCorp)
 - Collection: State Rate Cases (Reference) | Source: Idaho Public Utilities Commission
 - Docket: PAC-E-24-05 | Audit type: n/a
@@ -14804,6 +15132,57 @@ capital expenditures.  Additionally, PSE&G claimed an additional major driver is
 costs related to major storms.
 
 By the Petition, PSE&G sought the following:
+
+---
+
+## Duke Energy Indiana, LLC
+- Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
+- Docket: 38707 FAC 141 | Audit type: n/a
+- Issued: 2024-09-25 | Industry: electric | FERC Form: n/a
+- Source page: https://iurc.portal.in.gov/searchlegalcase/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order of the Commission on Duke Energy Indiana's July 30, 2024 application for a change in its fuel cost adjustment, IURC Cause No. 38707 FAC 141; certified approved SEP 25 2024 (11 pp). The order allows $9,902,297 of net losses from native gas and power hedges in fuel costs. Listed for reference (metadata-only). PDF at the deterministic IURC order path www.in.gov/iurc/files/; case search iurc.portal.in.gov.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 10 | source: https://www.in.gov/iurc/files/ord_38707FAC141_092524.pdf
+2.
+Duke Energy Indiana’s inclusion of Energy and Ancillary Services Markets charges
+and credits in its cost of fuel, as described in Paragraph No. 6 of this order, is approved.
+
+
+3.
+Prior to implementing the authorized rates, Applicant shall file the tariff and
+applicable rate schedules under this Cause for approval by the Commission’s Energy Division.
+Such rates shall be effective on or after the date of approval for all bills rendered.
+
+
+4.
+Duke Energy Indiana shall provide an update on the status of its coal inventories
+and transportation issues in its next FAC filing, as described in Paragraph No. 4 of this Order.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 2 | source: https://www.in.gov/iurc/files/ord_38707FAC141_092524.pdf
+3.
+Available Data on Actual Fuel Costs and Authorized Jurisdictional Net
+Income. On June 29, 2020, the Commission issued an order in Cause No. 45253 (“45253 Order”)
+approving base retail electric rates and charges for Applicant. The 45253 Order found that
+Applicant’s base cost of fuel should be 26.955 mills per kilowatt-hour (“kWh”).  Implementation
+of the 45253 Order established an authorized jurisdictional operating income level of
+$584,678,000 prior to adjustments to reflect Applicant’s two-step implementation of base rates,
+impacts of investments remaining in riders, and impact of the Settlement Agreement approved in
+the Order of the Commission on Remand in Cause No. 45253.
+
+
+Applicant’s cost of fuel to generate electricity and the cost of fuel included in the net cost
+of purchased electricity for the month of May 2024, based on the latest data known to Applicant
+at the time of filing after excluding prior period costs, hedging, and miscellaneous fuel
+adjustments, if applicable, was $0.032685 per kWh. In accordance with previous Commission
+orders, Applicant calculated its phased-in authorized jurisdictional net operating income level for
+the 12-month period ending May 31, 2024, to be $593,315,000. After review of the record and the
+calculation of the authorized jurisdictional net operating income level proposed by Applicant, we
+find it to be proper.
 
 ---
 
@@ -15176,6 +15555,74 @@ Office of Regulatory Staff proposed order on fuel-cost reasonableness in Duke En
 
 ---
 
+## Duke Energy Indiana, LLC
+- Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
+- Docket: 38707 FAC 140 | Audit type: n/a
+- Issued: 2024-06-26 | Industry: electric | FERC Form: n/a
+- Source page: https://iurc.portal.in.gov/searchlegalcase/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order of the Commission on Duke Energy Indiana's April 30, 2024 application for a change in its fuel cost adjustment for electric and high-pressure steam service, IURC Cause No. 38707 FAC 140; certified approved JUN 26 2024 (10 pp). The order allows $2,620,196 of net losses from native gas and power hedges in fuel costs. Listed for reference (metadata-only). PDF at the deterministic IURC order path www.in.gov/iurc/files/; case search iurc.portal.in.gov.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 10 | source: https://www.in.gov/iurc/files/ord_38707FAC140_062624.pdf
+2.
+Duke Energy Indiana’s inclusion of Energy and Ancillary Services Markets charges
+and credits in its cost of fuel, as described in Finding No. 6 of this order, is approved.
+
+
+3.
+Prior to implementing the authorized rates, Applicant shall file the tariff and
+applicable rate schedules under this Cause for approval by the Commission’s Energy Division.
+Such rates shall be effective on or after the date of approval for all bills rendered.
+
+
+4.
+Duke Energy Indiana shall provide an update on the status of its coal inventories
+and transportation issues in its next FAC filing, as described in Finding No. 4 of this Order.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 6 | source: https://www.in.gov/iurc/files/ord_38707FAC140_062624.pdf
+Based upon the evidence presented, we find Applicant’s participation in the Energy and
+Ancillary Services Markets constituted reasonable efforts to generate or purchase power, or both,
+to serve its retail customers at the lowest fuel cost reasonably possible. Further, as we noted in our
+Orders in Cause Nos. 38707 FAC 81 and 38707 FAC 82, should Applicant’s bidding strategy alter
+the native/non-native load assignment of its units, such strategy may be subject to further prudence
+review.
+
+
+In addition, based upon the evidence of record, the Commission finds that Applicant’s
+treatment of the Energy and ASM charges and credits in its cost of fuel is consistent with applicable
+orders of the Commission and is approved.
+
+
+
+We find that Applicant has laid a reasonable foundation for the mechanics of its supply
+offer adjustment to MISO. We appreciate the OUCC’s continued monitoring of Applicant’s supply
+offer adjustment; however, we understand that Applicant’s implementation of the supply offer
+adjustment is intended to be on a continual basis. Given today’s energy market price volatility,
+fuel inventory supply chain constraints, and shifting dynamics in the market fuel resource mix
+impacting fuel inventories and reliability, we find Applicant’s use of the supply offer adjustment
+an effective tool to protect against otherwise larger swings in fuel inventories over time.  Applicant
+will continue to provide support of any supply offer adjustment in its next FAC filing.
+
+
+7.
+Major Forced Outages. In the December 28, 2011 order in Cause No. 38707 FAC
+90, the Commission ordered Applicant to discuss in future FAC proceedings major forced outages
+of units of 100 MW or more lasting more than 100 hours. Mr. Swez testified during this FAC
+period there were no outages that met these criteria, and thus no root cause analyses were
+performed.
+
+
+8.
+Operating Expenses.  Ind. Code § 8-1-2-42(d)(2) requires the Commission to
+determine whether actual increases in fuel costs have been offset by actual decreases in other
+operating expenses. Applicant filed operating cost data for the 12 months ended February 29, 2024.
+
+---
+
 ## Potomac Electric Power Company (Pepco)
 - Collection: State Rate Cases (Reference) | Source: Maryland Public Service Commission
 - Docket: 9702 | Audit type: n/a
@@ -15214,6 +15661,51 @@ pending rate case, Case No. 9702”). Proposed Order. at 22.
 - Status: listed for reference (not machine-parsed into findings)
 
 Idaho PUC Order No. 36207 (service date May 31, 2024), Case No. PAC-E-24-05, "In the Matter of Rocky Mountain Power's Application for Approval of $62.4 Million ECAM Deferral" — the annual Energy Cost Adjustment Mechanism true-up of net power costs (14 pp). A later order in the case (No. 36367) describes this order as disallowing the Washington Climate Commitment Act compliance costs. Listed for reference (metadata-only). Source: Idaho PUC fileroom; no case index page responded, so the source page is the PDF itself.
+
+---
+
+## Northern Indiana Public Service Company LLC
+- Collection: State Rate Cases (Reference) | Source: Indiana Utility Regulatory Commission
+- Docket: 38706 FAC 142 | Audit type: n/a
+- Issued: 2024-04-30 | Industry: electric | FERC Form: n/a
+- Source page: https://iurc.portal.in.gov/searchlegalcase/
+- Status: listed for reference (not machine-parsed into findings)
+
+Order of the Commission on NIPSCO's February 16, 2024 verified petition for a fuel cost adjustment for the May, June and July 2024 billing cycles and ratemaking treatment of wind and solar purchase agreements, IURC Cause No. 38706 FAC 142; certified approved APR 30 2024 (28 pp). Listed for reference (metadata-only). PDF at the deterministic IURC order path www.in.gov/iurc/files/; case search iurc.portal.in.gov.
+
+### Source topic excerpts — Document excerpt
+Topic matches are reading leads; a passage may describe a party's position without adopting it.
+
+- Tariff administration & oversight | keyword: tariff | PDF p. 7 | source: https://www.in.gov/iurc/files/ord_38706FAC142_043024.pdf
+Ms. Hook stated that NIPSCO now has 27 approved solar and wind customers with
+facilities registered in M-RETS, with nameplate capacities ranging between 0.05 MW and 2.0
+MW. Solar and wind generation volumes are uploaded to M-RETS monthly. During this FAC
+period, Ms. Hook testified no current vintage solar and wind feed-in tariff (“FIT”) RECs were sold.
+
+- Inventory, materials & fleet | keyword: fleet management | PDF p. 15 | source: https://www.in.gov/iurc/files/ord_38706FAC142_043024.pdf
+Mr. Wagner testified the railcar market for rotary coal gondolas is volatile and relying on
+that market to obtain railcars for short term needs is not prudent. He testified he is aware that some
+large utilities continue to hold “excess” railcars out of concern it may be difficult and/or more
+expensive to lease cars if demand improves. The number of railcars available in the market has
+decreased substantially over the last few years because scrap rates of coal gondola railcars have
+been aggressive, and this dynamic has reduced railcar availability and caused lease rates to
+increase. which supports the concern of a potential shortage and a more conservative approach to
+fleet management. Overall, NIPSCO’s plan to reduce the coal railcar fleet from eight sets to six
+sets during 2023 is a prudent balancing of economics and reliability.
+
+- Fuel & purchased-power cost recovery | keyword: fuel cost | PDF p. 10 | source: https://www.in.gov/iurc/files/ord_38706FAC142_043024.pdf
+Mr. d’Entremont testified that if NIPSCO is able to optimize the Calvary and Dunns Bridge
+II assets through NextEra 360, the cost of purchased power should be lower. As such, costs
+associated with NextEra 360 affect NIPSCO’s “cost of fuel to generate electricity and the cost of
+fuel included in the cost of purchased electricity” under Ind. Code § 8-1-2-42(d). In addition, Ind.
+Code § 8-1-2-42(d)(1) requires the Commission make a finding within the FAC that an electric
+utility “has made every reasonable effort to acquire fuel and generate or purchase power or both
+so as to provide electricity to its retail customers at the lowest fuel cost reasonably possible.” Given
+that NextEra 360 can maximize revenues and minimize shortfall exposure for its new renewable
+resources, NIPSCO believes incurring this cost and engaging this service is part of its statutory
+obligation to make every reasonable effort to generate or purchase power to provide electricity to
+its retail customers at the lowest fuel cost reasonably possible. All of the benefit from NextEra 360
+will flow directly to NIPSCO’s customers.
 
 ---
 
