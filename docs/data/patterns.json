@@ -1,10 +1,10 @@
 {
-  "report_count": 584,
+  "report_count": 599,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 392,
+    "electric": 407,
     "unknown": 94,
     "gas": 79,
     "oil": 18,
@@ -17,18 +17,18 @@
     "2012": 3,
     "2013": 6,
     "2014": 6,
-    "2015": 11,
-    "2016": 16,
+    "2015": 12,
+    "2016": 17,
     "2017": 13,
-    "2018": 23,
+    "2018": 24,
     "2019": 18,
     "2020": 19,
     "2021": 24,
-    "2022": 26,
+    "2022": 27,
     "2023": 40,
-    "2024": 73,
-    "2025": 121,
-    "2026": 51
+    "2024": 77,
+    "2025": 126,
+    "2026": 53
   },
   "by_function": {
     "transmission": 72,
@@ -77,6 +77,16 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "IN",
+      "report_count": 18,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "MO",
+      "report_count": 18,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "SC",
       "report_count": 16,
       "finding_count": 0
@@ -107,11 +117,6 @@
       "finding_count": 0
     },
     {
-      "jurisdiction": "IN",
-      "report_count": 11,
-      "finding_count": 0
-    },
-    {
       "jurisdiction": "WA",
       "report_count": 11,
       "finding_count": 0
@@ -129,11 +134,6 @@
     {
       "jurisdiction": "OR",
       "report_count": 11,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "MO",
-      "report_count": 10,
       "finding_count": 0
     },
     {
@@ -285,15 +285,15 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 133,
+      "report_count": 141,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 96,
-      "evidence_report_count": 96,
+      "evidence_count": 104,
+      "evidence_report_count": 104,
       "by_year": {
         "2011": 1,
         "2012": 1,
@@ -304,16 +304,24 @@
         "2019": 3,
         "2020": 5,
         "2021": 5,
-        "2022": 6,
+        "2022": 7,
         "2023": 8,
-        "2024": 21,
-        "2025": 38,
-        "2026": 15
+        "2024": 25,
+        "2025": 39,
+        "2026": 17
       },
       "top_companies": [
         {
           "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
           "report_count": 8
+        },
+        {
+          "company": "Duke Energy Indiana, LLC",
+          "report_count": 7
+        },
+        {
+          "company": "Northern Indiana Public Service Company LLC",
+          "report_count": 5
         },
         {
           "company": "Montana-Dakota Utilities Co.",
@@ -322,14 +330,91 @@
         {
           "company": "Piedmont Natural Gas Company, Inc.",
           "report_count": 4
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Fuel & purchased-power cost recovery",
+      "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
+      "keywords": [
+        "fuel cost",
+        "fuel adjustment",
+        "fuel factor",
+        "fuel clause",
+        "fuel reconciliation",
+        "fuel expense",
+        "fuel recovery",
+        "fuel procurement",
+        "fuel rider",
+        "fuel forecast",
+        "fuel contract",
+        "fuel storage",
+        "fuel retention",
+        "fuel retainage",
+        "fuel mechanism",
+        "auxiliary fuel",
+        "purchased power",
+        "purchased-power",
+        "power cost adjustment",
+        "power cost update",
+        "net power cost",
+        "deferred energy",
+        "energy balancing account",
+        "energy resource recovery account",
+        "erra compliance",
+        "erra reasonableness",
+        "gas cost recovery",
+        "gas cost adjustment",
+        "energy cost recovery"
+      ],
+      "finding_count": 13,
+      "report_count": 136,
+      "example_titles": [
+        "Transportation Fuel Retention Percentage",
+        "Recovery of Fuel Contract Buyout Costs",
+        "Accounting for Fuel Storage and Handling",
+        "Auxiliary Fuel Costs in Nuclear Power Generation"
+      ],
+      "evidence_count": 84,
+      "evidence_report_count": 83,
+      "by_year": {
+        "2005": 2,
+        "2010": 2,
+        "2012": 2,
+        "2013": 2,
+        "2014": 1,
+        "2015": 1,
+        "2016": 2,
+        "2018": 5,
+        "2019": 1,
+        "2020": 3,
+        "2021": 7,
+        "2022": 7,
+        "2023": 6,
+        "2024": 25,
+        "2025": 47,
+        "2026": 11
+      },
+      "top_companies": [
         {
           "company": "Union Electric Company d/b/a Ameren Missouri",
-          "report_count": 4
+          "report_count": 8
+        },
+        {
+          "company": "Rocky Mountain Power (PacifiCorp)",
+          "report_count": 7
         },
         {
           "company": "Duke Energy Indiana, LLC",
-          "report_count": 3
+          "report_count": 6
+        },
+        {
+          "company": "Northern Indiana Public Service Company LLC",
+          "report_count": 6
+        },
+        {
+          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+          "report_count": 5
         }
       ]
     },
@@ -393,90 +478,6 @@
         {
           "company": "Ameren Illinois Company",
           "report_count": 3
-        }
-      ]
-    },
-    {
-      "theme": "Fuel & purchased-power cost recovery",
-      "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
-      "keywords": [
-        "fuel cost",
-        "fuel adjustment",
-        "fuel factor",
-        "fuel clause",
-        "fuel reconciliation",
-        "fuel expense",
-        "fuel recovery",
-        "fuel procurement",
-        "fuel rider",
-        "fuel forecast",
-        "fuel contract",
-        "fuel storage",
-        "fuel retention",
-        "fuel retainage",
-        "fuel mechanism",
-        "auxiliary fuel",
-        "purchased power",
-        "purchased-power",
-        "power cost adjustment",
-        "power cost update",
-        "net power cost",
-        "deferred energy",
-        "energy balancing account",
-        "energy resource recovery account",
-        "erra compliance",
-        "erra reasonableness",
-        "gas cost recovery",
-        "gas cost adjustment",
-        "energy cost recovery"
-      ],
-      "finding_count": 13,
-      "report_count": 122,
-      "example_titles": [
-        "Transportation Fuel Retention Percentage",
-        "Recovery of Fuel Contract Buyout Costs",
-        "Accounting for Fuel Storage and Handling",
-        "Auxiliary Fuel Costs in Nuclear Power Generation"
-      ],
-      "evidence_count": 77,
-      "evidence_report_count": 76,
-      "by_year": {
-        "2005": 2,
-        "2010": 2,
-        "2012": 2,
-        "2013": 2,
-        "2014": 1,
-        "2016": 1,
-        "2018": 4,
-        "2019": 1,
-        "2020": 3,
-        "2021": 7,
-        "2022": 6,
-        "2023": 6,
-        "2024": 21,
-        "2025": 43,
-        "2026": 9
-      },
-      "top_companies": [
-        {
-          "company": "Rocky Mountain Power (PacifiCorp)",
-          "report_count": 7
-        },
-        {
-          "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-          "report_count": 5
-        },
-        {
-          "company": "Duke Energy Progress, LLC",
-          "report_count": 5
-        },
-        {
-          "company": "Duke Energy Carolinas, LLC",
-          "report_count": 4
-        },
-        {
-          "company": "Dominion Energy South Carolina, Inc.",
-          "report_count": 4
         }
       ]
     },
@@ -886,15 +887,15 @@
         "compliance program"
       ],
       "finding_count": 29,
-      "report_count": 46,
+      "report_count": 48,
       "example_titles": [
         "Corporate Governance",
         "Cost Allocations and Affiliated Interests",
         "Governance And Management",
         "Rg&E."
       ],
-      "evidence_count": 8,
-      "evidence_report_count": 8,
+      "evidence_count": 10,
+      "evidence_report_count": 10,
       "by_year": {
         "2010": 1,
         "2012": 1,
@@ -907,7 +908,7 @@
         "2022": 1,
         "2023": 2,
         "2024": 5,
-        "2025": 7,
+        "2025": 9,
         "2026": 1
       },
       "top_companies": [
@@ -920,15 +921,15 @@
           "report_count": 1
         },
         {
+          "company": "Union Electric Company d/b/a Ameren Missouri",
+          "report_count": 1
+        },
+        {
           "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
           "report_count": 1
         },
         {
           "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
-          "report_count": 1
-        },
-        {
-          "company": "Public Service Company of Oklahoma",
           "report_count": 1
         }
       ]
@@ -950,26 +951,30 @@
         "securitization"
       ],
       "finding_count": 9,
-      "report_count": 40,
+      "report_count": 41,
       "example_titles": [
         "Electric Operations",
         "Wholesale Storm Damage Revenues",
         "Other Special Funds Related To Storm Damages",
         "Regulatory Assets"
       ],
-      "evidence_count": 31,
-      "evidence_report_count": 30,
+      "evidence_count": 32,
+      "evidence_report_count": 31,
       "by_year": {
         "2017": 6,
         "2022": 1,
         "2023": 3,
         "2024": 9,
         "2025": 14,
-        "2026": 5
+        "2026": 6
       },
       "top_companies": [
         {
           "company": "Georgia Power Company",
+          "report_count": 2
+        },
+        {
+          "company": "Duke Energy Indiana, LLC",
           "report_count": 2
         },
         {
@@ -982,10 +987,6 @@
         },
         {
           "company": "Appalachian Power Company and Wheeling Power Company",
-          "report_count": 2
-        },
-        {
-          "company": "Public Service Company of Oklahoma",
           "report_count": 2
         }
       ]
@@ -1336,25 +1337,29 @@
         "vehicle replacement"
       ],
       "finding_count": 17,
-      "report_count": 16,
+      "report_count": 18,
       "example_titles": [
         "Accounting for Materials and Supplies",
         "Auxiliary Fuel Costs in Nuclear Power Generation",
         "Purchasing and Materials Management",
         "Outside Services"
       ],
-      "evidence_count": 3,
-      "evidence_report_count": 3,
+      "evidence_count": 5,
+      "evidence_report_count": 5,
       "by_year": {
         "2020": 1,
         "2021": 1,
         "2022": 1,
         "2023": 2,
-        "2024": 3,
+        "2024": 4,
         "2025": 4,
-        "2026": 1
+        "2026": 2
       },
       "top_companies": [
+        {
+          "company": "Northern Indiana Public Service Company LLC",
+          "report_count": 3
+        },
         {
           "company": "Atlantic City Electric Company",
           "report_count": 1
@@ -1365,10 +1370,6 @@
         },
         {
           "company": "Duke Energy Progress, LLC",
-          "report_count": 1
-        },
-        {
-          "company": "Northern Indiana Public Service Company LLC",
           "report_count": 1
         },
         {
@@ -1756,5 +1757,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-18"
+  "generated_at": "2026-12-20"
 }
