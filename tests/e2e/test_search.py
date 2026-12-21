@@ -80,15 +80,17 @@ def test_no_match_shows_the_honest_empty_state(site_page):
     assert site_page.locator("#result-count").inner_text().startswith(f"{FERC_TOTAL} report")
 
 
-def test_queued_search_does_not_apply_to_another_tab(page_factory, site_url, site_browser):
-    """REGRESSION (2026-07-16, found in code review, reproduced here).
+def test_queued_search_carries_to_the_new_tab_with_its_finding_text(page_factory, site_url, site_browser):
+    """REGRESSION (2026-07-16, found in code review, reproduced here); updated
+    2026-12-18 when search started carrying across tabs.
 
     The debounced handler awaits a detail-file fetch, so a queued search can land
-    seconds later — after the user has switched tabs. It used to re-apply itself
-    to the NEW tab: State PUC Audits rendered 33 of its 82 reports with a phantom
-    "gas" chip while the search box read empty, and because the awaited details
-    belonged to the OLD collection the query silently degraded to index-only
-    matching. Throttling the detail fetch makes the window deterministic.
+    after the user has switched tabs. It once re-applied itself to the NEW tab
+    with the OLD tab's finding text (index-only matching) behind a phantom chip
+    while the box read empty. Search now carries by design, so the contract is:
+    the box, the chip and the results all agree, and the new tab's own finding
+    text was loaded before filtering. Throttling the fetch makes the window
+    deterministic.
     """
     site_page = page_factory()
     site_page.route(
@@ -101,13 +103,15 @@ def test_queued_search_does_not_apply_to_another_tab(page_factory, site_url, sit
     site_page.fill(".hero .search-input", "gas")
     site_page.wait_for_timeout(200)          # past the 150ms debounce, inside the fetch
     site_page.click('[data-collection="state_audit"]')
-    site_page.wait_for_timeout(2500)         # let any stale run land
+    site_page.wait_for_timeout(4000)         # let both throttled fetches land
 
-    total = site_page.evaluate("state.reports.filter(r=>r.collection==='state_audit').length")
     assert site_page.evaluate("document.querySelector('.tab[aria-selected=\"true\"]').dataset.collection") == "state_audit"
-    assert site_page.input_value(".hero .search-input") == ""
-    assert site_page.locator(".active-chip").count() == 0, "a phantom search chip survived the tab switch"
-    assert site_page.locator("#result-count").inner_text().startswith(f"{total} report")
+    assert site_page.input_value(".hero .search-input") == "gas"
+    assert site_page.evaluate("state.filters.search") == "gas"
+    assert site_page.evaluate("!!state.details.state_audit"), "filtered before this tab's finding text loaded"
+    expected = site_page.evaluate("state.reports.filter(matches).length")
+    assert site_page.locator("#result-count").inner_text().startswith(f"{expected} report")
+    assert site_page.locator(".active-chip", has_text="gas").count() == 1
 
 
 def test_reset_cancels_a_queued_search(page_factory):
