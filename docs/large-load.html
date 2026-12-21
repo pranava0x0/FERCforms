@@ -24,7 +24,11 @@
       <div><label for="ll-date">Documents issued through</label><input id="ll-date" type="date" required disabled></div>
       <button class="btn-secondary" type="submit" disabled>Apply filters</button><button class="btn-secondary" id="ll-reset" type="button" disabled>Reset filters</button>
     </form>
-    <p id="ll-status" role="status">Loading source-checked terms…</p><p id="ll-error" role="alert" hidden></p>
+    <details class="ll-grid"><summary>Compare terms across utilities</summary>
+      <p class="citation-note">Each cell counts held entries for a utility and term, with the newest document date and that entry’s original role. It follows the date and role filters. Select a cell to show those entries. A dash means none held here, not that no term exists.</p>
+      <div class="ll-grid-scroll" tabindex="0" role="region" aria-label="Terms by utility"><table id="ll-matrix"><caption id="ll-matrix-note"></caption><thead></thead><tbody></tbody></table></div>
+    </details>
+    <p tabindex="-1" id="ll-status" role="status">Loading source-checked terms…</p><p id="ll-error" role="alert" hidden></p>
     <div class="brief-actions"><button id="ll-export" class="btn-secondary" disabled>Export selected evidence CSV</button><a class="btn-secondary" href="large-load-methodology.md">Coverage and refresh method</a></div>
     <p class="citation-note">Entries retain their original speaker and role. An adopted recommendation includes a separate commission passage. “Procedural direction” concerns the proceeding, not adoption of a tariff amount.</p>
     <ol id="timeline" aria-label="Large-load terms in document-date order"></ol>
