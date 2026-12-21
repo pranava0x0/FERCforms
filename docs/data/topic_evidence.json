@@ -61,10 +61,10 @@
   },
   "2026-06-30_duke-energy-indiana_in-38707-fac148": {
     "id": "2026-06-30_duke-energy-indiana_in-38707-fac148",
-    "source_url": "https://www.in.gov/iurc/files/ord_38707FAC148_063026.pdf",
+    "source_url": "https://secure.in.gov/iurc/files/ord_38707FAC148_063026.pdf",
     "pdf_sha256": "1a7b615dca14d0f0dfb8e3da9fc270aa85cc4468fdcae58f2a927ce5909a5e6d",
     "page_count": 13,
-    "captured_at": "2026-12-20",
+    "captured_at": "2026-12-18",
     "document_label": "Document excerpt",
     "excerpts": [
       {
@@ -237,10 +237,10 @@
   },
   "2026-04-29_northern-indiana-public-service_in-38706-fac150": {
     "id": "2026-04-29_northern-indiana-public-service_in-38706-fac150",
-    "source_url": "https://www.in.gov/iurc/files/ord_38706FAC150_042926.pdf",
+    "source_url": "https://secure.in.gov/iurc/files/ord_38706FAC150_042926.pdf",
     "pdf_sha256": "c184ae3c84b713016975972a2002428b02bba1af4c6e0b240f7a255fb246a0c5",
     "page_count": 19,
-    "captured_at": "2026-12-20",
+    "captured_at": "2026-12-18",
     "document_label": "Document excerpt",
     "excerpts": [
       {
@@ -406,6 +406,28 @@
         "keyword": "storm damage",
         "quote": "50 See Case No. 2025-00291, Electronic Application of Kentucky Power Company for an Order \nApproving Accounting Practices to Establish a Regulatory Asset Related to the Extraordinary Expenses \nIncurred by Kentucky Power Company in Connection with Several Severe Storms from February Through \nMay 2025 (Ky. PSC Oct. 30, 2025), Order at 8, denying deferral of storm damage expenses; and Case No. \n2025-00031, Electronic Application of Kentucky Power Company for an Order Approving Accounting \nPractices to Establish a Regulatory Asset Related to the Extraordinary Expenses Incurred by Kentucky \nPower Company in Connection with the January 5, 2025 and February 15, 2025 Major Event Storms (Ky. \nPSC Mar. 31, 2025), Order at 8, which limited deferral of storm expenses to costs over $1.1 million.",
         "pdf_page": 12
+      }
+    ]
+  },
+  "2026-02-25_aes-indiana_in-38703-fac150": {
+    "id": "2026-02-25_aes-indiana_in-38703-fac150",
+    "source_url": "https://www.in.gov/iurc/files/ord_38703FAC150_022526.pdf",
+    "pdf_sha256": "d3430d08aef88ef0b73050a30e61f8622270b9876c39a017535413d0fa754db4",
+    "page_count": 12,
+    "captured_at": "2026-12-18",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "A. \nEfforts to Acquire Fuel. Alexander Dickerson, Director, Trading and \nAsset Management, explained Applicant’s participation in the Midcontinent Independent System \nOperator (“MISO”) Open Access Transmission and Energy Markets Tariff, the projected fuel \nrelated MISO costs for the Forecast Period, and the true-up of fuel-related MISO costs and \nrevenues during August through October 2025 (“Historical Period”). Mr. Dickerson also testified \nabout the customer benefits from AES Indiana’s participation in MISO, where resources are \ncentrally dispatched by MISO using simultaneous co-optimization.",
+        "pdf_page": 2
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel cost",
+        "quote": "AES Indiana presented substantial evidence regarding its unit commitment decision-\nmaking process that shows AES Indiana considers both short-term and long-term vantage points. \nWhile economics do not capture all the reasons for unit commitment, we find the modeling will \nhelp AES Indiana support its decision-making. We further find that price risk, reliability, and \noperational needs are also reasonably factored into AES Indiana’s decision process. Summer and \nwinter periods create different challenges, including the potential for high price events that prompt \nunit commitment decisions to consider more than purely economic factors. Accordingly, \nsubstantial evidence demonstrates, and we find, that AES Indiana’s Petersburg unit commitment \ndecisions during the Historical Period were reasonably based on forward market price values at \nthe time the decisions were made and reasonably considered noneconomic factors. We further find \nthe inclusion of firm transportation costs and fuel management software costs incurred by AES \nIndiana to be reasonable. The record shows AES Indiana works to prudently reserve firm \ntransportation capacity to ensure its natural gas-fired units have reliable gas service. The record \nfurther shows AES Indiana looks for opportunities to work with third-party marketers to release \ncapacity where practicable to achieve additional value for customers. To the extent AES Indiana \nis able to achieve additional monetary value from releasing capacity, such revenues flow through \nthe FAC to offset other fuel costs.",
+        "pdf_page": 6
       }
     ]
   },
@@ -3850,6 +3872,22 @@
         "keyword": "tariff",
         "quote": "1 100,008 Dth is currently the maximum capacity KRGT will provide, using line pack on its pipeline. \n2 Peak hour contract costs have also been the subject of PSC consideration in Docket No. 17-057-09, Application of \nDominion Energy Utah to Make Tariff Modifications to Charge Transportation Customers for Peak Hour Services.  \n3 See DEU Direct Testimony of Schwarzenbach at lines 212-215.",
         "pdf_page": 2
+      }
+    ]
+  },
+  "2018-05-31_hawaiian-electric-companies_hi-decoupling-rba-order-35493": {
+    "id": "2018-05-31_hawaiian-electric-companies_hi-decoupling-rba-order-35493",
+    "source_url": "https://puc.hawaii.gov/wp-content/uploads/2018/09/09-Order-No.-35493-Approving-Tariff-Transmittals-18-01-18-02-18-03-As-Amended_31MAY2018.pdf",
+    "pdf_sha256": "8622576b8b4284c981b218a4d84bb3ccb955feb97de1d044268e6343dce19ea1",
+    "page_count": 22,
+    "captured_at": "2026-12-18",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "Upon review, the commission also finds that the proposed \ntariff sheets providing tables showing the identification and \nderivation of effective target revenues^® are responsive to the \ncommission's directives, are reasonable, and should be approved.",
+        "pdf_page": 17
       }
     ]
   },

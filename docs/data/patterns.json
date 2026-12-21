@@ -1,12 +1,12 @@
 {
-  "report_count": 599,
+  "report_count": 607,
   "finding_count": 872,
   "other_matter_count": 11,
   "recommendation_count": 2158,
   "by_industry": {
-    "electric": 407,
+    "electric": 414,
     "unknown": 94,
-    "gas": 79,
+    "gas": 80,
     "oil": 18,
     "other": 1
   },
@@ -15,20 +15,20 @@
     "2010": 3,
     "2011": 2,
     "2012": 3,
-    "2013": 6,
+    "2013": 7,
     "2014": 6,
     "2015": 12,
     "2016": 17,
     "2017": 13,
-    "2018": 24,
+    "2018": 26,
     "2019": 18,
     "2020": 19,
-    "2021": 24,
+    "2021": 25,
     "2022": 27,
     "2023": 40,
-    "2024": 77,
+    "2024": 79,
     "2025": 126,
-    "2026": 53
+    "2026": 55
   },
   "by_function": {
     "transmission": 72,
@@ -78,7 +78,7 @@
     },
     {
       "jurisdiction": "IN",
-      "report_count": 18,
+      "report_count": 19,
       "finding_count": 0
     },
     {
@@ -212,6 +212,11 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "NM",
+      "report_count": 3,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "RI",
       "report_count": 3,
       "finding_count": 0
@@ -222,12 +227,22 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "AL",
+      "report_count": 3,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "CO",
       "report_count": 3,
       "finding_count": 0
     },
     {
       "jurisdiction": "KS",
+      "report_count": 3,
+      "finding_count": 0
+    },
+    {
+      "jurisdiction": "HI",
       "report_count": 3,
       "finding_count": 0
     },
@@ -247,32 +262,17 @@
       "finding_count": 0
     },
     {
+      "jurisdiction": "NV",
+      "report_count": 2,
+      "finding_count": 0
+    },
+    {
       "jurisdiction": "ME",
       "report_count": 2,
       "finding_count": 0
     },
     {
       "jurisdiction": "IA",
-      "report_count": 1,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "NM",
-      "report_count": 1,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "AL",
-      "report_count": 1,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "HI",
-      "report_count": 1,
-      "finding_count": 0
-    },
-    {
-      "jurisdiction": "NV",
       "report_count": 1,
       "finding_count": 0
     }
@@ -285,22 +285,22 @@
         "tariff"
       ],
       "finding_count": 51,
-      "report_count": 141,
+      "report_count": 145,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
         "Creditworthiness Standards",
         "Customer Service (continued)"
       ],
-      "evidence_count": 104,
-      "evidence_report_count": 104,
+      "evidence_count": 106,
+      "evidence_report_count": 106,
       "by_year": {
         "2011": 1,
         "2012": 1,
-        "2013": 3,
+        "2013": 4,
         "2016": 6,
         "2017": 1,
-        "2018": 8,
+        "2018": 10,
         "2019": 3,
         "2020": 5,
         "2021": 5,
@@ -308,7 +308,7 @@
         "2023": 8,
         "2024": 25,
         "2025": 39,
-        "2026": 17
+        "2026": 18
       },
       "top_companies": [
         {
@@ -368,15 +368,15 @@
         "energy cost recovery"
       ],
       "finding_count": 13,
-      "report_count": 136,
+      "report_count": 138,
       "example_titles": [
         "Transportation Fuel Retention Percentage",
         "Recovery of Fuel Contract Buyout Costs",
         "Accounting for Fuel Storage and Handling",
         "Auxiliary Fuel Costs in Nuclear Power Generation"
       ],
-      "evidence_count": 84,
-      "evidence_report_count": 83,
+      "evidence_count": 85,
+      "evidence_report_count": 84,
       "by_year": {
         "2005": 2,
         "2010": 2,
@@ -391,9 +391,9 @@
         "2021": 7,
         "2022": 7,
         "2023": 6,
-        "2024": 25,
+        "2024": 26,
         "2025": 47,
-        "2026": 11
+        "2026": 12
       },
       "top_companies": [
         {
@@ -1757,5 +1757,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-20"
+  "generated_at": "2026-12-21"
 }

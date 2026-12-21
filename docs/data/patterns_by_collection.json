@@ -1095,7 +1095,7 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-12-20"
+    "generated_at": "2026-12-21"
   },
   "prudence_review": {
     "report_count": 50,
@@ -2018,7 +2018,7 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-20"
+    "generated_at": "2026-12-21"
   },
   "state_audit": {
     "report_count": 113,
@@ -3171,16 +3171,16 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-20"
+    "generated_at": "2026-12-21"
   },
   "state_rate_case": {
-    "report_count": 220,
+    "report_count": 227,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 195,
-      "gas": 21,
+      "electric": 201,
+      "gas": 22,
       "unknown": 4
     },
     "by_year": {
@@ -3188,19 +3188,19 @@
       "2010": 2,
       "2011": 1,
       "2012": 2,
-      "2013": 4,
+      "2013": 5,
       "2014": 2,
       "2016": 1,
       "2017": 1,
-      "2018": 4,
+      "2018": 6,
       "2019": 4,
       "2020": 3,
-      "2021": 7,
+      "2021": 8,
       "2022": 8,
       "2023": 14,
-      "2024": 41,
+      "2024": 42,
       "2025": 74,
-      "2026": 23
+      "2026": 25
     },
     "by_function": {},
     "by_jurisdiction": [
@@ -3211,7 +3211,7 @@
       },
       {
         "jurisdiction": "IN",
-        "report_count": 17,
+        "report_count": 18,
         "finding_count": 0
       },
       {
@@ -3335,12 +3335,22 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "NM",
+        "report_count": 3,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "WV",
         "report_count": 3,
         "finding_count": 0
       },
       {
         "jurisdiction": "CO",
+        "report_count": 3,
+        "finding_count": 0
+      },
+      {
+        "jurisdiction": "HI",
         "report_count": 3,
         "finding_count": 0
       },
@@ -3385,27 +3395,17 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "IA",
-        "report_count": 1,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "NM",
-        "report_count": 1,
+        "jurisdiction": "NV",
+        "report_count": 2,
         "finding_count": 0
       },
       {
         "jurisdiction": "AL",
-        "report_count": 1,
+        "report_count": 2,
         "finding_count": 0
       },
       {
-        "jurisdiction": "HI",
-        "report_count": 1,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "NV",
+        "jurisdiction": "IA",
         "report_count": 1,
         "finding_count": 0
       },
@@ -3416,6 +3416,55 @@
       }
     ],
     "themes": [
+      {
+        "theme": "Tariff administration & oversight",
+        "description": "Not following the utility's own FERC-approved tariff.",
+        "keywords": [
+          "tariff"
+        ],
+        "finding_count": 0,
+        "report_count": 89,
+        "example_titles": [],
+        "evidence_count": 79,
+        "evidence_report_count": 79,
+        "by_year": {
+          "2011": 1,
+          "2012": 1,
+          "2013": 3,
+          "2016": 1,
+          "2018": 3,
+          "2019": 2,
+          "2020": 1,
+          "2021": 3,
+          "2022": 3,
+          "2023": 4,
+          "2024": 17,
+          "2025": 25,
+          "2026": 16
+        },
+        "top_companies": [
+          {
+            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
+            "report_count": 7
+          },
+          {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 7
+          },
+          {
+            "company": "Northern Indiana Public Service Company LLC",
+            "report_count": 5
+          },
+          {
+            "company": "Montana-Dakota Utilities Co.",
+            "report_count": 5
+          },
+          {
+            "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
+            "report_count": 3
+          }
+        ]
+      },
       {
         "theme": "Fuel & purchased-power cost recovery",
         "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
@@ -3451,10 +3500,10 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 86,
+        "report_count": 87,
         "example_titles": [],
-        "evidence_count": 64,
-        "evidence_report_count": 64,
+        "evidence_count": 65,
+        "evidence_report_count": 65,
         "by_year": {
           "2005": 2,
           "2010": 1,
@@ -3470,7 +3519,7 @@
           "2023": 3,
           "2024": 16,
           "2025": 32,
-          "2026": 6
+          "2026": 7
         },
         "top_companies": [
           {
@@ -3492,55 +3541,6 @@
           {
             "company": "Rocky Mountain Power (PacifiCorp)",
             "report_count": 4
-          }
-        ]
-      },
-      {
-        "theme": "Tariff administration & oversight",
-        "description": "Not following the utility's own FERC-approved tariff.",
-        "keywords": [
-          "tariff"
-        ],
-        "finding_count": 0,
-        "report_count": 85,
-        "example_titles": [],
-        "evidence_count": 77,
-        "evidence_report_count": 77,
-        "by_year": {
-          "2011": 1,
-          "2012": 1,
-          "2013": 2,
-          "2016": 1,
-          "2018": 1,
-          "2019": 2,
-          "2020": 1,
-          "2021": 3,
-          "2022": 3,
-          "2023": 4,
-          "2024": 17,
-          "2025": 25,
-          "2026": 15
-        },
-        "top_companies": [
-          {
-            "company": "Virginia Electric and Power Company (Dominion Energy Virginia)",
-            "report_count": 7
-          },
-          {
-            "company": "Duke Energy Indiana, LLC",
-            "report_count": 7
-          },
-          {
-            "company": "Northern Indiana Public Service Company LLC",
-            "report_count": 5
-          },
-          {
-            "company": "Montana-Dakota Utilities Co.",
-            "report_count": 5
-          },
-          {
-            "company": "PacifiCorp d/b/a Pacific Power",
-            "report_count": 3
           }
         ]
       },
@@ -4389,19 +4389,20 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-20"
+    "generated_at": "2026-12-21"
   },
   "state_reference": {
-    "report_count": 89,
+    "report_count": 90,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
       "unknown": 84,
-      "electric": 4,
+      "electric": 5,
       "other": 1
     },
     "by_year": {
+      "2024": 1,
       "2025": 1,
       "2026": 4
     },
@@ -4468,6 +4469,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "AL",
+        "report_count": 1,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "WI",
         "report_count": 1,
         "finding_count": 0
@@ -4512,9 +4518,58 @@
             "report_count": 1
           }
         ]
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
+        "keywords": [
+          "fuel cost",
+          "fuel adjustment",
+          "fuel factor",
+          "fuel clause",
+          "fuel reconciliation",
+          "fuel expense",
+          "fuel recovery",
+          "fuel procurement",
+          "fuel rider",
+          "fuel forecast",
+          "fuel contract",
+          "fuel storage",
+          "fuel retention",
+          "fuel retainage",
+          "fuel mechanism",
+          "auxiliary fuel",
+          "purchased power",
+          "purchased-power",
+          "power cost adjustment",
+          "power cost update",
+          "net power cost",
+          "deferred energy",
+          "energy balancing account",
+          "energy resource recovery account",
+          "erra compliance",
+          "erra reasonableness",
+          "gas cost recovery",
+          "gas cost adjustment",
+          "energy cost recovery"
+        ],
+        "finding_count": 0,
+        "report_count": 1,
+        "example_titles": [],
+        "evidence_count": 0,
+        "evidence_report_count": 0,
+        "by_year": {
+          "2024": 1
+        },
+        "top_companies": [
+          {
+            "company": "Alabama Power Company",
+            "report_count": 1
+          }
+        ]
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-20"
+    "generated_at": "2026-12-21"
   }
 }
