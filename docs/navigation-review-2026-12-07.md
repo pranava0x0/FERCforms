@@ -38,3 +38,25 @@ First report (0), newest report's source (1), shared finding links (0), topic, s
 7. A source column in the ledger.
 
 **Not measured:** real devices, iOS Safari, screen readers, whether official links resolve, human reading time, and the case-brief and About pages.
+
+## Follow-up, 2026-12-18: the three High items
+
+Re-measured with the same script and settle time, before (`origin/main` 4e9aa03) and after on the same day. Raw numbers: [navigation-review-2026-12-18.json](navigation-review-2026-12-18.json). New task keys end in `_link`, `_select` or `_carry`; the original tasks keep their old paths so the two stay comparable. On `main` the new paths fail, because there is no match link or Topic select and a tab switch clears the search and jurisdiction.
+
+| Change | Task | Before (mobile / tablet / desktop) | After |
+| --- | --- | --- | --- |
+| Search, jurisdiction and company carry across tabs; each tab shows its match count while one is active; an empty tab names the tabs that do match | Dominion across 3 collections | 8 / 8 / 8 | 4 / 4 / 4 |
+| | All Virginia documents (2 collections) | 14 / 12 / 6 | 8 / 7 / 4 |
+| A search names the first matching finding on the collapsed card and links to it | Membership-dues finding and its source | 11 / 7 / 7 | 6 / 4 / 4 |
+| Topic select beside Jurisdiction | Membership-dues topic and first report | 16 / 6 / 4 | 8 / 5 / 2 |
+| Topic list is vertical below 1024 px (names and plain counts; descriptions and bars hidden) | Same task, old path through the list | 16 / 6 / 4 | 7 / 4 / 4 |
+
+On phones the vertical list (7) now beats the select (8), because the Filters button sits two swipes down. The old keyword path on desktop went from 7 to 8, because the match line makes each card a little taller; the new link path is 4.
+
+**Kept:** collection keys and labels on every card; other collections' finding text loads only once a search runs; per-tab facets (year, topic, form and so on) still reset on a tab switch; topic counts are plain document counts, with the "not a finding of noncompliance" note beside the select.
+
+**Not done:** a single "All" scope listing every collection in one stream.
+
+## Follow-up, 2026-12-19: shorter phone header and simpler controls
+
+At 375×812, short tab labels in three columns fit the five tabs in two rows instead of three (each still 44 px or taller). The page title is hidden visually because the header already names the site, but screen readers still read it. The trust line uses a short date. The first report moved from 491 px to 384 px (0.60 → 0.47 screens), and keyword → matched finding went from 6 to 4 steps on phones. First paint no longer requests `patterns.json`: it was used only for the document total, which is now summed from `meta.json`. The Topic dropdown now looks like Jurisdiction, with a 44 px target and a shorter caution. An empty tab reads "Nothing in this tab. Found in: …", and a tab with no matches drops its outlined count. Tablet and desktop layouts did not change.

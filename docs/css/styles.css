@@ -260,6 +260,11 @@ a:hover { color: var(--accent-hover); }
   text-align: center;
 }
 .tab[aria-selected="true"] .tab-count { color: var(--accent-hover); background: var(--surface); }
+/* Count of documents matching a carried search/jurisdiction/company: outlined so
+   it doesn't read as the tab's total. */
+.tab-count.is-match { box-shadow: inset 0 0 0 1px var(--accent-line); }
+/* A tab with no matches recedes so the ones worth opening stand out. */
+.tab.no-match:not([aria-selected="true"]) .tab-count { box-shadow: none; }
 
 /* ---------- KPI strip ---------- */
 .kpi-strip {
@@ -562,6 +567,11 @@ a:hover { color: var(--accent-hover); }
   color: var(--text);
 }
 .facet-note { margin: 6px 0 0; font-size: 11px; color: var(--text-muted); }
+/* Search hit inside a collapsed card: which finding matched, linked. */
+.match-line { margin: 6px 0 0; font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
+.match-link { color: var(--accent-hover); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; display: inline-block; min-height: 24px; padding: 2px 0; }
+.match-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
 /* Company names are long — let their chips wrap instead of overflowing the rail. */
 #company-options .filter-chip { white-space: normal; text-align: left; }
 
@@ -1107,16 +1117,13 @@ a:hover { color: var(--accent-hover); }
      pass on the state_audit tab. minmax(0, 1fr) is what the desktop 2-column
      rule above already uses for exactly this reason. */
   .layout { grid-template-columns: minmax(0, 1fr); }
-  /* Patterns become a horizontal swipe rail so trends stay one compact row, not a tall stack. */
-  .patterns-rail {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 230px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-  .patterns-rail > li { scroll-snap-align: start; }
+  /* Patterns stack as a single vertical list on touch layouts: the old sideways
+     rail cost up to 10 horizontal swipes to reach a topic on a phone
+     (navigation review 2026-12-07). Descriptions and bars are dropped so each
+     row stays compact; the name and plain count remain. */
+  .patterns-rail { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .patterns-rail .pattern-desc,
+  .patterns-rail .pattern-track { display: none; }
   .filters {
     position: fixed;
     inset: auto 0 0 0;
@@ -1290,7 +1297,7 @@ a:hover { color: var(--accent-hover); }
 
 .topic-evidence h3 { font-size: 14px; overflow-wrap: anywhere; }
 
-#jurisdiction { width: 100%; min-height: 44px; padding: 8px; font: inherit; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface); }
+#jurisdiction, #topic { width: 100%; min-height: 44px; padding: 8px; font: inherit; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--surface); }
 
 /* Reports come before optional collection summaries. */
 .site-tools { display:flex; align-items:center; gap:12px; }
@@ -1305,8 +1312,15 @@ a:hover { color: var(--accent-hover); }
   .tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; }
   .tab { min-width:0; white-space:normal; justify-content:space-between; text-align:left; padding:8px 10px; border-radius:6px; }
 }
+.tab-short { display:none; }
 @media(max-width:639px) {
-  .tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  /* Shorter area above the results (navigation review 2026-12-07): short tab
+     labels in three columns fit five tabs in two rows instead of three, and
+     the page title is left to screen readers because the header names the site. */
+  .tabs { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .tab { padding:6px 8px; font-size:14px; }
+  .tab-short { display:inline; }
+  .tab-label, .hero-title { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .brand-mark { display:none; }
   .brand-text strong { font-size:16px; }
   .site-tools { gap:6px; }

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/transmission.css">
 <script>try{const t=localStorage.getItem('ferc-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 <script type="module" src="js/transmission-accounts.mjs"></script>
-<style>.tx-controls label{max-width:100%}.tx-controls select{max-width:100%}#account-chart{width:100%;min-width:650px;display:block}#account-chart text{fill:var(--text-muted);font:14px var(--font-sans)}#account-chart .grid{stroke:var(--rule)}#account-chart rect{fill:var(--cat-1)}#account-chart .negative{fill:var(--cat-4)}#account-panel{scroll-margin-top:150px}@media(max-width:1100px){#account-chart text{font-size:22px}}</style>
+<style>.tx-controls label{max-width:100%}.tx-controls select{max-width:100%}#account-chart{width:100%;min-width:650px;display:block}#account-chart text{fill:var(--text-muted);font:14px var(--font-sans)}#account-chart .grid{stroke:var(--rule)}#account-chart rect{fill:var(--cat-1)}#account-chart .negative{fill:var(--cat-4)}#account-panel,#rank-panel,#compare-panel{scroll-margin-top:150px}.tx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}#rank-table td:nth-child(2),#rank-table th:nth-child(2){text-align:left;min-width:200px}.tx-link-btn{font:inherit;background:none;border:0;padding:0;min-height:44px;color:var(--accent);text-decoration:underline;cursor:pointer;text-align:left;white-space:normal}@media(max-width:1100px){#account-chart text{font-size:22px}}</style>
 </head><body>
 <a class="skip-link" href="#account-panel">Skip to accounts</a>
 <header class="site-header"><a href="index.html" class="tx-home">FERC Document Analysis</a><nav aria-label="Tools"><a href="transmission.html">Transmission</a><a href="large-load.html">Large loads</a><button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" type="button">◐</button></nav></header>
@@ -21,6 +21,21 @@
 <div class="tx-table-scroll" tabindex="0" role="region" aria-label="Account values and filing details"><table id="values"><caption>Exact nominal dollars. A dash means unreported or unavailable. Shares are rounded to one decimal. Source totals are not forced to equal available components.</caption><thead></thead><tbody></tbody></table></div>
 <p id="filing-note" class="tx-note">Select a utility for filing identifiers, acceptance dates, footnote indicators and reconciliation differences.</p>
 <a href="data/transmission_accounts.csv" download>Download utility and account CSV</a>
+</section>
+<section class="tx-panel" id="rank-panel" hidden aria-labelledby="rank-heading">
+<h2 id="rank-heading">Which utilities reported the most?</h2>
+<p class="tx-note">Ranks utilities by the account selected above, in one year, by reported nominal dollars. Only filings with a value for that account appear. A large addition is not a finding of wrongdoing, a cost per customer or a project. Share is of the utility’s own reported total.</p>
+<div class="tx-controls"><label>Year<select id="rank-year"></select></label><button id="rank-load" class="btn-secondary" type="button">Show utility rankings</button></div>
+<p id="rank-status" role="status"></p>
+<div class="tx-table-scroll" tabindex="0" role="region" aria-label="Utility rankings" hidden id="rank-scroll"><table id="rank-table"><caption id="rank-caption"></caption><thead><tr><th scope="col">Rank</th><th scope="col">Utility</th><th scope="col">Account additions ($)</th><th scope="col">Reported total ($)</th><th scope="col">Share of own total</th><th scope="col">Filing ID</th></tr></thead><tbody></tbody></table></div>
+<div class="tx-actions"><button id="rank-more" class="btn-secondary" type="button" hidden>Show all utilities</button><button id="rank-export" class="btn-secondary" type="button" hidden>Download this ranking (CSV)</button></div>
+</section>
+<section class="tx-panel" id="compare-panel" hidden aria-labelledby="compare-heading">
+<h2 id="compare-heading">Compare utilities side by side</h2>
+<p class="tx-note">Pick up to three utilities. Values are for the account selected above. A dash means no matching filing or no reported value, not zero. Utilities file under different accounting practices; differences need the filings to explain.</p>
+<div class="tx-controls"><label>First utility<select id="compare-1"><option value="">None</option></select></label><label>Second utility<select id="compare-2"><option value="">None</option></select></label><label>Third utility<select id="compare-3"><option value="">None</option></select></label></div>
+<p id="compare-status" role="status"></p>
+<div class="tx-table-scroll" tabindex="0" role="region" aria-label="Utility comparison" hidden id="compare-scroll"><table id="compare-table"><caption>Exact nominal dollars, with each utility’s share of its own reported total in parentheses.</caption><thead></thead><tbody></tbody></table></div>
 </section>
 <section class="tx-method"><h2>What these records can tell us</h2><p>These are transmission plant additions from FERC dataset 44, using the latest matching filing per CID and year. A later filing with no matching transmission facts cannot be detected here. A utility with a missing total is excluded from aggregate shares; its available account facts remain visible in the utility view.</p><p>Filing footnotes are not supplied by this dataset. A marked value requires reading the complete filing. The difference column subtracts all available components from the reported total; missing accounts can explain a gap. Zero difference is not proof of complete reporting.</p><p id="provenance"></p><a id="source">Open the official dataset and filing guidance</a><p><a href="transmission-methodology.md">Methods and refresh commands</a> · <a href="baaja-tool-assessment.md">BAAJA provisions: tools and data gaps</a></p></section>
 <footer class="tx-footer"><a href="transmission.html">Back to transmission trends</a><a href="large-load.html">Large-load cost allocation</a></footer>
