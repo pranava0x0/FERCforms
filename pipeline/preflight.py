@@ -40,15 +40,39 @@ MAX_FLAGS = 100
 ENGINE_VERSION = "preflight-1"
 PDF_TIMEOUT_SECONDS = 45.0
 PDF_CPU_SECONDS = 40
+# One question per catalog topic. Each names the checks that recur in held FERC
+# audit findings for that topic (see docs/audit-failure-patterns.md, generated
+# by pipeline.failure_patterns). They are prompts for a reviewer, not findings.
 QUESTIONS = {
-    "Affiliate / intercompany transactions": "What supporting records explain the affiliate transaction and allocation method described here?",
-    "Fuel & purchased-power cost recovery": "What records support the fuel or purchased-power costs and recovery treatment described here?",
-    "Cost of service & rates": "What evidence supports the cost allocation, rate treatment, or customer-class effects described here?",
-    "Capitalization vs. expense": "What records support the capitalization or expense treatment described here?",
-    "Form reporting (Form No. 1/2/6, Page 700)": "What reconciliation and source records support the form reporting described here?",
-    "Storm cost recovery & securitization": "What records support the storm costs, financing assumptions, and recovery conditions described here?",
-    "Accounting misclassification": "What source records and accounting explanation support the recorded treatment described here?",
-    "AFUDC / cost of capital": "What calculation and supporting records explain the AFUDC or cost-of-capital treatment described here?",
+    "Accounting misclassification": "Which account is each cost or revenue described here recorded to, and what account definition and written procedure support that choice? Audit findings often involve settlements, lobbying, administrative and general costs, and AFUDC.",
+    "AFUDC / cost of capital": "How was the AFUDC rate here calculated, including the short-term debt and construction balances used, the accrual start and stop dates, and the compounding period? What records show it stays within the Commission's formula?",
+    "Tariff administration & oversight": "Which tariff provision governs the charge, credit, or service described here, and what records show it was applied as filed? Audit findings often involve reservation charge credits, penalty crediting, and unfiled agreements.",
+    "Informational postings": "Where and when was the information described here posted, and what records show the posting was complete and on time? Audit findings often involve OASIS capability, study metrics, and outage postings.",
+    "Depreciation": "Which Commission-approved depreciation rates and study support the depreciation described here, and when were they approved? How are asset retirement obligations and removal costs accounted for?",
+    "Affiliate / intercompany transactions": "What allocation method, pricing basis, and supporting agreements apply to the affiliate transaction described here, and how is it reported? Audit findings often involve service company allocations and associated-company reporting.",
+    "Membership dues & industry associations": "How are the membership dues described here split between lobbying and other activities, and to which accounts is each portion recorded?",
+    "Below-the-line costs (lobbying, charitable, etc.)": "What records show that lobbying, charitable, penalty, and other nonoperating costs connected to this passage are recorded below the line and excluded from rates?",
+    "Form reporting (Form No. 1/2/6, Page 700)": "What reconciliation ties the amounts described here to the books and to each form schedule, including affiliate and Page 700 schedules? Audit findings often involve omitted or incorrect schedule amounts.",
+    "Property & plant records": "What continuing property records, property unit listing, and overhead allocation support the plant amounts described here? How are retirements and completed construction recorded?",
+    "Creditworthiness": "Which tariff credit standards apply to the customer described here, and what records show they were applied?",
+    "Capitalization vs. expense": "What records and written policy support capitalizing or expensing the costs described here? Audit findings often involve overheads allocated to construction, minor items of property, and vegetation management.",
+    "Cost of service & rates": "What evidence supports the cost allocation, rate base, and return inputs described here? If a formula rate uses them, how are input errors found, corrected, and refunded?",
+    "Cybersecurity & physical security": "What assessments, controls, and records support the cyber or physical security measures described here?",
+    "Emergency preparedness & business continuity": "What plans, exercises, and follow-up records support the emergency preparedness or continuity measures described here?",
+    "Workforce, training & succession planning": "What staffing, training, and succession records support the workforce measures described here, and who is trained on the related procedures?",
+    "Internal audit & internal controls": "What internal controls, compliance monitoring, and internal-audit coverage apply to the process described here?",
+    "Information technology & systems": "What governance, budget, and project records support the information technology work described here, including how its costs are allocated?",
+    "Customer service & billing": "What performance data and billing-accuracy records support the customer service or billing practices described here?",
+    "Inventory, materials & fleet": "What inventory counts, materials records, and accounting support the materials, supplies, or fleet amounts described here?",
+    "Service reliability & vegetation management": "What reliability data and vegetation-management records support the measures described here, and how are their costs capitalized or expensed?",
+    "Gas safety & pipeline integrity": "What leak, corrosion, and integrity-management records support the gas safety measures described here?",
+    "Dividend policy & capital management": "What policy, approvals, and capital-structure records support the dividend or capital-management practice described here?",
+    "Fuel & purchased-power cost recovery": "What records support the fuel or purchased-power costs and recovery treatment described here, including contracts, retention quantities, and the accounts used?",
+    "Storm cost recovery & securitization": "What records support the storm costs, wholesale treatment, financing assumptions, and recovery conditions described here?",
+    "Income taxes & deferred income taxes": "What tax records and calculations support the income tax and accumulated deferred income tax amounts described here, including any excess deferred taxes and how they are returned to customers? Audit findings often involve income tax receivables and excess deferred taxes.",
+    "Regulatory assets & liabilities": "What Commission authorization supports recording the regulatory asset or liability described here, and what amortization period and accounts are used?",
+    "Merger & acquisition costs": "How are the merger or acquisition costs described here identified, tracked, and recorded, and what Commission authorization supports any recovery from customers? Audit findings often involve merger costs and related deferred taxes recorded in operating accounts.",
+    "Asset retirement obligations & decommissioning": "What records support recognizing and measuring the asset retirement obligation or decommissioning costs described here, and how are related trust funds and removal costs accounted for?",
 }
 
 
@@ -117,6 +141,16 @@ class ReviewItem(BaseModel):
     note: str = Field(default="", max_length=4000)
 
 
+class TopicHistory(BaseModel):
+    """Plain counts of eligible audit findings with a verified passage on one topic."""
+    model_config = ConfigDict(extra="forbid")
+    theme: str
+    findings: int = Field(ge=1)
+    audits: int = Field(ge=1)
+    first_issued: date
+    last_issued: date
+
+
 class Packet(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_version: int = Field(default=1, ge=1, le=1)
@@ -130,6 +164,7 @@ class Packet(BaseModel):
     documents: list[CatalogDocument]
     evidence: list[SourceEvidence]
     items: list[ReviewItem] = Field(max_length=MAX_FLAGS)
+    audit_history: list[TopicHistory] = Field(default_factory=list)
 
 
 def _pdf_worker(data: bytes, max_pages: int, connection: Connection) -> None:
@@ -295,10 +330,24 @@ def segments(page: DraftPage) -> list[DraftCitation]:
 
 def rules_version(catalog: Catalog) -> str:
     return digest({"engine": ENGINE_VERSION, "rules": catalog.rules, "questions": QUESTIONS,
-                   "max_flags": MAX_FLAGS, "source_limit": 3, "text_coverage": "short-or-garbled-v1",
+                   "max_flags": MAX_FLAGS, "audit_history": "eligible audit finding excerpts per matched topic", "source_limit": 3, "text_coverage": "short-or-garbled-v1",
                    "min_text_chars": config.MIN_TEXT_CHARS_PER_PAGE,
                    "source_scope": "dated; exact form context; exclude identical input and state references",
                    "matching": "literal-left-boundary; exclude capitalize-on-issue/opportunity idioms; whole draft segments; docket/utility before shared literal terms; curated/date tie-break"})
+
+
+def audit_history(themes: set[str], docs: dict[str, CatalogDocument], candidates: list[SourceEvidence]) -> list[TopicHistory]:
+    """Count eligible audit findings per matched topic: context for a reviewer, never a score."""
+    found: dict[str, set[tuple[str, int]]] = {}
+    for e in candidates:
+        if e.theme in themes and e.kind == "Audit finding excerpt" and e.finding_index is not None:
+            found.setdefault(e.theme, set()).add((e.document_id, e.finding_index))
+    result = []
+    for theme in sorted(found):
+        dates = sorted(docs[doc].issued_date for doc in {d for d, _ in found[theme]})
+        result.append(TopicHistory(theme=theme, findings=len(found[theme]), audits=len(dates),
+                                   first_issued=dates[0], last_issued=dates[-1]))
+    return result
 
 
 def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
@@ -351,7 +400,7 @@ def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
             total_items += 1
             if len(items) == MAX_FLAGS:
                 continue
-            question = QUESTIONS.get(theme, f"What supporting records and explanation address {theme.lower()} in this passage?")
+            question = QUESTIONS[theme]
             source_ids = [e.id for e in picked]
             key = digest([draft.sha256, s.model_dump(), theme, source_ids, scope.model_dump(mode="json"), rules_version(catalog)])[:24]
             items.append(ReviewItem(id=f"question-{key}", theme=theme, original_question=question, question=question,
@@ -380,11 +429,13 @@ def review(draft: Draft, scope: Scope, catalog: Catalog) -> Packet:
         "Utility and docket prioritize evidence; other utilities remain examples. Other jurisdictions appear only when analogies are explicitly enabled.",
         "Form filtering uses the source report's recorded form context; an audit passage is not necessarily specific to that form. Numeric and XBRL fields are not validated.",
         "Low-text pages may be blank, scanned, or visibly garbled. No OCR is performed. Negation, exceptions, and repeated language require context review.",
+        "Audit history counts eligible held audit findings with a verified passage on each topic. Counts are context, not scores, risk estimates, or predictions.",
     ]
     if unsupported:
         limitations.append("No eligible cited question for: " + "; ".join(sorted(unsupported)))
     return Packet(rules_version=rules_version(catalog), corpus_version=catalog.corpus_version, draft=draft, scope=scope,
-        coverage=coverage, limitations=limitations, documents=held, evidence=selected, items=items)
+        coverage=coverage, limitations=limitations, documents=held, evidence=selected, items=items,
+        audit_history=audit_history({i.theme for i in items}, docs, candidates))
 
 
 def validate_packet(value: object, catalog: Catalog) -> Packet:
@@ -393,6 +444,8 @@ def validate_packet(value: object, catalog: Catalog) -> Packet:
         raise ValueError("Packet uses a different catalog/rules version; regenerate it with this checkout")
     expected = review(packet.draft, packet.scope, catalog)
     mutable = {"question", "status", "note"}
+    if packet.audit_history != expected.audit_history:
+        raise ValueError("Packet audit history differs")
     if len(packet.items) != len(expected.items):
         raise ValueError("Packet question inventory differs")
     for actual, generated in zip(packet.items, expected.items):
