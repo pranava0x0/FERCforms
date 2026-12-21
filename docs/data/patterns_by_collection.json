@@ -1095,15 +1095,15 @@
         "count": 3
       }
     ],
-    "generated_at": "2026-12-18"
+    "generated_at": "2026-12-21"
   },
   "prudence_review": {
-    "report_count": 49,
+    "report_count": 50,
     "finding_count": 37,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 32,
+      "electric": 33,
       "gas": 16,
       "oil": 1
     },
@@ -1116,7 +1116,7 @@
       "2018": 3,
       "2020": 2,
       "2021": 2,
-      "2022": 1,
+      "2022": 2,
       "2023": 7,
       "2024": 5,
       "2025": 14,
@@ -1185,6 +1185,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "MO",
+        "report_count": 1,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "KS",
         "report_count": 1,
         "finding_count": 0
@@ -1231,14 +1236,14 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 24,
+        "report_count": 25,
         "example_titles": [],
         "evidence_count": 14,
         "evidence_report_count": 13,
         "by_year": {
           "2020": 1,
           "2021": 2,
-          "2022": 1,
+          "2022": 2,
           "2023": 1,
           "2024": 4,
           "2025": 10,
@@ -1274,21 +1279,22 @@
           "tariff"
         ],
         "finding_count": 10,
-        "report_count": 18,
+        "report_count": 19,
         "example_titles": [
           "The extensive record in this proceeding provides a sufficient showing that PG…",
           "PG&E offers two Green Tariff Shared Renewables Programs, namely “PG&E’s Solar…",
           "In 2023, no customers took service under the Regional Renewable Choice progra…",
           "PG&E’s testimony demonstrated that its entries recorded in the Community Sola…"
         ],
-        "evidence_count": 17,
-        "evidence_report_count": 17,
+        "evidence_count": 18,
+        "evidence_report_count": 18,
         "by_year": {
           "2013": 1,
           "2016": 1,
           "2017": 1,
           "2018": 1,
           "2020": 1,
+          "2022": 1,
           "2023": 1,
           "2024": 3,
           "2025": 7,
@@ -2012,15 +2018,15 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-18"
+    "generated_at": "2026-12-21"
   },
   "state_audit": {
-    "report_count": 106,
+    "report_count": 113,
     "finding_count": 146,
     "other_matter_count": 0,
     "recommendation_count": 547,
     "by_industry": {
-      "electric": 76,
+      "electric": 83,
       "gas": 27,
       "unknown": 3
     },
@@ -2030,16 +2036,17 @@
       "2012": 1,
       "2013": 1,
       "2014": 1,
-      "2015": 1,
+      "2015": 2,
+      "2016": 1,
       "2017": 1,
-      "2018": 1,
+      "2018": 2,
       "2019": 4,
       "2020": 2,
       "2021": 5,
       "2022": 5,
       "2023": 10,
       "2024": 21,
-      "2025": 24,
+      "2025": 28,
       "2026": 15
     },
     "by_function": {},
@@ -2065,6 +2072,11 @@
         "finding_count": 0
       },
       {
+        "jurisdiction": "MO",
+        "report_count": 12,
+        "finding_count": 0
+      },
+      {
         "jurisdiction": "OK",
         "report_count": 7,
         "finding_count": 0
@@ -2072,11 +2084,6 @@
       {
         "jurisdiction": "FL",
         "report_count": 6,
-        "finding_count": 0
-      },
-      {
-        "jurisdiction": "MO",
-        "report_count": 5,
         "finding_count": 0
       },
       {
@@ -2152,6 +2159,59 @@
     ],
     "themes": [
       {
+        "theme": "Internal audit & internal controls",
+        "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
+        "keywords": [
+          "internal audit",
+          "internal control",
+          "delegation of authority",
+          "code of business conduct",
+          "compliance program"
+        ],
+        "finding_count": 25,
+        "report_count": 22,
+        "example_titles": [
+          "Corporate Governance",
+          "Cost Allocations and Affiliated Interests",
+          "Governance And Management",
+          "Rg&E."
+        ],
+        "evidence_count": 6,
+        "evidence_report_count": 6,
+        "by_year": {
+          "2010": 1,
+          "2014": 1,
+          "2020": 1,
+          "2021": 1,
+          "2022": 1,
+          "2023": 2,
+          "2024": 5,
+          "2025": 7
+        },
+        "top_companies": [
+          {
+            "company": "FirstEnergy Pennsylvania Electric Company",
+            "report_count": 1
+          },
+          {
+            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "report_count": 1
+          },
+          {
+            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
+            "report_count": 1
+          },
+          {
+            "company": "Public Service Company of Oklahoma",
+            "report_count": 1
+          },
+          {
+            "company": "Eversource Energy's Connecticut Companies (Connecticut Light and Power Company, Yankee Gas Services Company, Aquarion Water Company)",
+            "report_count": 1
+          }
+        ]
+      },
+      {
         "theme": "Affiliate / intercompany transactions",
         "description": "Transactions with affiliated companies mis-priced or mis-reported.",
         "keywords": [
@@ -2202,54 +2262,73 @@
         ]
       },
       {
-        "theme": "Internal audit & internal controls",
-        "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
+        "theme": "Fuel & purchased-power cost recovery",
+        "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
         "keywords": [
-          "internal audit",
-          "internal control",
-          "delegation of authority",
-          "code of business conduct",
-          "compliance program"
+          "fuel cost",
+          "fuel adjustment",
+          "fuel factor",
+          "fuel clause",
+          "fuel reconciliation",
+          "fuel expense",
+          "fuel recovery",
+          "fuel procurement",
+          "fuel rider",
+          "fuel forecast",
+          "fuel contract",
+          "fuel storage",
+          "fuel retention",
+          "fuel retainage",
+          "fuel mechanism",
+          "auxiliary fuel",
+          "purchased power",
+          "purchased-power",
+          "power cost adjustment",
+          "power cost update",
+          "net power cost",
+          "deferred energy",
+          "energy balancing account",
+          "energy resource recovery account",
+          "erra compliance",
+          "erra reasonableness",
+          "gas cost recovery",
+          "gas cost adjustment",
+          "energy cost recovery"
         ],
-        "finding_count": 25,
-        "report_count": 20,
-        "example_titles": [
-          "Corporate Governance",
-          "Cost Allocations and Affiliated Interests",
-          "Governance And Management",
-          "Rg&E."
-        ],
-        "evidence_count": 4,
-        "evidence_report_count": 4,
+        "finding_count": 0,
+        "report_count": 16,
+        "example_titles": [],
+        "evidence_count": 6,
+        "evidence_report_count": 6,
         "by_year": {
           "2010": 1,
-          "2014": 1,
-          "2020": 1,
+          "2015": 1,
+          "2016": 1,
+          "2018": 1,
           "2021": 1,
-          "2022": 1,
           "2023": 2,
-          "2024": 5,
-          "2025": 5
+          "2024": 3,
+          "2025": 4
         },
         "top_companies": [
           {
-            "company": "FirstEnergy Pennsylvania Electric Company",
+            "company": "Union Electric Company d/b/a Ameren Missouri",
+            "report_count": 6
+          },
+          {
+            "company": "Rocky Mountain Power (PacifiCorp)",
+            "report_count": 3
+          },
+          {
+            "company": "Evergy Missouri West, Inc. d/b/a Evergy Missouri West",
+            "report_count": 2
+          },
+          {
+            "company": "Evergy Metro, Inc. d/b/a Evergy Missouri Metro",
             "report_count": 1
           },
           {
-            "company": "Pike County Light & Power Company / Leatherstocking Gas Company LLC",
-            "report_count": 1
-          },
-          {
-            "company": "Public Service Company of Oklahoma",
-            "report_count": 1
-          },
-          {
-            "company": "Eversource Energy's Connecticut Companies (Connecticut Light and Power Company, Yankee Gas Services Company, Aquarion Water Company)",
-            "report_count": 1
-          },
-          {
-            "company": "New York State Electric & Gas Corporation and Rochester Gas and Electric Corporation",
+            "company": "The Empire District Electric Company d/b/a Liberty",
             "report_count": 1
           }
         ]
@@ -2663,75 +2742,6 @@
           },
           {
             "company": "PPL Electric Utilities Corporation",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Fuel & purchased-power cost recovery",
-        "description": "Fuel, purchased-power, and energy-cost recovery or prudence matters.",
-        "keywords": [
-          "fuel cost",
-          "fuel adjustment",
-          "fuel factor",
-          "fuel clause",
-          "fuel reconciliation",
-          "fuel expense",
-          "fuel recovery",
-          "fuel procurement",
-          "fuel rider",
-          "fuel forecast",
-          "fuel contract",
-          "fuel storage",
-          "fuel retention",
-          "fuel retainage",
-          "fuel mechanism",
-          "auxiliary fuel",
-          "purchased power",
-          "purchased-power",
-          "power cost adjustment",
-          "power cost update",
-          "net power cost",
-          "deferred energy",
-          "energy balancing account",
-          "energy resource recovery account",
-          "erra compliance",
-          "erra reasonableness",
-          "gas cost recovery",
-          "gas cost adjustment",
-          "energy cost recovery"
-        ],
-        "finding_count": 0,
-        "report_count": 10,
-        "example_titles": [],
-        "evidence_count": 6,
-        "evidence_report_count": 6,
-        "by_year": {
-          "2010": 1,
-          "2021": 1,
-          "2023": 2,
-          "2024": 3,
-          "2025": 1
-        },
-        "top_companies": [
-          {
-            "company": "Rocky Mountain Power (PacifiCorp)",
-            "report_count": 3
-          },
-          {
-            "company": "Union Electric Company d/b/a Ameren Missouri",
-            "report_count": 2
-          },
-          {
-            "company": "The Empire District Electric Company d/b/a Liberty",
-            "report_count": 1
-          },
-          {
-            "company": "Mississippi Public Utilities Staff",
-            "report_count": 1
-          },
-          {
-            "company": "Evergy Missouri West, Inc. d/b/a Evergy Missouri West",
             "report_count": 1
           }
         ]
@@ -3161,15 +3171,15 @@
         "count": 1
       }
     ],
-    "generated_at": "2026-12-18"
+    "generated_at": "2026-12-21"
   },
   "state_rate_case": {
-    "report_count": 222,
+    "report_count": 227,
     "finding_count": 0,
     "other_matter_count": 0,
     "recommendation_count": 0,
     "by_industry": {
-      "electric": 196,
+      "electric": 201,
       "gas": 22,
       "unknown": 4
     },
@@ -3188,8 +3198,8 @@
       "2021": 8,
       "2022": 8,
       "2023": 14,
-      "2024": 38,
-      "2025": 73,
+      "2024": 42,
+      "2025": 74,
       "2026": 25
     },
     "by_function": {},
@@ -3200,13 +3210,13 @@
         "finding_count": 0
       },
       {
-        "jurisdiction": "SC",
-        "report_count": 16,
+        "jurisdiction": "IN",
+        "report_count": 18,
         "finding_count": 0
       },
       {
-        "jurisdiction": "IN",
-        "report_count": 13,
+        "jurisdiction": "SC",
+        "report_count": 16,
         "finding_count": 0
       },
       {
@@ -3413,10 +3423,10 @@
           "tariff"
         ],
         "finding_count": 0,
-        "report_count": 84,
+        "report_count": 89,
         "example_titles": [],
-        "evidence_count": 74,
-        "evidence_report_count": 74,
+        "evidence_count": 79,
+        "evidence_report_count": 79,
         "by_year": {
           "2011": 1,
           "2012": 1,
@@ -3428,8 +3438,8 @@
           "2021": 3,
           "2022": 3,
           "2023": 4,
-          "2024": 13,
-          "2025": 24,
+          "2024": 17,
+          "2025": 25,
           "2026": 16
         },
         "top_companies": [
@@ -3438,19 +3448,19 @@
             "report_count": 7
           },
           {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 7
+          },
+          {
+            "company": "Northern Indiana Public Service Company LLC",
+            "report_count": 5
+          },
+          {
             "company": "Montana-Dakota Utilities Co.",
             "report_count": 5
           },
           {
-            "company": "Duke Energy Indiana, LLC",
-            "report_count": 4
-          },
-          {
             "company": "Indianapolis Power & Light Company d/b/a AES Indiana",
-            "report_count": 3
-          },
-          {
-            "company": "Northern Indiana Public Service Company LLC",
             "report_count": 3
           }
         ]
@@ -3490,10 +3500,10 @@
           "energy cost recovery"
         ],
         "finding_count": 0,
-        "report_count": 82,
+        "report_count": 87,
         "example_titles": [],
-        "evidence_count": 60,
-        "evidence_report_count": 60,
+        "evidence_count": 65,
+        "evidence_report_count": 65,
         "by_year": {
           "2005": 2,
           "2010": 1,
@@ -3507,14 +3517,18 @@
           "2021": 3,
           "2022": 4,
           "2023": 3,
-          "2024": 12,
-          "2025": 31,
+          "2024": 16,
+          "2025": 32,
           "2026": 7
         },
         "top_companies": [
           {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 6
+          },
+          {
             "company": "Northern Indiana Public Service Company LLC",
-            "report_count": 4
+            "report_count": 6
           },
           {
             "company": "Duke Energy Carolinas, LLC",
@@ -3526,10 +3540,6 @@
           },
           {
             "company": "Rocky Mountain Power (PacifiCorp)",
-            "report_count": 4
-          },
-          {
-            "company": "Dominion Energy South Carolina, Inc.",
             "report_count": 4
           }
         ]
@@ -4129,6 +4139,44 @@
         ]
       },
       {
+        "theme": "Inventory, materials & fleet",
+        "description": "Inventory accuracy, materials management, or fleet/vehicle management gaps.",
+        "keywords": [
+          "inventory accuracy",
+          "inventory turnover",
+          "inventory tracking",
+          "inventory balance",
+          "physical inventory",
+          "inventory optimization",
+          "inventory accounting",
+          "inventory count",
+          "supplies inventory",
+          "materials management",
+          "fleet management",
+          "vehicle replacement"
+        ],
+        "finding_count": 0,
+        "report_count": 4,
+        "example_titles": [],
+        "evidence_count": 4,
+        "evidence_report_count": 4,
+        "by_year": {
+          "2024": 1,
+          "2025": 2,
+          "2026": 1
+        },
+        "top_companies": [
+          {
+            "company": "Northern Indiana Public Service Company LLC",
+            "report_count": 3
+          },
+          {
+            "company": "Duke Energy Indiana, LLC",
+            "report_count": 1
+          }
+        ]
+      },
+      {
         "theme": "Internal audit & internal controls",
         "description": "Weak internal controls, compliance programs, or internal-audit coverage.",
         "keywords": [
@@ -4159,43 +4207,6 @@
           },
           {
             "company": "PacifiCorp d/b/a Pacific Power",
-            "report_count": 1
-          }
-        ]
-      },
-      {
-        "theme": "Inventory, materials & fleet",
-        "description": "Inventory accuracy, materials management, or fleet/vehicle management gaps.",
-        "keywords": [
-          "inventory accuracy",
-          "inventory turnover",
-          "inventory tracking",
-          "inventory balance",
-          "physical inventory",
-          "inventory optimization",
-          "inventory accounting",
-          "inventory count",
-          "supplies inventory",
-          "materials management",
-          "fleet management",
-          "vehicle replacement"
-        ],
-        "finding_count": 0,
-        "report_count": 3,
-        "example_titles": [],
-        "evidence_count": 3,
-        "evidence_report_count": 3,
-        "by_year": {
-          "2025": 2,
-          "2026": 1
-        },
-        "top_companies": [
-          {
-            "company": "Northern Indiana Public Service Company LLC",
-            "report_count": 2
-          },
-          {
-            "company": "Duke Energy Indiana, LLC",
             "report_count": 1
           }
         ]
@@ -4378,7 +4389,7 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-18"
+    "generated_at": "2026-12-21"
   },
   "state_reference": {
     "report_count": 90,
@@ -4559,6 +4570,6 @@
       }
     ],
     "top_titles": [],
-    "generated_at": "2026-12-18"
+    "generated_at": "2026-12-21"
   }
 }

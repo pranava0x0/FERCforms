@@ -1796,8 +1796,8 @@
     {
       "title": "What did reliability spending deliver?",
       "pattern": "reliability|outage|storm|resilien",
-      "documents": 42,
-      "passages": 73,
+      "documents": 45,
+      "passages": 76,
       "document_ids": [
         "2010-04-20_east-kentucky-power-cooperative_ky-management-audit",
         "2013-06-27_tucson-electric-power_az-e-01933a-12-0291-decision-73912",
@@ -1812,6 +1812,8 @@
         "2024-03-27_public-service-company-of-oklahoma_ok-pud2022-000093-securitization-audit",
         "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
         "2024-04-18_delmarva-power-light_de-22-0897",
+        "2024-04-30_northern-indiana-public-service_in-38706-fac142",
+        "2024-06-26_duke-energy-indiana_in-38707-fac140",
         "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
         "2024-08-29_massachusetts-electric-utilities_ma-24-10-24-12-esmp-order",
         "2024-09-04_virginia-electric-power_pur-2024-00137",
@@ -1831,6 +1833,7 @@
         "2025-08_niagara-mohawk-national-grid_ny-24-e-0322-rate-case-summary",
         "2025-09-18_iso-new-england_er20-2054",
         "2025-09-25_firstenergy-pennsylvania-electric_pa-mei",
+        "2025-09-30_duke-energy-indiana_in-38707-fac145",
         "2025-12-18_ameren-illinois_icc-25-0382-final-order",
         "2026-02-16_louisville-gas-electric_ky-2025-00114",
         "2026-02-25_aes-indiana_in-38703-fac150",
@@ -1847,8 +1850,8 @@
     {
       "title": "How are fuel costs passed through?",
       "pattern": "fuel cost|fuel factor|hedg|purchased power",
-      "documents": 49,
-      "passages": 58,
+      "documents": 53,
+      "passages": 63,
       "document_ids": [
         "2010-04-20_east-kentucky-power-cooperative_ky-management-audit",
         "2012-12-21_florida-iou_fl-120001-ei-psc-12-0664-fof-ei",
@@ -1864,9 +1867,13 @@
         "2023-08-30_evergy-missouri-west_mo-eo-2023-0277-fac-prudence-review",
         "2024-02-15_dominion-energy-south-carolina_sc-2024-2-e-fuel-testimony",
         "2024-03-28_dominion-energy-south-carolina_sc-2024-2-e-settlement",
+        "2024-04-30_northern-indiana-public-service_in-38706-fac142",
         "2024-06-11_basin-electric-power-cooperative_er20-2441",
+        "2024-06-26_duke-energy-indiana_in-38707-fac140",
         "2024-06-30_mississippi-public-utilities-staff_ms-annual-report",
         "2024-07-31_entergy-louisiana_la-u-36959-global-settlement",
+        "2024-09-25_duke-energy-indiana_in-38707-fac141",
+        "2024-10-23_northern-indiana-public-service_in-38706-fac144",
         "2024-11-14_el-paso-electric_puct-57149-preliminary-order",
         "2025-01-29_duke-energy-indiana_in-46038-rate-case-order",
         "2025-01-29_northern-indiana-public-service_in-38706-fac145",
@@ -1903,7 +1910,7 @@
       "next_step": "Build utility timelines of fuel factors, true-ups and hedging evidence. Obtain matching final orders and billing periods before calculating customer effects."
     }
   ],
-  "corpus_documents": 594,
+  "corpus_documents": 607,
   "plant_additions": {
     "source_url": "https://data.ferc.gov/ferc-form-no.-1-annual-report-of-major-electric-utilities/form-1-electric-plant-in-service/",
     "source_updated_at": "2026-12-09T10:16:57.013Z",

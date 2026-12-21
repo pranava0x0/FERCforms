@@ -105,3 +105,4 @@
 {"scope": "seeds-20261218-thin-states", "last_run": "2026-12-18T17:45:55.896987+00:00", "status": "complete", "stopping_point": "10 records ingested (IN 3, NM 2, NV 1, HI 2, AL 2)."}
 {"scope": "discovery-ia-efs-orders", "last_run": "2026-12-18T17:45:55.896987+00:00", "status": "access_unverified", "stopping_point": "EFS requires an account; no new Iowa orders found on iuc.iowa.gov media."}
 {"scope": "discovery-nv-pucn-deaa", "last_run": "2026-12-18T17:45:55.896987+00:00", "status": "access_unverified", "stopping_point": "Search OnBase or pre-2023 pucweb1 dockets for a Nevada Power DEAA order."}
+{"scope": "2026-12-20-mo-in", "last_run": "2026-12-20T18:51:26.359174+00:00", "status": "ingested_verified", "records": 13, "seeds": ["data/seeds/mo_psc_fac_prudence_20261220.json", "data/seeds/in_iurc_fac_20261220.json"], "stopping_point": "Complete; all records metadata-only. Candidates for later are listed in BACKLOG.md under this date."}
