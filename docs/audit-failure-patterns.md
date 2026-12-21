@@ -43,15 +43,15 @@ Matched in each finding's own recommendations. The share is of all counted findi
 | Retain or preserve records | 22 | 3% | 17 |
 | Recalculate amounts or rates | 18 | 3% | 17 |
 
-## Recurring subjects the checker has no topic for yet
+## Recurring subjects without an explorer topic
 
-These subjects recur but have no preflight topic. Adding one needs a catalog rebuild with every previously verified source PDF cached; until then a draft passage on these subjects gets a question only when it also matches an existing topic.
+These subjects recur but no explorer topic above names them. Some are covered by a checker-only topic; a draft passage on the others gets a question only when it also matches another topic.
 
-| Subject | Findings | Audits | Not matched by any topic | Most common finding titles (count) |
-| --- | ---: | ---: | ---: | --- |
-| Income taxes and accumulated deferred income taxes | 51 | 33 | 11 | Income Tax Receivables (6); Excess Accumulated Deferred Income Tax (5); Allocation of Overhead Costs to CWIP (4) |
-| Regulatory assets and liabilities | 36 | 27 | 9 | Excess Accumulated Deferred Income Tax (4); Allowance for Funds Used During Construction (3); Amortization of Retail Regulatory Assets (3) |
-| Merger and acquisition costs | 29 | 17 | 12 | Merger-Related Costs (3); Accounting for Merger Costs (2); Accounting for Abandoned Projects (1) |
-| Asset retirement obligations and decommissioning | 20 | 18 | 6 | Asset Retirement Obligations (9); Accounting for Asset Retirement Obligations (4); Separation of Nuclear Decommissioning Trust Fund Monies (2) |
-| Revenue credits | 7 | 7 | 5 | Transmission Revenue Credits (5); Revenue Credits (1); Wholesale Revenue Credits (1) |
-| Records retention | 5 | 5 | 5 | Preservation of Records (3); Premature Destruction or Loss of Records (1); Reporting of Premature Loss of Records (1) |
+| Subject | Findings | Audits | Not matched by any explorer topic | Checker topic | Most common finding titles (count) |
+| --- | ---: | ---: | ---: | --- | --- |
+| Income taxes and accumulated deferred income taxes | 51 | 33 | 11 | Income taxes & deferred income taxes | Income Tax Receivables (6); Excess Accumulated Deferred Income Tax (5); Allocation of Overhead Costs to CWIP (4) |
+| Regulatory assets and liabilities | 36 | 27 | 9 | Regulatory assets & liabilities | Excess Accumulated Deferred Income Tax (4); Allowance for Funds Used During Construction (3); Amortization of Retail Regulatory Assets (3) |
+| Merger and acquisition costs | 29 | 17 | 12 | Merger & acquisition costs | Merger-Related Costs (3); Accounting for Merger Costs (2); Accounting for Abandoned Projects (1) |
+| Asset retirement obligations and decommissioning | 20 | 18 | 6 | Asset retirement obligations & decommissioning | Asset Retirement Obligations (9); Accounting for Asset Retirement Obligations (4); Separation of Nuclear Decommissioning Trust Fund Monies (2) |
+| Revenue credits | 7 | 7 | 5 | None yet | Transmission Revenue Credits (5); Revenue Credits (1); Wholesale Revenue Credits (1) |
+| Records retention | 5 | 5 | 5 | None yet | Preservation of Records (3); Premature Destruction or Loss of Records (1); Reporting of Premature Loss of Records (1) |
