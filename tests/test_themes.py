@@ -1,12 +1,19 @@
-"""Test audit themes extraction and patterns."""
+"""Test audit themes extraction and patterns.
+
+Reads the committed, generated docs/data/patterns.json (what the site serves).
+These tests used to read data/processed/patterns.json, which is gitignored and
+only exists after a local pipeline run, so they failed on every fresh clone.
+"""
 import json
 from pathlib import Path
+
+PATTERNS_PATH = Path(__file__).resolve().parents[1] / "docs" / "data" / "patterns.json"
 
 
 def test_patterns_generated():
     """Verify patterns.json was generated with correct structure."""
-    patterns_path = Path("data/processed/patterns.json")
-    assert patterns_path.exists(), "patterns.json should exist"
+    patterns_path = PATTERNS_PATH
+    assert patterns_path.exists(), "docs/data/patterns.json should exist"
 
     patterns = json.loads(patterns_path.read_text())
 
@@ -33,7 +40,7 @@ def test_patterns_generated():
 
 def test_tx_findings_in_patterns():
     """Verify TX findings are included in patterns."""
-    patterns_path = Path("data/processed/patterns.json")
+    patterns_path = PATTERNS_PATH
     patterns = json.loads(patterns_path.read_text())
 
     # Check that we have TX findings reflected
@@ -45,7 +52,7 @@ def test_tx_findings_in_patterns():
 
 def test_theme_examples_valid():
     """Verify theme examples are real finding titles."""
-    patterns_path = Path("data/processed/patterns.json")
+    patterns_path = PATTERNS_PATH
     patterns = json.loads(patterns_path.read_text())
 
     # Sample check: examples should not be empty or placeholder

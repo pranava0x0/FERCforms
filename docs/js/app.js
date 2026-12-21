@@ -10,12 +10,14 @@
 const COLLECTIONS = [
   {
     key: "ferc_audit",
+    short: "FERC audits",   // phone tab label
     label: "FERC Audits",
     lead: "Findings from <strong><span class=\"intro-count\">—</span> FERC utility audits</strong> — electric, gas &amp; oil. Tap a <strong>pattern</strong> below to see an issue across companies, or open any card to read the findings, quoted verbatim.",
     empty: "No FERC audit reports in this build yet.",
   },
   {
     key: "prudence_review",
+    short: "Prudence",   // phone tab label
     label: "Prudence Reviews",
     // Mixed collection (FERC + state prudence/reasonableness reviews, e.g. CPUC
     // ERRA decisions) — "FERC" was inaccurate before this label even accounted
@@ -27,18 +29,21 @@ const COLLECTIONS = [
   },
   {
     key: "state_audit",
+    short: "State audits",   // phone tab label
     label: "State PUC Audits",
     lead: "<strong><span class=\"intro-count\">—</span> state utility-commission audits &amp; prudence reviews</strong> (PUC / PSC / SCC). Management and focused audits are parsed into findings; orders &amp; testimony are listed with their source.",
     empty: "No state PUC audits in this build yet — coming soon.",
   },
   {
     key: "state_rate_case",
+    short: "Rate cases",   // phone tab label
     label: "State Rate Cases (Reference)",
     lead: "<strong><span class=\"intro-count\">—</span> state regulatory rate-case documents</strong> — base-rate orders, fuel-cost decisions, settlements, and testimony. These are cost-recovery proceedings showing commission-approved/denied costs; listed with their source for regulatory reference.",
     empty: "No state rate-case documents in this build yet.",
   },
   {
     key: "state_reference",
+    short: "Reference",   // phone tab label
     label: "State Reference Docs",
     lead: "<strong><span class=\"intro-count\">—</span> state PUC reference &amp; administrative documents</strong> — a commission's own internal/self-audits, recurring compliance or informational filings, and administrative reference pages. These are not audits of a regulated utility; listed with their source for reference.",
     empty: "No state reference documents in this build yet.",
@@ -83,7 +88,6 @@ const state = {
   reports: [],             // index entries (no findings — see CARD_FIELDS)
   details: {},             // { collection: { report_id: {findings, ...thread fields} } }
   detailFetches: {},       // { collection: Promise } — in-flight/settled, dedupes fetches
-  patterns: null,          // global summary (all collections)
   patternsByCollection: {}, // { key: PatternsSummary }
   meta: null,
   sort: "newest",
@@ -248,6 +252,7 @@ async function restoreFromUrl() {
     syncControlsToState();
     applyFilters();
   });
+  if (state.filters.search) loadSearchCounts();
   revealOpenReport();
 }
 
@@ -363,14 +368,14 @@ const getJSON = (path) =>
   });
 
 async function load() {
-  const [meta, patterns, byCollection, index] = await Promise.all([
+  // patterns.json (the all-collection summary) is no longer fetched: first paint
+  // used it for one number, the document total, which meta.by_collection holds.
+  const [meta, byCollection, index] = await Promise.all([
     getJSON("data/meta.json"),
-    getJSON("data/patterns.json"),
     getJSON("data/patterns_by_collection.json"),
     getJSON("data/reports_index.json"),
   ]);
   state.meta = meta;
-  state.patterns = patterns;
   state.patternsByCollection = byCollection;
   state.reports = index;
 }
@@ -401,7 +406,9 @@ function renderTabs() {
         "aria-selected": c.key === state.collection ? "true" : "false",
         "data-collection": c.key,
       }, [
-        el("span", { text: c.label }),
+        // Phones show the short label; the full one stays for screen readers.
+        el("span", { class: "tab-label", text: c.label }),
+        el("span", { class: "tab-short", "aria-hidden": "true", text: c.short }),
         el("span", { class: "tab-count", text: String(counts[c.key] != null ? counts[c.key] : 0) }),
       ]);
       tab.addEventListener("click", () => switchCollection(c.key));
@@ -410,17 +417,79 @@ function renderTabs() {
   );
 }
 
+/* While a search, jurisdiction or company is active, each tab's count is the
+   number of that collection's documents matching it, so a reader can see where
+   else a utility or keyword turns up before switching. Per-tab facets (year,
+   topic, …) are not applied: they don't carry. A search needs that collection's
+   finding text; until it has loaded the count reads "…" rather than a number
+   that would silently undercount. */
+function updateTabCounts() {
+  const counts = (state.meta && state.meta.by_collection) || {};
+  const filtered = carriedActive();
+  document.querySelectorAll(".tab").forEach((tab) => {
+    const key = tab.dataset.collection;
+    const node = tab.querySelector(".tab-count");
+    if (!node) return;
+    const total = counts[key] != null ? counts[key] : 0;
+    let text = String(total);
+    let label = `${total} documents`;
+    if (filtered) {
+      if (state.filters.search && !state.details[key]) {
+        text = "…";
+        label = "counting matches";
+      } else {
+        const n = state.reports.filter((r) => r.collection === key && matchesCarried(r)).length;
+        text = String(n);
+        label = `${n} of ${total} documents match`;
+      }
+    }
+    // The sr-only word keeps a screen reader from announcing a match count as
+    // the collection's size ("FERC Audits, 8").
+    node.replaceChildren(text, ...(filtered ? [el("span", { class: "sr-only", text: " matching" })] : []));
+    node.classList.toggle("is-match", filtered);
+    tab.classList.toggle("no-match", filtered && text === "0");
+    node.title = label;
+  });
+}
+
+/* A search counts matches on every tab, so fetch the other collections' finding
+   text, but only once a search is actually running (never on first paint). */
+let _countSeq = 0;
+function loadSearchCounts() {
+  const seq = ++_countSeq;
+  COLLECTIONS.forEach((c) => {
+    if (state.details[c.key]) return;
+    ensureDetails(c.key)
+      .then(() => { if (seq === _countSeq) updateTabCounts(); })
+      .catch((e) => console.error(e));
+  });
+}
+
 function switchCollection(key) {
   if (key === state.collection) return;
   state.collection = key;
   state.open = null;   // an open report belongs to the tab it came from
-  resetFilters();      // facets differ per collection; start each tab clean
+  // Per-collection facets start clean; search, jurisdiction and company carry.
+  resetFilters({ keepCarried: true });
   renderCollectionSurfaces();
   // resetFilters already called applyFilters, but facet/intro DOM changed — re-run.
   applyFilters();
   syncUrl(true);       // a tab switch is a navigation — back should return
   scrollToTop();
-  prefetchDetails(key); // warm the new tab's finding bodies while the user reads
+  // A carried search can match finding text this tab hasn't loaded yet: re-run
+  // the filter once it lands. Replace, not push — the tab switch already pushed.
+  const search = state.filters.search;
+  if (search && !state.details[key]) {
+    ensureDetails(key)
+      .then(() => {
+        if (state.collection !== key || state.filters.search !== search) return;
+        withUrlSuppressed(applyFilters);
+        syncUrl(false);
+      })
+      .catch((e) => console.error(e));
+  } else {
+    prefetchDetails(key); // warm the new tab's finding bodies while the user reads
+  }
 }
 
 function scrollToTop() {
@@ -493,6 +562,45 @@ function renderFilters() {
   fillFacet("form-options", formsList.map((fm) => chip("No. " + fm, null, "form", fm)));
   fillFacet("year-options", years.map((y) => chip(y, null, "year", y)));
   renderYearPresets(years);
+  renderTopicSelect(reports);
+}
+
+/* Topic as a plain select beside Jurisdiction (navigation review 2026-12-07:
+   reaching a topic took 16 steps on phones through a closed section and a
+   sideways rail). Options are this tab's keyword topics with a plain document
+   count, most common first. Never a score. Shares state.filters.theme with the
+   patterns band, so either control drives the other. */
+function renderTopicSelect(reports) {
+  const select = document.getElementById("topic");
+  const field = document.getElementById("topic-field");
+  if (!select || !field) return;
+  const counts = new Map();
+  reports.forEach((r) => (r.themes || []).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
+  const topics = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  select.replaceChildren(
+    el("option", { value: "", text: "All topics" }),
+    ...topics.map(([t, n]) => el("option", { value: t, text: `${t} (${n})` }))
+  );
+  field.hidden = topics.length === 0;
+  syncTopicSelect();
+}
+
+/* Several topics can be active at once (pattern cards toggle independently);
+   the select then shows a disabled "N topics" entry rather than misreport one. */
+function syncTopicSelect() {
+  const select = document.getElementById("topic");
+  if (!select) return;
+  select.querySelector("option[data-multi]")?.remove();
+  const active = [...state.filters.theme];
+  if (active.length > 1) {
+    select.appendChild(el("option", { value: "__multi", "data-multi": "1", disabled: "", text: `${active.length} topics selected` }));
+    select.value = "__multi";
+  } else {
+    select.value = active[0] || "";
+    // A carried or URL-restored topic this tab doesn't list still shows as active
+    // in the filter bar; the select falls back to "All topics".
+    if (select.value !== (active[0] || "")) select.value = "";
+  }
 }
 
 /* A4 — the company facet. The same utilities recur across FERC audits, state
@@ -574,11 +682,17 @@ function toggleFilter(group, value, btn) {
   applyFilters();
 }
 
-function resetFilters() {
-  cancelPendingSearch(); // else a queued search re-applies itself after the reset
-  state.filters.search = "";
-  state.filters.jurisdiction.clear();
-  document.getElementById("jurisdiction").value = "";
+function resetFilters({ keepCarried = false } = {}) {
+  // A tab switch keeps search, jurisdiction and company (CARRIED_GROUPS); every
+  // explicit reset clears everything.
+  if (!keepCarried) {
+    cancelPendingSearch(); // else a queued search re-applies itself after the reset
+    state.filters.search = "";
+    state.filters.jurisdiction.clear();
+    state.filters.company.clear();
+    document.getElementById("jurisdiction").value = "";
+    setSearchInputs("");
+  }
   renderPatternsBand();
   state.filters.industry.clear();
   state.filters.form.clear();
@@ -587,7 +701,6 @@ function resetFilters() {
   state.filters.year.clear();
   state.filters.theme.clear();
   state.filters.impact.clear();
-  state.filters.company.clear();
   // The facet's own "Find a company…" query is part of what a reset resets: left
   // behind, renderCompanyFacet keeps hiding every company that doesn't match the
   // stale text, so a freshly-reset (or newly-switched) tab shows an empty
@@ -599,51 +712,79 @@ function resetFilters() {
     coSearch.value = "";
     renderCompanyFacet(collectionReports());
   }
-  setSearchInputs("");
   // Only FACET controls — `[data-group][data-value]` is exactly the filter chips
   // and pattern cards. A blanket `[aria-pressed="true"]` also unpressed the A3
   // view toggle, leaving the ledger rendering with neither Stream nor Ledger
   // marked selected (visually and for a screen reader).
   document
     .querySelectorAll('[data-group][data-value][aria-pressed="true"]')
-    .forEach((c) => c.setAttribute("aria-pressed", "false"));
+    .forEach((c) => {
+      const kept = keepCarried && state.filters[c.dataset.group]?.has(c.dataset.value);
+      c.setAttribute("aria-pressed", kept ? "true" : "false");
+    });
   applyFilters();
+}
+
+/* Search, jurisdiction and company describe WHAT the reader is looking for, not
+   how one collection is shaped, so they carry across tabs (navigation review
+   2026-12-07: "Dominion across three collections" cost 8 at every width because
+   a tab switch reset them). Every other facet is per-collection. */
+const CARRIED_GROUPS = ["jurisdiction", "company"];
+const carriedActive = () => !!state.filters.search || CARRIED_GROUPS.some((g) => state.filters[g].size);
+
+function matchesCarried(report) {
+  const f = state.filters;
+  if (f.jurisdiction.size && !f.jurisdiction.has(report.jurisdiction)) return false;
+  if (f.company.size && !f.company.has(report.company)) return false;
+  if (f.search && !searchHay(report).includes(f.search.toLowerCase())) return false;
+  return true;
+}
+
+/* Everything a search looks at, lowercased. Finding bodies and topic excerpts come
+   from the lazily-fetched detail file; callers await it before filtering, and if
+   a fetch failed the index fields still match rather than dropping the report. */
+function searchHay(report) {
+  return [
+    report.company,
+    // BOTH docket fields: 199 of 440 records (most state ones) have a `docket`
+    // and NO `docket_full`, and `docket` is what their card prints — so
+    // searching the docket a user can see returned nothing, while the hero
+    // promises "Search a utility, docket, or keyword".
+    report.docket,
+    report.docket_full,
+    report.audit_period,
+    report.doc_type,
+    detailOf(report)?.source_note,
+    ...(detailOf(report)?.topic_evidence?.excerpts || []).map(e => e.quote),
+    ...findingsOf(report).map((x) => x.title + " " + (x.summary || "")),
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+/* Where a search hit lands inside one report, so the card can link straight to
+   it: the matching findings (1-based indexes) and, failing those, the first
+   matching topic excerpt. Company/docket hits are already visible on the card. */
+function searchHits(report) {
+  const q = state.filters.search.toLowerCase();
+  if (!q) return null;
+  const findings = findingsOf(report).filter((x) => (x.title + " " + (x.summary || "")).toLowerCase().includes(q));
+  const excerpt = findings.length ? null
+    : (detailOf(report)?.topic_evidence?.excerpts || []).find((e) => (e.quote || "").toLowerCase().includes(q)) || null;
+  return { findings, excerpt };
 }
 
 function matches(report) {
   const f = state.filters;
   if (report.collection !== state.collection) return false;
-  if (f.jurisdiction.size && !f.jurisdiction.has(report.jurisdiction)) return false;
+  if (!matchesCarried(report)) return false;
   if (f.impact.size && !report.cost_to_customers) return false;
-  if (f.company.size && !f.company.has(report.company)) return false;
   if (f.industry.size && !f.industry.has(report.industry)) return false;
   if (f.form.size && !(report.forms || []).some((x) => f.form.has(x))) return false;
   if (f.audit_type.size && !f.audit_type.has(report.audit_type)) return false;
   if (f.functions.size && !(report.functions || []).some((x) => f.functions.has(x))) return false;
   if (f.year.size && !f.year.has(yearOf(report.issued_date))) return false;
   if (f.theme.size && !(report.themes || []).some((t) => f.theme.has(t))) return false;
-  if (f.search) {
-    // Finding bodies come from the lazily-fetched detail file. The search handler
-    // awaits it before filtering, so by here findingsOf() is populated; if a fetch
-    // failed we still match on the index fields rather than dropping the report.
-    const hay = [
-      report.company,
-      // BOTH docket fields: 199 of 440 records (most state ones) have a `docket`
-      // and NO `docket_full`, and `docket` is what their card prints — so
-      // searching the docket a user can see returned nothing, while the hero
-      // promises "Search a utility, docket, or keyword".
-      report.docket,
-      report.docket_full,
-      report.audit_period,
-      report.doc_type,
-      detailOf(report)?.source_note,
-      ...(detailOf(report)?.topic_evidence?.excerpts || []).map(e => e.quote),
-      ...findingsOf(report).map((x) => x.title + " " + (x.summary || "")),
-    ]
-      .join(" ")
-      .toLowerCase();
-    if (!hay.includes(f.search.toLowerCase())) return false;
-  }
   return true;
 }
 
@@ -1289,6 +1430,43 @@ async function fillThread(card, r) {
   }
 }
 
+/* Navigation review 2026-12-07: a keyword search showed WHICH reports matched but
+   not where, so reaching the matching finding cost 11/7/7 steps. While a search is
+   active, the collapsed card names the first matching finding (verbatim title)
+   and links to it; the link is a real permalink, so it can also be copied. */
+function searchMatchLine(r) {
+  const hits = searchHits(r);
+  if (!hits) return null;
+  const go = (findingIndex) => (e) => {
+    e.preventDefault();   // inside <summary>: don't also toggle the card closed
+    e.stopPropagation();
+    state.open = r.id;
+    state.finding = findingIndex || null;
+    syncUrl(false);
+    revealOpenReport();
+  };
+  if (hits.findings.length) {
+    const f = hits.findings[0];
+    const more = hits.findings.length - 1;
+    const href = URLState.encode({ ...currentUrlState(), open: r.id, finding: f.index });
+    return el("p", { class: "match-line" }, [
+      el("span", { class: "match-label", text: "Matches " }),
+      el("a", { class: "match-link", href, onclick: go(f.index),
+        "aria-label": `Go to matching finding ${f.index}: ${f.title}`, text: `Finding ${f.index}: ${f.title}` }),
+      more > 0 ? el("span", { class: "match-more", text: ` · ${more} more matching finding${more === 1 ? "" : "s"}` }) : null,
+    ]);
+  }
+  if (hits.excerpt) {
+    const href = URLState.encode({ ...currentUrlState(), open: r.id, finding: null });
+    return el("p", { class: "match-line" }, [
+      el("span", { class: "match-label", text: "Matches " }),
+      el("a", { class: "match-link", href, onclick: go(null),
+        text: `a source topic excerpt · PDF p. ${hits.excerpt.pdf_page}` }),
+    ]);
+  }
+  return null;
+}
+
 function cardNode(r) {
   const card = el("details", { class: "card", id: cardDomId(r.id) });
   if (r.cost_to_customers) card.classList.add("has-cost"); // A2 — amber edge tick
@@ -1339,6 +1517,7 @@ function cardNode(r) {
       ...(r.functions || []).map((fn) => el("span", { class: "pill func", text: fn })),
     ]),
     cardThemeChips(r),
+    searchMatchLine(r),
   ]);
 
   card.appendChild(summary);
@@ -1610,13 +1789,31 @@ function applyFilters() {
   // a filtered-to-nothing tab keeps the filter-clearing prompt.
   const collectionEmpty = collectionReports().length === 0;
   const def = COLLECTIONS.find((c) => c.key === state.collection);
-  document.getElementById("empty-msg").textContent =
-    collectionEmpty && def ? def.empty : "No reports match these filters.";
+  const emptyMsg = document.getElementById("empty-msg");
+  emptyMsg.replaceChildren(collectionEmpty && def ? def.empty : "No reports match these filters.");
+  // A carried search/jurisdiction/company that finds nothing here may match
+  // elsewhere: name those tabs (plain counts) rather than leave a dead end.
+  if (!visible.length && !collectionEmpty && carriedActive()) {
+    const elsewhere = COLLECTIONS.filter((c) => c.key !== state.collection)
+      .map((c) => [c, state.reports.filter((r) => r.collection === c.key && matchesCarried(r)).length])
+      .filter(([c, n]) => n > 0 && !(state.filters.search && !state.details[c.key]));
+    if (elsewhere.length) {
+      emptyMsg.replaceChildren("Nothing in this tab. Found in: ");
+      elsewhere.forEach(([c, n], i) => {
+        if (i) emptyMsg.append(", ");
+        emptyMsg.append(el("button", { type: "button", class: "link-btn", text: `${c.label} (${n})`,
+          onclick: () => switchCollection(c.key) }));
+      });
+      emptyMsg.append(".");
+    }
+  }
   document.getElementById("empty-reset").hidden = collectionEmpty;
   document.getElementById("empty-state").hidden = visible.length !== 0;
 
   renderThemePanel();
   renderActiveFilters();
+  updateTabCounts();
+  syncTopicSelect();
   const activeCount = _GROUP_ORDER.reduce((n, g) => n + state.filters[g].size, 0) + (state.filters.search ? 1 : 0);
   const ft = document.getElementById("filters-toggle");
   if (ft) ft.textContent = activeCount ? `Filters · ${activeCount}` : "Filters";
@@ -1632,11 +1829,11 @@ function applyFilters() {
 function renderTrustLine() {
   const host = document.getElementById("trust-line");
   if (!host) return;
-  const p = state.patterns || {};
   const m = state.meta || {};
+  const total = Object.values(m.by_collection || {}).reduce((a, b) => a + b, 0);
   host.replaceChildren(
-    el("strong", { text: `${p.report_count || 0} public documents` }),
-    document.createTextNode(` · Updated ${fmtDate(m.generated_at)}`)
+    el("strong", { text: `${total} public documents` }),
+    document.createTextNode(` · Updated ${fmtDate(m.generated_at, true)}`)
   );
 }
 
@@ -1656,6 +1853,13 @@ function wireChrome() {
     state.filters.jurisdiction.clear();
     if (e.target.value) state.filters.jurisdiction.add(e.target.value);
     renderPatternsBand(); applyFilters(); syncUrl(true);
+  });
+  const topicSel = document.getElementById("topic");
+  if (topicSel) topicSel.addEventListener("change", (e) => {
+    if (e.target.value === "__multi") return;
+    state.filters.theme = new Set(e.target.value ? [e.target.value] : []);
+    syncControlsToState();
+    applyFilters();
   });
   const toggle = document.getElementById("theme-toggle");
   toggle.addEventListener("click", () => {
@@ -1712,17 +1916,21 @@ function wireChrome() {
     clearTimeout(_searchTimer);
     _searchTimer = setTimeout(async () => {
       const seq = ++_searchSeq;
-      // Pin the tab this run belongs to: the awaited file must be the one
-      // matches() will read, and the result must not be applied to another tab.
-      const collection = state.collection;
+      // The awaited file must be the one matches() will read. A search carries
+      // across tabs, so a tab switch mid-fetch means loading THAT tab's file
+      // before applying, not dropping the query the box still shows.
       if (value) {
-        try { await ensureDetails(collection); } catch (e) { console.error(e); }
-        // Bail if a newer keystroke, a filter reset, or a tab switch happened
-        // while the fetch was in flight.
-        if (seq !== _searchSeq || collection !== state.collection) return;
+        let collection;
+        do {
+          collection = state.collection;
+          try { await ensureDetails(collection); } catch (e) { console.error(e); }
+          // Bail if a newer keystroke or a filter reset happened meanwhile.
+          if (seq !== _searchSeq) return;
+        } while (collection !== state.collection);
       }
       state.filters.search = value;
       applyFilters();
+      if (value) loadSearchCounts();
     }, SEARCH_DEBOUNCE_MS);
   };
   document.querySelectorAll(".search-input").forEach((input) =>
