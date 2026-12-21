@@ -18,7 +18,7 @@ Compressed file sizes estimate transfer cost; actual wire size depends on negoti
 ```bash
 cd "$(git rev-parse --show-toplevel)"
 for f in docs/index.html docs/css/styles.css docs/js/app.js \
-         docs/data/reports_index.json docs/data/findings_ferc_audit.json docs/data/patterns.json \
+         docs/data/reports_index.json docs/data/findings_ferc_audit.json \
          docs/data/patterns_by_collection.json docs/data/meta.json; do
   raw=$(wc -c < "$f"); gz=$(gzip -c "$f" | wc -c)
   printf "%-32s raw=%9d  gzip=%9d\n" "$(basename "$f")" "$raw" "$gz"

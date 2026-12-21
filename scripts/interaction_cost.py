@@ -152,6 +152,40 @@ TASKS: list[Task] = [
           ("tap", "#tab-prudence_review"),
           ("type", "#hero-search-input", DOM_FERC),
           ("see", "#stream .card:first-child > summary .company")]),
+    # 2026-12-18 paths: search names the matching finding, Topic is a select
+    # beside Jurisdiction, and search/jurisdiction/company carry across tabs.
+    # The tasks above keep the old paths so before/after stays comparable.
+    Task("finding_by_keyword_link", "Find a membership-dues finding and its source (match link).", "matched finding + PDF link",
+         [("type", "#hero-search-input", "membership dues"),
+          ("tap", "#stream .card:first-child .match-link"),
+          ("mark", """() => { const f = document.querySelector('.card[open] .finding:target, .card[open] #' + CSS.escape('f-' + state.open + '-' + state.finding));
+                       if (!f) return false; f.setAttribute('data-ic-target','1'); return true; }"""),
+          ("see", "[data-ic-target] .finding-title"),
+          ("activate", "[data-ic-target] .finding-source")]),
+    Task("pattern_topic_select", "Which FERC audits raise membership dues, and how often? (Topic select)", "topic pattern + first report",
+         [("tap", "#filters-toggle", {"only": TOUCH}),
+          ("select", "#topic", "Membership dues & industry associations"),
+          ("tap", "#sheet-close", {"only": TOUCH}),
+          ("see", "#theme-panel .tp-title"),
+          ("see", "#stream .card:first-child > summary .company")]),
+    Task("state_documents_va_carry", "Show all of Virginia's documents (jurisdiction carries).", "VA list (2 collections)",
+         [("tap", "#tab-state_rate_case"),
+          ("tap", "#filters-toggle", {"only": TOUCH}),
+          ("select", "#jurisdiction", "VA"),
+          ("tap", "#sheet-close", {"only": TOUCH}),
+          ("see", "#stream .card:first-child > summary .company"),
+          ("tap", "#tab-prudence_review"),
+          ("mark", "() => state.filters.jurisdiction.has('VA') && document.querySelectorAll('#stream .card').length > 0"),
+          ("see", "#stream .card:first-child > summary .company")]),
+    Task("company_across_carry", "Everything held on Dominion across collections (search carries).", "company in 3 collections",
+         [("type", "#hero-search-input", DOM_FERC),
+          ("see", "#stream .card:first-child > summary .company"),
+          ("tap", "#tab-state_rate_case"),
+          ("mark", "() => state.filters.search === 'Dominion' && document.querySelectorAll('#stream .card').length > 0"),
+          ("see", "#stream .card:first-child > summary .company"),
+          ("tap", "#tab-prudence_review"),
+          ("mark", "() => state.filters.search === 'Dominion' && document.querySelectorAll('#stream .card').length > 0"),
+          ("see", "#stream .card:first-child > summary .company")]),
     Task("transmission_chart", "Open the transmission spending chart.", "chart (other page)",
          [("tap", '.corpus-overview a[href="transmission.html"]'),
           ("see", "#chart")]),
@@ -546,7 +580,10 @@ def measure(devices: list[str], tasks: list[Task], shots: bool) -> dict[str, Any
                            "devices": {}, "page": {}, "themes": {}, "keyboard": {}, "screenshots": []}
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(headless=True)
+            # IC_CHANNEL=chrome uses an installed Chrome when Playwright's own
+            # browser build is absent (e.g. a container with a different pin).
+            channel = os.environ.get("IC_CHANNEL")
+            browser = pw.chromium.launch(headless=True, **({"channel": channel} if channel else {}))
             for dev in devices:
                 ctx = browser.new_context(**DEVICES[dev], color_scheme="light")
                 ctx.route("**/*", _block_external)

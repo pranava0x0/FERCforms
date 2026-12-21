@@ -1,0 +1,903 @@
+{
+ "date": "2026-12-18",
+ "method": "scripts/interaction_cost.py, IC_CHANNEL=chrome, 900 ms settle; before = origin/main 4e9aa03, after = this branch",
+ "before": {
+  "mobile": {
+   "first_report": {
+    "total": 0,
+    "taps": 0,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword": {
+    "total": 11,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 7,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child > summary",
+     "swipe x7 (3215px)",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic": {
+    "total": 16,
+    "taps": 2,
+    "selects": 0,
+    "types": 0,
+    "swipes": 4,
+    "hswipes": 10,
+    "navigations": 0,
+    "path": [
+     "tap: open <details> 'Patterns, coverage and help'",
+     "swipe x2 (676px)",
+     "side-swipe x10",
+     "tap: .pattern-card[data-value=\"Membership dues & industry associations\"]",
+     "see: #theme-panel .tp-title",
+     "swipe x2 (541px)",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va": {
+    "total": 14,
+    "taps": 10,
+    "selects": 2,
+    "types": 0,
+    "swipes": 4,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "swipe x2 (523px)",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "swipe x2 (523px)",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across": {
+    "total": 8,
+    "taps": 5,
+    "selects": 0,
+    "types": 3,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword_link": {
+    "total": 2,
+    "taps": 1,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.",
+    "path": [
+     "type: 'membership dues'"
+    ]
+   },
+   "pattern_topic_select": {
+    "total": 3,
+    "taps": 1,
+    "selects": 0,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.",
+    "path": [
+     "swipe x2 (523px)",
+     "tap: #filters-toggle"
+    ]
+   },
+   "state_documents_va_carry": {
+    "total": 8,
+    "taps": 6,
+    "selects": 1,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "RuntimeError: mark step found no target",
+    "path": [
+     "tap: #tab-state_rate_case",
+     "swipe x2 (523px)",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review"
+    ]
+   },
+   "company_across_carry": {
+    "total": 3,
+    "taps": 2,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "RuntimeError: mark step found no target",
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case"
+    ]
+   }
+  },
+  "tablet": {
+   "first_report": {
+    "total": 0,
+    "taps": 0,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword": {
+    "total": 7,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 3,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child > summary",
+     "swipe x3 (1886px)",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic": {
+    "total": 6,
+    "taps": 2,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 4,
+    "navigations": 0,
+    "path": [
+     "tap: open <details> 'Patterns, coverage and help'",
+     "side-swipe x4",
+     "tap: .pattern-card[data-value=\"Membership dues & industry associations\"]",
+     "see: #theme-panel .tp-title",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va": {
+    "total": 12,
+    "taps": 10,
+    "selects": 2,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "swipe x1 (58px)",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "swipe x1 (58px)",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across": {
+    "total": 8,
+    "taps": 5,
+    "selects": 0,
+    "types": 3,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword_link": {
+    "total": 2,
+    "taps": 1,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.",
+    "path": [
+     "type: 'membership dues'"
+    ]
+   },
+   "pattern_topic_select": {
+    "total": 1,
+    "taps": 1,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.",
+    "path": [
+     "tap: #filters-toggle"
+    ]
+   },
+   "state_documents_va_carry": {
+    "total": 7,
+    "taps": 6,
+    "selects": 1,
+    "types": 0,
+    "swipes": 1,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "RuntimeError: mark step found no target",
+    "path": [
+     "tap: #tab-state_rate_case",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "swipe x1 (58px)",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review"
+    ]
+   },
+   "company_across_carry": {
+    "total": 3,
+    "taps": 2,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "RuntimeError: mark step found no target",
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case"
+    ]
+   }
+  },
+  "desktop": {
+   "first_report": {
+    "total": 0,
+    "taps": 0,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword": {
+    "total": 7,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 3,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child > summary",
+     "swipe x3 (1636px)",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic": {
+    "total": 4,
+    "taps": 2,
+    "selects": 0,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: open <details> 'Patterns, coverage and help'",
+     "swipe x2 (699px)",
+     "tap: .pattern-card[data-value=\"Membership dues & industry associations\"]",
+     "see: #theme-panel .tp-title",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va": {
+    "total": 6,
+    "taps": 6,
+    "selects": 2,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "select #jurisdiction = 'VA'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "select #jurisdiction = 'VA'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across": {
+    "total": 8,
+    "taps": 5,
+    "selects": 0,
+    "types": 3,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword_link": {
+    "total": 2,
+    "taps": 1,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.",
+    "path": [
+     "type: 'membership dues'"
+    ]
+   },
+   "pattern_topic_select": {
+    "total": 0,
+    "taps": 0,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "TimeoutError: Page.wait_for_selector: Timeout 10000ms exceeded.",
+    "path": []
+   },
+   "state_documents_va_carry": {
+    "total": 4,
+    "taps": 4,
+    "selects": 1,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "RuntimeError: mark step found no target",
+    "path": [
+     "tap: #tab-state_rate_case",
+     "select #jurisdiction = 'VA'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review"
+    ]
+   },
+   "company_across_carry": {
+    "total": 3,
+    "taps": 2,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "error": "RuntimeError: mark step found no target",
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case"
+    ]
+   }
+  }
+ },
+ "after": {
+  "mobile": {
+   "first_report": {
+    "total": 0,
+    "taps": 0,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword": {
+    "total": 11,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 7,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child > summary",
+     "swipe x7 (3224px)",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic": {
+    "total": 7,
+    "taps": 2,
+    "selects": 0,
+    "types": 0,
+    "swipes": 5,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: open <details> 'Patterns, coverage and help'",
+     "swipe x3 (1491px)",
+     "tap: .pattern-card[data-value=\"Membership dues & industry associations\"]",
+     "see: #theme-panel .tp-title",
+     "swipe x2 (541px)",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va": {
+    "total": 14,
+    "taps": 10,
+    "selects": 2,
+    "types": 0,
+    "swipes": 4,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "swipe x2 (523px)",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "swipe x2 (513px)",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across": {
+    "total": 8,
+    "taps": 5,
+    "selects": 0,
+    "types": 3,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword_link": {
+    "total": 6,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "swipe x2 (554px)",
+     "tap: #stream .card:first-child .match-link",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic_select": {
+    "total": 8,
+    "taps": 4,
+    "selects": 1,
+    "types": 0,
+    "swipes": 4,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "swipe x2 (523px)",
+     "tap: #filters-toggle",
+     "select #topic = 'Membership dues & industry associations'",
+     "tap: #sheet-close",
+     "see: #theme-panel .tp-title",
+     "swipe x2 (961px)",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va_carry": {
+    "total": 8,
+    "taps": 6,
+    "selects": 1,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "swipe x2 (523px)",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across_carry": {
+    "total": 4,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   }
+  },
+  "tablet": {
+   "first_report": {
+    "total": 0,
+    "taps": 0,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword": {
+    "total": 7,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 3,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child > summary",
+     "swipe x3 (1907px)",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic": {
+    "total": 4,
+    "taps": 2,
+    "selects": 0,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: open <details> 'Patterns, coverage and help'",
+     "swipe x2 (1194px)",
+     "tap: .pattern-card[data-value=\"Membership dues & industry associations\"]",
+     "see: #theme-panel .tp-title",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va": {
+    "total": 12,
+    "taps": 10,
+    "selects": 2,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "swipe x1 (58px)",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "swipe x1 (58px)",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across": {
+    "total": 8,
+    "taps": 5,
+    "selects": 0,
+    "types": 3,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword_link": {
+    "total": 4,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child .match-link",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic_select": {
+    "total": 5,
+    "taps": 4,
+    "selects": 1,
+    "types": 0,
+    "swipes": 1,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #filters-toggle",
+     "select #topic = 'Membership dues & industry associations'",
+     "swipe x1 (58px)",
+     "tap: #sheet-close",
+     "see: #theme-panel .tp-title",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va_carry": {
+    "total": 7,
+    "taps": 6,
+    "selects": 1,
+    "types": 0,
+    "swipes": 1,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "tap: #filters-toggle",
+     "select #jurisdiction = 'VA'",
+     "swipe x1 (58px)",
+     "tap: #sheet-close",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across_carry": {
+    "total": 4,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   }
+  },
+  "desktop": {
+   "first_report": {
+    "total": 0,
+    "taps": 0,
+    "selects": 0,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword": {
+    "total": 8,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 4,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child > summary",
+     "swipe x4 (1666px)",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic": {
+    "total": 4,
+    "taps": 2,
+    "selects": 0,
+    "types": 0,
+    "swipes": 2,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: open <details> 'Patterns, coverage and help'",
+     "swipe x2 (699px)",
+     "tap: .pattern-card[data-value=\"Membership dues & industry associations\"]",
+     "see: #theme-panel .tp-title",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va": {
+    "total": 6,
+    "taps": 6,
+    "selects": 2,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "select #jurisdiction = 'VA'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "select #jurisdiction = 'VA'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across": {
+    "total": 8,
+    "taps": 5,
+    "selects": 0,
+    "types": 3,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "finding_by_keyword_link": {
+    "total": 4,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'membership dues'",
+     "tap: #stream .card:first-child .match-link",
+     "see: [data-ic-target] .finding-title",
+     "activate source: elibrary.ferc.gov"
+    ]
+   },
+   "pattern_topic_select": {
+    "total": 2,
+    "taps": 2,
+    "selects": 1,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "select #topic = 'Membership dues & industry associations'",
+     "see: #theme-panel .tp-title",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "state_documents_va_carry": {
+    "total": 4,
+    "taps": 4,
+    "selects": 1,
+    "types": 0,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "tap: #tab-state_rate_case",
+     "select #jurisdiction = 'VA'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   },
+   "company_across_carry": {
+    "total": 4,
+    "taps": 3,
+    "selects": 0,
+    "types": 1,
+    "swipes": 0,
+    "hswipes": 0,
+    "navigations": 0,
+    "path": [
+     "type: 'Dominion'",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-state_rate_case",
+     "see: #stream .card:first-child > summary .company",
+     "tap: #tab-prudence_review",
+     "see: #stream .card:first-child > summary .company"
+    ]
+   }
+  }
+ }
+}
