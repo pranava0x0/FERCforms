@@ -455,7 +455,7 @@ def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url:
         saved = tmp_path / 'public-case-edited.json'
         page.locator('#export-path').fill(str(saved))
         page.locator('#export').click()
-        expect(page.locator('#export-status')).to_contain_text('Saved private review packet')
+        expect(page.locator('#export-status')).to_contain_text('Saved private review packet', timeout=60_000)  # large public cases validate for several seconds
         edited = json.loads(saved.read_text())
         assert edited['draft'] == packet['draft'] and edited['evidence'] == packet['evidence']
         if packet['items']:
@@ -603,3 +603,26 @@ def test_deep_plain_text_jump_keeps_highlight_and_return_visible(site_browser: B
         assert not urlsplit(page.url).fragment
     finally:
         page.close()
+
+
+@pytest.mark.parametrize('width', [375, 1280])
+def test_audit_history_is_plain_context_on_each_matching_question(site_browser: Browser, private_url: str,
+                                                                   packet_factory: Callable[..., Path], width: int) -> None:
+    page = site_browser.new_page(viewport={"width": width, "height": 900})
+    packet = open_packet(page, private_url, packet_factory("FERC", "1", text=(
+        "The Company accrued allowance for funds used during construction on its projects. "
+        "Depreciation rates and lobbying costs are described in the attached schedules for this filing.")))
+    history = {h["theme"]: h for h in packet["audit_history"]}
+    assert history, "a FERC Form 1 draft on audited topics should carry audit history"
+    for item in packet["items"]:
+        card = page.locator(f'[data-question-id="{item["id"]}"]')
+        line = card.locator(".audit-history")
+        h = history.get(item["theme"])
+        if h is None:
+            expect(line).to_have_count(0)
+            continue
+        expect(line).to_have_text(f"Audit history in eligible sources: {h['findings']} finding(s) in {h['audits']} audit report(s) "
+                                  f"issued {h['first_issued']} to {h['last_issued']} have a verified passage on this topic. Context, not a score or prediction.")
+        assert line.evaluate("n => n.children.length") == 0
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    page.close()

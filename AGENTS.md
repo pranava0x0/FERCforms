@@ -50,6 +50,7 @@ Run from this checkout using the existing pipeline environment. Browser tests re
 | Seed inventory | `python -m pipeline.seed_inventory --jurisdiction VA SC` |
 | New source ingestion | `python -m pipeline.sources --seed data/seeds/FILE.json` |
 | Public regeneration | `python -m pipeline.build`, `python -m pipeline.patterns`, `python -m pipeline.csv_export` |
+| Audit failure patterns | `python -m pipeline.failure_patterns` |
 | Private review | `python -m pipeline.preflight review INPUT --jurisdiction VA --as-of YYYY-MM-DD --output /private/new.json` |
 | Private viewer | `python -m pipeline.preflight serve --port 0` |
 | Catalog verification | `python -m pipeline.preflight_catalog --verify` |
