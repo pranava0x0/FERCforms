@@ -107,3 +107,7 @@ separate Rider T1 records add a stamped tariff and numeric forecast allocation
 workpapers to the case brief. Staff acknowledgment remains distinct from commission
 approval; neither record establishes adoption of the direct-connect proposal.
 [Source chain, reproducible numeric table and remaining data needs](rider-t1-followthrough.md).
+
+## December 19, 2026: term grid
+
+“Compare terms across utilities” counts held entries per utility and term, with the newest document date and that entry's original statement role. It follows the date cutoff and role filters, and selecting a cell applies that utility and term to the timeline. A dash means no held entry, not that no term exists. The grid adds no new evidence; `termMatrix` in `docs/js/large-load.mjs` derives it from `large_load.json`.
