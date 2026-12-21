@@ -31,6 +31,17 @@ CATALOG_PATH = config.DATA_DIR / "preflight_catalog.json"
 KNOWN_FORMS = {"1", "2", "2-A", "3-Q", "6", "6-Q", "60", "61", "65", "552", "549D", "501-G", "580", "714"}
 DATE_RECEIPTS_PATH = config.DATA_DIR / "preflight_source_dates.json"
 FORM_RECEIPTS_PATH = config.DATA_DIR / "preflight_form_contexts.json"
+# Checker-only topics for subjects that recur in FERC audit findings but have no
+# explorer theme (docs/audit-failure-patterns.md). They extend the catalog rules
+# without changing public theme tagging. Findings are scanned for them in a
+# separate pass so adding them cannot displace a passage chosen for an existing topic.
+PREFLIGHT_ONLY_RULES: dict[str, list[str]] = {
+    "Income taxes & deferred income taxes": ["income tax", "deferred tax", "accumulated deferred", "adit", "tax receivable", "investment tax credit"],
+    "Regulatory assets & liabilities": ["regulatory asset", "regulatory liabilit"],
+    "Merger & acquisition costs": ["merger", "acquisition premium", "acquisition adjustment", "transaction-related cost", "transaction related cost"],
+    "Asset retirement obligations & decommissioning": ["asset retirement obligation", "decommissioning"],
+}
+PREFLIGHT_RULES: dict[str, list[str]] = {**EVIDENCE_RULES, **PREFLIGHT_ONLY_RULES}
 CAPITALIZE_IDIOM = re.compile(r"\bcapitaliz(?:e[sd]?|ing)\s+on\s+(?:(?:this|that|an?|the|these|those)\s+)?(?:issue|opportunit)\w*\b", re.I)
 
 
@@ -82,11 +93,11 @@ def topic_prose_quotes(pdf: fitz.Document) -> list[tuple[str, str, int]]:
                 continue
             if sum(c.isalpha() for c in clean) < len(clean) * .55:
                 continue
-            for theme, matches in literal_topic_terms(quote, EVIDENCE_RULES).items():
+            for theme, matches in literal_topic_terms(quote, PREFLIGHT_RULES).items():
                 score = len(matches)*1000 + min(len(clean),1000)
                 candidates.setdefault(theme, []).append((score,i+1,quote))
     result = []
-    for theme in EVIDENCE_RULES:
+    for theme in PREFLIGHT_RULES:
         if candidates.get(theme):
             _, page, quote = sorted(candidates[theme], key=lambda item:(-item[0],item[1],item[2]))[0]
             result.append((theme,quote,page))
@@ -412,21 +423,23 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                     fields = [(f.summary or "", ("Audit other matter" if f.is_other_matter else "Audit finding excerpt") if audit else "Structured source excerpt", None)]
                     fields.extend((rec.text, "Audit recommendation" if audit else "Structured source excerpt", rec.number) for rec in f.recommendations)
                     for text, kind, rec_number in fields:
-                        found = False
-                        for quote in candidate_quotes(text):
-                            themes = list(literal_topic_terms(quote, EVIDENCE_RULES))
-                            if not themes:
-                                continue
-                            needle = normalize(quote)
-                            page = next((i + 1 for i, variants in enumerate(views) if any(needle in v for v in variants)), None)
-                            if page is None:
-                                continue
-                            for theme in themes:
-                                add(theme, quote, page, kind, finding_index=f.index, recommendation_number=rec_number)
-                            found = True
-                            break
-                        if not found and text.strip():
-                            omitted += 1
+                        for rules in (EVIDENCE_RULES, PREFLIGHT_ONLY_RULES):
+                            found = False
+                            for quote in candidate_quotes(text):
+                                themes = list(literal_topic_terms(quote, rules))
+                                if not themes:
+                                    continue
+                                needle = normalize(quote)
+                                page = next((i + 1 for i, variants in enumerate(views) if any(needle in v for v in variants)), None)
+                                if page is None:
+                                    continue
+                                for theme in themes:
+                                    add(theme, quote, page, kind, finding_index=f.index, recommendation_number=rec_number)
+                                found = True
+                                break
+                            # Omission counts describe the existing topics' pass only.
+                            if not found and text.strip() and rules is EVIDENCE_RULES:
+                                omitted += 1
         if r.collection == "state_reference":
             omitted += len(rows)
             rows = []
@@ -441,7 +454,7 @@ def build_catalog(states: list[str], verified_at: date, raw_dir: Path = config.R
                 "Source PDF unavailable locally; no admitted passages" if sha is None else
                 "Page-verified selected passages" if rows else "Readable/held source; no admitted passages"))
     payload = {"schema_version": 1, "verified_at": verified_at.isoformat(), "extractor": f"PyMuPDF {fitz.VersionBind}",
-               "rules": EVIDENCE_RULES, "documents": [json.loads(d.model_dump_json()) for d in documents],
+               "rules": PREFLIGHT_RULES, "documents": [json.loads(d.model_dump_json()) for d in documents],
                "evidence": [json.loads(e.model_dump_json()) for e in evidence]}
     return Catalog.model_validate({**payload, "corpus_version": digest(payload)})
 
