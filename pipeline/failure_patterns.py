@@ -42,16 +42,18 @@ REMEDY_RULES: list[tuple[str, str]] = [
     ("Retain or preserve records", r"\bretention\b|\bretain\b|\bpreserv"),
 ]
 
-# Recurring subjects that no preflight topic is named for yet. Counted so a
-# maintainer can see where new catalog topics would help; a match here never
-# produces a review question without verified catalog evidence.
-UNCOVERED_RULES: list[tuple[str, str]] = [
-    ("Income taxes and accumulated deferred income taxes", r"\bincome tax|\bdeferred (?:income )?tax|\bADIT\b|\btax receivable|\binvestment tax credit"),
-    ("Merger and acquisition costs", r"\bmerger|\bacquisition (?:premium|adjustment|costs?)|\btransaction[- ]related costs?"),
-    ("Regulatory assets and liabilities", r"\bregulatory (?:assets?|liabilit)"),
-    ("Asset retirement obligations and decommissioning", r"\basset retirement obligation|\bdecommissioning"),
-    ("Records retention", r"\b(?:retention|preservation|destruction|loss) of records|\brecords? retention|\be-?mail retention"),
-    ("Revenue credits", r"\brevenue credits?\b"),
+# Recurring subjects that no explorer theme names. The third value is the
+# checker-only topic (pipeline.preflight_catalog.PREFLIGHT_ONLY_RULES) that now
+# covers the subject, or None. A match here never produces a review question by
+# itself; questions still need verified catalog evidence.
+UNCOVERED_RULES: list[tuple[str, str, str | None]] = [
+    ("Income taxes and accumulated deferred income taxes", r"\bincome tax|\bdeferred (?:income )?tax|\bADIT\b|\btax receivable|\binvestment tax credit",
+     "Income taxes & deferred income taxes"),
+    ("Merger and acquisition costs", r"\bmerger|\bacquisition (?:premium|adjustment|costs?)|\btransaction[- ]related costs?", "Merger & acquisition costs"),
+    ("Regulatory assets and liabilities", r"\bregulatory (?:assets?|liabilit)", "Regulatory assets & liabilities"),
+    ("Asset retirement obligations and decommissioning", r"\basset retirement obligation|\bdecommissioning", "Asset retirement obligations & decommissioning"),
+    ("Records retention", r"\b(?:retention|preservation|destruction|loss) of records|\brecords? retention|\be-?mail retention", None),
+    ("Revenue credits", r"\brevenue credits?\b", None),
 ]
 
 
@@ -70,6 +72,7 @@ class PatternCount(BaseModel):
     first_year: int | None = None
     last_year: int | None = None
     findings_without_existing_topic: int | None = None
+    checker_topic: str | None = None
     examples: list[Example] = Field(default_factory=list)
 
 
@@ -124,10 +127,11 @@ def mine(reports: list[AuditReport]) -> FailurePatterns:
         remedies.append(_count(label, [(r, f) for r, f in findings if any(rx.search(rec.text) for rec in f.recommendations)]))
     remedies.sort(key=lambda p: (-p.findings, p.label))
     uncovered = []
-    for label, pattern in UNCOVERED_RULES:
+    for label, pattern, topic in UNCOVERED_RULES:
         rx = re.compile(pattern, re.I)
         hits = [(r, f) for r, f in findings if rx.search(finding_theme_text(f, include_recs=False))]
-        uncovered.append(_count(label, hits, untagged=sum((r.id, f.index) in untagged for r, f in hits)))
+        count = _count(label, hits, untagged=sum((r.id, f.index) in untagged for r, f in hits))
+        uncovered.append(count.model_copy(update={"checker_topic": topic}))
     uncovered.sort(key=lambda p: (-p.findings, p.label))
     return FailurePatterns(
         scope="Held, Git-indexed FERC audit reports. Noncompliance findings only; other matters are excluded. "
@@ -179,15 +183,16 @@ def render_markdown(p: FailurePatterns) -> str:
     lines += [f"| {c.label} | {c.findings} | {_pct(c.findings, p.findings)} | {c.audits} |" for c in p.remedies]
     lines += [
         "",
-        "## Recurring subjects the checker has no topic for yet",
+        "## Recurring subjects without an explorer topic",
         "",
-        "These subjects recur but have no preflight topic. Adding one needs a catalog rebuild with every previously verified source PDF cached; "
-        "until then a draft passage on these subjects gets a question only when it also matches an existing topic.",
+        "These subjects recur but no explorer topic above names them. Some are covered by a checker-only topic; "
+        "a draft passage on the others gets a question only when it also matches another topic.",
         "",
-        "| Subject | Findings | Audits | Not matched by any topic | Most common finding titles (count) |",
-        "| --- | ---: | ---: | ---: | --- |",
+        "| Subject | Findings | Audits | Not matched by any explorer topic | Checker topic | Most common finding titles (count) |",
+        "| --- | ---: | ---: | ---: | --- | --- |",
     ]
-    lines += [f"| {c.label} | {c.findings} | {c.audits} | {c.findings_without_existing_topic} | {examples(c)} |" for c in p.uncovered]
+    lines += [f"| {c.label} | {c.findings} | {c.audits} | {c.findings_without_existing_topic} | {c.checker_topic or 'None yet'} | {examples(c)} |"
+              for c in p.uncovered]
     return "\n".join(lines) + "\n"
 
 
