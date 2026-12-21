@@ -8,7 +8,7 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 
 User asked to find common reasons utilities fail audits and improve the checker. `pipeline.failure_patterns` counts 689 noncompliance findings in 114 held FERC audit reports ([results](docs/audit-failure-patterns.md)). Accounting misclassification (212 findings) and form reporting (166) lead. Audit staff asked for written policies and procedures in 53% of findings and staff training in 40%. Every preflight topic now has its own question built from those recurring checks, and each question card shows plain eligible audit-finding counts for its topic.
 
-- **[high] Add checker topics for income taxes/ADIT (51 findings), regulatory assets and liabilities (36), merger costs (29) and asset retirement obligations (20).** They recur but no catalog topic matches them. Blocked: a catalog rebuild needs every previously verified source PDF, and 11 state PDFs are missing from both the container and the local cache (CA, MA, NJ, NM, NY, VT). Restore those, add the terms to the preflight rules, rebuild and verify.
+- ~~[high] Add checker topics for income taxes/ADIT, regulatory assets and liabilities, merger costs and asset retirement obligations.~~ Done 2026-12-21: checker-only rules in `pipeline.preflight_catalog.PREFLIGHT_ONLY_RULES`, catalog rebuilt and verified against all 256 source PDFs (restored from `/mnt/project-files/source-pdf-cache/raw/`).
 - **[med] Human pilot of the new questions.** Measure whether reviewers find the pattern-specific questions faster to act on than the old generic ones.
 
 ## Implemented 2026-12-09 — follow-through evidence

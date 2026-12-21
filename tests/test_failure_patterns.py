@@ -106,3 +106,16 @@ def test_packet_audit_history_respects_cutoff_and_cannot_be_edited(tmp_path: Pat
     with pytest.raises(ValueError, match="audit history"):
         validate_packet(data, audit_catalog)
     assert validate_packet(packet.model_dump(mode="json"), audit_catalog).audit_history == packet.audit_history
+
+
+def test_checker_only_topics_extend_rules_without_changing_explorer_themes() -> None:
+    from pipeline.evidence import EVIDENCE_RULES
+    from pipeline.patterns import THEME_RULES
+    from pipeline.preflight_catalog import PREFLIGHT_ONLY_RULES, PREFLIGHT_RULES, literal_topic_terms
+    assert not set(PREFLIGHT_ONLY_RULES) & ({t for t, _ in THEME_RULES} | set(EVIDENCE_RULES))
+    assert {k: PREFLIGHT_RULES[k] for k in EVIDENCE_RULES} == EVIDENCE_RULES
+    assert {topic for _, _, topic in failure_patterns.UNCOVERED_RULES if topic} == set(PREFLIGHT_ONLY_RULES)
+    text = "The Company recorded merger costs and excess accumulated deferred income taxes as a regulatory asset."
+    assert set(literal_topic_terms(text, PREFLIGHT_ONLY_RULES)) == {
+        "Merger & acquisition costs", "Income taxes & deferred income taxes", "Regulatory assets & liabilities"}
+    assert not literal_topic_terms("Additional radiation monitoring is described.", PREFLIGHT_ONLY_RULES)

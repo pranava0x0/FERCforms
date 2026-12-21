@@ -40,6 +40,10 @@ Each catalog topic has its own suggested question. The wording names the checks 
 
 When eligible sources include audit findings on a matched topic, the question card shows how many audit findings and audit reports have a verified passage on that topic, and their issue-date range. The count uses the same jurisdiction, form and as-of scope as the review. It is context for the reviewer, not a score, risk estimate or prediction, and the server rejects a packet whose counts were edited.
 
+Four topics exist only in the checker, not in the public explorer: income taxes and deferred income taxes, regulatory assets and liabilities, merger and acquisition costs, and asset retirement obligations. They come from recurring FERC audit findings that had no explorer topic. Their terms live in `PREFLIGHT_ONLY_RULES` in `pipeline/preflight_catalog.py` and are matched in a separate pass, so they never displace passages for explorer topics.
+
+A catalog rebuild needs every previously verified source PDF in `data/raw/`. Project threads keep a durable copy in the project folder `source-pdf-cache/raw/`; copy it into `data/raw/` before `--verify` or a rebuild.
+
 ## Edit and save
 
 Edit questions, reviewer status and notes in the viewer. Source quotes, dates, roles, outcomes, hashes and draft citations are read-only. Negation/exception terms are flagged as context; they are not interpreted as a violation. Repeated exact draft segments share one question per topic and show an occurrence count. Unsupported questions are omitted rather than supplied with an invented citation.

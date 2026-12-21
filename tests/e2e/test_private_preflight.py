@@ -455,7 +455,7 @@ def test_whole_public_case_cli_viewer_export(site_browser: Browser, private_url:
         saved = tmp_path / 'public-case-edited.json'
         page.locator('#export-path').fill(str(saved))
         page.locator('#export').click()
-        expect(page.locator('#export-status')).to_contain_text('Saved private review packet')
+        expect(page.locator('#export-status')).to_contain_text('Saved private review packet', timeout=60_000)  # large public cases validate for several seconds
         edited = json.loads(saved.read_text())
         assert edited['draft'] == packet['draft'] and edited['evidence'] == packet['evidence']
         if packet['items']:

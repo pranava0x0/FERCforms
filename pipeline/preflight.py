@@ -69,6 +69,10 @@ QUESTIONS = {
     "Dividend policy & capital management": "What policy, approvals, and capital-structure records support the dividend or capital-management practice described here?",
     "Fuel & purchased-power cost recovery": "What records support the fuel or purchased-power costs and recovery treatment described here, including contracts, retention quantities, and the accounts used?",
     "Storm cost recovery & securitization": "What records support the storm costs, wholesale treatment, financing assumptions, and recovery conditions described here?",
+    "Income taxes & deferred income taxes": "What tax records and calculations support the income tax and accumulated deferred income tax amounts described here, including any excess deferred taxes and how they are returned to customers? Audit findings often involve income tax receivables and excess deferred taxes.",
+    "Regulatory assets & liabilities": "What Commission authorization supports recording the regulatory asset or liability described here, and what amortization period and accounts are used?",
+    "Merger & acquisition costs": "How are the merger or acquisition costs described here identified, tracked, and recorded, and what Commission authorization supports any recovery from customers? Audit findings often involve merger costs and related deferred taxes recorded in operating accounts.",
+    "Asset retirement obligations & decommissioning": "What records support recognizing and measuring the asset retirement obligation or decommissioning costs described here, and how are related trust funds and removal costs accounted for?",
 }
 
 
