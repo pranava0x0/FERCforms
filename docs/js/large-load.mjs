@@ -9,6 +9,17 @@ export function selectEvents(data, filters) {
   if(role && !data.roles[role]) throw new Error('Choose a statement role in this pilot.');
   return data.events.filter(e=>e.issued_date<=through && (!company||e.company===company) && (!category||e.categories.includes(category)) && (!role||e.passage.statement_role===role));
 }
+/** Held entries per utility and term, through the cutoff (and role, if chosen). Latest = newest document date. */
+export function termMatrix(data, filters) {
+  const events=selectEvents(data,{...filters,company:'',category:''});
+  const companies=[...new Set(data.events.map(e=>e.company))].sort(), cells={};
+  for(const c of companies)cells[c]={};
+  for(const e of events)for(const cat of e.categories){
+    const cell=cells[e.company][cat]??={count:0,latest:null};
+    cell.count+=1;if(!cell.latest||e.issued_date>=cell.latest.issued_date)cell.latest=e;
+  }
+  return {companies,categories:Object.keys(data.categories),cells,total:events.length};
+}
 export function scheduledLabel(e,through) {
   if(!e.effective_date) return 'Scheduled start not annotated for this entry.';
   return `${e.effective_date>through?'Scheduled after cutoff':'Scheduled date reached by cutoff'}: ${e.effective_date}. This does not verify subsequent tariff changes.`;
@@ -39,8 +50,24 @@ async function boot(){
       $('timeline').innerHTML=current.length?current.map(e=>eventCard(e,data,filters.through)).join(''):'<li class="ll-empty">No annotated terms match these filters. This does not establish that no policy exists.</li>';
       $('ll-status').textContent=`${current.length} entries · ${new Set(current.map(e=>e.report_id)).size} source documents · issued through ${filters.through}. Evidence captured ${data.captured_at}.`;
       $('ll-export').disabled=!current.length;
+      drawMatrix();
       if(push){const u=new URL(location.href);Object.entries(filters).forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));u.hash='';history.pushState(null,'',u);}
     }catch(error){$('ll-error').textContent=error.message;$('ll-error').hidden=false;$('timeline').replaceChildren();$('ll-status').textContent='Filters need attention.';$('ll-export').disabled=true;current=[];}
+  }
+  function drawMatrix(){
+    const m=termMatrix(data,filters),table=$('ll-matrix');
+    const head=document.createElement('tr');head.append(Object.assign(document.createElement('th'),{scope:'col',textContent:'Utility / proceeding'}));
+    m.categories.forEach(c=>head.append(Object.assign(document.createElement('th'),{scope:'col',textContent:data.categories[c]})));
+    table.tHead.replaceChildren(head);
+    table.tBodies[0].replaceChildren(...m.companies.map(company=>{const tr=document.createElement('tr');tr.append(Object.assign(document.createElement('th'),{scope:'row',textContent:company}));
+      m.categories.forEach(cat=>{const td=document.createElement('td'),cell=m.cells[company][cat];
+        if(!cell){td.textContent='—';td.title='No held entry. This does not establish that no term exists.';}
+        else{const b=document.createElement('button');b.type='button';b.className='ll-cell';b.dataset.company=company;b.dataset.category=cat;
+          b.append(Object.assign(document.createElement('strong'),{textContent:`${cell.count} ${cell.count===1?'entry':'entries'}`}),Object.assign(document.createElement('span'),{textContent:`Latest ${cell.latest.issued_date}`}),Object.assign(document.createElement('span'),{textContent:data.roles[cell.latest.passage.statement_role]}));
+          b.setAttribute('aria-label',`${company}, ${data.categories[cat]}: ${cell.count} ${cell.count===1?'entry':'entries'}, latest ${cell.latest.issued_date}, ${data.roles[cell.latest.passage.statement_role]}. Show in timeline.`);
+          td.append(b);}
+        tr.append(td);});return tr;}));
+    $('ll-matrix-note').textContent=`${m.total} entries issued through ${filters.through}${filters.role?`, role: ${data.roles[filters.role]}`:''}. Counts are held annotations, not complete dockets.`;
   }
   function loadLocation(){const q=new URLSearchParams(location.search);Object.entries(controls).forEach(([k,e])=>{const value=q.get(k)|| (k==='through'?data.captured_at:'');if(e.tagName==='SELECT'&&value&&!Array.from(e.options).some(o=>o.value===value)){const option=new Option(`Unknown selection: ${value}`,value);e.add(option);}e.value=value;});render(false);}
   $('theme-toggle').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('ferc-theme',theme);}catch(e){}});
@@ -50,6 +77,7 @@ async function boot(){
     for(const [key,label] of Object.entries(data.roles))controls.role.add(new Option(label,key));
     form.querySelectorAll('[disabled]').forEach(e=>e.disabled=false);loadLocation();
     form.addEventListener('submit',e=>{e.preventDefault();render();});
+    $('ll-matrix').addEventListener('click',e=>{const b=e.target.closest('button.ll-cell');if(!b)return;controls.company.value=b.dataset.company;controls.category.value=b.dataset.category;render();$('ll-status').scrollIntoView();$('ll-status').focus({preventScroll:true});});
     $('ll-reset').addEventListener('click',()=>{Object.entries(controls).forEach(([k,e])=>e.value=k==='through'?data.captured_at:'');render();});
     addEventListener('popstate',loadLocation);
     $('ll-export').addEventListener('click',()=>{const blob=new Blob(['\uFEFF'+evidenceCsv(data,current,filters)],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`large-load-${filters.through}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
