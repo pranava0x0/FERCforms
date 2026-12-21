@@ -59,6 +59,34 @@
       }
     ]
   },
+  "2026-06-30_duke-energy-indiana_in-38707-fac148": {
+    "id": "2026-06-30_duke-energy-indiana_in-38707-fac148",
+    "source_url": "https://secure.in.gov/iurc/files/ord_38707FAC148_063026.pdf",
+    "pdf_sha256": "1a7b615dca14d0f0dfb8e3da9fc270aa85cc4468fdcae58f2a927ce5909a5e6d",
+    "page_count": 13,
+    "captured_at": "2026-12-18",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "4. \nPrior to implementing the authorized rates, Applicant shall file the tariff and \napplicable rate schedules under this Cause for approval by the Commission’s Energy Division. \nSuch rates shall be effective on or after the date of approval for all bills rendered. \n \n \n5. \nApplicant shall provide an update on the status of its coal inventory levels, 2026 \nprojected coal burn, coal purchases, and how it is addressing coal transportation issues in its next \nFAC filing.",
+        "pdf_page": 11
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel adjustment",
+        "quote": "Fuel adjustment orders such as this one for Duke Energy Indiana (“DEI”) are issued \nregularly for all Indiana electric utilities. More specifically, they are issued every three months for \nmost electric utilities including DEI. A fuel adjustment order can increase or decrease customer \nbills. It allows a utility to recover costs for natural gas, coal, and purchased power on a dollar-for-\ndollar basis. Each utility has the legal obligation to show that it does not profit on these pass-\nthroughs and that it acts prudently when buying the fuel and making steps to meet its generation \nneeds.",
+        "pdf_page": 13
+      },
+      {
+        "theme": "Storm cost recovery & securitization",
+        "keyword": "storm cost",
+        "quote": "This order explains how DEI met its burden of proof along those lines. It also notes we are \nat the point where increased costs from Winter Storms Fern and Gianna are catching up in FAC  \npass-throughs and pushing overall costs higher. Winter storm costs are affecting all Indiana energy \nutilities to some degree. It is worth noting that this order spreads recovery of the  \nstorm-related fuel costs over a six-month period instead of the usual three-month period, which \nwill help mitigate the impact on customer bills.",
+        "pdf_page": 13
+      }
+    ]
+  },
   "2026-06-17_aes-indiana_in-46258-rate-case-order": {
     "id": "2026-06-17_aes-indiana_in-46258-rate-case-order",
     "source_url": "https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/334e2333-686a-f111-a824-001dd804183b/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46258_061726.pdf",
@@ -207,6 +235,34 @@
       }
     ]
   },
+  "2026-04-29_northern-indiana-public-service_in-38706-fac150": {
+    "id": "2026-04-29_northern-indiana-public-service_in-38706-fac150",
+    "source_url": "https://secure.in.gov/iurc/files/ord_38706FAC150_042926.pdf",
+    "pdf_sha256": "c184ae3c84b713016975972a2002428b02bba1af4c6e0b240f7a255fb246a0c5",
+    "page_count": 19,
+    "captured_at": "2026-12-18",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "Ms. Hook stated that during the reconciliation period, NIPSCO had 26 approved solar and \nwind customers with facilities registered in M-RETS, with nameplate capacities ranging between \n0.05 and 2.0 megawatts. Solar and wind generation volumes are uploaded to M-RETS monthly. \nDuring this FAC period, Ms. Hook testified one current vintage solar and wind feed-in tariff \n(“FIT”) RECs were sold.",
+        "pdf_page": 5
+      },
+      {
+        "theme": "Inventory, materials & fleet",
+        "keyword": "fleet management",
+        "quote": "Mr. Wagner stated NIPSCO also consults with industry experts and is aware that some \nlarge utilities continue to hold “excess” railcars out of concern that it may be difficult and/or more \nexpensive to lease cars if demand improves. Through discussions with industry experts, Mr. \nWagner is aware that the market for coal cars is tight and lease rates have increased dramatically. \nHe said that one industry expert expects that utilities may need to build railcars as the age of the \nfleet approaches end of life and as coal railcars continue to attrite. Therefore, NIPSCO’s fleet must \nhave sufficient capacity to react to increases in demand or decreases in railroad performance \nwithout depending on the market for railcars. For reference, NIPSCO’s fleet size at the end of the \nreconciliation period can provide 76% of NIPSCO’s maximum coal unit demand and at average \nrailroad cycle times. He said that given the tight supply of railcars in the market and the uncertainty \nin demand and railroad performance, NIPSCO has taken a conservative approach to fleet \nmanagement to ensure supply reliability.",
+        "pdf_page": 11
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel adjustment",
+        "quote": "Mr. Wagner testified that NIPSCO’s estimate for the cost of coal consumed for generation \nin the forecast period is $50.98 per ton or $2.673 per million Btu. He testified that in developing \nthe estimate for the forecast period, NIPSCO’s fuel supply group incorporates coal contract prices \ninclusive of adjustments specified in the agreement, dust treatment costs, freeze conditioning costs \n(seasonal), railcar lease cost, railcar maintenance costs, estimates of contract prices (fixed prices \nand indexed contract rates using forward locational marginal pricing (“LMP”) forecasts), \ntransportation fuel surcharges using the monthly average price of U.S. On-Highway Diesel Fuel \n(“HDF”), the Association of American Railroad’s All Inclusive Index Less Fuel adjustments and \nestimates of future coal purchase prices. He testified that the fuel supply group also provides a \nforecast of beginning inventory values in dollars and quantities in tons for each generating station, \nwhich are provided to NIPSCO’s energy supply and optimization group to develop the forecast.",
+        "pdf_page": 9
+      }
+    ]
+  },
   "2026-04-08_duke-energy-indiana_in-38707-fac147": {
     "id": "2026-04-08_duke-energy-indiana_in-38707-fac147",
     "source_url": "https://www.in.gov/iurc/files/ord_38707FAC147_040826.pdf",
@@ -350,6 +406,28 @@
         "keyword": "storm damage",
         "quote": "50 See Case No. 2025-00291, Electronic Application of Kentucky Power Company for an Order \nApproving Accounting Practices to Establish a Regulatory Asset Related to the Extraordinary Expenses \nIncurred by Kentucky Power Company in Connection with Several Severe Storms from February Through \nMay 2025 (Ky. PSC Oct. 30, 2025), Order at 8, denying deferral of storm damage expenses; and Case No. \n2025-00031, Electronic Application of Kentucky Power Company for an Order Approving Accounting \nPractices to Establish a Regulatory Asset Related to the Extraordinary Expenses Incurred by Kentucky \nPower Company in Connection with the January 5, 2025 and February 15, 2025 Major Event Storms (Ky. \nPSC Mar. 31, 2025), Order at 8, which limited deferral of storm expenses to costs over $1.1 million.",
         "pdf_page": 12
+      }
+    ]
+  },
+  "2026-02-25_aes-indiana_in-38703-fac150": {
+    "id": "2026-02-25_aes-indiana_in-38703-fac150",
+    "source_url": "https://www.in.gov/iurc/files/ord_38703FAC150_022526.pdf",
+    "pdf_sha256": "d3430d08aef88ef0b73050a30e61f8622270b9876c39a017535413d0fa754db4",
+    "page_count": 12,
+    "captured_at": "2026-12-18",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "A. \nEfforts to Acquire Fuel. Alexander Dickerson, Director, Trading and \nAsset Management, explained Applicant’s participation in the Midcontinent Independent System \nOperator (“MISO”) Open Access Transmission and Energy Markets Tariff, the projected fuel \nrelated MISO costs for the Forecast Period, and the true-up of fuel-related MISO costs and \nrevenues during August through October 2025 (“Historical Period”). Mr. Dickerson also testified \nabout the customer benefits from AES Indiana’s participation in MISO, where resources are \ncentrally dispatched by MISO using simultaneous co-optimization.",
+        "pdf_page": 2
+      },
+      {
+        "theme": "Fuel & purchased-power cost recovery",
+        "keyword": "fuel cost",
+        "quote": "AES Indiana presented substantial evidence regarding its unit commitment decision-\nmaking process that shows AES Indiana considers both short-term and long-term vantage points. \nWhile economics do not capture all the reasons for unit commitment, we find the modeling will \nhelp AES Indiana support its decision-making. We further find that price risk, reliability, and \noperational needs are also reasonably factored into AES Indiana’s decision process. Summer and \nwinter periods create different challenges, including the potential for high price events that prompt \nunit commitment decisions to consider more than purely economic factors. Accordingly, \nsubstantial evidence demonstrates, and we find, that AES Indiana’s Petersburg unit commitment \ndecisions during the Historical Period were reasonably based on forward market price values at \nthe time the decisions were made and reasonably considered noneconomic factors. We further find \nthe inclusion of firm transportation costs and fuel management software costs incurred by AES \nIndiana to be reasonable. The record shows AES Indiana works to prudently reserve firm \ntransportation capacity to ensure its natural gas-fired units have reliable gas service. The record \nfurther shows AES Indiana looks for opportunities to work with third-party marketers to release \ncapacity where practicable to achieve additional value for customers. To the extent AES Indiana \nis able to achieve additional monetary value from releasing capacity, such revenues flow through \nthe FAC to offset other fuel costs.",
+        "pdf_page": 6
       }
     ]
   },
@@ -3630,6 +3708,22 @@
         "keyword": "tariff",
         "quote": "1 100,008 Dth is currently the maximum capacity KRGT will provide, using line pack on its pipeline. \n2 Peak hour contract costs have also been the subject of PSC consideration in Docket No. 17-057-09, Application of \nDominion Energy Utah to Make Tariff Modifications to Charge Transportation Customers for Peak Hour Services.  \n3 See DEU Direct Testimony of Schwarzenbach at lines 212-215.",
         "pdf_page": 2
+      }
+    ]
+  },
+  "2018-05-31_hawaiian-electric-companies_hi-decoupling-rba-order-35493": {
+    "id": "2018-05-31_hawaiian-electric-companies_hi-decoupling-rba-order-35493",
+    "source_url": "https://puc.hawaii.gov/wp-content/uploads/2018/09/09-Order-No.-35493-Approving-Tariff-Transmittals-18-01-18-02-18-03-As-Amended_31MAY2018.pdf",
+    "pdf_sha256": "8622576b8b4284c981b218a4d84bb3ccb955feb97de1d044268e6343dce19ea1",
+    "page_count": 22,
+    "captured_at": "2026-12-18",
+    "document_label": "Document excerpt",
+    "excerpts": [
+      {
+        "theme": "Tariff administration & oversight",
+        "keyword": "tariff",
+        "quote": "Upon review, the commission also finds that the proposed \ntariff sheets providing tables showing the identification and \nderivation of effective target revenues^® are responsive to the \ncommission's directives, are reasonable, and should be approved.",
+        "pdf_page": 17
       }
     ]
   },
