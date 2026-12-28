@@ -9,7 +9,10 @@
 msg_file="$1"
 pattern='^[[:space:]]*co-authored-by:.*(claude|anthropic|codex|openai|chatgpt|gpt-[0-9]|gemini|google|antigravity|bard|copilot|cursor|jules|devin|sourcegraph|tabnine|noreply@(anthropic|openai|google))|^[[:space:]]*claude-session:|claude\.ai/code/(session|project)'
 tmp="$(mktemp)"
-grep -ivE "$pattern" "$msg_file" > "$tmp" 2>/dev/null || true
-# Only replace if filtering left real content (guard against pathological all-match).
-if [ -s "$tmp" ]; then mv "$tmp" "$msg_file"; else rm -f "$tmp"; fi
+grep -ivE "$pattern" "$msg_file" > "$tmp"
+# grep exits 1 when every line was filtered; only 2+ is a real error.
+if [ $? -gt 1 ]; then rm -f "$tmp"; echo "commit-msg: could not filter the message" >&2; exit 1; fi
+# If nothing is left, Git aborts the commit on the empty message.
+cat "$tmp" > "$msg_file"
+rm -f "$tmp"
 exit 0
