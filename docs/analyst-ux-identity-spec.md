@@ -11,6 +11,7 @@
 > ProPublica Nonprofit Explorer, CourtListener, LegiScan, OpenSecrets, PUDL) for the
 > **jobs-to-be-done map (§1.1)** and the **flows & CTA system (Part E)**.
 >
+> DESIGN.md was retired on 2026-12-28; its section numbers below are historical (see Git history).
 > Constraints inherited from CLAUDE.md/DESIGN.md and NOT revisited here: zero-backend static site,
 > vanilla JS, no framework, verbatim findings only, no compliance scores, no LLM editorial, data is
 > the product. Everything below is presentation + baked-JSON work on the existing pipeline.

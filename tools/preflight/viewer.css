@@ -1,4 +1,4 @@
-/* Same public-record palette as DESIGN.md; private assets never ship in docs/. */
+/* Same public-record palette as docs/css/styles.css; private assets never ship in docs/. */
 :root { color-scheme: light; --bg:#f5f5fb; --surface:#fff; --surface-2:#ececf6; --border:#d9d9ec; --text:#191930; --muted:#5c5c78; --accent:#5b5bd6; --on-accent:#fff; --warning:#a2650a; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif; }
 @media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { color-scheme:dark; --bg:#12121e; --surface:#1d1d2c; --surface-2:#26263a; --border:#31314a; --text:#ececf6; --muted:#a2a2be; --accent:#9393f2; --on-accent:#12121e; --warning:#e3a84e; } }
 :root[data-theme="dark"] { color-scheme:dark; --bg:#12121e; --surface:#1d1d2c; --surface-2:#26263a; --border:#31314a; --text:#ececf6; --muted:#a2a2be; --accent:#9393f2; --on-accent:#12121e; --warning:#e3a84e; }

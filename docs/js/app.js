@@ -187,7 +187,7 @@ function currentUrlState() {
 
 /* Called after every state change. `push` distinguishes a navigation the user
    should be able to go BACK from (changing a filter/tab) from an incidental
-   correction (restoring state on load) — see DESIGN.md's back-button rule. */
+   correction (restoring state on load). */
 function syncUrl(push) {
   if (_applyingHash) return;
   const hash = URLState.encode(currentUrlState());
@@ -1536,7 +1536,7 @@ function cardNode(r) {
 }
 
 /* The ledger's header row is rendered from LEDGER_COLUMNS (never hand-listed —
-   DESIGN.md §12.4: anything enumerating a fixed list iterates the source array,
+   anything enumerating a fixed list iterates the source array,
    or the header and the cells drift apart). */
 function renderLedgerHead() {
   const head = document.getElementById("ledger-head");
@@ -1556,7 +1556,7 @@ function renderLedgerHead() {
 /* The analyst scan mode: one row per report, ~10x cheaper than a card and ~5x
    denser. Same baked data, same filters, same sort — only the renderer differs.
    Desktop/tablet only: below 640px it falls back to the stream, so there is one
-   renderer per viewport class rather than two DOM trees (DESIGN.md §6).
+   renderer per viewport class rather than two DOM trees.
    Clicking a row deep-links (A1) to the stream card, which is where the verbatim
    thread lives — the ledger is for finding the row, not reading it. */
 const LEDGER_MIN_WIDTH = 640;
@@ -1723,7 +1723,7 @@ function renderStream(visible) {
 
   if (!_render.observer && "IntersectionObserver" in window) {
     // rootMargin pre-renders the next page before the sentinel is on screen, so
-    // fast scrolling doesn't reach the end of the list first (DESIGN.md §12.3).
+    // fast scrolling doesn't reach the end of the list first.
     _render.observer = new IntersectionObserver(
       (entries) => { if (entries.some((e) => e.isIntersecting)) appendPage(); },
       { rootMargin: "600px 0px" }
@@ -1986,7 +1986,7 @@ function wireChrome() {
     }
   });
 
-  // The rail is a <form> for the fieldset/legend semantics (DESIGN.md §9), not to
+  // The rail is a <form> for the fieldset/legend semantics, not to
   // submit anything — there is no server. Once it contained a lone text input
   // ("Find a company…"), Enter triggered IMPLICIT form submission and reloaded the
   // document, throwing away the whole filtered view. Nothing else here submits, so
