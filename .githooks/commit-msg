@@ -7,7 +7,7 @@
 # See CLAUDE.md "Git discipline -> No agent co-authors".
 # Enable once per clone:  git config core.hooksPath .githooks
 msg_file="$1"
-pattern='^[[:space:]]*co-authored-by:.*(claude|anthropic|codex|openai|chatgpt|gpt-[0-9]|gemini|google|antigravity|bard|copilot|cursor|jules|devin|sourcegraph|tabnine|noreply@(anthropic|openai|google))|^[[:space:]]*claude-session:|claude\.ai/code/(session|project)'
+pattern='^[[:space:]]*co-authored-by:.*(claude|anthropic|codex|openai|chatgpt|gpt-[0-9]|gemini|google|antigravity|bard|copilot|cursor|jules|devin|sourcegraph|tabnine|duet|[ :]amp[ <]|aider|windsurf|noreply@(anthropic|openai|google))|^[^[:alnum:]]*(co-developed|assisted|generated|created|written)[ -](by|with):?[^[:alnum:]]*(claude|codex|openai|chatgpt|gemini|duet|copilot|cursor)|^[[:space:]]*claude-session:|claude\.ai/code/(session|project)'
 tmp="$(mktemp)"
 grep -ivE "$pattern" "$msg_file" > "$tmp"
 # grep exits 1 when every line was filtered; only 2+ is a real error.
