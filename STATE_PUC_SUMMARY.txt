@@ -130,7 +130,7 @@ head -20 docs/state_puc_index.csv | awk -F, '{print $9}' | \
   while read url; do curl -s -o /dev/null -w "$url: %{http_code}\n" "$url"; done
 
 # Export to spreadsheet
-cp docs/state_puc_index.csv ~/Desktop/state_puc_index.csv
+cp docs/state_puc_index.csv /path/to/destination/state_puc_index.csv
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
