@@ -1,4 +1,4 @@
-"""Design-token guards over docs/css/styles.css (spec C1; DESIGN.md §3, §9).
+"""Design-token guards over docs/css/styles.css (spec C1).
 
 Two rules that are easy to state and easy to break silently:
 
@@ -6,8 +6,8 @@ Two rules that are easy to state and easy to break silently:
    palette moves several semantic hues at once, so a manual spot-check doesn't
    scale — this is the "extend the manual check into a tiny script" the spec asks
    for. A failure prints the measured ratio, so tuning a token is a one-line loop.
-2. No hardcoded hex outside the token blocks. DESIGN.md §3: "never hardcode a hex
-   outside :root" — a stray `color: #fff` is invisible in light mode and unreadable
+2. No hardcoded hex outside the token blocks. Never hardcode a hex
+   outside :root — a stray `color: #fff` is invisible in light mode and unreadable
    in dark (that is exactly how `.pill.solid` shipped white-on-periwinkle).
 """
 from __future__ import annotations
@@ -118,7 +118,7 @@ def test_categorical_colors_are_distinct():
 
 
 def test_no_hardcoded_hex_outside_token_blocks():
-    """DESIGN.md §3: colors live on :root, with a [data-theme] override.
+    """Colors live on :root, with a [data-theme] override.
 
     A literal hex in a component rule can't be themed — it looks fine in the
     theme it was written for and breaks in the other one.
@@ -159,5 +159,5 @@ def test_semantic_hues_are_distant_from_brand():
             d = min(d, 360 - d)  # circular
             assert d >= 45, (
                 f"{theme}: {tok} hue is {d:.0f}° from the brand accent — too close; "
-                "semantic color must not read as brand (DESIGN.md §3.1, spec F15)"
+                "semantic color must not read as brand (spec F15)"
             )

@@ -1,5 +1,5 @@
 """Spec flow F-A + the mobile ergonomics (B3) and touch rules the project calls
-non-negotiable (CLAUDE.md / DESIGN.md §7, §9).
+non-negotiable (AGENTS.md).
 
 F-A acceptance: "first meaningful click available without scrolling on mobile".
 """

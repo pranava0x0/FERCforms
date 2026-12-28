@@ -1,4 +1,4 @@
-/* FERC Audit Explorer — "public record, periwinkle" (DESIGN.md §15; spec Part C).
+/* FERC Audit Explorer — "public record, periwinkle" (spec Part C).
    The treatment is a regulatory ledger, not a pastel feed: hairlines over boxes,
    stamps over pills, restraint over palette. Every colour below is derived from
    the periwinkle anchor by a deliberate hue relationship — see the spec's C1
@@ -23,7 +23,7 @@
   --accent-line: #c7c7f0;
   --on-accent: #ffffff;   /* text on a filled accent (5.37:1) */
 
-  /* ---- Semantic — meaning, not brand (DESIGN.md §3.1) ----
+  /* ---- Semantic — meaning, not brand ----
      finding = near-complement (≈38°) → maximum hue distance from brand, so
      "flagged" reads instantly. rec = split-complement teal (≈185°), moved off
      the old 212° steel blue that collided with the 240° anchor (F15).
@@ -35,7 +35,7 @@
   /* Filled-stamp foregrounds: paired with the semantic hue as background. */
   --on-status: #ffffff;
 
-  /* ---- Categorical — distinguish without ranking (DESIGN.md §3.1).
+  /* ---- Categorical — distinguish without ranking.
      Even-spaced around the wheel: 240 / 185 / 38 / 300 / 150, all ~45% sat, so
      they sit visually BETWEEN brand and semantic saturation and never read as
      status. Charts only. ---- */
@@ -414,7 +414,7 @@ a:hover { color: var(--accent-hover); }
 .trend-row-label { font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .trend-track { height: 8px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
 .trend-bar { display: block; height: 100%; background: var(--cat-1); border-radius: 2px; }
-/* Category ≠ status (DESIGN.md §3.1): electric/gas/oil and the function
+/* Category ≠ status: electric/gas/oil and the function
    breakdown are distinguished, never ranked. Assigned by index in renderTrends. */
 .trend-bar.cat-1 { background: var(--cat-1); }
 .trend-bar.cat-2 { background: var(--cat-2); }
@@ -673,7 +673,7 @@ a:hover { color: var(--accent-hover); }
   min-height: 44px; /* touch target (DESIGN §7) */
 }
 .btn-secondary:hover { background: var(--surface-2); }
-/* E1 — one primary CTA per view (DESIGN.md §8.1): in a thread that's the official
+/* E1 — one primary CTA per view: in a thread that's the official
    source document. Everything beside it is a way to carry the record away. */
 .btn-secondary.primary { border-color: var(--accent); color: var(--accent-hover); font-weight: 600; }
 .btn-secondary.primary:hover { background: var(--accent-weak); }
@@ -1141,7 +1141,7 @@ a:hover { color: var(--accent-hover); }
   .filters-toggle { display: inline-flex; align-items: center; }
   /* Everything <=1023px is a touch surface (this range is exactly where the rail
      becomes a sheet/panel), so these take a full touch target — not just on
-     phones. The 44px floor is non-negotiable (CLAUDE.md, DESIGN.md §7); the
+     phones. The 44px floor is non-negotiable (AGENTS.md); the
      documented sub-44 exception in ISSUES.md covers compact filter/active-filter
      chips only, and none of these are that: the view toggle is a primary control
      in the same toolbar as the sort, and .more-link / .tp-co are navigation. */

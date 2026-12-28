@@ -25,7 +25,7 @@ def test_ledger_renders_from_a_url_and_hides_the_stream(ledger_page):
 
 
 def test_ledger_header_has_a_column_per_definition(ledger_page):
-    """The header iterates LEDGER_COLUMNS (DESIGN.md §12.4) — if someone adds a
+    """The header iterates LEDGER_COLUMNS — if someone adds a
     cell without a header, this catches the drift."""
     headers = ledger_page.locator("#ledger-head th").count()
     cells = ledger_page.locator("#ledger-body tr").first.locator("td").count()
@@ -193,7 +193,7 @@ def test_ledger_is_dense(ledger_page):
 
 
 def test_mobile_falls_back_to_the_stream_with_no_ledger_dom(page_factory):
-    """One renderer per viewport class — never two DOM trees (DESIGN.md §6)."""
+    """One renderer per viewport class — never two DOM trees."""
     p = page_factory(width=375, height=812, hash_="#/ferc_audit?view=ledger")
     assert p.is_visible("#stream")
     assert p.locator("#ledger").is_hidden()
