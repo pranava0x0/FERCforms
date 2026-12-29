@@ -1,5 +1,18 @@
 # Issues
 
+## 2026-12-29 · FERC audit records compared with FERC's own counts
+
+FERC's yearly Report on Enforcement prints the findings and recommendations of each completed audit. Comparing all twelve reports (fiscal 2015 to 2026) with the held records gave the first full outside check on the audit collection. It found these faults, each with a regression test:
+
+- **Split and misfiled recommendations.** A line starting with an account number or a year ("923. Further, …") was read as a new recommendation. Where FERC reworded a finding's heading in its recommendation list, that heading joined the recommendation above it and everything after it stayed with the wrong finding (for example Versant FA20-9, PNM PA18-1, ComEd FA21-5).
+- **Wrong speaker.** Four Southern Company audits (FA15-5 to FA15-8) quoted the company's reply letter, bound into the same PDF, as FERC's finding on income tax receivables. Those summaries are now empty.
+- **Page furniture in quotes.** eLibrary stamps, running headers, footnotes and section letters were read into sentences. Summaries cut at 600 characters did not show the cut.
+- **Dollar quotes that stopped mid-sentence** at "Form No." or "18 C.F.R.". One "amount" was a dollar threshold.
+- **Missing recommendations looked like none.** 61 of 127 audits hold fewer recommendations than FERC made, about 1,140 in all. The failure-pattern shares divided by all findings, so refunds read 18% of findings; among findings with captured recommendations it is 31%.
+- **A final report described as a commencement letter.** eLibrary describes FA25-5 (December 22, 2026) that way, so discovery skipped it. The file name now decides.
+
+`pipeline.quote_repairs` applied the corrections once and wrote `data/sources/quote-repairs.json`. The PDFs were not reachable during this work, so the repairs rest on the committed text, FERC's yearly reports and the recommendation numbering, not on a page-by-page reading. FERC's own totals do not always equal its per-audit counts (fiscal 2015, 2018, 2021 and 2025); `data/ferc_stated_counts.json` says why where it is known. FERC's 2019 report prints Northern States Power's docket as FA17-4; the audit is FA17-5.
+
 ## 2026-12-09 · Pages deploy could not find its upload
 
 On Dec 4 the deploy workflow uploaded `docs/` and deploy-pages, in the same job, looked the package up about half a second later and found none ("No artifacts named github-pages"); an immediate rerun worked. GitHub's artifact list lags the upload, and other trackers with the same one-job layout failed the same way several times in late November and December. `deploy.yml` now uploads in a `build` job and deploys in a `deploy` job, so the lookup comes seconds later.

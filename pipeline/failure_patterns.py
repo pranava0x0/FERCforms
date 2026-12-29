@@ -84,6 +84,7 @@ class FailurePatterns(BaseModel):
     audits_with_findings: int
     findings: int
     findings_without_topic: int
+    findings_with_recommendations: int
     topics: list[PatternCount]
     remedies: list[PatternCount]
     uncovered: list[PatternCount]
@@ -138,6 +139,7 @@ def mine(reports: list[AuditReport]) -> FailurePatterns:
               "Topic matches use the explorer's keyword rules on finding titles and summaries; actions use the finding's own recommendations.",
         audit_reports=len(audits), audits_with_findings=len({r.id for r, _ in findings}),
         findings=len(findings), findings_without_topic=len(untagged),
+        findings_with_recommendations=sum(bool(f.recommendations) for _, f in findings),
         topics=topics, remedies=remedies, uncovered=uncovered)
 
 
@@ -175,12 +177,14 @@ def render_markdown(p: FailurePatterns) -> str:
         "",
         "## What audit staff asked utilities to fix",
         "",
-        "Matched in each finding's own recommendations. The share is of all counted findings.",
+        f"Matched in each finding's own recommendations. The share is of the {p.findings_with_recommendations} findings whose "
+        f"recommendations have been captured; the other {p.findings - p.findings_with_recommendations} are left out, because "
+        "their recommendations are not held yet, not because FERC made none.",
         "",
         "| Corrective action | Findings | Share | Audits |",
         "| --- | ---: | ---: | ---: |",
     ]
-    lines += [f"| {c.label} | {c.findings} | {_pct(c.findings, p.findings)} | {c.audits} |" for c in p.remedies]
+    lines += [f"| {c.label} | {c.findings} | {_pct(c.findings, p.findings_with_recommendations)} | {c.audits} |" for c in p.remedies]
     lines += [
         "",
         "## Recurring subjects without an explorer topic",

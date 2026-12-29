@@ -156,12 +156,12 @@
     <h1>About the FERC Audit Explorer</h1>
 
     <h2>What is this?</h2>
-    <p>The <strong>FERC Audit Explorer</strong> is a static, public-interest tool that aggregates and analyzes findings from <strong>every published FERC utility audit</strong> — electric (Form 1), gas (Form 2), and oil (Form 6) — issued from 2014 to present. It surfaces <strong>common patterns of noncompliance</strong> and staff recommendations across years, utilities, and sectors, so analysts, journalists, and advocates can spot systemic issues without reading 100+ individual PDFs.</p>
+    <p>The <strong>FERC Audit Explorer</strong> is a static, public-interest tool that gathers findings from <strong>FERC utility audits</strong> — electric (Form 1), gas (Form 2), and oil (Form 6) — issued from 2014 to present. It surfaces <strong>common patterns of noncompliance</strong> and staff recommendations across years, utilities, and sectors, so analysts, journalists, and advocates can spot systemic issues without reading 100+ individual PDFs.</p>
 
     <h3>Key facts:</h3>
     <ul>
       <li><strong>Source:</strong> Audit reports published at <a href="https://www.ferc.gov/audits" rel="noopener">ferc.gov/audits</a> and the FERC eLibrary</li>
-      <li><strong>Coverage:</strong> ~120 FERC audits + ~80 state PUC audit documents + ~5 FERC formal-challenge/prudence reviews (multi-collection since v1.5)</li>
+      <li><strong>Coverage:</strong> <!-- count:records -->607<!-- /count --> records: <!-- count:ferc_audit -->127<!-- /count --> FERC audits, <!-- count:prudence_review -->50<!-- /count --> prudence reviews, <!-- count:state_audit -->113<!-- /count --> state commission audits, <!-- count:state_rate_case -->227<!-- /count --> state rate-case documents and <!-- count:state_reference -->90<!-- /count --> state reference documents. FERC's audit list was last read on <!-- count:listing_captured_at -->2026-11-28<!-- /count --></li>
       <li><strong>Extraction:</strong> Findings and recommendations quoted <strong>verbatim</strong> from each report's Executive Summary or findings section — no paraphrase, no LLM-judged editorial calls</li>
       <li><strong>Data is the product:</strong> Every finding carries a source URL and capture date; users can trace any claim back to its original PDF</li>
       <li><strong>Zero backend:</strong> Static baked JSON + vanilla HTML/CSS/JS, hosted on GitHub Pages. No ads, no cookies, no tracking</li>
@@ -191,14 +191,40 @@
     <p><strong>Trace the source:</strong> Every card links to FERC's original PDF via <em>View on eLibrary</em>. All findings are quoted verbatim with a capture date so you can verify the source.</p>
 
     <h2>Collections &amp; scope</h2>
-    <p>The explorer now spans <strong>three collections</strong>:</p>
+    <p>The explorer spans <strong>five collections</strong>:</p>
     <ol>
-      <li><strong>FERC Audits</strong> (~120 reports) — FERC's direct audits of electric, gas, and oil utilities; financial (FA) and non-financial/compliance (PA) types; issued 2014–present.</li>
-      <li><strong>FERC Prudence Reviews</strong> (~5 reports) — Formal-challenge orders and ALJ decisions on fuel-cost and investment prudence, sourced from the FERC eLibrary.</li>
-      <li><strong>State PUC Audits</strong> (~80 reports) — Management audits, rate-case testimony, and fuel-cost reviews from state Public Utility Commissions (electric &amp; gas) across 20+ jurisdictions.</li>
+      <li><strong>FERC Audits</strong> (<!-- count:ferc_audit -->127<!-- /count --> reports) — FERC's direct audits of electric, gas, and oil utilities; financial (FA) and non-financial/compliance (PA) types; issued 2014–present.</li>
+      <li><strong>Prudence Reviews</strong> (<!-- count:prudence_review -->50<!-- /count --> documents) — FERC formal-challenge orders and judges' decisions, and state decisions, on fuel-cost and investment prudence.</li>
+      <li><strong>State PUC Audits</strong> (<!-- count:state_audit -->113<!-- /count --> documents) — Management, rate and fuel-cost audits from state utility commissions.</li>
+      <li><strong>State Rate Cases</strong> (<!-- count:state_rate_case -->227<!-- /count --> documents) — Rate-case orders, testimony and settlements, listed for reference.</li>
+      <li><strong>State Reference Docs</strong> (<!-- count:state_reference -->90<!-- /count --> documents) — Related commission documents that are not an audit of a utility.</li>
     </ol>
 
-    <p>Each collection has its own browsable tab and baked statistics; all are metadata-only (findings fully quoted with source links) except FERC audits, which have structured findings extraction.</p>
+    <p>The records come from <!-- count:jurisdictions -->48<!-- /count --> jurisdictions, FERC included. FERC audits and some state management audits are broken into findings and recommendations. Other documents are listed with their source link.</p>
+
+    <h3 id="not-held">What the FERC audit collection is missing</h3>
+    <p>FERC prints how many findings and recommendations each audit made in its yearly Report on Enforcement. Against those counts, <!-- count:partly_captured -->61<!-- /count --> of the <!-- count:ferc_audit -->127<!-- /count --> audits here hold fewer recommendations than FERC made. Their cards say so and link FERC's page.</p>
+    <p>These <!-- count:not_held -->16<!-- /count --> completed audits are not held yet:</p>
+    <!-- count:not_held_list -->
+    <ul class="not-held">
+      <li><strong>Northern Indiana Public Service Company LLC</strong>, FA25-5, issued 2026-12-22: not stated in a yearly report yet. <a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&amp;optimized=false" rel="noopener">FERC eLibrary</a></li>
+      <li><strong>Exelon Corporation</strong>, PA13-15, issued 2015-12-22: 5 findings, 12 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=44" rel="noopener">2016 Report on Enforcement, PDF p. 44</a></li>
+      <li><strong>Natural Gas Pipeline Company of America</strong>, PA13-5, issued 2015-10-30: 8 findings, 24 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=46" rel="noopener">2016 Report on Enforcement, PDF p. 46</a></li>
+      <li><strong>American Electric Power, Inc.</strong>, PA13-17, issued 2015-07-30: not stated. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=48" rel="noopener">2015 Report on Enforcement, PDF p. 48</a></li>
+      <li><strong>Public Service Company of Colorado</strong>, PA13-14, issued 2015-07-21: 13 findings, 32 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45" rel="noopener">2015 Report on Enforcement, PDF p. 45</a></li>
+      <li><strong>Baltimore Gas and Electric Company</strong>, FA13-13, issued 2015-06-04: 4 findings, 11 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45" rel="noopener">2015 Report on Enforcement, PDF p. 45</a></li>
+      <li><strong>Southern Natural Gas Company</strong>, FA13-7, issued 2015-04-14: 7 findings, 20 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=46" rel="noopener">2015 Report on Enforcement, PDF p. 46</a></li>
+      <li><strong>Ameren Illinois Company</strong>, FA13-1, issued 2015-04-04: 10 findings, 24 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43" rel="noopener">2015 Report on Enforcement, PDF p. 43</a></li>
+      <li><strong>Union Electric Company</strong>, FA13-2, issued 2015-03-27: 10 findings, 27 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44" rel="noopener">2015 Report on Enforcement, PDF p. 44</a></li>
+      <li><strong>Tenaska Energy, Inc.</strong>, PA13-18, issued 2015-02-11: 6 findings, 19 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47" rel="noopener">2015 Report on Enforcement, PDF p. 47</a></li>
+      <li><strong>Columbia Gas Transmission, LLC</strong>, FA13-5, issued 2014-12-30: 8 findings, 29 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=46" rel="noopener">2015 Report on Enforcement, PDF p. 46</a></li>
+      <li><strong>Southwestern Public Service Company</strong>, FA13-4, issued 2014-11-17: 7 findings, 25 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44" rel="noopener">2015 Report on Enforcement, PDF p. 44</a></li>
+      <li><strong>Duquesne Light Company</strong>, FA13-3, issued 2014-11-13: 9 findings, 45 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44" rel="noopener">2015 Report on Enforcement, PDF p. 44</a></li>
+      <li><strong>Ruby Pipeline, LLC</strong>, FA13-12, issued 2014-11-10: 5 findings, 14 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47" rel="noopener">2015 Report on Enforcement, PDF p. 47</a></li>
+      <li><strong>Public Service Enterprise Group, Inc.</strong>, PA13-13, issued 2014-10-16: 2 findings, 7 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47" rel="noopener">2015 Report on Enforcement, PDF p. 47</a></li>
+      <li><strong>PPL Corporation</strong>, FA12-12, issued 2014-10-09: 10 findings, 33 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43" rel="noopener">2015 Report on Enforcement, PDF p. 43</a></li>
+    </ul>
+    <!-- /count -->
 
     <h2>Technical approach</h2>
     <p><strong>Data pipeline:</strong></p>
