@@ -1360,6 +1360,11 @@ function threadNode(r, detail) {
               el("a", { href: detail.ferc_stated.source.url, target: "_blank", rel: "noopener", text: detail.ferc_stated.source.title }),
               ` (PDF p. ${detail.ferc_stated.source.pdf_page}) says this audit found no noncompliance.`,
             ])
+          : detail.ferc_stated?.findings > 0
+          ? el("p", {}, [
+              el("strong", { text: "Findings not captured yet. " }),
+              "FERC made findings in this audit, but this build has not extracted them. Read them in the full report via the links below.",
+            ])
           : r.structured === false
           ? el("p", {}, [
               el("strong", { text: "Listed for reference. " }),

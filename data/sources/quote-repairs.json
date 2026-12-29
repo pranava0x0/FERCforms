@@ -679,6 +679,14 @@
    "pdf_page": null
   },
   {
+   "rule": "reviewed:replace",
+   "finding": 3,
+   "field": "summary",
+   "reason": "A footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
    "rule": "remove_page_furniture",
    "finding": 4,
    "field": "summary",
@@ -853,6 +861,14 @@
    "before_sha256": "dbf7cd4da79b6e33eb2461287be607e6c734cbde00bf913c3af3e25c085ad2f9",
    "after_sha256": "9fdb330e1b6c09540fcf65f7cf66c218304597c3b388b11cc48718998ccb5802",
    "removed_characters": 4
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "250f76390fc5669550486562e14e486fa75068523fa390f35974b879eb677c8f",
+   "after_sha256": "bac37f3567a7869e52d892fc476335be8cabec0f51e0b132bf3bcc9ce3e97d2f",
+   "removed_characters": 7
   }
  ],
  "2019-05-14_northern-natural-gas-company_pa16-2": [
@@ -1319,6 +1335,14 @@
    "reason": "The report's Other Matter section was read into finding 4.",
    "source_url": "https://ferc.gov/sites/default/files/2021-03/PA19-3-000-El-Paso-ElectricCompany.pdf",
    "pdf_page": 7
+  },
+  {
+   "rule": "reviewed:add_other_matter",
+   "finding": 5,
+   "field": null,
+   "reason": "The report's Other Matter section was read into finding 4. Its own heading is not captured, so the title is the subject FERC's sentence names.",
+   "source_url": null,
+   "pdf_page": null
   },
   {
    "rule": "remove_page_furniture",
@@ -2033,6 +2057,14 @@
    "pdf_page": null
   },
   {
+   "rule": "reviewed:replace",
+   "finding": 2,
+   "field": "recommendation:7",
+   "reason": "A footnote was read into the sentence at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
    "rule": "remove_page_furniture",
    "finding": 10,
    "field": "summary",
@@ -2502,6 +2534,14 @@
   }
  ],
  "2025-09-29_kern-river-gas-transmission-company_fa23-10": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 1,
+   "field": "recommendation:2",
+   "reason": "The held text stops mid-sentence, so the cut is marked.",
+   "source_url": null,
+   "pdf_page": null
+  },
   {
    "rule": "remove_page_furniture",
    "finding": 5,

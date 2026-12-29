@@ -31,6 +31,7 @@
   "id": "2024-08-21_nextera-energy-transmission-llc_pa23-2",
   "action": "other_matter",
   "finding": 6,
+  "title": "Acquisition-Related Employee Incentive Costs",
   "reason": "The report lists this under Other Matter. FERC states five findings and one other matter.",
   "source_url": "https://www.ferc.gov/sites/default/files/2024-11/2024%20Report%20on%20Enforcement_1121.pdf",
   "pdf_page": 65
@@ -69,6 +70,7 @@
   "id": "2020-01-09_oneok-ngl-pipeline-l-l-c_fa18-1",
   "action": "set_recommendations",
   "finding": 2,
+  "title": "Accounting for Carrier Property",
   "reason": "Recommendation 10 was joined to 9 because its number had no space after it.",
   "recommendations": [
    {
@@ -104,6 +106,7 @@
   "id": "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
   "action": "other_matter",
   "finding": 13,
+  "title": "Commission Accounting Filings",
   "reason": "FERC states 12 findings and two other matters.",
   "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
   "pdf_page": 64
@@ -112,6 +115,7 @@
   "id": "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
   "action": "other_matter",
   "finding": 14,
+  "title": "Unauthorized Gas Deliveries",
   "reason": "FERC states 12 findings and two other matters.",
   "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
   "pdf_page": 64
@@ -120,54 +124,63 @@
   "id": "2022-09-28_northern-border-pipeline-company_fa21-1",
   "action": "other_matter",
   "finding": 5,
+  "title": "Company Use Gas Percentage Methodology",
   "reason": "The preceding text introduces this item as the report's one other matter."
  },
  {
   "id": "2022-02-04_connecticut-light-and-power-company_fa19-8",
   "action": "other_matter",
   "finding": 6,
+  "title": "Transparency of the Derivation of Service Company Capital Costs in Jurisdictional Rates",
   "reason": "The report lists this under Other Matter."
  },
  {
   "id": "2021-01-14_ugi-utilities-inc_fa20-3",
   "action": "other_matter",
   "finding": 10,
+  "title": "Accounting for AFUDC ADIT",
   "reason": "The report lists this under Other Matter."
  },
  {
   "id": "2020-11-12_maritimes-northeast-pipeline-l-l-c_fa19-9",
   "action": "other_matter",
   "finding": 8,
+  "title": "Tariff Penalty Crediting Provisions",
   "reason": "The preceding text introduces this item as the report's one other matter."
  },
  {
   "id": "2020-07-07_pnm-resources-inc_pa18-1",
   "action": "other_matter",
   "finding": 12,
+  "title": "Use of non-OASIS Reservations",
   "reason": "The report lists this under Other Matters."
  },
  {
   "id": "2020-07-07_pnm-resources-inc_pa18-1",
   "action": "other_matter",
   "finding": 13,
+  "title": "After-the-Fact Reservation and Scheduling Practice",
   "reason": "The report lists this under Other Matters."
  },
  {
   "id": "2019-09-19_avista-corporation_pa18-2",
   "action": "other_matter",
   "finding": 7,
+  "title": "Use of Transmission Service Numbers",
   "reason": "The report lists this under Other Matter."
  },
  {
   "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
   "action": "other_matter",
   "finding": 5,
+  "title": "CAISO Internal Audit Function",
   "reason": "The report lists this under Other Matter."
  },
  {
   "id": "2020-07-07_pnm-resources-inc_pa18-1",
   "action": "set_recommendations",
   "finding": 11,
+  "title": "EQR Filing Requirements",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -196,6 +209,7 @@
   "id": "2020-07-07_pnm-resources-inc_pa18-1",
   "action": "set_recommendations",
   "finding": 12,
+  "title": "Use of non-OASIS Reservations",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -214,6 +228,7 @@
   "id": "2020-07-07_pnm-resources-inc_pa18-1",
   "action": "set_recommendations",
   "finding": 13,
+  "title": "After-the-Fact Reservation and Scheduling Practice",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -227,6 +242,7 @@
   "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
   "action": "set_recommendations",
   "finding": 4,
+  "title": "Assuring the Accuracy of Data Submitted to CAISO",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -245,6 +261,7 @@
   "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
   "action": "set_recommendations",
   "finding": 5,
+  "title": "CAISO Internal Audit Function",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -268,6 +285,7 @@
   "id": "2018-10-19_trunkline-gas-company_pa16-4",
   "action": "set_recommendations",
   "finding": 4,
+  "title": "Cash Management and Affiliate Transactions",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -286,6 +304,7 @@
   "id": "2018-10-19_trunkline-gas-company_pa16-4",
   "action": "set_recommendations",
   "finding": 5,
+  "title": "Allowance for Funds Used during Construction (AFUDC)",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -314,6 +333,7 @@
   "id": "2019-09-06_ohio-power-company_fa17-2",
   "action": "set_recommendations",
   "finding": 4,
+  "title": "FERC Form No. 1 Reporting",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -346,6 +366,7 @@
   "id": "2018-01-12_plains-pipeline-l-p_fa16-6",
   "action": "set_recommendations",
   "finding": 12,
+  "title": "Filing of Approval of Acquisition Journal Entry",
   "reason": "The report groups these recommendations under this heading, not the one before it.",
   "recommendations": [
    {
@@ -387,6 +408,7 @@
   "id": "2015-06-04_kinder-morgan_fa14-10",
   "action": "set_recommendations",
   "finding": 3,
+  "title": "Accounting for Abandoned Projects",
   "reason": "Page text was read as recommendation 921. Recommendations 5 and 6 are quoted from that same text.",
   "recommendations": [
    {
@@ -403,6 +425,7 @@
   "id": "2015-06-04_kinder-morgan_fa14-10",
   "action": "set_recommendations",
   "finding": 4,
+  "title": "Miscellaneous Accounting Classification Errors",
   "reason": "Page text was read as recommendation 920. Recommendations 7 and 8 are quoted from it; 9 is cut off mid-sentence in the held text, so it is left out.",
   "recommendations": [
    {
@@ -1106,5 +1129,40 @@
   "field": "recommendation:4",
   "old": " 2 Winter Storm Uri was a severe winter and ice storm that had widespread impacts across the United States, Northern Mexico, and parts of Canada from February 13 to 17, 2021.",
   "new": ""
+ },
+ {
+  "id": "2023-09-29_sunoco-pipeline-l-p_pa21-4",
+  "action": "replace",
+  "finding": 2,
+  "reason": "A footnote was read into the sentence at a page break.",
+  "field": "recommendation:7",
+  "old": "so that they 2 Electronic Tariff Filings, Order No. 714, 124 FERC ¶ 61,270 (2008), clarified Order No. 714-A, 147 FERC ¶ 61,115 (2014). will provide",
+  "new": "so that they will provide"
+ },
+ {
+  "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
+  "action": "replace",
+  "finding": 3,
+  "reason": "A footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "within 2 reasonable timeframes",
+  "new": "within reasonable timeframes"
+ },
+ {
+  "id": "2021-01-28_el-paso-electric-company_pa19-3",
+  "action": "add_other_matter",
+  "finding": 5,
+  "reason": "The report's Other Matter section was read into finding 4. Its own heading is not captured, so the title is the subject FERC's sentence names.",
+  "new": "Transmission Service Numbers (TSN)",
+  "old": "El Paso’s transmission function created Transmission Service Numbers (TSN) and assigned these TSNs to its merchant function to facilitate scheduling of transmission service, which is less transparent than assigning Transmission Service Requests (TSR) created in OASIS because TSNs are manually created outside of OASIS."
+ },
+ {
+  "id": "2025-09-29_kern-river-gas-transmission-company_fa23-10",
+  "action": "replace",
+  "finding": 1,
+  "reason": "The held text stops mid-sentence, so the cut is marked.",
+  "field": "recommendation:2",
+  "old": "Policy Statement from its",
+  "new": "Policy Statement from its […]"
  }
 ]

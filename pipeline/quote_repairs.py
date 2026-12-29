@@ -6,7 +6,8 @@ line such as "923. Further, …" as recommendation 923. `pipeline.structure` no 
 does this. This stage applies the same corrections to committed records without
 re-extracting them, so reviewed findings and page-cited amounts survive.
 
-Two kinds of change, both recorded with before/after hashes in the receipt:
+Two kinds of change, both listed in the receipt. Rule changes carry before/after
+hashes; a reviewed edit carries its reason and source:
 
 * rules: only remove text that is not part of the quoted sentence, or rejoin a
   sentence with the number that was cut out of it. No rule writes new wording.
@@ -67,6 +68,7 @@ class ReviewedEdit(BaseModel):
     old: Optional[str] = None
     new: Optional[str] = None
     recommendations: Optional[list[Recommendation]] = None
+    title: Optional[str] = None  # other_matter, set_recommendations: the heading the edit was written for
     numbers: Optional[list[int]] = None  # move_recommendations, insert_finding
     summary: Optional[str] = None  # insert_finding
     to_finding: Optional[int] = Field(default=None, ge=1)
@@ -117,9 +119,14 @@ def clean_quote(text: str, report: AuditReport, headings: list[str]) -> str:
     return out
 
 
-def mark_cut(summary: str) -> str:
-    """Mark a summary the old parser cut at 600 characters, often mid-word."""
-    if len(summary) < SUMMARY_LIMIT - 2 or len(summary) > SUMMARY_LIMIT or re.search(r"[.!?][”\"')]*$", summary):
+def mark_cut(summary: str, original_length: Optional[int] = None) -> str:
+    """Mark a summary the old parser cut at 600 characters, often mid-word.
+
+    ``original_length`` is the length before any text was taken out of it: a cut
+    summary that also held a footnote is shorter than the limit once it is cleaned.
+    """
+    length = len(summary) if original_length is None else original_length
+    if not SUMMARY_LIMIT - 2 <= length <= SUMMARY_LIMIT or summary.endswith(CUT_MARKER) or re.search(r"[.!?][”\"')]*$", summary):
         return summary
     return summary.rsplit(" ", 1)[0].rstrip() + CUT_MARKER
 
@@ -241,6 +248,8 @@ def _apply_edit(report: AuditReport, edit: ReviewedEdit) -> bool:
             raise ValueError(f"{edit.id} finding {edit.finding}: summary does not start with the reviewed text")
         finding.summary = None
         return True
+    if edit.action in ("other_matter", "set_recommendations") and finding.title != edit.title:
+        raise ValueError(f"{edit.id} finding {edit.finding}: heading is {finding.title!r}, not {edit.title!r}")
     if edit.action == "other_matter":
         changed = not finding.is_other_matter
         finding.is_other_matter = True
@@ -267,7 +276,7 @@ def _apply_edit(report: AuditReport, edit: ReviewedEdit) -> bool:
         target, attr = next(r for r in finding.recommendations if r.number == number), "text"
     value = getattr(target, attr) or ""
     if edit.old not in value:
-        if edit.new and edit.new not in value:
+        if not edit.new or edit.new not in value:
             raise ValueError(f"{edit.id} finding {edit.finding} {edit.field}: old text not found")
         return False
     if value.count(edit.old) != 1:
@@ -280,6 +289,7 @@ def repair(report: AuditReport, edits: list[ReviewedEdit]) -> tuple[AuditReport,
     """A corrected copy of a FERC audit record and one log entry per change."""
     fixed = report.model_copy(deep=True)
     log: list[dict[str, Any]] = []
+    lengths = {f.title: len(f.summary or "") for f in report.findings}
 
     def apply_reviewed(after_rules: bool) -> None:
         for edit in edits:
@@ -294,7 +304,7 @@ def repair(report: AuditReport, edits: list[ReviewedEdit]) -> tuple[AuditReport,
         finding.recommendations, last, rejoined = rejoin_split_recommendations(finding, last)
         log += [{"rule": "rejoin_split_recommendation", "finding": finding.index, "number": n} for n in rejoined]
         if finding.summary:
-            cleaned = mark_cut(clean_quote(finding.summary, fixed, headings))
+            cleaned = mark_cut(clean_quote(finding.summary, fixed, headings), lengths.get(finding.title))
             if cleaned != finding.summary:
                 log.append({"rule": "remove_page_furniture", "finding": finding.index, "field": "summary",
                             "before_sha256": _sha(finding.summary), "after_sha256": _sha(cleaned),

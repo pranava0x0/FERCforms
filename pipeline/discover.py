@@ -38,7 +38,7 @@ def completed_audit(hit: dict[str, Any], since: date, until: date) -> bool:
     description = hit.get("description") or ""
     # FA25-5 (Dec. 22, 2026) is described as a commencement letter, but its only
     # file is "Northern Indiana Final Audit Report.pdf". The file name decides.
-    files = " | ".join(f"{t.get('fileName') or ''} {t.get('fileDesc') or ''}" for t in hit.get("transmittals") or [])
+    files = " | ".join(f"{t.get('fileName') or ''} {t.get('fileDesc') or ''}" for t in hit.get("transmittals") or []).replace("_", " ")
     final_file = bool(re.search(r"\bfinal (?:audit )?report\b", files, re.I)) and not re.search(r"\bdraft\b", files, re.I)
     return (
         since < issued <= until
@@ -46,7 +46,7 @@ def completed_audit(hit: dict[str, Any], since: date, until: date) -> bool:
         and any(_AUDIT_DOCKET.fullmatch(docket) for docket in hit.get("docketNumbers", []))
         and (final_file or (
             bool(_FINAL_REPORT.search(description))
-            and not re.search(r"\b(?:commenc(?:ed|ing)|initiat(?:ed|ing)|draft)\b", description, re.I)))
+            and not re.search(r"\b(?:commencing|initiating|has (?:commenced|initiated)|draft)\b", description, re.I)))
     )
 
 
