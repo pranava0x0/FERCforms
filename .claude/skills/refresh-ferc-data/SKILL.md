@@ -33,16 +33,17 @@ for selectors, year/match/limit flags and limits. Discovery is not an automatic 
 ## 1. Rebuild only (data already ingested)
 
 Edit happened to `pipeline/patterns.py` (themes), `pipeline/llmstxt.py`, or a `report.json`?
-**A full rebuild is THREE steps, not one** — `build` does not regenerate everything:
+**A full rebuild is FOUR steps, not one** — `build` does not regenerate everything:
 
 ```bash
 python3 -m pipeline.build        # re-bakes docs/data/*.json + llms.txt + llms-full.txt
 python3 -m pipeline.patterns     # writes data/processed/patterns.json (GITIGNORED test artifact)
 python3 -m pipeline.csv_export   # regenerates docs/data/findings.csv (separate from build)
+python3 -m pipeline.static_counts # updates the counts written into about.html, about.md and README
 python3 -m pytest -q
 ```
 
-Why all three (each omission bit in the 2026-06-19 session):
+Why all of them (each omission bit in the 2026-06-19 session):
 - **`pipeline.patterns`** writes `data/processed/patterns.json`, which `build` does NOT, and which
   `tests/test_themes.py` reads. It's **gitignored**, so a *fresh worktree fails 3 theme tests* until
   you run it — run `pipeline.patterns` first thing in a new clone/worktree before trusting `pytest`.
@@ -101,7 +102,7 @@ The high-value, repeatable path. **Always verify before seeding** (opaque doc ID
 4. **Ingest + build + verify:**
    ```bash
    python3 -m pipeline.sources --seed data/seeds/<source>.json   # ONE seed file per call
-   python3 -m pipeline.build && python3 -m pipeline.patterns && python3 -m pipeline.csv_export
+   python3 -m pipeline.build && python3 -m pipeline.patterns && python3 -m pipeline.csv_export && python3 -m pipeline.static_counts
    python3 -m pytest -q
    ```
    Then load `python3 -m http.server -d docs 8000`, open the **State PUC Audits** tab, confirm the

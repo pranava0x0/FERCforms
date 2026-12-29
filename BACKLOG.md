@@ -10,6 +10,9 @@ Ideas, features, enhancements. Each item: brief description + priority (**low / 
 - [ ] **Add the 16 completed audits not held** (`python -m pipeline.ferc_counts` lists them). Nearly all are fiscal 2015. PPL FA12-12, Ameren Illinois FA13-1, Duquesne FA13-3 and Union Electric FA13-2 ended in refunds to wholesale customers. Read Northern Indiana Public Service FA25-5 first; it is the newest.
 - [ ] Re-extract Enterprise FA14-1 (2 of 10 findings held) and Duke PA14-2 (0 of 8).
 - [ ] Follow contested audits past the report. ComEd FA21-5 settled in part (approved April 4, 2025). Dominion Energy Transmission FA15-16 is held as the 2020 Commission order; the audit report itself was issued November 8, 2017.
+- [ ] Include FERC's yearly-report wording (shown on Dayton FA21-4) in search, `findings.csv` and `llms-full.txt`.
+- [ ] Show the "19+" explanation in the list view without a hover, and cover the count notes with a browser test.
+- [ ] Check Explorer FA16-5 findings 12 and 13 against the PDF. Their summaries mixed table labels with FERC's explanations and are now empty.
 - [ ] Read the changed audit cards and the About page at 375, 768 and desktop widths.
 
 ## Implemented 2026-12-19 — audit failure patterns in the preflight checker

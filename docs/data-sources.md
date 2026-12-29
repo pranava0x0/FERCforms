@@ -44,6 +44,7 @@ python3 -m pipeline.discover_ca ingest --seed data/seeds/<reviewed-file>.json --
 python3 -m pipeline.build
 python3 -m pipeline.patterns
 python3 -m pipeline.csv_export
+python3 -m pipeline.static_counts
 python3 -m pytest -q
 ```
 
@@ -694,6 +695,7 @@ or page count. It accepts several receipts for one state. Do not enable `parse:t
 python3 -m pipeline.discover_state_portals ingest --seed data/seeds/pa_expansion_20260924.json --receipt data/sources/eastern-pa-ppl-rate.json data/sources/eastern-pa-peco-billing.json data/sources/eastern-pa-peco-mei.json
 python3 -m pipeline.build
 python3 -m pipeline.csv_export
+python3 -m pipeline.static_counts
 ```
 
 Cache must exist at the receipt's `cache_path`; discovery supplies it. On a fresh clone, download

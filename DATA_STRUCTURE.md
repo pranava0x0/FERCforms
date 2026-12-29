@@ -86,6 +86,12 @@ Recommendation
   text              str    VERBATIM recommendation text
 ```
 
+The site build adds fields that are not in `report.json`. They come from `data/ferc_stated_counts.json`, the counts FERC printed in its yearly enforcement reports:
+
+- `ferc_stated` on a report's detail: FERC's own finding, other-matter and recommendation counts, with the source report and PDF page.
+- `findings_stated` and `recs_stated` in `reports_index.json`: the same counts for the card list; null when FERC printed one count for several audits.
+- `yearly_report` on a finding: FERC's yearly-report wording, only where the finding has no summary of its own. It is not the audit report's text.
+
 Provenance is mandatory on every `AuditReport` (`source_page_url` + `captured_at`) per [CLAUDE.md](CLAUDE.md) → Data handling. Findings/recommendations are quoted verbatim from the Executive Summary; the report-level "company response" section is captured in a later pass (see [BACKLOG.md](BACKLOG.md)).
 
 ---

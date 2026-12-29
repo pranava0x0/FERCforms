@@ -90,6 +90,16 @@
       "amount_usd": null,
       "amount_usd_quote": null,
       "amount_usd_page": null
+    },
+    {
+      "index": 5,
+      "title": "Transmission Service Numbers (TSN)",
+      "summary": "El Paso’s transmission function created Transmission Service Numbers (TSN) and assigned these TSNs to its merchant function to facilitate scheduling of transmission service, which is less transparent than assigning Transmission Service Requests (TSR) created in OASIS because TSNs are manually created outside of OASIS.",
+      "is_other_matter": true,
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

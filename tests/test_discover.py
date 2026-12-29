@@ -28,8 +28,15 @@ def test_completion_trusts_a_final_report_file_over_a_wrong_description() -> Non
     assert not discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
     hit["transmittals"] = [{"fileName": "FA25-5-000 - Northern Indiana Final Audit Report.pdf"}]
     assert discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
+    hit["transmittals"] = [{"fileName": "FA25-5-000_Final_Audit_Report.pdf"}]
+    assert discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
     hit["transmittals"] = [{"fileName": "FA25-5-000 Draft Final Report.pdf"}]
     assert not discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
+
+
+def test_completion_accepts_a_final_report_that_mentions_when_the_audit_began() -> None:
+    hit = _hit("Letter order approving the Final Audit Report for the audit commenced on May 1, 2024 under PA24-7.")
+    assert discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
 
 
 def test_completion_rejects_unrelated_dockets_and_outside_dates() -> None:

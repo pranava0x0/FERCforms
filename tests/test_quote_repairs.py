@@ -76,6 +76,35 @@ def test_summary_cut_mid_word_is_marked() -> None:
     assert structure.cut_quote("one two three", limit=9) == "one two […]"
 
 
+def test_cut_is_marked_when_a_footnote_was_also_removed() -> None:
+    text = ("word " * 114 + "accounts.16 In overbillin")[:600].ljust(599, "n")
+    report = _report([Finding(index=1, title="Charitable Contributions", summary=text)])
+    edit = ReviewedEdit(id=report.id, action="replace", finding=1, field="summary", old="accounts.16 In", new="accounts. In",
+                        reason="footnote marker")
+    fixed, _ = quote_repairs.repair(report, [edit])
+    assert (fixed.findings[0].summary or "").endswith("accounts. In […]")
+
+
+def test_edit_written_for_another_heading_is_refused() -> None:
+    report = _report([Finding(index=1, title="AFUDC Rate", summary="One sentence.")])
+    for action in ("other_matter", "set_recommendations"):
+        edit = ReviewedEdit(id=report.id, action=action, finding=1, title="Lobbying Costs", reason="listed under this heading")
+        with pytest.raises(ValueError, match="heading is 'AFUDC Rate'"):
+            quote_repairs.repair(report, [edit])
+    gone = ReviewedEdit(id=report.id, action="replace", finding=1, field="summary", old=" 6 See note.", new="", reason="footnote text")
+    with pytest.raises(ValueError, match="old text not found"):
+        quote_repairs.repair(report, [gone])
+
+
+def test_parser_follows_a_gap_but_not_a_wrapped_number() -> None:
+    blocks = structure._numbered_blocks("2018. As noted.\n1. Alpha\n2. Beta\n4. Delta\n5. Eps\n")
+    assert [(n, b.strip()) for n, b in blocks] == [(1, "Alpha"), (2, "Beta"), (4, "Delta"), (5, "Eps")]
+    wrapped = structure._numbered_blocks("1. Alpha on FERC Form No.\n3. More\n2. Beta\n3. Gamma\n")
+    assert [n for n, _ in wrapped] == [1, 2, 3]
+    recs = structure._parse_recommendations("Rates\n1. A.\n2. B.\n4. D.\n5. E.\n", ["Rates"])
+    assert [(r["number"], r["text"]) for r in recs] == [(1, "A."), (2, "B."), (4, "D."), (5, "E.")]
+
+
 def test_parser_keeps_wrapped_account_numbers_inside_the_recommendation() -> None:
     section = "Outside Services\n1. Record the expense in Account\n923. Further, correct prior years.\n2.\nTrain staff.\n"
     recs = structure._parse_recommendations(section, ["Outside Services"])
@@ -138,6 +167,17 @@ def test_published_ferc_quotes_hold_no_page_furniture() -> None:
                 if re.search(r"\d(?:F| ) and billed|[a-z]{4}\d\d\b|Document Accession|Filed D ?ate:|\s[B-F]\.$|(?:Summary|List) of(?: Recommendations)?$|DAA recommends that", quote):
                     bad.append(f"{record['id']} finding {f['index']}: …{quote[-80:]}")
     assert not bad, "\n".join(bad)
+
+
+def test_published_ferc_quotes_end_a_sentence_or_show_the_cut() -> None:
+    open_ended = [
+        f"{record['id']} finding {f['index']}: …{quote[-60:]}"
+        for record in _ferc_records() for f in record["findings"]
+        for quote, open_end in [(f["summary"] or "", r"[a-z,]$"), *(
+            (r["text"], r"(?:,|\b(?:a|an|and|by|for|in|its|of|or|the|to|with))$") for r in f["recommendations"])]
+        if re.search(open_end, quote)
+    ]
+    assert not open_ended, "\n".join(open_ended)
 
 
 def test_published_ferc_recommendations_run_in_sequence() -> None:

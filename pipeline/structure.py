@@ -91,16 +91,32 @@ def _recommendations_section(full: str) -> Optional[str]:
     return None
 
 
+def _follows_gap(number: int, last: int, later: list[int]) -> bool:
+    """Whether a number one or two ahead continues the list because the expected one was lost.
+
+    If the expected number still comes later, this one opened a wrapped line instead.
+    """
+    return last + 1 < number <= last + 3 and last + 1 not in later
+
+
 def _numbered_blocks(section: str) -> list[tuple[int, str]]:
-    """(number, body) items whose numbers run 1, 2, 3… from the first one found.
+    """(number, body) items whose numbers run 1, 2, 3… through the section.
 
     A line that starts with a year or an account ("2018. As the…", "60. This…") is a
-    wrapped sentence, so its text stays with the item it interrupts.
+    wrapped sentence, so its text stays with the item it interrupts. A number the text
+    layer dropped leaves a short gap, which is followed and reported.
     """
+    found = list(re.finditer(r"(?m)^\s*(\d+)\.\s+", section))
+    numbers = [int(m.group(1)) for m in found]
+    start = numbers.index(1) if 1 in numbers else 0
     marks: list[re.Match[str]] = []
-    for m in re.finditer(r"(?m)^\s*(\d+)\.\s+", section):
-        if not marks or int(m.group(1)) == int(marks[-1].group(1)) + 1:
+    last = 0
+    for i, (m, number) in enumerate(zip(found, numbers)):
+        if i >= start and (not marks or number == last + 1 or _follows_gap(number, last, numbers[i + 1:])):
+            if marks and number != last + 1:
+                logger.warning("numbered item %d is missing before %d; review before publishing", last + 1, number)
             marks.append(m)
+            last = number
     ends = [m.start() for m in marks[1:]] + [len(section)]
     return [(int(m.group(1)), section[m.end() : end]) for m, end in zip(marks, ends)]
 
@@ -221,6 +237,7 @@ def _parse_recommendations(
     last_number = 0
     restart_allowed = False
     skip = 0
+    opening = [int(m.group(1)) if (m := re.match(r"(\d+)\.\s*\S", line)) else 0 for line in lines]
     for i, line in enumerate(lines):
         if skip:
             skip -= 1
@@ -240,7 +257,10 @@ def _parse_recommendations(
         number = int(m.group(1)) if m else None
         is_numbered = number is not None and (
             number == last_number + 1 or (not recs and current is None) or (restart_allowed and number == 1)
+            or _follows_gap(number, last_number, opening[i + 1:])
         )
+        if is_numbered and last_number and number > last_number + 1:
+            logger.warning("recommendation %d is missing before %d; review before publishing", last_number + 1, number)
         if not is_numbered:
             heading, used = _heading_at(lines, i, headings)
             if heading is not None:

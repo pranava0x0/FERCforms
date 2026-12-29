@@ -4657,7 +4657,7 @@
           },
           {
             "number": 2,
-            "text": "Until such time as the quality specifications are accepted by the Commission and included in its Tariff, Kern River should consider removing the Biomethane Gas Quality Policy Statement from its",
+            "text": "Until such time as the quality specifications are accepted by the Commission and included in its Tariff, Kern River should consider removing the Biomethane Gas Quality Policy Statement from its […]",
             "source_page": null
           }
         ],
@@ -20187,7 +20187,7 @@
           },
           {
             "number": 7,
-            "text": "File currently effective versions of Tariff Nos. 6.0.0 and 169.0.0 in eTariff, along with any prior versions that were inadvertently omitted from eTariff, so that eTariff includes an accurate record of all Commission-approved versions of these tariffs. Also, correct the collation value(s), so that they 2 Electronic Tariff Filings, Order No. 714, 124 FERC ¶ 61,270 (2008), clarified Order No. 714-A, 147 FERC ¶ 61,115 (2014). will provide proper sequencing of Sunoco’s tariff records in eTariff and update all miscoded filings.",
+            "text": "File currently effective versions of Tariff Nos. 6.0.0 and 169.0.0 in eTariff, along with any prior versions that were inadvertently omitted from eTariff, so that eTariff includes an accurate record of all Commission-approved versions of these tariffs. Also, correct the collation value(s), so that they will provide proper sequencing of Sunoco’s tariff records in eTariff and update all miscoded filings.",
             "source_page": null
           }
         ],
@@ -30772,6 +30772,18 @@
           "Depreciation"
         ],
         "cost_to_customers": true
+      },
+      {
+        "index": 5,
+        "title": "Transmission Service Numbers (TSN)",
+        "summary": "El Paso’s transmission function created Transmission Service Numbers (TSN) and assigned these TSNs to its merchant function to facilitate scheduling of transmission service, which is less transparent than assigning Transmission Service Requests (TSR) created in OASIS because TSNs are manually created outside of OASIS.",
+        "is_other_matter": true,
+        "recommendations": [],
+        "amount_usd": null,
+        "amount_usd_quote": null,
+        "amount_usd_page": null,
+        "themes": [],
+        "cost_to_customers": false
       }
     ],
     "structured": true,
@@ -36534,7 +36546,7 @@
       {
         "index": 3,
         "title": "Accounting for Charitable Contributions and Penalties",
-        "summary": "AEPSC improperly recorded charitable contributions and penalties in various administrative and general, and operation and maintenance expense accounts, instead of using the appropriate non-operating expense accounts. In addition, AEPSC allocated and billed these costs to the jurisdictional utilities, and these utilities then misclassified and misreported these costs in their FERC Form No. 1 filings. These amounts were included in the jurisdictional utilities’ formula rate mechanisms. As a result, the improper accounting for charitable contributions and penalties amounts led to overbillin",
+        "summary": "AEPSC improperly recorded charitable contributions and penalties in various administrative and general, and operation and maintenance expense accounts, instead of using the appropriate non-operating expense accounts. In addition, AEPSC allocated and billed these costs to the jurisdictional utilities, and these utilities then misclassified and misreported these costs in their FERC Form No. 1 filings. These amounts were included in the jurisdictional utilities’ formula rate mechanisms. As a result, the improper accounting for charitable contributions and penalties amounts led to […]",
         "is_other_matter": false,
         "recommendations": [],
         "amount_usd": null,
@@ -37642,7 +37654,7 @@
       {
         "index": 4,
         "title": "Testing Ancillary Service Providers",
-        "summary": "CAISO did not conduct the range and frequency of testing and auditing required by the CAISO OATT to verify, within 2 reasonable timeframes, that generators paid to provide ancillary services were capable of providing the services.",
+        "summary": "CAISO did not conduct the range and frequency of testing and auditing required by the CAISO OATT to verify, within reasonable timeframes, that generators paid to provide ancillary services were capable of providing the services.",
         "is_other_matter": false,
         "recommendations": [
           {
