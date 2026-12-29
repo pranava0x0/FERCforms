@@ -23,6 +23,15 @@ def test_completion_detects_approved_final_audit_not_only_issuing() -> None:
     assert not discover.completed_audit(hit, date(2026, 5, 7), date(2026, 11, 28))
 
 
+def test_completion_trusts_a_final_report_file_over_a_wrong_description() -> None:
+    hit = _hit("Letter informing Northern Indiana Public Service Company LLC that the Commission has commenced an audit under FA25-5.")
+    assert not discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
+    hit["transmittals"] = [{"fileName": "FA25-5-000 - Northern Indiana Final Audit Report.pdf"}]
+    assert discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
+    hit["transmittals"] = [{"fileName": "FA25-5-000 Draft Final Report.pdf"}]
+    assert not discover.completed_audit(hit, date(2026, 5, 7), date(2026, 12, 29))
+
+
 def test_completion_rejects_unrelated_dockets_and_outside_dates() -> None:
     hit = _hit("Letter order issuing audit report.")
     hit["docketNumbers"] = ["AD07-13-000"]
