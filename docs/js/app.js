@@ -1352,6 +1352,8 @@ function threadNode(r, detail) {
 
   const findings = (detail.findings || []).length
     ? el("div", {}, detail.findings.map((f) => findingNode(f, r.id, {...r, ...detail})))
+    : detail.ferc_stated?.findings > 0
+    ? null // statedCountNote already says that FERC made findings and that none is held
     : el("div", { class: "no-findings" }, [
         detail.ferc_stated?.findings === 0
           ? el("p", {}, [
@@ -1359,11 +1361,6 @@ function threadNode(r, detail) {
               "The ",
               el("a", { href: detail.ferc_stated.source.url, target: "_blank", rel: "noopener", text: detail.ferc_stated.source.title }),
               ` (PDF p. ${detail.ferc_stated.source.pdf_page}) says this audit found no noncompliance.`,
-            ])
-          : detail.ferc_stated?.findings > 0
-          ? el("p", {}, [
-              el("strong", { text: "Findings not captured yet. " }),
-              "FERC made findings in this audit, but this build has not extracted them. Read them in the full report via the links below.",
             ])
           : r.structured === false
           ? el("p", {}, [
@@ -1497,13 +1494,14 @@ function statedCountNote(r, detail) {
   const short = shared ? r.rec_count === 0 : s.findings > r.finding_count || s.recommendations > r.rec_count;
   if (!short) return null;
   const total = `${s.findings} finding${s.findings === 1 ? "" : "s"} and ${s.recommendations} recommendation${s.recommendations === 1 ? "" : "s"}`;
+  const none = r.finding_count === 0 && r.rec_count === 0;
   return el("div", { class: "capture-note" }, [
     el("p", {}, [
-      el("strong", { text: "Partly captured. " }),
+      el("strong", { text: none ? "Not captured yet. " : "Partly captured. " }),
       shared
         ? `FERC counts ${total} across ${shared} related audits (${s.shared_by.join(", ")}). This page holds ${held} for this one. `
         : `FERC counts ${total} in this audit. This page holds ${held}. `,
-      "Read the full report on eLibrary for the rest.",
+      none ? "Read them in the full report on eLibrary." : "Read the full report on eLibrary for the rest.",
     ]),
     el("a", { class: "capture-note-link", href: s.source.url, target: "_blank", rel: "noopener",
       text: `${s.source.title}, PDF p. ${s.source.pdf_page} ↗` }),

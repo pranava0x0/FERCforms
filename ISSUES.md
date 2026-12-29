@@ -13,10 +13,12 @@ FERC's yearly Report on Enforcement prints the findings and recommendations of e
 
 A code review of these changes then found and fixed:
 
-- **A card that contradicted itself.** Duke PA14-2 showed FERC's count of 8 findings above a line saying the audit may have found nothing. It now says the findings are not captured yet.
+- **A card that contradicted itself.** Duke PA14-2 showed FERC's count of 8 findings above a line saying the audit may have found nothing. It now says only that the findings are not captured yet.
 - **A cut that was still unmarked.** The length check ran after a footnote was removed, so AEP FA17-1 still ended mid-word. Two more footnotes (Sunoco PA21-4, CAISO PA17-3) and one cut recommendation (Kern River FA23-10) are corrected, and El Paso PA19-3 keeps its other matter as its own item.
 - **A new parser gap.** The stricter numbering merged every later item when one number was missing. It now follows a short gap and logs it.
 - **Edits that trusted a position.** An edit that sets recommendations or marks an other matter now names the heading it was written for and stops if the heading differs.
+
+Reading the site at a 500px width then found that no link on the About page looked like a link. Its styles named four colors that do not exist, so the browser ignored them. The page now uses the site's own colors, its lists no longer lose a sixth of the width to indentation, and four outdated statements on it are corrected.
 
 `pipeline.quote_repairs` applied the corrections once and wrote `data/sources/quote-repairs.json`. The PDFs were not reachable during this work, so the repairs rest on the committed text, FERC's yearly reports and the recommendation numbering, not on a page-by-page reading. FERC's own totals do not always equal its per-audit counts (fiscal 2015, 2018, 2021 and 2025); `data/ferc_stated_counts.json` says why where it is known. FERC's 2019 report prints Northern States Power's docket as FA17-4; the audit is FA17-5.
 

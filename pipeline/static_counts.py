@@ -46,7 +46,7 @@ def _missing_html(rows: list[dict[str, Any]]) -> str:
 
 def _counts(row: dict[str, Any]) -> str:
     if row["findings"] is None:
-        return "not stated in a yearly report yet" if row["source"]["title"] == "FERC eLibrary" else "not stated"
+        return "not stated in a yearly report yet" if row["source"]["title"] == "FERC eLibrary" else "FERC's yearly report does not state its counts"
     return f"{row['findings']} findings, {row['recommendations']} recommendations"
 
 

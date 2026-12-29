@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from pipeline import config, ferc_counts
 
@@ -70,3 +71,10 @@ def test_yearly_report_wording_fills_only_findings_without_their_own() -> None:
     filled = [f for r in details.values() for f in r["findings"] if f.get("yearly_report")]
     assert len(filled) == len(ferc_counts.load_stated().finding_descriptions)
     assert all(not f["summary"] and f["yearly_report"]["source"]["pdf_page"] for f in filled)
+
+
+def test_about_page_uses_only_defined_colors() -> None:
+    """An undefined variable is dropped silently: every link on the page looked like plain text."""
+    about = (config.DOCS_DIR / "about.html").read_text(encoding="utf-8")
+    css = (config.DOCS_DIR / "css" / "styles.css").read_text(encoding="utf-8")
+    assert set(re.findall(r"var\((--[\w-]+)", about)) <= set(re.findall(r"^\s*(--[\w-]+):", css, re.M))

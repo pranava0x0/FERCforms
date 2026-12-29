@@ -30,7 +30,8 @@
       line-height: 1.6;
     }
     .about-content ul, .about-content ol {
-      margin: 1rem 0 1rem 1.5rem;
+      margin: 1rem 0;
+      padding-left: 1.25rem;
       line-height: 1.6;
     }
     .about-content li {
@@ -43,14 +44,14 @@
       font-style: italic;
     }
     .about-content code {
-      background: var(--color-bg-alt);
+      background: var(--surface-2);
       padding: 2px 6px;
       border-radius: 4px;
       font-family: monospace;
       font-size: 0.9em;
     }
     .about-content pre {
-      background: var(--color-bg-alt);
+      background: var(--surface-2);
       padding: 1rem;
       border-radius: 6px;
       overflow-x: auto;
@@ -59,15 +60,12 @@
       line-height: 1.4;
     }
     .about-content a {
-      color: var(--color-link);
+      color: var(--accent);
       text-decoration: none;
-      border-bottom: 1px solid var(--color-link);
+      border-bottom: 1px solid var(--accent);
     }
     .about-content a:hover {
       text-decoration: underline;
-    }
-    .about-content a[rel="noopener"] {
-      /* External link */
     }
     .related-projects {
       display: grid;
@@ -76,10 +74,10 @@
       margin: 1rem 0;
     }
     .project-card {
-      border: 1px solid var(--color-border);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 1.5rem;
-      background: var(--color-bg-alt);
+      background: var(--surface);
     }
     .project-card h4 {
       margin: 0 0 0.5rem 0;
@@ -94,7 +92,7 @@
       display: block;
       margin-top: 0.75rem;
       padding-top: 0.75rem;
-      border-top: 1px solid var(--color-border);
+      border-top: 1px solid var(--border);
       font-size: 0.9rem;
     }
     .back-link {
@@ -102,11 +100,11 @@
       display: inline-block;
     }
     .back-link a {
-      color: var(--color-text-muted);
+      color: var(--text-muted);
       border-bottom: none;
     }
     .back-link a:hover {
-      color: var(--color-link);
+      color: var(--accent);
     }
   </style>
   <script>
@@ -210,7 +208,7 @@
       <li><strong><a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&amp;optimized=false" rel="noopener">Northern Indiana Public Service Company LLC</a></strong>, FA25-5, issued 2026-12-22: not stated in a yearly report yet. <a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&amp;optimized=false" rel="noopener">FERC eLibrary</a></li>
       <li><strong><a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20151222-3019&amp;optimized=false" rel="noopener">Exelon Corporation</a></strong>, PA13-15, issued 2015-12-22: 5 findings, 12 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=44" rel="noopener">2016 Report on Enforcement, PDF p. 44</a></li>
       <li><strong>Natural Gas Pipeline Company of America</strong>, PA13-5, issued 2015-10-30: 8 findings, 24 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=46" rel="noopener">2016 Report on Enforcement, PDF p. 46</a></li>
-      <li><strong><a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150730-3016&amp;optimized=false" rel="noopener">American Electric Power, Inc.</a></strong>, PA13-17, issued 2015-07-30: not stated. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=48" rel="noopener">2015 Report on Enforcement, PDF p. 48</a></li>
+      <li><strong><a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150730-3016&amp;optimized=false" rel="noopener">American Electric Power, Inc.</a></strong>, PA13-17, issued 2015-07-30: FERC's yearly report does not state its counts. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=48" rel="noopener">2015 Report on Enforcement, PDF p. 48</a></li>
       <li><strong><a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150721-3028&amp;optimized=false" rel="noopener">Public Service Company of Colorado</a></strong>, PA13-14, issued 2015-07-21: 13 findings, 32 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45" rel="noopener">2015 Report on Enforcement, PDF p. 45</a></li>
       <li><strong><a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150604-3011&amp;optimized=false" rel="noopener">Baltimore Gas and Electric Company</a></strong>, FA13-13, issued 2015-06-04: 4 findings, 11 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45" rel="noopener">2015 Report on Enforcement, PDF p. 45</a></li>
       <li><strong><a href="https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150414-3015&amp;optimized=false" rel="noopener">Ameren Illinois Company</a></strong>, FA13-1, issued 2015-04-14: 10 findings, 24 recommendations. <a href="https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43" rel="noopener">2015 Report on Enforcement, PDF p. 43</a></li>
@@ -240,10 +238,10 @@
 
     <h2>Limitations &amp; scope</h2>
     <ul>
-      <li><strong>FERC audits only</strong> — we cover FERC's Form 1/2/6 audits. FERC Enforcement actions (civil penalties, market-manipulation cases) are out of scope (but a planned future module).</li>
+      <li><strong>No enforcement cases</strong> — the FERC collection holds audit reports. Civil-penalty and market-manipulation cases are not included.</li>
       <li><strong>Historical, not prospective</strong> — we surface <em>past</em> compliance failures, not <em>future</em> regulatory proposals. For pending rules, see LegiScan or the FERC Notice of Proposed Rulemaking.</li>
-      <li><strong>Extracted findings are a subset</strong> — we parse the Executive Summary and findings sections. Detailed Section IV (dollar impacts, regulatory citations, remediation) is part of each PDF but not yet extracted.</li>
-      <li><strong>State coverage is partial</strong> — we've seeded high-value docs from 30+ states but have not exhaustively harvested all state PUC audit libraries.</li>
+      <li><strong>Extracted findings are a subset</strong> — we parse the Executive Summary and findings sections. The detailed section of each PDF (guidance, full calculations, remediation) is not extracted. A dollar amount appears only where the quoted text states it.</li>
+      <li><strong>State coverage is partial</strong> — the state documents are a selection. We have not collected every state commission's audits.</li>
       <li><strong>No LLM judgment</strong> — every statement is quoted verbatim. We don't rephrase, score, or invent severity ratings. This trades breadth for trustworthiness.</li>
     </ul>
 
@@ -307,7 +305,7 @@ Retrieved from https://pranava0x0.github.io/FERCforms/</pre>
 
     <p><strong>Machine-readable formats:</strong></p>
     <ul>
-      <li><a href="llms.txt"><strong>llms.txt</strong></a> — Structured plain-text summary of the corpus (OpenAI llms.txt convention)</li>
+      <li><a href="llms.txt"><strong>llms.txt</strong></a> — Structured plain-text summary of the corpus (the llms.txt convention)</li>
       <li><a href="llms-full.txt"><strong>llms-full.txt</strong></a> — Full findings-level corpus in llms.txt format</li>
       <li><a href="data/reports.json"><strong>reports.json</strong></a> — Raw structured data (reports + findings + patterns)</li>
     </ul>

@@ -65,7 +65,7 @@ These <!-- count:not_held -->16<!-- /count --> completed audits are not held yet
 | [Northern Indiana Public Service Company LLC](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&optimized=false) | FA25-5 | 2026-12-22 | not stated in a yearly report yet | [FERC eLibrary](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&optimized=false) |
 | [Exelon Corporation](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20151222-3019&optimized=false) | PA13-15 | 2015-12-22 | 5 findings, 12 recommendations | [2016 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=44) |
 | Natural Gas Pipeline Company of America | PA13-5 | 2015-10-30 | 8 findings, 24 recommendations | [2016 Report on Enforcement, PDF p. 46](https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=46) |
-| [American Electric Power, Inc.](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150730-3016&optimized=false) | PA13-17 | 2015-07-30 | not stated | [2015 Report on Enforcement, PDF p. 48](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=48) |
+| [American Electric Power, Inc.](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150730-3016&optimized=false) | PA13-17 | 2015-07-30 | FERC's yearly report does not state its counts | [2015 Report on Enforcement, PDF p. 48](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=48) |
 | [Public Service Company of Colorado](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150721-3028&optimized=false) | PA13-14 | 2015-07-21 | 13 findings, 32 recommendations | [2015 Report on Enforcement, PDF p. 45](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45) |
 | [Baltimore Gas and Electric Company](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150604-3011&optimized=false) | FA13-13 | 2015-06-04 | 4 findings, 11 recommendations | [2015 Report on Enforcement, PDF p. 45](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45) |
 | [Ameren Illinois Company](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150414-3015&optimized=false) | FA13-1 | 2015-04-14 | 10 findings, 24 recommendations | [2015 Report on Enforcement, PDF p. 43](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43) |
@@ -98,10 +98,10 @@ These <!-- count:not_held -->16<!-- /count --> completed audits are not held yet
 
 ## Limitations & scope
 
-- **FERC audits only** — we cover FERC's Form 1/2/6 audits. FERC Enforcement actions (civil penalties, market-manipulation cases) are out of scope (but a planned future module).
+- **No enforcement cases** — the FERC collection holds audit reports. Civil-penalty and market-manipulation cases are not included.
 - **Historical, not prospective** — we surface *past* compliance failures, not *future* regulatory proposals. For pending rules, see LegiScan or the FERC Notice of Proposed Rulemaking.
-- **Extracted findings are a subset** — we parse the Executive Summary and findings sections. Detailed Section IV (dollar impacts, regulatory citations, remediation) is part of each PDF but not yet extracted.
-- **State coverage is partial** — we've seeded high-value docs from 30+ states but have not exhaustively harvested all state PUC audit libraries. See [State coverage breakdown](state-coverage.md) for what's here and what's planned.
+- **Extracted findings are a subset** — we parse the Executive Summary and findings sections. The detailed section of each PDF (guidance, full calculations, remediation) is not extracted. A dollar amount appears only where the quoted text states it.
+- **State coverage is partial** — the state documents are a selection. We have not collected every state commission's audits. See [State coverage breakdown](state-coverage.md) for what's here and what's planned.
 - **No LLM judgment** — every statement is quoted verbatim. We don't rephrase, score, or invent severity ratings. This trades breadth for trustworthiness.
 
 ---
@@ -141,7 +141,7 @@ Retrieved from https://pranava0x0.github.io/FERCforms/
 ```
 
 **Machine-readable formats:**
-- **[llms.txt](llms.txt)** — Structured plain-text summary of the corpus (OpenAI llms.txt convention)
+- **[llms.txt](llms.txt)** — Structured plain-text summary of the corpus (the llms.txt convention)
 - **[llms-full.txt](llms-full.txt)** — Full findings-level corpus in llms.txt format
 - **[reports.json](data/reports.json)** — Raw structured data (reports + findings + patterns)
 
