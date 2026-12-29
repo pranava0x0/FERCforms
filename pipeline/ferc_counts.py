@@ -54,6 +54,7 @@ class StatedCount(_Strict):
     company: Optional[str] = None
     issued_date: Optional[date] = None
     quote: Optional[str] = None
+    accession_number: Optional[str] = Field(default=None, pattern=r"^\d{8}-\d{4}$")
 
 
 class GroupCount(_Strict):
@@ -87,6 +88,10 @@ def load_stated(path: Path = STATED_PATH) -> StatedCounts:
     return StatedCounts.model_validate_json(path.read_bytes())
 
 
+def elibrary_url(accession: str) -> str:
+    return f"https://elibrary.ferc.gov/eLibrary/filelist?accession_number={accession}&optimized=false"
+
+
 def _source(stated: StatedCounts, fy: int, printed_page: int) -> dict[str, Any]:
     source = stated.sources[str(fy)]
     page = printed_page + source.page_offset
@@ -118,12 +123,14 @@ def not_held(stated: StatedCounts, held: set[str]) -> list[dict[str, Any]]:
     rows = [
         {"docket": n.docket, "company": n.company, "issued_date": n.issued_date.isoformat(), "findings": None,
          "recommendations": None, "source": {"title": "FERC eLibrary", "url": n.source_url, "pdf_page": None,
-                                             "captured_at": n.found_at.isoformat()}, "note": n.note}
+                                             "captured_at": n.found_at.isoformat()},
+         "elibrary_url": n.source_url, "note": n.note}
         for n in stated.issued_since_last_report if n.docket not in held]
     rows += [
         {"docket": a.docket, "company": a.company, "issued_date": a.issued_date.isoformat() if a.issued_date else None,
          "findings": a.findings, "recommendations": a.recommendations,
-         "source": _source(stated, a.fy, a.printed_page), "note": a.quote}
+         "source": _source(stated, a.fy, a.printed_page),
+         "elibrary_url": elibrary_url(a.accession_number) if a.accession_number else None, "note": a.quote}
         for a in stated.audits if a.docket not in held]
     return sorted(rows, key=lambda r: r["issued_date"] or "", reverse=True)
 
