@@ -33,14 +33,20 @@
       "title": "Plant Outage Data",
       "summary": "NRG reported outage data incorrectly either in the Generator Availability Data System (GADS) or when reporting the outage data to the relevant RTO/ISO. Some regions use GADS data to develop reserve requirements for purchasing in the capacity market. Therefore, accurate and complete data must be gathered to understand unit life cycle performance and obtain a complete historical assessment.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
-      "title": "Premature Destruction ofRecords",
+      "title": "Premature Destruction of Records",
       "summary": null,
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

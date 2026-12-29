@@ -163,9 +163,20 @@
         },
         {
           "number": 22,
-          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations. Non-operating Expense Accounting Misclassifications",
+          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": 4400000.0,
+      "amount_usd_quote": "SIGECO recorded approximately $4.4 million in various A&G expense accounts in a manner contrary to the Commission’s accounting regulations.",
+      "amount_usd_page": 6
+    },
+    {
+      "index": 4,
+      "title": "Non-Operating Expense Accounting Misclassifications",
+      "summary": "SIGECO recorded approximately $364,000 in various non-operating expenses in a manner contrary to the Commission’s accounting regulations. The improper accounting resulted in SIGECO overstating its ATRR by approximately $36,400 and overbilling its wholesale transmission customers.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 23,
           "text": "Revise policies and procedures to properly account for non-operating expenses consistent with Commission accounting requirements.",
@@ -197,16 +208,6 @@
           "source_page": null
         }
       ],
-      "amount_usd": 4400000.0,
-      "amount_usd_quote": "SIGECO recorded approximately $4.4 million in various A&G expense accounts in a manner contrary to the Commission’s accounting regulations.",
-      "amount_usd_page": 6
-    },
-    {
-      "index": 4,
-      "title": "Non-Operating Expense Accounting Misclassifications",
-      "summary": "SIGECO recorded approximately $364,000 in various non-operating expenses in a manner contrary to the Commission’s accounting regulations. The improper accounting resulted in SIGECO overstating its ATRR by approximately $36,400 and overbilling its wholesale transmission customers.",
-      "is_other_matter": false,
-      "recommendations": [],
       "amount_usd": 364000.0,
       "amount_usd_quote": "SIGECO recorded approximately $364,000 in various non-operating expenses in a manner contrary to the Commission’s accounting regulations.",
       "amount_usd_page": 6
@@ -224,12 +225,7 @@
         },
         {
           "number": 30,
-          "text": "Provide training to relevant staff on the revised processes and procedures for properly accounting for and reporting materials and supplies on FERC Form No.",
-          "source_page": null
-        },
-        {
-          "number": 1,
-          "text": "Also, develop a training program that supports the provision of periodic training in this area, as needed.",
+          "text": "Provide training to relevant staff on the revised processes and procedures for properly accounting for and reporting materials and supplies on FERC Form No. 1. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
           "source_page": null
         },
         {
@@ -286,7 +282,7 @@
     {
       "index": 7,
       "title": "FERC Form No. 1 Reporting",
-      "summary": "SIGECO did not properly follow the FERC Form No. 1 page instructions and, therefore, did not accurately report all required information in certain pages of its FERC Form No. 1 filings. These actions affected the transparency, accuracy, and usefulness of the affected pages of the FERC Form No. 1 filings. D.",
+      "summary": "SIGECO did not properly follow the FERC Form No. 1 page instructions and, therefore, did not accurately report all required information in certain pages of its FERC Form No. 1 filings. These actions affected the transparency, accuracy, and usefulness of the affected pages of the FERC Form No. 1 filings.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -296,7 +292,7 @@
         },
         {
           "number": 39,
-          "text": "Provide training to relevant staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area, as needed. E.",
+          "text": "Provide training to relevant staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
           "source_page": null
         }
       ],

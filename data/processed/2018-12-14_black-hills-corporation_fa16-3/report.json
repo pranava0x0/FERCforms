@@ -61,7 +61,7 @@
         },
         {
           "number": 6,
-          "text": "Refund amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. Document Accession #: 20181214-3016 Filed Date: 12/14/2018 Black Hills Power, Inc.",
+          "text": "Refund amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
       ],
@@ -105,7 +105,10 @@
           "text": "Refund amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -120,7 +123,7 @@
         },
         {
           "number": 14,
-          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA for review that explains and details the following: (1) calculations of the refunds resulting from BHP’s accounting for legal expenses, plus interest; (2) Document Accession #: 20181214-3016 Filed Date: 12/14/2018 Black Hills Power, Inc. determinative components of the refund; (3) refund method; (4) customers to be refunded; and (5) period(s) in which refunds will be made.",
+          "text": "Submit a refund analysis, within 60 days of receiving the final audit report, to DAA for review that explains and details the following: (1) calculations of the refunds resulting from BHP’s accounting for legal expenses, plus interest; (2) determinative components of the refund; (3) refund method; (4) customers to be refunded; and (5) period(s) in which refunds will be made.",
           "source_page": null
         },
         {
@@ -133,7 +136,10 @@
           "text": "Refund amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -158,9 +164,20 @@
         },
         {
           "number": 20,
-          "text": "Refund amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. Accounting for Pensions and Post-Retirement Benefits Costs",
+          "text": "Refund amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 5,
+      "title": "Accounting for Pensions and Benefits Costs",
+      "summary": "BHP inappropriately transferred its pension and benefit expenses to various operations and maintenance (O&M) accounts. In addition, BHP improperly accounted for liabilities for the underfunded status of its pension plans in Account 253, Other Deferred Credits, instead of Account 228.3, Accumulated Provision for Pensions and Benefits, as required by the Commission’s regulations. As a result, BHP incorrectly reported its pension and benefit expenses in its FERC Form No. 1.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 21,
           "text": "Revise its policies and procedures to ensure that pension and benefit expenses are recorded in Account 926 and noncurrent liabilities for pensions and benefits are recorded in Account 228.3, as required by the Commission accounting regulations.",
@@ -173,17 +190,13 @@
         },
         {
           "number": 23,
-          "text": "Restate and footnote the balances reported in the FERC Form No. 1 in the current and comparative years of the report, as necessary to reflect and disclose the revisions. The footnotes should include the adjustments by year with an explanation of the revisions. Document Accession #: 20181214-3016 Filed Date: 12/14/2018 Black Hills Power, Inc.",
+          "text": "Restate and footnote the balances reported in the FERC Form No. 1 in the current and comparative years of the report, as necessary to reflect and disclose the revisions. The footnotes should include the adjustments by year with an explanation of the revisions.",
           "source_page": null
         }
-      ]
-    },
-    {
-      "index": 5,
-      "title": "Accounting for Pensions and Benefits Costs",
-      "summary": "BHP inappropriately transferred its pension and benefit expenses to various operations and maintenance (O&M) accounts. In addition, BHP improperly accounted for liabilities for the underfunded status of its pension plans in Account 253, Other Deferred Credits, instead of Account 228.3, Accumulated Provision for Pensions and Benefits, as required by the Commission’s regulations. As a result, BHP incorrectly reported its pension and benefit expenses in its FERC Form No. 1.",
-      "is_other_matter": false,
-      "recommendations": []
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
@@ -193,10 +206,13 @@
       "recommendations": [
         {
           "number": 24,
-          "text": "Revise policies and procedures to ensure BHP calculates the weighted cost of long-term debt consistent with the Commission’s required methodology. E.",
+          "text": "Revise policies and procedures to ensure BHP calculates the weighted cost of long-term debt consistent with the Commission’s required methodology.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

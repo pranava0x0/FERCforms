@@ -34,7 +34,7 @@
       "recommendations": [
         {
           "number": 1,
-          "text": "Implement policies and procedures to ensure the company considers the size of an oil spill and amount of ecological and property damages incurred in determining whether an oil spill is an unusual and/or infrequent event. Document Accession #: 20180112-3041 Filed Date: 01/12/2018 Plains Pipeline, L.P.",
+          "text": "Implement policies and procedures to ensure the company considers the size of an oil spill and amount of ecological and property damages incurred in determining whether an oil spill is an unusual and/or infrequent event.",
           "source_page": null
         },
         {
@@ -54,7 +54,7 @@
         }
       ],
       "amount_usd": 70000000.0,
-      "amount_usd_quote": "As a result, Plains overstated operating expenses by $70 million and miscellaneous income charges by $15 million in its 2015 Form No.",
+      "amount_usd_quote": "As a result, Plains overstated operating expenses by $70 million and miscellaneous income charges by $15 million in its 2015 Form No. 6.",
       "amount_usd_page": 7
     },
     {
@@ -117,7 +117,7 @@
         },
         {
           "number": 11,
-          "text": "Make a footnote disclosure in the Form No. 6 to disclose the change from the consolidated to the equity method of accounting and the impact on the financial statements. Document Accession #: 20180112-3041 Filed Date: 01/12/2018 Plains Pipeline, L.P.",
+          "text": "Make a footnote disclosure in the Form No. 6 to disclose the change from the consolidated to the equity method of accounting and the impact on the financial statements.",
           "source_page": null
         },
         {
@@ -206,7 +206,7 @@
         },
         {
           "number": 20,
-          "text": "Strengthen procedures for completing the Form No. 6 review instructions prior to submission to reduce the number of errors. Document Accession #: 20180112-3041 Filed Date: 01/12/2018 Plains Pipeline, L.P.",
+          "text": "Strengthen procedures for completing the Form No. 6 review instructions prior to submission to reduce the number of errors.",
           "source_page": null
         }
       ],
@@ -237,7 +237,7 @@
         }
       ],
       "amount_usd": 212550.0,
-      "amount_usd_quote": "Plains improperly recorded settlements totaling $212,550 on its books that were actually paid by affiliates, Plains All-American Pipeline, L.",
+      "amount_usd_quote": "Plains improperly recorded settlements totaling $212,550 on its books that were actually paid by affiliates, Plains All-American Pipeline, L.P. and Plains Marketing, L.P.",
       "amount_usd_page": 8
     },
     {
@@ -290,23 +290,45 @@
       "recommendations": [
         {
           "number": 28,
-          "text": "Establish policies and procedures to ensure that acquisitions of properties comprising a distinct operating system, or an integral portion thereof, are accounted for in accordance with Commission regulations, including submitting tentative journal entries to the Commission for approval when the purchase price exceeds $250,000. Document Accession #: 20180112-3041 Filed Date: 01/12/2018 Plains Pipeline, L.P. Other Matters Cost Allocation",
-          "source_page": null
-        },
-        {
-          "number": 29,
-          "text": "Perform a study for its shared service cost allocation percentages to ensure that costs are reasonably and equitably allocated among the three reporting segments. Allowance Oil Inventory",
-          "source_page": null
-        },
-        {
-          "number": 30,
-          "text": "Enhance transparency of the availability of allowance oil inventory volumes. E.",
+          "text": "Establish policies and procedures to ensure that acquisitions of properties comprising a distinct operating system, or an integral portion thereof, are accounted for in accordance with Commission regulations, including submitting tentative journal entries to the Commission for approval when the purchase price exceeds $250,000.",
           "source_page": null
         }
       ],
       "amount_usd": 10000000.0,
-      "amount_usd_quote": "Plains did not file journal entries with the Commission for consideration and approval related to a property acquisition in the amount of $10 million in 2015, as required by 18 C.",
+      "amount_usd_quote": "Plains did not file journal entries with the Commission for consideration and approval related to a property acquisition in the amount of $10 million in 2015, as required by 18 C.F.R. Part 352, Instruction for Carrier Property Accounts 3-11, Acquisition by Merger, Consolidation, or Purchase.",
       "amount_usd_page": 9
+    },
+    {
+      "index": 13,
+      "title": "Cost Allocation",
+      "summary": null,
+      "is_other_matter": true,
+      "recommendations": [
+        {
+          "number": 29,
+          "text": "Perform a study for its shared service cost allocation percentages to ensure that costs are reasonably and equitably allocated among the three reporting segments.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 14,
+      "title": "Allowance Oil Inventory",
+      "summary": null,
+      "is_other_matter": true,
+      "recommendations": [
+        {
+          "number": 30,
+          "text": "Enhance transparency of the availability of allowance oil inventory volumes.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

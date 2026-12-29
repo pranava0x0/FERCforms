@@ -1,0 +1,2568 @@
+{
+ "2015-03-27_kansas-gas-and-electric-company_fa14-3": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "b1a5b5c31ffd65fbd8221cc130c27b06acb9db79150670791ec5833be8e17559",
+   "after_sha256": "c0d1e953a5268290abef47e3c1ab9ae9f6273f016a7ec8216e1edc3bdacada03",
+   "removed_characters": -1
+  }
+ ],
+ "2015-06-04_kinder-morgan_fa14-10": [
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 3,
+   "field": null,
+   "reason": "Page text was read as recommendation 921. Recommendations 5 and 6 are quoted from that same text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 4,
+   "field": null,
+   "reason": "Page text was read as recommendation 920. Recommendations 7 and 8 are quoted from it; 9 is cut off mid-sentence in the held text, so it is left out.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2015-06-17_colonial-pipeline-company_fa14-4": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "5d86e371ba705eb4c355304f5e3bf19fefcaf24ba50b62b0cf2b07f569b64a5d",
+   "after_sha256": "a18e1f39f43fc3b5bfd4e7bce387b67dd57c82d78975d2d0562ecd5d5c536ca1",
+   "removed_characters": 1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:14",
+   "before_sha256": "8bacd86c3c9d47bec31a19148a51d76fcb9bd7fb7e9d80d3114efcb8a6bcb414",
+   "after_sha256": "30c9be780dda258d4a116043dc1ecc8ce2f911fd8235fbe1aec4c911fdc11394",
+   "removed_characters": 3
+  }
+ ],
+ "2015-06-17_enterprise-product-partners_fa14-1": [
+  {
+   "rule": "reviewed:set_title",
+   "finding": 1,
+   "field": null,
+   "reason": "The end of the previous paragraph was read into the heading.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 1,
+   "field": "summary",
+   "reason": "The next finding was read into this one's summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "f353aacfda32624c0fb75ab1a84468df5855161a1feb2229556af465c012d9a8",
+   "after_sha256": "7a844ac31615b557cc224b3340e93b813e80c285b1f28fd09b3dff593e980fab",
+   "removed_characters": 14
+  },
+  {
+   "rule": "reviewed:insert_finding",
+   "finding": 1,
+   "field": null,
+   "reason": "The next finding was read into this one's summary.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2015-07-02_nrg-energy-inc_pa14-1": [
+  {
+   "rule": "reviewed:set_title",
+   "finding": 2,
+   "field": null,
+   "reason": "A missing space in the scanned heading.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2016-04-01_duke-energy-corporation_pa14-2": [
+  {
+   "rule": "reviewed:remove_finding",
+   "finding": 1,
+   "field": null,
+   "reason": "The heading is a sentence from the report's introduction, not a finding. FERC states 8 findings and 37 recommendations; none has been captured.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2016-05-09_enbridge-energy-partners-lp_fa15-4": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "7d96cf98bbd7c2514164bf1cdb44fcff218b2fb3e8f17d49aa9452e51b0eeb38",
+   "after_sha256": "c212c326ec5c5f95d86263dc43aef5287eceac3d4ef068a047c6552f0ccfe3be",
+   "removed_characters": 0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "051882085c7f78e7c859a6337b2244cbfd3d2ace7d8b0eed771d8ddf9f16dfc3",
+   "after_sha256": "e348b00d267de5a6b0194db6ba800967f489d409ea409883f81ebb8a348b37e2",
+   "removed_characters": -1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "summary",
+   "before_sha256": "c12a6b45ef14d2846e94a23e014163ebcf4a8ef2b3a783983afc8f36a9b4e978",
+   "after_sha256": "177faaa1d119d95fdd283fae1145cd0fe1ecb81dd0d414ef0beab729077a3066",
+   "removed_characters": -2
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "recommendation:30",
+   "before_sha256": "fe1cdcad010c1cd733d85a5d86af97f73e86d23bd5dbc808ea1cb6ccc0909b93",
+   "after_sha256": "27c2284e753f97b3590ba4944d3e212b3569d25e12a2553f1b4d9b58ff4b900b",
+   "removed_characters": 3
+  }
+ ],
+ "2016-09-29_kansas-gas-and-electric-company_fa15-15": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "aee515e512ddc9eccd7bf4053f61f7bcdc6f51d6c5ba3e96d54ed63d1994b584",
+   "after_sha256": "095d351ee0b17da767e8eb69a6a6ef6b8aab338313b4c40dc016302022b50a3e",
+   "removed_characters": 2
+  }
+ ],
+ "2016-09-29_westar-energy-inc_fa15-9": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:19",
+   "before_sha256": "df0e7da1039e52747f26918dcfe765a614934d483d8b6722f14722890600f31b",
+   "after_sha256": "bfbc395b9804c36fcd606e34bfd9c384a987a3f62612e03e980889394f35e264",
+   "removed_characters": 3
+  }
+ ],
+ "2016-12-02_calpine-corporation_pa15-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "summary",
+   "before_sha256": "046f44590989784f08d84ea1c12058eafcabbe3b639497b5f61cfd1f9978dcd7",
+   "after_sha256": "627097162de8d341f6a82c47410560c0d9d629b72ecdff06989d2ed2d0759f5f",
+   "removed_characters": 5
+  }
+ ],
+ "2016-12-23_plantation-pipe-line-company_fa15-12": [
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 1,
+   "amount_before": 16399999.999999998,
+   "amount_after": 16400000.0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "33cbbe6e9eb0458a3f04353d3fcd2d823ce25f251e9e8991156d9c99c2aeabf3",
+   "after_sha256": "f31d6aacfcf9315e3dddd3cda635f322c2190a9dd737be8118485b06d6b363b0",
+   "removed_characters": 4
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:20",
+   "before_sha256": "5957f3de64b3279ff3e35856912c62106ebdd3c2ba9eae9abbcd4940bac81372",
+   "after_sha256": "1c9cc054d1fd8d59e591376238fcbc7dad74d63ee7fae60546c6c2974ab23fc1",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 7,
+   "field": "recommendation:19",
+   "reason": "The next finding's heading was read into recommendation 19, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2017-02-01_nv-energy-inc_pa15-2": [
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 2,
+   "field": null,
+   "reason": "The text is a table-of-contents label, not a summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 3,
+   "field": null,
+   "reason": "The text is a table-of-contents label, not a summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 4,
+   "field": null,
+   "reason": "The text is a table-of-contents label, not a summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 5,
+   "field": null,
+   "reason": "The text is a table-of-contents label, not a summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 6,
+   "field": null,
+   "reason": "The text is a table-of-contents label, not a summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:21",
+   "before_sha256": "94d05b57b9d938436cac8e8c692942e3404e7c56bab8338d0e4e44f362f29dc3",
+   "after_sha256": "d46994eb1db6bbfa2a0bc397dbc8d30d9789b6e6fc31eef76190a3bccd777b2d",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 4,
+   "field": "recommendation:15",
+   "reason": "The next finding's heading was read into recommendation 15, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2017-03-15_northwestern-corporation_pa15-1": [
+  {
+   "rule": "reviewed:set_title",
+   "finding": 2,
+   "field": null,
+   "reason": "The heading wraps to a second line, which was read as the start of the summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 2,
+   "field": "summary",
+   "reason": "The second line of the heading was read into the summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "fc3fbb9dfef4d963a30ec97f5f68906d719b0e34388343613e08a013403a3f41",
+   "after_sha256": "0e145ac117d00f697f5b31a3a71b48daab9394d86b796bceeabb6c7cd9411160",
+   "removed_characters": 4
+  }
+ ],
+ "2017-08-29_pacificorp_fa16-4": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "0159a9dcb01653ace34ef615d757649841ee97322c7171a2fcdb0ea8b8941247",
+   "after_sha256": "b0557f4b91d8bf11169b9ea86f687b35e1ca1d61a14b3761ca8fa5c57cef08c8",
+   "removed_characters": 9
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "f07f9617587e3c2901647879e0d4d46e5b2c3f59072fda1484c6dddb39f57133",
+   "after_sha256": "e03ea3e7ce86180ee2e2361c2a7b2274707d2814a11b3ccf3bc17e4b558fbad0",
+   "removed_characters": -1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "34f35f11f43920ef72d02aa3b739d86ad80e79c61459cc0c82aa9f9f25f79243",
+   "after_sha256": "68522d2edc1e5506b7fb0b32a0fd444866a57f2aa5000b0a5502000be72cb18a",
+   "removed_characters": -2
+  }
+ ],
+ "2017-09-26_alabama-power-company_fa15-7": [
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 1,
+   "field": null,
+   "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 9,
+   "field": null,
+   "reason": "The text is a fragment of a table on another finding, not this finding's summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "08a52e6a6def7aaebb05828409d8e139bf6e57ea818c99846cd4ca42e16b4408",
+   "after_sha256": "59643104a85391138c1583ce6331c004c125785405621f8c24e774a6d9edea67",
+   "removed_characters": 1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "summary",
+   "before_sha256": "bc195b8e0e9cd6bf89b2c98f9261f2b44e5052b8b999bf92c796b26949017074",
+   "after_sha256": "2f92de9eddc8ec16736edb3da9592fa218c506b52082a9e57955cdbceb73bb10",
+   "removed_characters": 7
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "summary",
+   "before_sha256": "7504d735645e940ba3770713c031cb355287290070c1cc89ed46fb20ca72ae7e",
+   "after_sha256": "71d4219c0dbc149f67fe0da5eb531fc219ecab019f18fa41f2f6f34780227eee",
+   "removed_characters": 2
+  }
+ ],
+ "2017-09-26_georgia-power-company_fa15-6": [
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 1,
+   "field": null,
+   "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "summary",
+   "before_sha256": "5e9b6ef26e7d9c853eac98e177dec4b2d1b597595c86345635daf9eaa04de346",
+   "after_sha256": "dc3d10ebf73c14af1a15f0e9051e91c70ab1c855bc4c978da86e4cac1d251b2b",
+   "removed_characters": 4
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "summary",
+   "before_sha256": "6d247ece77876aea7c0bb04775ddc910407e630f2afd0fccb0fa873f22eb1520",
+   "after_sha256": "8dc7932032bfb227afc5a763baddd68962756ae0b3d275fcf04d87a848e69029",
+   "removed_characters": 0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "summary",
+   "before_sha256": "bf13463d1aaf3643333b596f39438e591a8e6c7704d4a4545f7ad34a5b8899bf",
+   "after_sha256": "6d3911cb787c5da1e1485670f9821c9a2ce8ad7bcdc9efbb20a2d09fc3d76cb6",
+   "removed_characters": 2
+  }
+ ],
+ "2017-09-26_gulf-power-company_fa15-5": [
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 1,
+   "field": null,
+   "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "summary",
+   "before_sha256": "639c8d494492f35e36b28d208a95c729bcb1f6234030865729de6cd3d193119b",
+   "after_sha256": "431ccb7d9dc0dc7ff9b1c78689dd0acc73bdf360e420e6c61ed5b0ce9a867fb7",
+   "removed_characters": -2
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "summary",
+   "before_sha256": "8374c275fa174c6a67a9de35be9de55c91755a976500b3d5ed51a6de15fa5eeb",
+   "after_sha256": "abe3090046d843a8217e3100dc2f5c240099d216c50d06b9dfe1ca67acb5ed2b",
+   "removed_characters": 1
+  }
+ ],
+ "2017-09-26_mississippi-power-company_fa15-8": [
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 2,
+   "field": null,
+   "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 9,
+   "field": "summary",
+   "reason": "A footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "summary",
+   "reason": "A footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "fed9cb1b19386b8f4d88363f9e1672514ebc4d6de2a7daa7b2b97157d92a63ea",
+   "after_sha256": "eca20b9eb9461cf21cea3629f70a904c7c0b45875754f50f3590188a4cf3bfa1",
+   "removed_characters": -1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "9b2042d241ce9ba8ba742a99122d71932a7efaea953c4194631324457637893e",
+   "after_sha256": "0350e8fd40e1798d6bed928fb972864352820210f8f0f0b361d6bd8e1883c5bd",
+   "removed_characters": 4
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 5,
+   "amount_before": 986591.0,
+   "amount_after": 986591.0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "30dc43bad9af57ab156b8705eaa484a7a4cfa09a38ca6d8626942c83c8585f32",
+   "after_sha256": "11bc260d590eb17cf5e06d218b8a6433ab8e6747a4a77b63c0f895e1de632196",
+   "removed_characters": -2
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "summary",
+   "before_sha256": "db32be913ae4582659720aa53d29ba0faa2aeb92a1a4579a7aec4ed0e2d35bbb",
+   "after_sha256": "0dd82bacf7fe0cc17e7642a50d186592cff677dcc3530301679149812ae6c368",
+   "removed_characters": 0
+  }
+ ],
+ "2017-11-09_chevron-u-s-a-inc_pa16-1": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "summary",
+   "before_sha256": "7d1d3a30c4f43ae00b9904998c28ce23af059eabc3f25f9d2dc1286b6dc62453",
+   "after_sha256": "d2c524e89f734575ce10bf26ac5b1cde70e693a7e69663204ba10b683f4eaddc",
+   "removed_characters": 14
+  }
+ ],
+ "2018-01-12_explorer-pipeline-company_fa16-5": [
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 12,
+   "field": null,
+   "reason": "The text is rows of a schedule table, not this finding's summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:clear_summary",
+   "finding": 13,
+   "field": null,
+   "reason": "The text is rows of a schedule table, not this finding's summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:15",
+   "before_sha256": "bebb12c2703bc14f4b8040dc065d7b2c1f50a341999c5b53a99e4ec5eb86ece9",
+   "after_sha256": "acd2f2994b844ef0b26a132f5a1c8a8ce700282b9bba60276c6cd35dc698bcdb",
+   "removed_characters": 85
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "recommendation:24",
+   "before_sha256": "cdf2187fad02b7a390885ab79d447e7e2d9d76a7f1579ba8874e484bc7bd15dc",
+   "after_sha256": "41a6531b22dd34551d31114b7075575668cb53ec2d64f28aaa3ccada776233d7",
+   "removed_characters": 85
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 13,
+   "field": "recommendation:28",
+   "before_sha256": "1fba22b7c517c19101772e20b4ed38e143c1993dd64e8477d3c636538f8fe5c0",
+   "after_sha256": "baaff98482f51082c78a69b4ae6dfb6af055bf8b8dd563929ead6fd6e0450f14",
+   "removed_characters": 3
+  }
+ ],
+ "2018-01-12_marathon-pipe-line-llc_fa16-7": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "81ba0d8a9551b00dd265af48be95999b9f932b44bda99df25f01ceac01bcc158",
+   "after_sha256": "76930c9b00e0b85f900407d6ddeb50430c71c2da570e6735529f8ea288cfc6ed",
+   "removed_characters": -1
+  }
+ ],
+ "2018-01-12_plains-pipeline-l-p_fa16-6": [
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 12,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:add_other_matter",
+   "finding": 13,
+   "field": null,
+   "reason": "The report lists this heading under Other Matters; its description is not captured.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:add_other_matter",
+   "finding": 14,
+   "field": null,
+   "reason": "The report lists this heading under Other Matters; its description is not captured.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "recommendation:1",
+   "before_sha256": "c1e69086824f409261ae0a2cdac0eb420a0391f99103f4148387a71e6f453735",
+   "after_sha256": "686b8ef0a7ad5ab7020a8ef710fb4eacccb680d967eeb17c25004a7ebd6cf0bf",
+   "removed_characters": 81
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 1,
+   "amount_before": 70000000.0,
+   "amount_after": 70000000.0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:11",
+   "before_sha256": "b9861154255c7ddf87531447a3ec64f6a0c79ff604bcbb31909dac3f44f02617",
+   "after_sha256": "f44dcfc03678b09bcd88322a65f0ea78b6f2cac18fef17b6190467517c6c38a3",
+   "removed_characters": 81
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "recommendation:20",
+   "before_sha256": "b65a5c79b8752503e8fa0554f946b9627c61fc87bdc76b74eab6d3f7e88e0e20",
+   "after_sha256": "043132b213dcf97976b7875e449faaf8819c3e845bcf75e52838be4317840573",
+   "removed_characters": 81
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 9,
+   "amount_before": 212550.0,
+   "amount_after": 212550.0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "recommendation:28",
+   "before_sha256": "209b530d54ee58bde23076aedd0bb413df76a2fff20eb9dab00ea88ab9caca2f",
+   "after_sha256": "3f671cbb159fd496b532b73166b40db686115c0a55e034ac9f8e5b34ba937c41",
+   "removed_characters": 111
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 12,
+   "amount_before": 10000000.0,
+   "amount_after": 10000000.0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 14,
+   "field": "recommendation:30",
+   "before_sha256": "9312e8b7fb231189c27b882b87f98d1fb3a1590062841c743dc7580f107acc5c",
+   "after_sha256": "848e4a9341bb4c32bd671b84959dcf37d73d2f746e8d0be38d8d9ec94ed2ffc1",
+   "removed_characters": 3
+  }
+ ],
+ "2018-06-11_idaho-power-company_pa17-7": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 7,
+   "field": "summary",
+   "reason": "The footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_title",
+   "finding": 10,
+   "field": null,
+   "reason": "Text recognition misread the scanned heading.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "summary",
+   "before_sha256": "ef9471ad108b0fd71d147452f366ea7228217498378df48eee1e820ae41861f9",
+   "after_sha256": "594c9f54f4ff79b25f424f38ecf7b5deef1621281aa8320d2768c8294abd649e",
+   "removed_characters": 3
+  }
+ ],
+ "2018-08-24_kansas-city-power-light-company_pa17-4": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "summary",
+   "before_sha256": "309c20daffa58827bff6f8eaf3b2eecfa519548d711b33202ea26f8d6c447870",
+   "after_sha256": "7d8e9467a795def01703fc25c365db2b0414183df2deb36f177735f10e2dba0f",
+   "removed_characters": 3
+  }
+ ],
+ "2018-09-14_california-independent-system-operator-corporati_pa17-3": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 5,
+   "field": null,
+   "reason": "The report lists this under Other Matter.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 4,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 5,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "6963fe340ccb43f71e2b7520e922a41204efe2bd9ac56e4c09ec761524a27783",
+   "after_sha256": "b25c692eb082d2d75ac96f57ad0eca85c7209d80ea3543ccdfe55690c4862aa7",
+   "removed_characters": 13
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "1db6a3ea32494626c82391f9f95900bfac08d3e79a8df4bf98ade547b54cc029",
+   "after_sha256": "91dc0cb7b32b7f127119191c80613f33fb45d1da43a49e1d2a396b17ed036e1e",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:insert_finding",
+   "finding": 1,
+   "field": "recommendation:3",
+   "reason": "FERC's annual report counts five findings. The heading 'Physical Separation of the DMM' was read into recommendation 3, so its finding and recommendations 4 and 5 were lost.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2020-04/11-15-18-enforcement_0.pdf",
+   "pdf_page": null
+  }
+ ],
+ "2018-10-19_equitrans-l-p_fa17-6": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "86254138827741f4c81703bfe0fff5be3568e2198cb38f19307000ac501dd42e",
+   "after_sha256": "2ac1e3002ece2dfb424464e905ad89b378d99bb5966e15e6f01b335a65de1670",
+   "removed_characters": 74
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "summary",
+   "before_sha256": "cee04ba2166c01bb3aaf57e21d4a1ca18ac59b72a270bff663566fb1e8e8ff3b",
+   "after_sha256": "d15af05cfd896355c18370dfc06e8f701f8875cd368ce92293a04ff4279bc4e4",
+   "removed_characters": 88
+  }
+ ],
+ "2018-10-19_trunkline-gas-company_pa16-4": [
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 4,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 5,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 3,
+   "field": "summary",
+   "reason": "The next section's heading was read into the summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:11",
+   "before_sha256": "7f698ad49650f4998a3caa9fbb329c233a540ab85e8aac92b25f594e0477c8f1",
+   "after_sha256": "484702a654339aef076aa0028154e283cbc12feee43df02e464014417ce19905",
+   "removed_characters": 139
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "bf33d9cb889679b1ccd9bbb68de46b39d3eea2966d8a6f0d8b5c43d6a1301d20",
+   "after_sha256": "27e29d549a5316fb49d87958b3da650e03d04978573dd5b4ee54dfb3624b3a9f",
+   "removed_characters": 86
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:20",
+   "before_sha256": "41d4b2544bf508f2f0442eb4fd9fc24862cf2ae175b8671cc15c3b8fa407a1be",
+   "after_sha256": "e50ce51d8fa002e6ccf052955fd31c0ddb1cd54446cf11be56aca7de6fde960f",
+   "removed_characters": 86
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "summary",
+   "before_sha256": "73919b1b1b757c723a376f68843d0e6722064c941f5773a5a2720dc66b022a4f",
+   "after_sha256": "12b96cca9b25b7ddda5f79f5403d17138dcf59f92f72b83832e2a1110b10d22c",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "recommendation:28",
+   "before_sha256": "52faaf1eea6562ae3e91391965d41737c4d6fb5c86892858f21e3a21538d98b5",
+   "after_sha256": "f273379e2e6eaafdefda40829ca13c99ca7f1077e3f525908aecc3e9ce843d58",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 7,
+   "field": "recommendation:21",
+   "reason": "The next finding's heading was read into recommendation 21, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2018-12-14_black-hills-corporation_fa16-3": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "recommendation:6",
+   "before_sha256": "8caef0c4b25c06ec6816804f387041bb925824d2f1dc141d445c7f461576c4b1",
+   "after_sha256": "f31244795e9a595f1e92fa31e5a1037bf489e32b02515fb99133edcdfbeb8a7b",
+   "removed_characters": 83
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:14",
+   "before_sha256": "b4ba4c7c0d0a78639194a11ed6fd6185bd8d7c2c3c1f9ffd6dcefd6cc7ecc4f0",
+   "after_sha256": "6e41fda9f5a215a1b86a374d05ffbaa67e9e39a8bbd121045798a38bf35da616",
+   "removed_characters": 83
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:23",
+   "before_sha256": "7ea99c2f8b07045cff933fbf560d6b308d80ec1d2309e794f0340392cc52e7d4",
+   "after_sha256": "ed622581ab86d338322171f35b10ca84da591fef95f7234da8d6b36d74154bb1",
+   "removed_characters": 83
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:24",
+   "before_sha256": "86cc6cdfa95f95678009c4e59700997ca47ef8209d141ce54a173af21ad1760a",
+   "after_sha256": "ca28637355d2a289bab393e40db0d2acaae7a70da25dc2890d3ab1b330f3d7cb",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 4,
+   "field": "recommendation:20",
+   "reason": "The next finding's heading was read into recommendation 20, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2019-04-23_american-electric-power-company-inc_fa17-1": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 3,
+   "field": "summary",
+   "reason": "A footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "dbf7cd4da79b6e33eb2461287be607e6c734cbde00bf913c3af3e25c085ad2f9",
+   "after_sha256": "9fdb330e1b6c09540fcf65f7cf66c218304597c3b388b11cc48718998ccb5802",
+   "removed_characters": 4
+  }
+ ],
+ "2019-05-14_northern-natural-gas-company_pa16-2": [
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 1,
+   "amount_before": 2600000.0,
+   "amount_after": 2600000.0
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 2,
+   "amount_before": 740000.0,
+   "amount_after": 740000.0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "e5543821f21e47ea0328fabd68d0b7b0aaf840a3d6df5bf7fe7e2a3adce5a2fb",
+   "after_sha256": "58095cb0f17e0fa514f6c0a524afc9b09d94dca26a2bcf2764c2fcf53af0abb9",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:15",
+   "before_sha256": "904d30453b7df16451d3756b98ae3e30981899bbde6d130ff43caaeaea3af109",
+   "after_sha256": "255cd72158545262fba65e353ad9674a27ea6c16c85caf7882239cc3cdc8b0e3",
+   "removed_characters": 3
+  }
+ ],
+ "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "summary",
+   "reason": "A footnote was read into the sentence at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "summary",
+   "before_sha256": "28b8208b1adbe25ef1358c7245a010ab1b68872afa7ccf3dd4e1586faf6e1c6c",
+   "after_sha256": "67cee79a95ace035ef542b7075eb3a1235c2e764cc1619265e21866037173334",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "recommendation:31",
+   "before_sha256": "bddb6eaf79846e0e172abca30f5d63e709fea89c474bd22a705ea8b60c826313",
+   "after_sha256": "ba16fc618b0707cddb2e7726830ac5ad92c7b00e65ad0639303e81e6043a138b",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 4,
+   "field": "recommendation:16",
+   "reason": "The next finding's heading was read into recommendation 16, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2019-07-31_northern-states-power-company-minnesota_fa17-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "83bc867591d42daa471d9aaf70b210d532def6e80957abfb3e13ad509155fef2",
+   "after_sha256": "bdd2d4bb3b8de42505adeb264945b95c26744636743e5a11ddf89b862089bde9",
+   "removed_characters": 14
+  }
+ ],
+ "2019-09-06_ohio-power-company_fa17-2": [
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 4,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:add_other_matter",
+   "finding": 5,
+   "field": null,
+   "reason": "The report heads recommendation 18 'Other Matter – Accounting for Plant in Service'; its description is not captured.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:17",
+   "before_sha256": "7fd2fcb33983190e95a435f23239d94be039672e300526f282950dfcf78901af",
+   "after_sha256": "3f55f6dbc3e4735c1f4906a0edd9fd0fcdf01f1e10a70367be8e3be8ff94a47f",
+   "removed_characters": 47
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:18",
+   "before_sha256": "ab376da736d2ae20b69f490d2680fa636a6a7b31966b2f7b22a70b30f7254c53",
+   "after_sha256": "18247671032ac3304e67e3163e032ca683be228d8b3759dcfc6b1987bec3a9b0",
+   "removed_characters": 3
+  }
+ ],
+ "2019-09-19_avista-corporation_pa18-2": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 7,
+   "field": null,
+   "reason": "The report lists this under Other Matter.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "debff1e846b22703b868e35da1462cb193454d07a61eda9dba6316b3d5b5d7e0",
+   "after_sha256": "91010c5c4d680912ae555d97f51af6e14055a0ce306b281f7d5dade10fb8c29a",
+   "removed_characters": 17
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "8ca4fe7491b59562424a6baa8c5805e3f234917bbc3718898cef80b5fe493ffc",
+   "after_sha256": "cfafdaa7273ad1dd0eb481886bc8ec47221736b7fc05cec37748b7215716b2fb",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:23",
+   "before_sha256": "4728157a087950e26ab2d56ed25fe0090ec2b395ddf23424dc57f285b51e787b",
+   "after_sha256": "a54f09f1507db1af8c11de381f71d4e98586a9dd7045d7349a197df46d8c7712",
+   "removed_characters": 3
+  }
+ ],
+ "2019-11-15_national-grid-usa_fa16-2": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 4,
+   "field": "summary",
+   "reason": "The footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "25459128379aef5bffdb65a82aad624d3debcfa808fe4d8baf96b1774c6bc1b8",
+   "after_sha256": "3728a5185518423f3b5e7c4b35db3991b27fef9ee20ae377359c256406a347a8",
+   "removed_characters": 3
+  }
+ ],
+ "2020-01-09_oneok-ngl-pipeline-l-l-c_fa18-1": [
+  {
+   "rule": "reviewed:merge_into_previous",
+   "finding": 5,
+   "field": null,
+   "reason": "The line '2017. As the interstate rate…' continues finding 4; the report states six findings.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2020-11/ONEOK-FA18-1-000.pdf",
+   "pdf_page": 6
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 2,
+   "field": null,
+   "reason": "Recommendation 10 was joined to 9 because its number had no space after it.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2020-11/ONEOK-FA18-1-000.pdf",
+   "pdf_page": 7
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "c2b8bbb5faf87c18205c84101fcd0bd8e2761826da17d19eca9f2c1d25cdcec7",
+   "after_sha256": "e84a3f9e3fad34cc71e63ec8ad0ba228aad7dbafb94c69d98d84b439c9327834",
+   "removed_characters": 14
+  }
+ ],
+ "2020-07-07_pnm-resources-inc_pa18-1": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 12,
+   "field": null,
+   "reason": "The report lists this under Other Matters.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 13,
+   "field": null,
+   "reason": "The report lists this under Other Matters.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 11,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 12,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:set_recommendations",
+   "finding": 13,
+   "field": null,
+   "reason": "The report groups these recommendations under this heading, not the one before it.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "summary",
+   "before_sha256": "fbbe53f4bc42f4b092ede05a974654d1dbe05b1015370ce3c2f97fa162fe69e4",
+   "after_sha256": "c97a7780f4511ff6096de9b7518a4f429b49e5baf9892dae8bba233ccafefe75",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "recommendation:32",
+   "before_sha256": "c44843a78a3a53813894ff4b15bab7f7537fcc451370d8ef3f78395c80b88121",
+   "after_sha256": "2079ac3ea6f19bc5df69420c5afb77384b2e642a78f8d9b3bcb47386b571ab69",
+   "removed_characters": 51
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "recommendation:34",
+   "before_sha256": "5840588628bbdbb2997740f8903822bcb6bdadd58b801582b417489b5624c80c",
+   "after_sha256": "feb64d1b0e59d9b32214aee29d6c92c0e00307d7c352a46da2b34ad9fd228aa0",
+   "removed_characters": 72
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 13,
+   "field": "summary",
+   "before_sha256": "ff648b31407e11707907eeac85e7b00bb5955f2888de4f638520512fcffd69d3",
+   "after_sha256": "ccccb6ebba1ef1f58745f6dd27a6e8fd46c8f3648862e71a77e675315ad98307",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 13,
+   "field": "recommendation:35",
+   "before_sha256": "1e61d8b3301e7fb4e43ad4d7baa94f936872ee13caa483de1f8a493c95eddbb9",
+   "after_sha256": "a10bb8dd23ca62e1fb2878a8cac51ff0ecaea0018015f9fa9d07b149892eae5e",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 4,
+   "field": "recommendation:13",
+   "reason": "The next finding's heading was read into recommendation 13, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 4,
+   "field": "recommendation:12",
+   "reason": "The next finding's heading was read into recommendation 12, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2020-07-15_national-fuel-gas-supply-corporation_fa19-6": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "2984a2a65731edf20eba1c337f25f5a707abd34ccb564109fa2e2f6582e3384c",
+   "after_sha256": "4e681683749dd113d60ca540cb19840e74a7fad03f3fe302160c898db5df2264",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:19",
+   "before_sha256": "d51dd6d5cd31400300c983cda3b23ae36a86f228bacbaf782fd035b85528a86c",
+   "after_sha256": "3d01de9a4b2c78bcace257eebc4f0a8f770a60a5177a89e083bcfa014ddff09d",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 2,
+   "field": "recommendation:8",
+   "reason": "The next finding's heading was read into recommendation 8, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2020-07-30_san-diego-gas-electric-company_fa19-3": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 1,
+   "field": "summary",
+   "reason": "A footnote was read into the sentence at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "summary",
+   "reason": "The footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "summary",
+   "before_sha256": "9199aff638a14daaf25f8ca00ab1a2c4598db54f168ca92ef97ca56b04572d2a",
+   "after_sha256": "ad867cd5178e5f50a7db59dd6021ac8f8c0c89063d7bc6ee42f371d39e458d8b",
+   "removed_characters": 5
+  }
+ ],
+ "2020-10-07_chevron-pipe-line-company_fa19-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "c9df5ec782f30bd52615c055f1ab0c32c68caa089a005bdd292ea2f914b648a4",
+   "after_sha256": "ee3062d46a5f34cd2bdd59fcdee0f51ac7e27232b27b9a689feaba99429abdb0",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:18",
+   "before_sha256": "287b9284c514e396919f1d90148dbba115421f27e9c2ce8176f153ab7b66e457",
+   "after_sha256": "beb19cfe8f00bd3ce40784bfb019939bfe453f6a3a8d7fed5d2483ee0729bed7",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 2,
+   "field": "recommendation:10",
+   "reason": "The next finding's heading was read into recommendation 10, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2020-11-12_maritimes-northeast-pipeline-l-l-c_fa19-9": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 8,
+   "field": null,
+   "reason": "The preceding text introduces this item as the report's one other matter.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "summary",
+   "reason": "The next section's heading was read into the summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "259346fb96b9271dfc76baf91b874bb97119aa5c3c62facb8a497270661b6d0a",
+   "after_sha256": "8a73061c9636f90c775da50182c69245b1c42ac93285785ce1e92254b39339ca",
+   "removed_characters": 162
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:23",
+   "before_sha256": "06e5b171444a9893eb21b733c41b02387b8cc90cfc1e32c38f981c9915445ad7",
+   "after_sha256": "a8241c964974a0b989536d8ab7c7134fa834a5d1ab8106420a65f7f226d85569",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "summary",
+   "before_sha256": "45c02aa7784225364f8d4d98c17d3fed8afec0b093806439ea7a201db37d4217",
+   "after_sha256": "2df8f19ce43bbae994b3b9e3731ce262c4593e320c76dd56ecbc447c333ba931",
+   "removed_characters": 3
+  }
+ ],
+ "2020-12-04_allete-inc_fa20-2": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "5c9a95c3a6ff2fe6ea3a0f7b627f35cfb06c61cfcf972e3e2e83882b89603a1e",
+   "after_sha256": "0373c72f9698be40a0fef6a7b43a03890e6c6065ce2a4f38c37605f265eca44d",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:36",
+   "before_sha256": "17c0eb0dcf3f7ddfb02c7cf3cfe8c7044698575181b37e7167d6e39b51229e96",
+   "after_sha256": "19edc2ba0e389c939bccc5265944213d8d393a1b364a8770ceadc55e33aff445",
+   "removed_characters": 3
+  }
+ ],
+ "2021-01-14_ugi-utilities-inc_fa20-3": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 10,
+   "field": null,
+   "reason": "The report lists this under Other Matter.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "summary",
+   "before_sha256": "fd26df518aae7053af4acd5452a0151f50c51b88a29e4f0baaeead08d32373d0",
+   "after_sha256": "694ed1026c5ab559eb9f3ac7e46f82e52c4e28ffdc4404352afb0793344ea7f6",
+   "removed_characters": 13
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "recommendation:50",
+   "before_sha256": "17c0eb0dcf3f7ddfb02c7cf3cfe8c7044698575181b37e7167d6e39b51229e96",
+   "after_sha256": "19edc2ba0e389c939bccc5265944213d8d393a1b364a8770ceadc55e33aff445",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "summary",
+   "before_sha256": "58ec81262078a62e85fe67253a4db365379e2eeee927b611cec5bb42a89a7bf8",
+   "after_sha256": "671956abddffa19017594e706105867a988a60df2b1116f7e17827832829637a",
+   "removed_characters": 3
+  }
+ ],
+ "2021-01-28_el-paso-electric-company_pa19-3": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 4,
+   "field": "summary",
+   "reason": "The report's Other Matter section was read into finding 4.",
+   "source_url": "https://ferc.gov/sites/default/files/2021-03/PA19-3-000-El-Paso-ElectricCompany.pdf",
+   "pdf_page": 7
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:10",
+   "before_sha256": "8c2fcdebd4908663d97204afcaa14a8ac8d4f9c13b3d24522c68acb2d9e79b28",
+   "after_sha256": "09593427a0f25d8ed1cccc386c401232bfd8a9fcd435a154433c4b789fc4ae93",
+   "removed_characters": 3
+  }
+ ],
+ "2021-06-28_southern-california-edison-company_fa20-1": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "recommendation:6",
+   "before_sha256": "f37472d0d379a352006f7aa2ffde38428fd446e87f2af6a387d93cf947e16812",
+   "after_sha256": "08040aa52d5bd051dc31eaa6220a69f32e4dc04640185bf82052b0a4b51acac5",
+   "removed_characters": 81
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:15",
+   "before_sha256": "2b8664f65aa6996ec7938ed31f348fc7eff4c1fe8478c3f8bc75b06a812f7a6f",
+   "after_sha256": "e4009b6c7afa57657076c87256f553aadf3482d25296964f76a0e53b66881ae6",
+   "removed_characters": 81
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "10363e9e2315b910a85d14a5b88e230e465a169ee53606302e12d5e28306d690",
+   "after_sha256": "b6a7b182781f8ee3f6b76aa6fd18338d0b074d2040e0bc31ee0e5064dae951b2",
+   "removed_characters": 81
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "01b2e7e33a12d093e0e013f189769d99b73877ab77076e314537c4cb5ec9f11e",
+   "after_sha256": "a52db7511754a9bb18c92ce09749c5687e11353a2e66e5c263325a1942d46d5c",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:22",
+   "before_sha256": "b1afb4882b7c644346c8159e252e374c69b042d1d9d97253177aff1bf30a299f",
+   "after_sha256": "23babafd27f0b5dcb59ae5a2c4a6b385d458bba41d621c0d1a9daaf34a24a268",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 4,
+   "field": null,
+   "reason": "SCE has two AFUDC findings with near-identical headings. Recommendations 8 to 16 correct the debt component; 17 and 18 correct the equity component.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2021-07-20_mustang-pipe-line-llc_fa20-4": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "26bc45d1e897a48a82c998f9b1cabcf0f1ed29695d9194c09fba574544062bd7",
+   "after_sha256": "2aba750d2897e67931896ba154640b0bc74bc4dce5271c528ab355fb3341c58a",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:19",
+   "before_sha256": "851d2ed5667efe9314cfc9ce84461ea3deb0610b845a751bd10168130eeeaaed",
+   "after_sha256": "0e15ca269fdc6a03c8e05303e23d1e0685b06e85f382f7169b2fdc4de47435a7",
+   "removed_characters": 3
+  }
+ ],
+ "2021-09-16_versant-power_fa20-9": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "recommendation:25",
+   "reason": "The footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:28",
+   "before_sha256": "14ae89d1d38578c1742b88c97a8f2311ef655384389a730781174915589b70de",
+   "after_sha256": "5e1d809e9371e67a064e7f40ee26636c897e2e648f929b28ef536f179c180f0a",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "42d0a810cd4088252653ff50e34969153cf64bdc868a377a9435dafc3c3a3841",
+   "after_sha256": "c501774d327345304b06d6507eb93dccccb895e344f82d370105fc736b9acdf1",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 1,
+   "field": "recommendation:9",
+   "reason": "The next finding's heading was read into recommendation 9, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 3,
+   "field": "recommendation:22",
+   "reason": "The next finding's heading was read into recommendation 22, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 5,
+   "field": "recommendation:26",
+   "reason": "The next finding's heading was read into recommendation 26, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2021-09-23_bridger-pipeline-llc_fa19-10": [
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 7,
+   "number": 2003
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "summary",
+   "before_sha256": "3e3704e2551b1d3f69f36df17404a2275578de715efed49f042d4dfc5781ae24",
+   "after_sha256": "8b03ba9ac8cf2253f4db7f19f81cadc1881486258dfcfaa784a9646dd579fab9",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "recommendation:35",
+   "before_sha256": "9dc0b9e6f08eb768126b68c4e2abceaea114254ea6b9f81772f0b4fbb55f64d2",
+   "after_sha256": "79307e5cc0dd5f8be6c4fb12d6b30911e142c9f4c7711aab057396601cce5107",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "summary",
+   "before_sha256": "449d204d0c4fc247563ddf344a38e1de2844ff5f49d1e7281caf98addcd275de",
+   "after_sha256": "745a85c7952312d46969db665818826a6d8d686023b434b22e0bb1c2b2e3b5b0",
+   "removed_characters": 3
+  }
+ ],
+ "2021-09-23_centurion-pipeline-l-p_fa19-4": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "302596092428b0b4b3886eb7148471ca0594c315aec0f26abc3bc02fabef72b4",
+   "after_sha256": "06bea73c43a880a72f06daf12d79b4c73df4c78f3eb86bb4041281b4ffa9aab6",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:15",
+   "before_sha256": "90dd9c039d957e47d0d1339fba8ab03192ec6aaec4520c4241b27287bbfbaaca",
+   "after_sha256": "feb9d4b8a4c3584014b830b4c928fc53787ce143522748d2c3aa0c9629cb5a99",
+   "removed_characters": 3
+  }
+ ],
+ "2021-11-17_ameren-corporation_fa20-6": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "recommendation:11",
+   "before_sha256": "ab15fcb1b2408af564c3e9d7e9e3ac977522e5b03988dd4582c456f037e222d7",
+   "after_sha256": "b4ae81dd168c46f26715723c4c7e69607e8f2c2501d1308841ebec33464047a2",
+   "removed_characters": 90
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "summary",
+   "before_sha256": "833b30865264708c3a5fd1772c61107d539b99d77f82b912bcc6566effdd059f",
+   "after_sha256": "4f681eda5f003c85cbcceff4a0c6d730b83c3f384d252d7b3497f9bee91d268b",
+   "removed_characters": 11
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "recommendation:47",
+   "before_sha256": "c31b4f59450fd089c6a71092a15ff0cd689237c21bd7c459fdf9c1aa3fc79fb0",
+   "after_sha256": "3cca570e44d9986f64e7fdc52355b8251498a5320360db0a9e91fa9b96566786",
+   "removed_characters": 766
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 1,
+   "field": "recommendation:6",
+   "reason": "The next finding's heading was read into recommendation 6, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 1,
+   "field": null,
+   "reason": "The heading of the finding between them was missed, so its recommendations were listed under its neighbor.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2022-02-04_connecticut-light-and-power-company_fa19-8": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 6,
+   "field": null,
+   "reason": "The report lists this under Other Matter.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "86d5ab1fbbf8719257c383ceff4e5813ce52c9ebccdfdce77abdf6c3683b0799",
+   "after_sha256": "0b65937868aa803c8e7a6fd0a2860beafc8192e083fa767385b03a94ccc404e0",
+   "removed_characters": 16
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:26",
+   "before_sha256": "bd482004c2892e8826915cf9ac3fce609214876e1665f4e2165932b6253f62b5",
+   "after_sha256": "3703a53d5f6bf555af46737c8a7d5f885d0ec6ea2baf985df281cbe7c630a9bb",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "90eca3170d07f8617e6c2d7763fc06fe3109e0c0419405c82f30f89078bd1c2b",
+   "after_sha256": "2370b95562d758a1ef4d285fc32f32fca202c92693294d523b5c89958fe2f50c",
+   "removed_characters": 11
+  }
+ ],
+ "2022-02-04_firstenergy-corporation_fa19-1": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "81861f1a12dd61822a3ca2073587a7e6f0034267ec105b1172c296594d7ef5f2",
+   "after_sha256": "e984a123283871cc340c3bfdccce6d65367621337df0a2f5913452026abba817",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "ce7e0b0bfd5b773310cfa50cc6877609c2c14cc5fa87e3f425abf71653d426d6",
+   "after_sha256": "22d180ad4a66f7c5d0a7e91d3b2b628e2328577137c0c28cf98696fa9968506e",
+   "removed_characters": 4
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "79975f106fc0f006fd9f4aff99d43d024fd5b59e3521ef042b03eacf7bf53be2",
+   "after_sha256": "3507fbaf863f896c0c3612219772fc8e5d95940186d20ef0030289f35867e0f7",
+   "removed_characters": 1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:38",
+   "before_sha256": "76a5afd60be870072df30a4bbd4a4aa4725339a02ad99d49b4dccb15f0b79a5a",
+   "after_sha256": "006b9ae2b26deccb9b0495d2a239dc8fbfea8c1b860fa465ff59ef1ca7be7284",
+   "removed_characters": 762
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 3,
+   "field": "recommendation:20",
+   "reason": "The next finding's heading was read into recommendation 20, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2022-03-23_arizona-public-service-company_pa20-1": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "summary",
+   "before_sha256": "42ccd9d5f786061d14eb92733c33e13b1ef78e4e9b5ee2405bae17661bf89e3c",
+   "after_sha256": "42ff5a904ed2023d1924fffd10e47c091db07c2f541cef6539f3f58bfecdf048",
+   "removed_characters": 11
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "recommendation:5",
+   "before_sha256": "4bf447d15e106f61ade3ef14b48b6170bbf89376dede13d55b9ed7108dd7dcb8",
+   "after_sha256": "6e8dac8e25ab4968e27b92e70b52522620f007ee4d2a125f61550812d6e9dfd3",
+   "removed_characters": 3
+  }
+ ],
+ "2022-04-15_florida-power-light-company_fa21-6": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "aac0a3bdde4fd0d5a7453940d1a93e1fb6860dcca0c263c7606238af50cdafe6",
+   "after_sha256": "1a5c813cc0fd31b413b26549bc016f2d7c2d8ac3a33b5f6717a642d9b512295f",
+   "removed_characters": 11
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:10",
+   "before_sha256": "34f7c14cf45d7c47aa66a608aacce166478a8d3ea7afd15679c91619e2f0a0ee",
+   "after_sha256": "490bf2660698bac481b24c2753badeea3d22c2d4dfebdd25e7c6dcd6b5293063",
+   "removed_characters": 3
+  }
+ ],
+ "2022-05-20_northwestern-corporation_fa20-7": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "3bc467aa0ed4c4646e31a199950016e8f12a72bd409b87ec86508bc331b054c1",
+   "after_sha256": "303fca3fdfabbfa921d707285c2ccbc978a69358174a6e6e48443147569f601b",
+   "removed_characters": 1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:29",
+   "before_sha256": "02b55d91db2c722d847973114c6af97b676d01a0f4369d6a2ed316e938ac981e",
+   "after_sha256": "4d2b464cc15a27d4e239ff74991ad47f42b9c5416cce5de32714bce161198d50",
+   "removed_characters": 1093
+  }
+ ],
+ "2022-06-01_enterprise-crude-pipeline-llc_fa20-5": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 1,
+   "field": "recommendation:3",
+   "reason": "Footnote 2 was appended to the recommendation at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 1,
+   "number": 700
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 3,
+   "number": 700
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 4,
+   "number": 700
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 5,
+   "number": 700
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 6,
+   "number": 700
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "73cd4678d452145ecd3f269c5915c2ec46634b66382e9941b13fe1f00c18ed68",
+   "after_sha256": "473fb31261d995678f1bb2ff688681666cfdddafe7780553bfd51f01ce3f956c",
+   "removed_characters": 11
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:25",
+   "before_sha256": "925f572bcaabf29aa6681fcd262f47a31597dde4cbbdf496b4f7a017192807af",
+   "after_sha256": "255a3391a95eb358f8bcd8942d5a9226f1129343783268a227751cfc3f6e4004",
+   "removed_characters": 3
+  }
+ ],
+ "2022-09-01_pjm-interconnection-l-l-c_pa19-2": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "54190589b28ac39fbdd115af0c6bf57ad35c318c0090bf0fbe34e823e6055ad4",
+   "after_sha256": "3ea42847a1e190af23a69105ea632142f01ff0517d3e144e68afb4c5d0ad5c9a",
+   "removed_characters": 3
+  }
+ ],
+ "2022-09-28_northern-border-pipeline-company_fa21-1": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 5,
+   "field": null,
+   "reason": "The preceding text introduces this item as the report's one other matter.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 2,
+   "amount_before": 100000.0,
+   "amount_after": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "ec426ebcaa175937abd70c4a8b5e584539dfea28dbf20b945d8023adfe456b35",
+   "after_sha256": "aa6c56b005df61d0ae12e696815e96c3616b1dfded46488e36ffd197ad1cc1ba",
+   "removed_characters": 162
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:15",
+   "before_sha256": "896d1b12c822d92c3b8ba350d6fc7a46fb961744142ccb8eb029663c028aa937",
+   "after_sha256": "89765bdc5ee7176b8c1b25e226f23408ae089a1e8e9c3f428d8e8ac1a2a15d12",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "02d1f1c453c388e6c82b8d5fb89291c134684980940debd934baaa3b5bfc0719",
+   "after_sha256": "742c06fad26b054c672c59be0698e11a867a8c13811eebb263d7c00b89d153dd",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 2,
+   "field": "recommendation:8",
+   "reason": "The next finding's heading was read into recommendation 8, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2022-11-04_tucson-electric-power-company_fa21-3": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 3,
+   "field": "summary",
+   "reason": "A footnote citation was read into the sentence at a page break.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
+   "pdf_page": 68
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "summary",
+   "before_sha256": "ffd3103d6adb440af35fd314af59488cd50efd0d4b3565deee85eb30805d9652",
+   "after_sha256": "d2edd1c8dcddd3067980255553797ac4d0e7491bccdbef60c676bba9681d1a60",
+   "removed_characters": 11
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "recommendation:54",
+   "before_sha256": "b88baf8796495a31b8d5927ab96ed0c63b21893b820b75607512352da9674488",
+   "after_sha256": "f4fea0b46bd77b1a390e17ac1fe7f24c595fafbc136c359f18762fa63f14012d",
+   "removed_characters": 3
+  }
+ ],
+ "2023-02-10_wec-business-services-llc_fa21-2": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "summary",
+   "reason": "The footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 8,
+   "field": "summary",
+   "reason": "The next section's heading was read into the summary.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "recommendation:10",
+   "before_sha256": "6bfe9365e32e641f66cdd2aac1eec6661ff5f7288f17e935dedd895c5c547bfe",
+   "after_sha256": "ae21be8c46c1fadd121ba5a0de4a34be87c1eb1075b406ffa0ed46f43558e4ce",
+   "removed_characters": 48
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:18",
+   "before_sha256": "7241211ba707324b512f6db15106d19c131dc6b693f9bc079c2944d3142c3b1c",
+   "after_sha256": "bd6a0ee78da417d60f4986600984cb1223374fed7bf44cfa2577fb15315dfd72",
+   "removed_characters": 48
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "recommendation:26",
+   "before_sha256": "387cf5e35a76dd6e6852ea3419a9b5af3d028f7158bd65e33114723148ebbffb",
+   "after_sha256": "c5a686b337a262288844ff9186ed52fe5593c4bad1a1ee1851685ce1a2509bb6",
+   "removed_characters": 48
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:33",
+   "before_sha256": "951028003b7b7556bfdbc1fef9ed80e6e62a9cbf8d215ed0f2fd60d8e72dad4a",
+   "after_sha256": "e4009b6c7afa57657076c87256f553aadf3482d25296964f76a0e53b66881ae6",
+   "removed_characters": 48
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:41",
+   "before_sha256": "47bbc898e9daf863cfb511bd109bf9531841c98cb1210be1084a34ece6c59705",
+   "after_sha256": "450a7437593d26261a04fc78013fc041476e114382a94b02d201c6ee116e76e7",
+   "removed_characters": 48
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "recommendation:46",
+   "before_sha256": "090c55cfef3be5ba95de947411cff16732b1511e43c54cbbae7bae109702b83d",
+   "after_sha256": "5793bbde83f6e4dfa9e8c62906bbffdf5cb9d13174a1b84c93a9fcc4832106de",
+   "removed_characters": 3
+  }
+ ],
+ "2023-06-21_public-service-company-of-colorado_fa22-3": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:34",
+   "before_sha256": "22b46aec94a6a489ce6fb8971687ea43db749373d370615cb09fc429a5dbadc2",
+   "after_sha256": "73ea31cc81be50e68225169cece8eb92fff79935cd0b088438376877e8ab5d26",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "80d03eee912156bfe7c8443c8c0180dba786a6ff1751a5c1b89032e47bddcbb4",
+   "after_sha256": "05731ec96040bb304afa804fb79e1c3a5342ed2f2f7f9bed1f9716d4f5189c83",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 5,
+   "field": "recommendation:30",
+   "reason": "The next finding's heading was read into recommendation 30, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2023-07-25_oklahoma-gas-and-electric-company_fa22-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "summary",
+   "before_sha256": "52ffc9d2f538d72df0cc91cff2ca2252591c7ec0c8852daa51ccaa464d59c186",
+   "after_sha256": "de5a7012ecf8d6cb1342877da7765daca6d4c399aa3a265e9c223dcdb750e39e",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "recommendation:44",
+   "before_sha256": "027b1a14c06b1ee89be09eef9bbd80bd2653be53f2793cae36efef8d281bb5c6",
+   "after_sha256": "208d773ec1ff2ad402a4d773422aecd782b6663fcd28e6761e9de6506d6faa82",
+   "removed_characters": 3
+  }
+ ],
+ "2023-07-27_commonwealth-edison-company_fa21-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "summary",
+   "before_sha256": "e3e39fe822c258ce34a558527f18f7d44b80a12b97d3ff024087108a63c1478c",
+   "after_sha256": "9fac3d349ac2df06435b4bab349b6a0a07e366d17e2076ea77475a494c59a836",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "recommendation:61",
+   "before_sha256": "14ae89d1d38578c1742b88c97a8f2311ef655384389a730781174915589b70de",
+   "after_sha256": "5e1d809e9371e67a064e7f40ee26636c897e2e648f929b28ef536f179c180f0a",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 3,
+   "field": "recommendation:12",
+   "reason": "The next finding's heading was read into recommendation 12, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2023-08-18_puget-sound-energy-inc_pa21-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 2,
+   "field": "recommendation:4",
+   "before_sha256": "d27f6021f074514f7a1c8ec35b616d9b189d64e7ee0e8939d2a52b0ba52bbbb5",
+   "after_sha256": "275d14c3c9ab92485eed51d30569331f5fc9e4d3a2d0619b8b4fe7065c618bea",
+   "removed_characters": 3
+  }
+ ],
+ "2023-09-18_gulf-south-pipeline-company-llc_pa21-3": [
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 13,
+   "field": null,
+   "reason": "FERC states 12 findings and two other matters.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
+   "pdf_page": 64
+  },
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 14,
+   "field": null,
+   "reason": "FERC states 12 findings and two other matters.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
+   "pdf_page": 64
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "recommendation:3",
+   "before_sha256": "a7a206f22894b9980306a3b44b33ab82ef7f680d7924636f34a3f05f78ad9f61",
+   "after_sha256": "82565d1a1e0316cc2afda95759bc5d1f5159f33df928248466ac0592c2caefc1",
+   "removed_characters": 45
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 4,
+   "number": 923
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 4,
+   "amount_before": 5000000.0,
+   "amount_after": 5000000.0
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 10,
+   "number": 10
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "summary",
+   "before_sha256": "c7870806a4052bb335640c8374c2ed7f6fe491dee2259ee1aef9d38dc80204a3",
+   "after_sha256": "6b488691c7c0fdad2b46f99b83134d5e1def9a503016593435e1900d7ebc5450",
+   "removed_characters": 163
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "recommendation:52",
+   "before_sha256": "ae9c0f3af2e9b9d67316b8008fa367acb445a1251aeacefb99a7a3ccbc719414",
+   "after_sha256": "f11e1550b7c1046d51cf054962f8c79ef91c5808131af6ad1a09afff3dafd091",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 14,
+   "field": "summary",
+   "before_sha256": "6d787f06fdc9d0bcfecc117c3f6a7045dbcad1ca3b8fb2e694d8bab902474e65",
+   "after_sha256": "ddc3d60779b7626da428968e3c621a6e1d238fa6a98039c091a65d5514c197d9",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 1,
+   "field": null,
+   "reason": "The heading of the finding between them was missed, so its recommendations were listed under its neighbor.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2023-09-29_sunoco-pipeline-l-p_pa21-4": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 2,
+   "field": "recommendation:4",
+   "reason": "The footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "summary",
+   "before_sha256": "59a482d8c74e7f8190e5a823d1f4331684959aac624f27cda3ec6d20d4c1263a",
+   "after_sha256": "5619dfe74084c290992b65f9c6119ed6b60e8c1f60c54dba547a83e81fa9f823",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 10,
+   "field": "recommendation:37",
+   "before_sha256": "89d3d55178b08e52d1cf1f1e523d12b7e9af7fdbbd34809159e804030ad3debf",
+   "after_sha256": "ceab95d90506ed0617cbef4fd850dc372f8dcc4fb995a39e2b18538c0cfa4d9e",
+   "removed_characters": 3
+  }
+ ],
+ "2024-01-26_northwestern-wisconsin-electric-company_fa23-3": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "253e2fed2445d7f930f972d1f48b16abe149e77495c112007e8f89f125d8a987",
+   "after_sha256": "cc65c1dc3c998dc35694ed6a5d9aaf6de03f99e5dced05b6badd4c1c8270b5ee",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:23",
+   "before_sha256": "4391626c9a19ba443dba7988c8335bfc7d4744bb048ef6e2c3c9b2a13fc14137",
+   "after_sha256": "d9f6f226df49cb670a88824833a3da5f4c03c10da64eab196235173258707891",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 4,
+   "field": "recommendation:19",
+   "reason": "The next finding's heading was read into recommendation 19, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2024-03-07_net-mexico-pipeline-partners-llc_pa23-1": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "summary",
+   "before_sha256": "6774192de4282601c23352c698c884af010629ca108034a7b5aae413ed60d4ae",
+   "after_sha256": "7417e2b0c18a584191abb7e865306c95bd232941a569ea4bcabb564812b33c7d",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 9,
+   "field": "recommendation:27",
+   "before_sha256": "d022b10ca878da6b83d1be9364e07c3786049ecce2e9e648a7c00b009af159d6",
+   "after_sha256": "471532e773fb60ea55a2fb38ca24b37ace2ebc760fa7aaefea94510703d424be",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 3,
+   "field": "recommendation:11",
+   "reason": "The next finding's heading was read into recommendation 11, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2024-03-15_appalachian-power-company_fa22-1": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "bc24730d193113179e5292716c9eb4b16ea37670f4c942902807509f4e4da9c9",
+   "after_sha256": "cb364bf6b0b0b204fab38fc6a0d8a29c4f6d926c5213f5523d188fd1cae25649",
+   "removed_characters": 11
+  }
+ ],
+ "2024-08-12_dominion-energy-services-inc-and-dominion-energy_fa22-4": [
+  {
+   "rule": "reviewed:merge_into_previous",
+   "finding": 13,
+   "field": null,
+   "reason": "The line '60. This affected…' continues 'on the FERC Form No.'; it is not a 13th finding. FERC states 12 findings.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2024-11/2024%20Report%20on%20Enforcement_1121.pdf",
+   "pdf_page": 64
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "summary",
+   "reason": "Footnote 6 was read into the sentence at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reread_amount_sentence",
+   "finding": 5,
+   "amount_before": 2552000.0,
+   "amount_after": 2552000.0
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 12,
+   "field": "recommendation:73",
+   "before_sha256": "0f9739644ca5148c6930bace092c6e5d6a931a0a8949ca2f6e9d9f4df96104e7",
+   "after_sha256": "c11d6884a2bda74628b7ea7f046c9abdc8fac624d9a6a7f8eba2aaa2fdb117b5",
+   "removed_characters": 3
+  }
+ ],
+ "2024-08-14_enlink-ngl-pipeline-lp_fa22-2": [
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 4,
+   "number": 700
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "ab3aa39d58ae44a8c8bee881e9394383b183bee3a7a3b3cf29bdd4fa736cd58f",
+   "after_sha256": "a22b64568d8a0c7affdfe9e4da6a266bd39ce38739f30632b1aa209adda577f5",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:20",
+   "before_sha256": "d0ebe758951e66bff5c522d66f8e2dcdbf4f7e1097289573f5bf052e4683705f",
+   "after_sha256": "ea4f539d3ad1c10436a25e151cae783634f67991eb18a1df4e7012792d81e0bd",
+   "removed_characters": 3
+  }
+ ],
+ "2024-08-15_tri-state-generation-and-transmission-associatio_pa22-6": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "c65938d5f653ec421bb87e387baf00d42ce58f7548b61e0b66bf84a108f680b6",
+   "after_sha256": "2db562444bbc89e01fa96ef5bb6c25335e7e8dc02916ed91295ad054e66fd376",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:8",
+   "before_sha256": "5bb3949a3ac9d000206a74b6cffc2f50c299464af5a4bb477e98eccfa7bc2e50",
+   "after_sha256": "f50df97ecb859f82048892b8f17f82beb2dc273e3f3e8edf96f42f0c037399d3",
+   "removed_characters": 3
+  }
+ ],
+ "2024-08-21_nextera-energy-transmission-llc_pa23-2": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 1,
+   "field": "summary",
+   "reason": "Footnotes 4 to 6 were read into the sentence at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:other_matter",
+   "finding": 6,
+   "field": null,
+   "reason": "The report lists this under Other Matter. FERC states five findings and one other matter.",
+   "source_url": "https://www.ferc.gov/sites/default/files/2024-11/2024%20Report%20on%20Enforcement_1121.pdf",
+   "pdf_page": 65
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 1,
+   "field": "amount_usd_quote",
+   "reason": "A footnote was read into the sentence at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "535a0a9177832d71a92758fe2dcbae71bec53b47adfc63155c244aeccea616a5",
+   "after_sha256": "09e8f17d3aafac6c841431dde067c7991d6e26142fe048934fbdcceeee8de7c4",
+   "removed_characters": 14
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:22",
+   "before_sha256": "bae6e15a92db03f6070000d362d40d67675e777c98756c18ae1d909923c301fd",
+   "after_sha256": "9af2d541e37cdbfb1baa65d9ba1ba0bedfe61b7ffd3faf8de39cd3ebc9fa6f84",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "db4a8d2b1a1cec3cfd97c73e5a4e7e3df3bb1463a0b932a9aa10c8c7947fcc4b",
+   "after_sha256": "74af2957cd32c8b6585995c90efd76360fc7b7ee492ef3bc05a4416d4f65b89b",
+   "removed_characters": 11
+  }
+ ],
+ "2024-08-22_black-hills-corporation_pa23-3": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "12408f7af0f13475f9677e2e1cb9a96262c2b7aec9c2cc867212a0324df1bfcb",
+   "after_sha256": "2fd5eec53c74f7afa489a3e1f3b2ecd1cb33f41098bb0787aa9e9995ac66537e",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:10",
+   "before_sha256": "ac1aa497117237b0b78fe27bbfa912987399b0e8eb9bf5091bb137ff785e2ffc",
+   "after_sha256": "754b8c588955032717bdb56f1587cf1789cc0e9c49698b4efecb6c41c370ff4d",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 1,
+   "field": "recommendation:5",
+   "reason": "The next finding's heading was read into recommendation 5, so the recommendations after it were listed under the wrong finding.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:22",
+   "before_sha256": "58bef4a867b1e90f43251b2bef38465a500cf4e91e60f2a6c7270bb599562782",
+   "after_sha256": "cc901c8c82cfb559096dc223fb6957c60d884ca2c0152e323d84da4c5e2f9190",
+   "removed_characters": 52
+  },
+  {
+   "rule": "rejoin_split_recommendation",
+   "finding": 5,
+   "number": 1
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "5354f7dc155b6c7504b929a377bdefc3235af44f5ce27fa70946366350016ee8",
+   "after_sha256": "2270cd335ea026f833ad309a5af72f3e2b256fc25695d21389403e81eafa6ba3",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:39",
+   "before_sha256": "2b92858a3b473c5674eae6f589e4898b3c80f50267e3c0e121c2078b3783c43d",
+   "after_sha256": "6a71683b62bbcbc076ca8447adcf0c1e6ea364a1aac06a3e889e863fcde419d5",
+   "removed_characters": 3
+  },
+  {
+   "rule": "reviewed:move_recommendations",
+   "finding": 3,
+   "field": null,
+   "reason": "The heading of the finding between them was missed, so its recommendations were listed under its neighbor.",
+   "source_url": null,
+   "pdf_page": null
+  }
+ ],
+ "2024-11-27_alliant-energy-corporate-services-inc_fa23-7": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "563c5344d54cba3cd7d9f5742ca81264f15016f20a15a384f0896ed34547156a",
+   "after_sha256": "cb973eb33f1d307560992531f9c7993e8453f20cad4d418ac4533e929367b8ca",
+   "removed_characters": 11
+  }
+ ],
+ "2025-01-06_tallgrass-pony-express-pipeline-llc_fa23-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "recommendation:4",
+   "before_sha256": "e14e3f839adba29c4e2d9551b63842444b85ee75d3c757493ac34fc4c407725c",
+   "after_sha256": "0df59c4e52a6938c90ba45d387738c79b0fb7e9fe1fb0ee4a4f21d5278283519",
+   "removed_characters": 59
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:12",
+   "before_sha256": "8f3deacddf1c58977d3793d3bb67880726ac17d8c7908654961ed5ada92732fa",
+   "after_sha256": "51f6bab1e6832e577ea3409411dfaf89a1bda2d835b2e0088684d9687d95b19a",
+   "removed_characters": 59
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "d3de4f9a7b311f71824d9936c0a35b3855152d514d061e147650631ac56759b7",
+   "after_sha256": "9b657de100cd4dbb9f5c27b1560bc8ae6848511c34644109616b186b9afd01ae",
+   "removed_characters": 59
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "d491c7105896a9f3d1ada05297cc69834907036c336a12a95d00697a199a009c",
+   "after_sha256": "c4063796630387772b8d026fb5a0b4e0e2ca7aeba584faa6995511387d422fa9",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "recommendation:18",
+   "before_sha256": "ce807d22e35823a80dd75950d2b4fe8b2368b09a9ec5c5abfb96968cf374db98",
+   "after_sha256": "94a802add0a9ba712eb0068eff3e3eaa8416ffc2b18b8e3cfc657773d3b85417",
+   "removed_characters": 3
+  }
+ ],
+ "2025-04-10_midcontinent-independent-system-operator-inc_pa21-2": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 5,
+   "field": "summary",
+   "reason": "The footnote marker was read as part of the text.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "reviewed:replace",
+   "finding": 2,
+   "field": "recommendation:4",
+   "reason": "A footnote was read into the recommendation at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "7a2149efa44061cc74483771bac4248b5670e6b0c459897b6bded46bbd18fe42",
+   "after_sha256": "fd69ec239c79c4a8356eb48301a00eadb03a6e32bcc300ef59ac601888e8327e",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:8",
+   "before_sha256": "6d2e44db8c2b7b61623905c3397f4800e903d8b6d5e2e21754f15cda429d0f88",
+   "after_sha256": "d72291bafc6919f4287dba1b66334734a2276981bca87a82faac8e1719c96d30",
+   "removed_characters": 49
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "b972f960db768b60f2147e30a6e0f50f9d35a0fdb2e9328de1d2b9c7c86e7a63",
+   "after_sha256": "9edd5e4c0fc1421b53b9e433bfdcdba4ffd0b137e945b27087843538c12d3e7c",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "recommendation:14",
+   "before_sha256": "ee82fff834b055adcf6ada0c9d1c1be91ad6741eec4fc039e718d80384f82d22",
+   "after_sha256": "0389b0775a7a8f77184d62aa6eddd65f710887eba54125b4278918e07e46fb3a",
+   "removed_characters": 3
+  }
+ ],
+ "2025-06-16_portland-general-electric-company_pa23-10": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "summary",
+   "before_sha256": "142df359c29ec4834438a159acc847018145e43bb6af323255bdfb7d1bc2e257",
+   "after_sha256": "4278ac22b1dc62424fe13e781a6a7122ba7c662e84cae7ca4199a3c0343b2a93",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "recommendation:26",
+   "before_sha256": "9b88fd445f711b50ad46a568f7d3f333e6f3c7feb8dff957c30456b8814fc5ec",
+   "after_sha256": "751a6d4babbe65e91b65e23bb09c0754248a1c4280f1afa809270aeadfee498c",
+   "removed_characters": 3
+  }
+ ],
+ "2025-07-25_duke-energy-progress-llc_fa23-6": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 11,
+   "field": "summary",
+   "before_sha256": "e8b6567e07268bfdd7bbc5fd5e9300e10faa6f7ee79ed3560b8a66c0a3ccf1bb",
+   "after_sha256": "fcb4264e11126bbaeb252e3688e22c8ef3b6a0d0203ff741ad0fa6a6cadf27fb",
+   "removed_characters": 3
+  }
+ ],
+ "2025-09-03_alabama-power-company_pa24-5": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "4b4ffe90d5c059ada82ed6a8c6f2fd9bbcdfa15b12fee93cb8bfc06ab226679b",
+   "after_sha256": "c4b11ed9ba99fbc385289b3431b5bb61f44be47e8236bdb8f8b3d3316240dedb",
+   "removed_characters": 3
+  }
+ ],
+ "2025-09-08_talen-energy_pa22-7": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "summary",
+   "before_sha256": "3910fcedff450a20c79de645c95484dc07e2ec2eae0bd6aa82ac2386a86e3a51",
+   "after_sha256": "6ad450883934a04772251797abf12a1201c96e551e70c9f5bf9f82d373b3f16f",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 3,
+   "field": "recommendation:14",
+   "before_sha256": "0e59975b031cc9dcde4f1741d1858bf24383a0102d01f42f03b0c785d1615d2e",
+   "after_sha256": "f304e604975ba7c7282e56116734d9652d79bd35ab411ca6afd762a59d1d18cc",
+   "removed_characters": 3
+  }
+ ],
+ "2025-09-18_pacific-gas-and-electric-company_fa23-8": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "summary",
+   "before_sha256": "d47eb00cc66282e34fc685547183ddeccb17056fe45fc2368bc497a5c38c9da0",
+   "after_sha256": "b481a19a19139913ea8ec4f3ef89b233658550d3b0130d4145c004defd2a89fa",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "recommendation:37",
+   "before_sha256": "582f84199d5230a4d05058e5d03d8a039c0d11f9b0401f3a1eab882479a404fb",
+   "after_sha256": "18e78a62124821f76022a38522164ee78e36ff209f06c3ccae0b0ca4bdbaf016",
+   "removed_characters": 3
+  }
+ ],
+ "2025-09-25_medallion-pipeline-company-llc_fa23-9": [
+  {
+   "rule": "reviewed:replace",
+   "finding": 2,
+   "field": "summary",
+   "reason": "A footnote was read into the sentence at a page break.",
+   "source_url": null,
+   "pdf_page": null
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "summary",
+   "before_sha256": "062b79a7976a91acf4b0dd0f84cedef85c1e0cd95e05b169d1a94064e0ee759a",
+   "after_sha256": "4d57974df04b586742be7f3af1170580b4d391f5a40ef6505c63a6f746e8fe83",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 8,
+   "field": "recommendation:32",
+   "before_sha256": "0a4a37772bf44d61ddae42c3ac8b8d2d641e8b1d72cfbaffe1af1dbe24669c86",
+   "after_sha256": "f781616de729bf7a785ea015aa7f6542dde2d01444a114be262fc55ffeb05c2f",
+   "removed_characters": 3
+  }
+ ],
+ "2025-09-29_kern-river-gas-transmission-company_fa23-10": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 5,
+   "field": "summary",
+   "before_sha256": "210e0564e8d4c7c354d94309de2ad45de421bf7aa17b9da55ef4c706e62b0051",
+   "after_sha256": "316eccf12d07e102b915f68e67329f4b228725f0dfe617396f214f42f7e47926",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "summary",
+   "before_sha256": "148c1c917207dd17c739e81e779a415dcc53c3bdde09580332ed29ab7dfc0906",
+   "after_sha256": "e2d4213d8851a625a606630e447ecd710be11a8af3ca1808e93db5ba3de753dd",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 6,
+   "field": "recommendation:15",
+   "before_sha256": "1214aa9a9a8b7c74cd168c209402acd607d52fa3d78d0bb2d140062d5247b8ce",
+   "after_sha256": "c33b767f56a25136172bc33c8ec3fec11dbbd2804a330bf40ce9e5758b2cdbf5",
+   "removed_characters": 3
+  }
+ ],
+ "2026-01-08_dc-energy-holdings-llc_pa23-11": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "summary",
+   "before_sha256": "84c92e52738917c7cfaf26d7fd62b5519e84841f2e668c602b852a2cedf42359",
+   "after_sha256": "b8d17ffd94ab3e1c329c1a594d73d34c040a653e6a6ad24f0d041e74ac947241",
+   "removed_characters": 3
+  },
+  {
+   "rule": "remove_page_furniture",
+   "finding": 1,
+   "field": "recommendation:5",
+   "before_sha256": "63562347453f0d9eb08d2cb576db4e1f795c4cf56133027b17370bb46238e001",
+   "after_sha256": "d29775709a4abf10ce805140f6675030c2fede74015b77ac90d6f36bb939329a",
+   "removed_characters": 3
+  }
+ ],
+ "2026-03-19_southwestern-electric-power-company_fa24-2": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 7,
+   "field": "summary",
+   "before_sha256": "7d4ffb20d969d5092a6f857c19a6ee0ae489db5a19eb576b2abd5d370569e25f",
+   "after_sha256": "370683eb837c75bb52ad173029dadfc2489d4becbe4e296bc4012cc80c5caa4f",
+   "removed_characters": 3
+  }
+ ],
+ "2026-05-07_southern-electric-generating-company_fa24-3": [
+  {
+   "rule": "remove_page_furniture",
+   "finding": 4,
+   "field": "summary",
+   "before_sha256": "8c69ae448b53408964b55a0094dadee547bca2897217b7a25cd5c6b9f9340137",
+   "after_sha256": "66288dfdb1551b8e3cb02eaacb5c118abd4691ccd9b2bed2538b0eacd0ed002b",
+   "removed_characters": 3
+  }
+ ]
+}

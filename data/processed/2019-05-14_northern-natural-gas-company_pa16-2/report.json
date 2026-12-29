@@ -46,7 +46,7 @@
         }
       ],
       "amount_usd": 2600000.0,
-      "amount_usd_quote": "The misclassifications averaging about $2.6 million per year during the audit period, affected the accuracy of expenses reported on Pages 317-325 of Northern Natural’s Form No.",
+      "amount_usd_quote": "The misclassifications averaging about $2.6 million per year during the audit period, affected the accuracy of expenses reported on Pages 317-325 of Northern Natural’s Form No. 2.",
       "amount_usd_page": 6
     },
     {
@@ -67,7 +67,7 @@
         }
       ],
       "amount_usd": 740000.0,
-      "amount_usd_quote": "2 by about $740,000 for the period reviewed.",
+      "amount_usd_quote": "As a result, Northern Natural overstated market-based storage operating and maintenance expenses reported on Page 217 of Form No. 2 by about $740,000 for the period reviewed.",
       "amount_usd_page": 6
     },
     {
@@ -96,7 +96,10 @@
           "text": "Adjust the affected operations and maintenance (O&M) accounts in the general ledger and in the Form No. 2, based on results of the review.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -119,12 +122,15 @@
           "text": "Conduct time studies to determine hours spent in support of construction by Accounting, Financial Planning, IT Support, and HR employees for the current year. Based on results, adjust allocation percentages and amounts recorded to construction overheads. Provide study results and correcting entries to DAA within 120 days of the date of the final audit report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
       "title": "Accounting for Operational Gas Sales",
-      "summary": "Northern Natural’s accounting for operational gas sales was inconsistent with Commission regulations governing system gas accounting. Due to the inconsistencies, Northern Natural incorrectly reported the transactions in the Form No. 2. D. Summary of",
+      "summary": "Northern Natural’s accounting for operational gas sales was inconsistent with Commission regulations governing system gas accounting. Due to the inconsistencies, Northern Natural incorrectly reported the transactions in the Form No. 2.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -144,10 +150,13 @@
         },
         {
           "number": 15,
-          "text": "Adjust the comparative financial statements in its next Form No. 2 and disclose the reasons for the changes in the presentation of accounts reclassified. E.",
+          "text": "Adjust the comparative financial statements in its next Form No. 2 and disclose the reasons for the changes in the presentation of accounts reclassified.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

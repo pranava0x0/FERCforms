@@ -35,7 +35,10 @@
       "title": "Amortization of Retail Regulatory Assets",
       "summary": "APCo improperly included the amortization of certain regulatory assets arising from state-jurisdictional rate adjustment clauses in Account 501, Fuel Expense, as an input to the Company’s cost-based formula rates without Commission approval.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -60,9 +63,12 @@
     {
       "index": 4,
       "title": "FERC Form No. 580 Reporting",
-      "summary": "APCo did not properly follow the FERC Form No. 580 instructions and, therefore, did not report all required information in its FERC Form No. 580 filings. These actions affected the transparency, accuracy, and usefulness of certain sections of the FERC Form No. 580. D. List of",
+      "summary": "APCo did not properly follow the FERC Form No. 580 instructions and, therefore, did not report all required information in its FERC Form No. 580 filings. These actions affected the transparency, accuracy, and usefulness of certain sections of the FERC Form No. 580.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

@@ -53,7 +53,7 @@
           "source_page": null
         }
       ],
-      "amount_usd": 16399999.999999998,
+      "amount_usd": 16400000.0,
       "amount_usd_quote": "This resulted in Plantation recording $16.4 million of depreciation expense in excess of the book cost of the assets in these accounts, as of December 31, 2014.",
       "amount_usd_page": 6
     },
@@ -78,7 +78,10 @@
           "text": "Make appropriate adjustments within the accrued depreciation accounts to reverse accrued depreciation expenses recorded in error. Submit accounting entries supporting this adjustment to DAA within 60 days of issuance of this final audit report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -96,7 +99,10 @@
           "text": "Record fines and penalties in Account 660, instead of Account 570, on a forward going basis. Submit journal entries to support the change in accounting treatment for these operating activities to DAA within 60 days of issuance of this final audit report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -114,7 +120,10 @@
           "text": "Record FERC annual charges in Account 510, and DOT-PHMSA fees, Commonwealth of Virginia fees, and Association of Oil Pipeline (AOPL) dues in Account 590, instead of Account 660. Submit journal entries to support the change in accounting treatment for these operating activities to DAA within 60 days of issuance of this final audit report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
@@ -137,12 +146,15 @@
           "text": "Reclassify amounts improperly recorded in Account 310 to Account 320, 390, and 590, to ensure these activities are recorded in the correct operating expense accounts. Review other operating expense accounts to ensure those expenses are mapped to the proper internal cost centers and FERC accounts.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
       "title": "Accounting and Reporting of Deferred Income Taxes",
-      "summary": "Plantation had several deficiencies in its accounting and reporting for deferred income taxes from 2012-2014. These deficiencies included: o Improper netting of current and noncurrent deferred tax balances in Account 64, Accumulated Deferred Income Tax Liability, instead of recording the current deferred income tax asset balance in Account 19-5, Deferred Income Tax Assets, and the noncurrent deferred tax liability in Account 64. o Misclassification of a tax refund receivable as a current deferred income tax asset in Account 19-5 instead of Account 19, Other Current Assets. o Incorrect balance",
+      "summary": "Plantation had several deficiencies in its accounting and reporting for deferred income taxes from 2012-2014. These deficiencies included: o Improper netting of current and noncurrent deferred tax balances in Account 64, Accumulated Deferred Income Tax Liability, instead of recording the current deferred income tax asset balance in Account 19-5, Deferred Income Tax Assets, and the noncurrent deferred tax liability in Account 64. o Misclassification of a tax refund receivable as a current deferred income tax asset in Account 19-5 instead of Account 19, Other Current Assets. o Incorrect […]",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -160,7 +172,10 @@
           "text": "Include appropriate footnote disclosure in the Form 6 for adjustments made to deferred income taxes that are reported in column (d) of page 230 of the Form 6 on a forward going basis.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -175,22 +190,29 @@
         },
         {
           "number": 19,
-          "text": "Strengthen communication between accountants and field engineers to ensure timely closure of project work orders. Reporting of Interstate Volumes",
-          "source_page": null
-        },
-        {
-          "number": 20,
-          "text": "Strengthen its financial reporting procedures to ensure interstate barrel volumes are properly reported in its Form 6. E.",
+          "text": "Strengthen communication between accountants and field engineers to ensure timely closure of project work orders.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 8,
       "title": "Misreporting of Interstate Barrel Volumes",
       "summary": "Plantation over-reported interstate barrel volumes it transported under a joint tariff with Parkway on pages 600-601 of its 2014 Form 6. This error affected the accuracy of interstate barrel volumes used to determine the costs associated with interstate movements reported on page 700 of the Form 6 in 2014.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [
+        {
+          "number": 20,
+          "text": "Strengthen its financial reporting procedures to ensure interstate barrel volumes are properly reported in its Form 6.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

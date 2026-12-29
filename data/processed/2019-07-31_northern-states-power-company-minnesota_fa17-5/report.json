@@ -33,42 +33,60 @@
       "title": "Income Tax Receivables",
       "summary": "NSPM incorrectly recorded an income tax receivable that represented a refund for a tax overpayment in Account 165, Prepayments, instead of in Account 143, Other Accounts Receivable. The incorrect accounting led to an overstatement of NSPM’s rate base used in its wholesale transmission formula rate calculations and overbillings to wholesale transmission customers.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Accounting for Prepayments",
       "summary": "NSPM misclassified certain costs in Account 165, Prepayments, resulting in an overstatement of the account. The misclassifications in Account 165 resulted in an overstatement of NSPM’s rate base used in the wholesale transmission formula rate calculations and overbillings to wholesale transmission customers.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Accounting for Miscellaneous Expenses",
       "summary": "NSPM’s accounting classifications for some expenses were not consistent with the requirements of the Uniform System of Accounts. In addition, there were instances when the accounting misclassifications led to improper amounts being included in the wholesale transmission formula rate and NSPM overbilling its wholesale transmission customers.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
       "title": "Accounting Classification for Contingent Liabilities",
       "summary": "NSPM did not use the proper accounts to classify certain contingent liabilities in accordance with the requirements of the Uniform System of Accounts.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
       "title": "Depreciation Rates",
       "summary": "During the audit period, NSPM used depreciation rates that were not previously filed with the Commission in the development of its wholesale transmission formula rate.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
       "title": "Accounting for Retirement Units",
-      "summary": "NSPM inconsistently implemented a change to accounting for the retirement of transmission insulators to a retirement unit from a minor item of property, resulting in the gross balances of plant in service and the accumulated provision for depreciation being inappropriately stated in its financial reports, which adversely impacted the amounts used for billings to wholesale transmission customers. D. Summary of",
+      "summary": "NSPM inconsistently implemented a change to accounting for the retirement of transmission insulators to a retirement unit from a minor item of property, resulting in the gross balances of plant in service and the accumulated provision for depreciation being inappropriately stated in its financial reports, which adversely impacted the amounts used for billings to wholesale transmission customers.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

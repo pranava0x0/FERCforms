@@ -59,7 +59,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -92,7 +95,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -130,7 +136,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -150,9 +159,20 @@
         },
         {
           "number": 19,
-          "text": "File current depreciation studies and associated depreciation rates in dockets relating to its wholesale transmission formula rate within 180 days of issuance of the audit report. Excess Accumulated Deferred Income Tax",
+          "text": "File current depreciation studies and associated depreciation rates in dockets relating to its wholesale transmission formula rate within 180 days of issuance of the audit report.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 5,
+      "title": "Excess Accumulated Deferred Income Tax (ADIT)",
+      "summary": "NWECo improperly recorded the excess ADIT related to the corporate tax rate change and associated adjustments required due to the Tax Cuts and Jobs Act of 2017 (TCJA) in Account 282, Accumulated Deferred Income Taxes – Other Property, instead of Account 254, Other Regulatory Liabilities. This action affected the transparency and accuracy of the excess ADIT amounts reported in NWECo’s FERC Form No. 1 and 3-Q report filings.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 20,
           "text": "Revise accounting policies and procedures to help ensure NWECo properly records and reports the effect of changes in tax laws or tax rates resulting from the TCJA consistent with the Commission’s accounting guidance in Docket No. AI93- 5.",
@@ -163,19 +183,15 @@
           "text": "Provide training to relevant staff on the revised policies and procedures for recording and reporting the effect of changes in tax laws or tax rates, and provide periodic training, as needed.",
           "source_page": null
         }
-      ]
-    },
-    {
-      "index": 5,
-      "title": "Excess Accumulated Deferred Income Tax (ADIT)",
-      "summary": "NWECo improperly recorded the excess ADIT related to the corporate tax rate change and associated adjustments required due to the Tax Cuts and Jobs Act of 2017 (TCJA) in Account 282, Accumulated Deferred Income Taxes – Other Property, instead of Account 254, Other Regulatory Liabilities. This action affected the transparency and accuracy of the excess ADIT amounts reported in NWECo’s FERC Form No. 1 and 3-Q report filings.",
-      "is_other_matter": false,
-      "recommendations": []
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
       "title": "FERC Form No. 1 Reporting",
-      "summary": "NWECo did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. These actions affected the transparency and accuracy of the reported information. D.",
+      "summary": "NWECo did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. These actions affected the transparency and accuracy of the reported information.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -185,10 +201,13 @@
         },
         {
           "number": 23,
-          "text": "Provide training to relevant staff on the revised FERC Form No. 1 reporting policies and procedures, and provide periodic training, as needed. E.",
+          "text": "Provide training to relevant staff on the revised FERC Form No. 1 reporting policies and procedures, and provide periodic training, as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

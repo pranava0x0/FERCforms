@@ -33,7 +33,7 @@
     {
       "index": 1,
       "title": "Allowance for Funds Used During Construction",
-      "summary": "Certain AEP jurisdictional utilities’ method for computing Allowance for Funds Used During Construction (AFUDC) improperly included Account 219, Accumulated Other Comprehensive Income, in the equity component of the formula and improperly determined the AFUDC rate on a monthly basis. As a result, three jurisdictional utilities over accrued AFUDC on transmission plant by approximately $6.1 million from 2012 through 2017. The three jurisdictional utilities overbilled wholesale transmission customers for the excessive AFUDC costs included in utility plant that was included in transmission formula",
+      "summary": "Certain AEP jurisdictional utilities’ method for computing Allowance for Funds Used During Construction (AFUDC) improperly included Account 219, Accumulated Other Comprehensive Income, in the equity component of the formula and improperly determined the AFUDC rate on a monthly basis. As a result, three jurisdictional utilities over accrued AFUDC on transmission plant by approximately $6.1 million from 2012 through 2017. The three jurisdictional utilities overbilled wholesale transmission customers for the excessive AFUDC costs included in utility plant that was included in transmission […]",
       "is_other_matter": false,
       "recommendations": [],
       "amount_usd": 6100000.0,
@@ -53,16 +53,22 @@
     {
       "index": 3,
       "title": "Accounting for Charitable Contributions and Penalties",
-      "summary": "AEPSC improperly recorded charitable contributions and penalties in various administrative and general, and operation and maintenance expense accounts, instead of using the appropriate non-operating expense accounts.16 In addition, AEPSC allocated 15F and billed these costs to the jurisdictional utilities, and these utilities then misclassified and misreported these costs in their FERC Form No. 1 filings. These amounts were included in the jurisdictional utilities’ formula rate mechanisms. As a result, the improper accounting for charitable contributions and penalties amounts led to overbillin",
+      "summary": "AEPSC improperly recorded charitable contributions and penalties in various administrative and general, and operation and maintenance expense accounts, instead of using the appropriate non-operating expense accounts. In addition, AEPSC allocated and billed these costs to the jurisdictional utilities, and these utilities then misclassified and misreported these costs in their FERC Form No. 1 filings. These amounts were included in the jurisdictional utilities’ formula rate mechanisms. As a result, the improper accounting for charitable contributions and penalties amounts led to overbillin",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
       "title": "Accounting for Administrative and General Expenses",
       "summary": "AEPSC misclassified various administrative and general labor, membership dues, outside services, and advertising expenses among various administrative and general expense accounts. In addition, AEPSC allocated and billed these costs to the jurisdictional utilities, and these utilities then misclassified these costs in their FERC Form No. 1 filings. As a result, the improper accounting for certain administrative and general expenses led to overbillings to wholesale transmission customers through the jurisdictional utilities’ formula rate mechanisms.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

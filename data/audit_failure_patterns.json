@@ -2,9 +2,9 @@
   "schema_version": 1,
   "scope": "Held, Git-indexed FERC audit reports. Noncompliance findings only; other matters are excluded. Topic matches use the explorer's keyword rules on finding titles and summaries; actions use the finding's own recommendations.",
   "audit_reports": 127,
-  "audits_with_findings": 114,
-  "findings": 689,
-  "findings_without_topic": 178,
+  "audits_with_findings": 113,
+  "findings": 677,
+  "findings_without_topic": 174,
   "topics": [
     {
       "label": "Accounting misclassification",
@@ -84,7 +84,7 @@
     },
     {
       "label": "Form reporting (Form No. 1/2/6, Page 700)",
-      "findings": 166,
+      "findings": 165,
       "audits": 65,
       "first_year": 2015,
       "last_year": 2026,
@@ -161,7 +161,7 @@
     },
     {
       "label": "Property & plant records",
-      "findings": 74,
+      "findings": 73,
       "audits": 43,
       "first_year": 2015,
       "last_year": 2026,
@@ -223,7 +223,7 @@
     },
     {
       "label": "Depreciation",
-      "findings": 63,
+      "findings": 62,
       "audits": 46,
       "first_year": 2016,
       "last_year": 2026,
@@ -285,7 +285,7 @@
     },
     {
       "label": "AFUDC / cost of capital",
-      "findings": 57,
+      "findings": 56,
       "audits": 44,
       "first_year": 2016,
       "last_year": 2026,
@@ -471,8 +471,8 @@
     },
     {
       "label": "Affiliate / intercompany transactions",
-      "findings": 41,
-      "audits": 27,
+      "findings": 40,
+      "audits": 26,
       "first_year": 2015,
       "last_year": 2025,
       "findings_without_existing_topic": null,
@@ -519,8 +519,8 @@
     },
     {
       "label": "Tariff administration & oversight",
-      "findings": 35,
-      "audits": 24,
+      "findings": 29,
+      "audits": 20,
       "first_year": 2016,
       "last_year": 2025,
       "findings_without_existing_topic": null,
@@ -542,13 +542,6 @@
           ]
         },
         {
-          "title": "Acquisition Integration Cost Tracking",
-          "findings": 1,
-          "report_ids": [
-            "2024-08-21_nextera-energy-transmission-llc_pa23-2"
-          ]
-        },
-        {
           "title": "Awarding of Bid Capacity",
           "findings": 1,
           "report_ids": [
@@ -561,13 +554,20 @@
           "report_ids": [
             "2016-05-09_enbridge-energy-partners-lp_fa15-4"
           ]
+        },
+        {
+          "title": "DMM Involvement in CAISO OATT Formation",
+          "findings": 1,
+          "report_ids": [
+            "2018-09-14_california-independent-system-operator-corporati_pa17-3"
+          ]
         }
       ]
     },
     {
       "label": "Capitalization vs. expense",
-      "findings": 23,
-      "audits": 22,
+      "findings": 22,
+      "audits": 21,
       "first_year": 2018,
       "last_year": 2026,
       "findings_without_existing_topic": null,
@@ -609,10 +609,10 @@
           ]
         },
         {
-          "title": "Accounting for AFUDC ADIT",
+          "title": "Accounting for Abandoned Transmission Projects",
           "findings": 1,
           "report_ids": [
-            "2021-01-14_ugi-utilities-inc_fa20-3"
+            "2020-07-02_michigan-electric-transmission-company-llc_fa19-7"
           ]
         }
       ]
@@ -801,45 +801,6 @@
       ]
     },
     {
-      "label": "Internal audit & internal controls",
-      "findings": 4,
-      "audits": 3,
-      "first_year": 2015,
-      "last_year": 2018,
-      "findings_without_existing_topic": null,
-      "checker_topic": null,
-      "examples": [
-        {
-          "title": "Aggregation of Next-Day Gas Deals",
-          "findings": 1,
-          "report_ids": [
-            "2015-06-17_conocophillips_fa14-5"
-          ]
-        },
-        {
-          "title": "CAISO Internal Audit Function",
-          "findings": 1,
-          "report_ids": [
-            "2018-09-14_california-independent-system-operator-corporati_pa17-3"
-          ]
-        },
-        {
-          "title": "Filing of Cash Management Agreements",
-          "findings": 1,
-          "report_ids": [
-            "2016-05-09_enbridge-energy-partners-lp_fa15-4"
-          ]
-        },
-        {
-          "title": "Treatment of Confidential Pipeline Shipper Information",
-          "findings": 1,
-          "report_ids": [
-            "2016-05-09_enbridge-energy-partners-lp_fa15-4"
-          ]
-        }
-      ]
-    },
-    {
       "label": "Service reliability & vegetation management",
       "findings": 4,
       "audits": 3,
@@ -874,6 +835,38 @@
           "findings": 1,
           "report_ids": [
             "2017-09-26_georgia-power-company_fa15-6"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Internal audit & internal controls",
+      "findings": 3,
+      "audits": 2,
+      "first_year": 2015,
+      "last_year": 2016,
+      "findings_without_existing_topic": null,
+      "checker_topic": null,
+      "examples": [
+        {
+          "title": "Aggregation of Next-Day Gas Deals",
+          "findings": 1,
+          "report_ids": [
+            "2015-06-17_conocophillips_fa14-5"
+          ]
+        },
+        {
+          "title": "Filing of Cash Management Agreements",
+          "findings": 1,
+          "report_ids": [
+            "2016-05-09_enbridge-energy-partners-lp_fa15-4"
+          ]
+        },
+        {
+          "title": "Treatment of Confidential Pipeline Shipper Information",
+          "findings": 1,
+          "report_ids": [
+            "2016-05-09_enbridge-energy-partners-lp_fa15-4"
           ]
         }
       ]
@@ -926,8 +919,8 @@
   "remedies": [
     {
       "label": "Write or strengthen policies and procedures",
-      "findings": 364,
-      "audits": 64,
+      "findings": 388,
+      "audits": 63,
       "first_year": 2015,
       "last_year": 2026,
       "findings_without_existing_topic": null,
@@ -935,7 +928,7 @@
       "examples": [
         {
           "title": "FERC Form No. 1 Reporting",
-          "findings": 12,
+          "findings": 13,
           "report_ids": [
             "2019-09-06_ohio-power-company_fa17-2",
             "2019-09-19_avista-corporation_pa18-2",
@@ -943,6 +936,7 @@
             "2020-12-04_allete-inc_fa20-2",
             "2021-01-14_ugi-utilities-inc_fa20-3",
             "2021-06-28_southern-california-edison-company_fa20-1",
+            "2021-09-16_versant-power_fa20-9",
             "2022-04-15_florida-power-light-company_fa21-6",
             "2023-07-25_oklahoma-gas-and-electric-company_fa22-5",
             "2023-07-27_commonwealth-edison-company_fa21-5",
@@ -953,7 +947,7 @@
         },
         {
           "title": "Allowance for Funds Used During Construction",
-          "findings": 10,
+          "findings": 11,
           "report_ids": [
             "2019-09-19_avista-corporation_pa18-2",
             "2019-09-27_cleco-power-llc_fa18-3",
@@ -962,9 +956,23 @@
             "2022-02-04_firstenergy-corporation_fa19-1",
             "2022-05-20_northwestern-corporation_fa20-7",
             "2023-07-27_commonwealth-edison-company_fa21-5",
+            "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
             "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4",
             "2025-09-18_pacific-gas-and-electric-company_fa23-8",
             "2025-09-29_kern-river-gas-transmission-company_fa23-10"
+          ]
+        },
+        {
+          "title": "Allowance for Funds Used During Construction (AFUDC)",
+          "findings": 7,
+          "report_ids": [
+            "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2",
+            "2020-07-07_pnm-resources-inc_pa18-1",
+            "2021-06-28_southern-california-edison-company_fa20-1",
+            "2021-09-16_versant-power_fa20-9",
+            "2022-09-28_northern-border-pipeline-company_fa21-1",
+            "2023-06-21_public-service-company-of-colorado_fa22-3",
+            "2026-09-18_niagara-mohawk-power-corporation_fa25-3"
           ]
         },
         {
@@ -990,23 +998,12 @@
             "2025-09-18_pacific-gas-and-electric-company_fa23-8",
             "2026-08-06_atlantic-city-electric-company_fa25-4"
           ]
-        },
-        {
-          "title": "Excess Accumulated Deferred Income Tax",
-          "findings": 5,
-          "report_ids": [
-            "2021-01-14_ugi-utilities-inc_fa20-3",
-            "2021-09-16_versant-power_fa20-9",
-            "2023-07-27_commonwealth-edison-company_fa21-5",
-            "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4",
-            "2026-08-06_atlantic-city-electric-company_fa25-4"
-          ]
         }
       ]
     },
     {
       "label": "Train staff",
-      "findings": 273,
+      "findings": 289,
       "audits": 56,
       "first_year": 2016,
       "last_year": 2026,
@@ -1015,7 +1012,7 @@
       "examples": [
         {
           "title": "FERC Form No. 1 Reporting",
-          "findings": 12,
+          "findings": 13,
           "report_ids": [
             "2019-09-06_ohio-power-company_fa17-2",
             "2019-09-19_avista-corporation_pa18-2",
@@ -1023,6 +1020,7 @@
             "2020-12-04_allete-inc_fa20-2",
             "2021-01-14_ugi-utilities-inc_fa20-3",
             "2021-06-28_southern-california-edison-company_fa20-1",
+            "2021-09-16_versant-power_fa20-9",
             "2022-04-15_florida-power-light-company_fa21-6",
             "2023-07-25_oklahoma-gas-and-electric-company_fa22-5",
             "2023-07-27_commonwealth-edison-company_fa21-5",
@@ -1033,7 +1031,7 @@
         },
         {
           "title": "Allowance for Funds Used During Construction",
-          "findings": 10,
+          "findings": 11,
           "report_ids": [
             "2019-09-19_avista-corporation_pa18-2",
             "2019-09-27_cleco-power-llc_fa18-3",
@@ -1042,9 +1040,23 @@
             "2022-02-04_firstenergy-corporation_fa19-1",
             "2022-05-20_northwestern-corporation_fa20-7",
             "2023-07-27_commonwealth-edison-company_fa21-5",
+            "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
             "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4",
             "2025-09-18_pacific-gas-and-electric-company_fa23-8",
             "2025-09-29_kern-river-gas-transmission-company_fa23-10"
+          ]
+        },
+        {
+          "title": "Allowance for Funds Used During Construction (AFUDC)",
+          "findings": 7,
+          "report_ids": [
+            "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2",
+            "2020-07-07_pnm-resources-inc_pa18-1",
+            "2021-06-28_southern-california-edison-company_fa20-1",
+            "2021-09-16_versant-power_fa20-9",
+            "2022-09-28_northern-border-pipeline-company_fa21-1",
+            "2023-06-21_public-service-company-of-colorado_fa22-3",
+            "2026-09-18_niagara-mohawk-power-corporation_fa25-3"
           ]
         },
         {
@@ -1070,22 +1082,12 @@
             "2025-09-18_pacific-gas-and-electric-company_fa23-8",
             "2026-08-06_atlantic-city-electric-company_fa25-4"
           ]
-        },
-        {
-          "title": "Allocation of Overhead Costs to CWIP",
-          "findings": 4,
-          "report_ids": [
-            "2021-09-16_versant-power_fa20-9",
-            "2022-02-04_firstenergy-corporation_fa19-1",
-            "2023-06-21_public-service-company-of-colorado_fa22-3",
-            "2025-09-18_pacific-gas-and-electric-company_fa23-8"
-          ]
         }
       ]
     },
     {
       "label": "Analyze or pay refunds",
-      "findings": 120,
+      "findings": 125,
       "audits": 28,
       "first_year": 2016,
       "last_year": 2026,
@@ -1105,18 +1107,6 @@
           ]
         },
         {
-          "title": "Allowance for Funds Used During Construction",
-          "findings": 6,
-          "report_ids": [
-            "2019-09-27_cleco-power-llc_fa18-3",
-            "2021-01-14_ugi-utilities-inc_fa20-3",
-            "2021-06-28_southern-california-edison-company_fa20-1",
-            "2022-05-20_northwestern-corporation_fa20-7",
-            "2023-07-27_commonwealth-edison-company_fa21-5",
-            "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4"
-          ]
-        },
-        {
           "title": "Accounting Misclassifications",
           "findings": 5,
           "report_ids": [
@@ -1125,6 +1115,17 @@
             "2023-07-25_oklahoma-gas-and-electric-company_fa22-5",
             "2023-07-27_commonwealth-edison-company_fa21-5",
             "2024-01-26_northwestern-wisconsin-electric-company_fa23-3"
+          ]
+        },
+        {
+          "title": "Allowance for Funds Used During Construction",
+          "findings": 5,
+          "report_ids": [
+            "2019-09-27_cleco-power-llc_fa18-3",
+            "2021-01-14_ugi-utilities-inc_fa20-3",
+            "2022-05-20_northwestern-corporation_fa20-7",
+            "2023-07-27_commonwealth-edison-company_fa21-5",
+            "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4"
           ]
         },
         {
@@ -1151,7 +1152,7 @@
     },
     {
       "label": "Revise and refile forms or filings",
-      "findings": 76,
+      "findings": 80,
       "audits": 35,
       "first_year": 2015,
       "last_year": 2026,
@@ -1160,7 +1161,7 @@
       "examples": [
         {
           "title": "FERC Form No. 1 Reporting",
-          "findings": 11,
+          "findings": 12,
           "report_ids": [
             "2019-09-06_ohio-power-company_fa17-2",
             "2019-09-19_avista-corporation_pa18-2",
@@ -1168,6 +1169,7 @@
             "2020-12-04_allete-inc_fa20-2",
             "2021-01-14_ugi-utilities-inc_fa20-3",
             "2021-06-28_southern-california-edison-company_fa20-1",
+            "2021-09-16_versant-power_fa20-9",
             "2022-04-15_florida-power-light-company_fa21-6",
             "2023-07-25_oklahoma-gas-and-electric-company_fa22-5",
             "2023-07-27_commonwealth-edison-company_fa21-5",
@@ -1176,12 +1178,22 @@
           ]
         },
         {
+          "title": "Allowance for Funds Used During Construction (AFUDC)",
+          "findings": 4,
+          "report_ids": [
+            "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2",
+            "2021-06-28_southern-california-edison-company_fa20-1",
+            "2021-09-16_versant-power_fa20-9",
+            "2022-09-28_northern-border-pipeline-company_fa21-1"
+          ]
+        },
+        {
           "title": "Allowance for Funds Used During Construction",
           "findings": 3,
           "report_ids": [
             "2021-01-14_ugi-utilities-inc_fa20-3",
-            "2021-06-28_southern-california-edison-company_fa20-1",
-            "2022-05-20_northwestern-corporation_fa20-7"
+            "2022-05-20_northwestern-corporation_fa20-7",
+            "2023-09-18_gulf-south-pipeline-company-llc_pa21-3"
           ]
         },
         {
@@ -1200,21 +1212,13 @@
             "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2",
             "2022-06-01_enterprise-crude-pipeline-llc_fa20-5"
           ]
-        },
-        {
-          "title": "Allocation of Overhead Costs to CWIP",
-          "findings": 2,
-          "report_ids": [
-            "2021-09-16_versant-power_fa20-9",
-            "2022-02-04_firstenergy-corporation_fa19-1"
-          ]
         }
       ]
     },
     {
       "label": "Make correcting or reclassifying entries",
-      "findings": 71,
-      "audits": 31,
+      "findings": 72,
+      "audits": 30,
       "first_year": 2016,
       "last_year": 2026,
       "findings_without_existing_topic": null,
@@ -1314,7 +1318,7 @@
     },
     {
       "label": "Recalculate amounts or rates",
-      "findings": 18,
+      "findings": 19,
       "audits": 17,
       "first_year": 2017,
       "last_year": 2025,
@@ -1327,9 +1331,9 @@
           "report_ids": [
             "2019-09-19_avista-corporation_pa18-2",
             "2021-01-14_ugi-utilities-inc_fa20-3",
-            "2021-06-28_southern-california-edison-company_fa20-1",
             "2022-05-20_northwestern-corporation_fa20-7",
             "2023-07-27_commonwealth-edison-company_fa21-5",
+            "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
             "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4",
             "2025-09-29_kern-river-gas-transmission-company_fa23-10"
           ]
@@ -1345,6 +1349,16 @@
           ]
         },
         {
+          "title": "Allowance for Funds Used During Construction (AFUDC)",
+          "findings": 4,
+          "report_ids": [
+            "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2",
+            "2021-06-28_southern-california-edison-company_fa20-1",
+            "2021-09-16_versant-power_fa20-9",
+            "2022-09-28_northern-border-pipeline-company_fa21-1"
+          ]
+        },
+        {
           "title": "AFUDC Rate Calculation and Application to Construction Costs",
           "findings": 1,
           "report_ids": [
@@ -1352,17 +1366,10 @@
           ]
         },
         {
-          "title": "Accounting for Unused Materials",
+          "title": "Allocation of Overhead Costs to Construction Work in Progress (CWIP)",
           "findings": 1,
           "report_ids": [
-            "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2"
-          ]
-        },
-        {
-          "title": "Allocation of Overhead Labor Costs to Construction Work In Progress",
-          "findings": 1,
-          "report_ids": [
-            "2021-11-17_ameren-corporation_fa20-6"
+            "2023-07-27_commonwealth-edison-company_fa21-5"
           ]
         }
       ]
@@ -1371,11 +1378,11 @@
   "uncovered": [
     {
       "label": "Income taxes and accumulated deferred income taxes",
-      "findings": 51,
-      "audits": 33,
+      "findings": 49,
+      "audits": 32,
       "first_year": 2016,
       "last_year": 2026,
-      "findings_without_existing_topic": 11,
+      "findings_without_existing_topic": 10,
       "checker_topic": "Income taxes & deferred income taxes",
       "examples": [
         {
@@ -1488,11 +1495,11 @@
     },
     {
       "label": "Merger and acquisition costs",
-      "findings": 29,
-      "audits": 17,
+      "findings": 27,
+      "audits": 15,
       "first_year": 2015,
       "last_year": 2024,
-      "findings_without_existing_topic": 12,
+      "findings_without_existing_topic": 11,
       "checker_topic": "Merger & acquisition costs",
       "examples": [
         {
@@ -1631,11 +1638,11 @@
     },
     {
       "label": "Records retention",
-      "findings": 5,
-      "audits": 5,
-      "first_year": 2018,
+      "findings": 6,
+      "audits": 6,
+      "first_year": 2015,
       "last_year": 2025,
-      "findings_without_existing_topic": 5,
+      "findings_without_existing_topic": 6,
       "checker_topic": null,
       "examples": [
         {
@@ -1645,6 +1652,13 @@
             "2018-01-12_explorer-pipeline-company_fa16-5",
             "2025-04-10_midcontinent-independent-system-operator-inc_pa21-2",
             "2025-06-16_portland-general-electric-company_pa23-10"
+          ]
+        },
+        {
+          "title": "Premature Destruction of Records",
+          "findings": 1,
+          "report_ids": [
+            "2015-07-02_nrg-energy-inc_pa14-1"
           ]
         },
         {

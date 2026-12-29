@@ -27,14 +27,17 @@
     "1",
     "60"
   ],
-  "finding_count": 6,
+  "finding_count": 5,
   "findings": [
     {
       "index": 1,
       "title": "Allowance for Funds Used During Construction (AFUDC)",
       "summary": "CL&P improperly included accumulated other comprehensive income and unamortized debt-related balances in long-term debt and equity balances used to compute its AFUDC rates. As a result, CL&P over-accrued AFUDC amounts included in utility plant accounts, which led it to overstate its annual transmission revenue requirement and overbill transmission customers.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -67,7 +70,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -105,7 +111,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -138,12 +147,15 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
       "title": "Application of Nonapproved Depreciation Rates",
-      "summary": "CL&P used a depreciation rate for accounting and transmission ratemaking purposes that was not filed with, and approved by, the Commission. As a result, the Commission was not afforded an opportunity to review or decide on the appropriateness of the inclusion of the depreciation rate in the transmission service rate determination. D. Other Matter",
+      "summary": "CL&P used a depreciation rate for accounting and transmission ratemaking purposes that was not filed with, and approved by, the Commission. As a result, the Commission was not afforded an opportunity to review or decide on the appropriateness of the inclusion of the depreciation rate in the transmission service rate determination.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -158,17 +170,23 @@
         },
         {
           "number": 26,
-          "text": "File a depreciation study and associated depreciation rate for the Norwalk Harbor- Northport underground transmission line in a docket relating to its transmission formula rate within 60 days of issuance of the audit report. F.",
+          "text": "File a depreciation study and associated depreciation rate for the Norwalk Harbor- Northport underground transmission line in a docket relating to its transmission formula rate within 60 days of issuance of the audit report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
       "title": "Transparency of the Derivation of Service Company Capital Costs in Jurisdictional Rates",
-      "summary": "CL&P included capital cost charges from its service company, Eversource Energy Service Company (EESCO), in jurisdictional rate determinations. CL&P is encouraged to disclose the EESCO cost components and attributes that are considered in the derivation of the capital cost charges and included in CL&P’s transmission rates in its future transmission formula rate annual informational updates and true-up filings. Such disclosure will ensure the filings include information useful in determining how service company capital costs are derived that are included in CL&P’s jurisdictional rates and recovered from its transmission customers. E. List of",
-      "is_other_matter": false,
-      "recommendations": []
+      "summary": "CL&P included capital cost charges from its service company, Eversource Energy Service Company (EESCO), in jurisdictional rate determinations. CL&P is encouraged to disclose the EESCO cost components and attributes that are considered in the derivation of the capital cost charges and included in CL&P’s transmission rates in its future transmission formula rate annual informational updates and true-up filings. Such disclosure will ensure the filings include information useful in determining how service company capital costs are derived that are included in CL&P’s jurisdictional rates and recovered from its transmission customers.",
+      "is_other_matter": true,
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

@@ -57,7 +57,10 @@
           "text": "Revise CWIP, gas plant in service, accumulated depreciation, ADIT, and other accounts impacted by the improperly capitalized cost to replace minor items of property after receiving DAA’s assessment of the proposed accounting entries, and restate and footnote the balances in the FERC Form No. 2 for current and comparative years as necessary.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -75,7 +78,10 @@
           "text": "Train staff on the revised methods to account for operating expenses and provide periodic training.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -108,7 +114,10 @@
           "text": "Revise CWIP, gas plant in service, accumulated depreciation, ADIT, and other accounts impacted by the improperly capitalized donations, lobbying, and advertising expenses after receiving DAA’s assessment of the proposed accounting entries, and restate and footnote the balances in the FERC Form No. 2 for current and comparative years as necessary.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -133,9 +142,20 @@
         },
         {
           "number": 16,
-          "text": "Revise balances in Accounts 106, 107, and 154 after receiving DAA’s assessment of the proposed accounting entries, and restate and footnote the balances in the FERC Form No. 2 in the current and comparative years of the report. Allowance for Funds Used During Construction",
+          "text": "Revise balances in Accounts 106, 107, and 154 after receiving DAA’s assessment of the proposed accounting entries, and restate and footnote the balances in the FERC Form No. 2 in the current and comparative years of the report.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 5,
+      "title": "Allowance for Funds Used During Construction (AFUDC)",
+      "summary": "Transco improperly included undistributed subsidiary earnings, accumulated other comprehensive income, and unamortized discounts on long-term debt in debt and equity for the purposes of computing AFUDC rates. As a result, Transco over-accrued AFUDC, which led it to overstate its construction work in progress (CWIP) and plant in service balances.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 17,
           "text": "Revise policies and procedures for calculating AFUDC rates consistent with Gas Plant Instruction (GPI) No. 3(A)(17) and other applicable Commission requirements. Revisions should include processes to prevent inclusion of balances in Accounts 216.1, 219, and 226 in the AFUDC rate calculations.",
@@ -156,14 +176,10 @@
           "text": "Revise CWIP, gas plant in service, accumulated depreciation, ADIT, and other accounts impacted by over-accrual of AFUDC after receiving DAA’s assessment of the proposed accounting entries, and restate and footnote the FERC Form No. 2 for current and comparative years as necessary.",
           "source_page": null
         }
-      ]
-    },
-    {
-      "index": 5,
-      "title": "Allowance for Funds Used During Construction (AFUDC)",
-      "summary": "Transco improperly included undistributed subsidiary earnings, accumulated other 1 Transcontinental Gas Pipe Line Co., LLC, 145 FERC ¶ 61,205 (2013). 2 Transcontinental Gas Pipe Line Co., LLC, 164 FERC ¶ 61,236 (2018). comprehensive income, and unamortized discounts on long-term debt in debt and equity for the purposes of computing AFUDC rates. As a result, Transco over-accrued AFUDC, which led it to overstate its construction work in progress (CWIP) and plant in service balances.",
-      "is_other_matter": false,
-      "recommendations": []
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
@@ -181,7 +197,10 @@
           "text": "Train staff on the updated methods to account for expenses related to feasibility evaluations, and provide periodic training.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -204,7 +223,10 @@
           "text": "Train staff on the revised methods to account for and report expenses related to incremental rate facilities and provide periodic training.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 8,
@@ -222,7 +244,10 @@
           "text": "Train staff on the revised FERC Form No. 2 reporting procedures and provide periodic training.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 9,
@@ -240,12 +265,15 @@
           "text": "Train staff on the revised policies and procedures and provide periodic training.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 10,
       "title": "Reservation Charge Credits",
-      "summary": "Transco had three firm storage rate schedules in its FERC NGA Gas Tariff that did not contain a provision for reservation charge credits to shippers with firm service affected by non-force majeure and force majeure events, as required by Commission policy. D. Summary of",
+      "summary": "Transco had three firm storage rate schedules in its FERC NGA Gas Tariff that did not contain a provision for reservation charge credits to shippers with firm service affected by non-force majeure and force majeure events, as required by Commission policy.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -255,10 +283,13 @@
         },
         {
           "number": 31,
-          "text": "File tariff revisions to its FERC NGA Gas Tariff to include a reservation charge crediting provision for force majeure and non-force majeure events for its Washington Storage Service-Open Access, Leidy Storage Service, and SS-2 Storage Service rate schedules, and notify stakeholders consistent with requirements. E.",
+          "text": "File tariff revisions to its FERC NGA Gas Tariff to include a reservation charge crediting provision for force majeure and non-force majeure events for its Washington Storage Service-Open Access, Leidy Storage Service, and SS-2 Storage Service rate schedules, and notify stakeholders consistent with requirements.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

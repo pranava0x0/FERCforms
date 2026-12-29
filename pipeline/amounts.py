@@ -45,6 +45,8 @@ _RANGE_LOW_BOUND_RE = re.compile(r"^\s*(?:to|-)\s*\$", re.IGNORECASE)
 
 _MULTIPLIERS = {"thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
 
+_THRESHOLD_RE = re.compile(r"\bdollar threshold\b", re.IGNORECASE)
+
 # Sentence boundary: bounded by real sentence-terminating punctuation. A period
 # is deliberately NOT treated as a terminator when it sits between two digits (a
 # decimal point, e.g. the "." in "$2.8 million") — without this, a dollar figure
@@ -57,6 +59,30 @@ def _is_decimal_point(text: str, pos: int) -> bool:
         and pos > 0 and text[pos - 1].isdigit()
         and pos + 1 < len(text) and text[pos + 1].isdigit()
     )
+
+
+# "Form No. 1", "18 C.F.R. Part 352", "Plains All-American Pipeline, L.P." and
+# "Acme Co. recorded" all hold a period that does not end the sentence.
+_NUMBER_ABBREVIATION_RE = re.compile(r"\bNos?$")
+_CITATION_ABBREVIATION_RE = re.compile(r"\b(?:C\.F\.R|U\.S\.C|Fed|Reg|v)$")
+
+
+def _is_abbreviation_point(text: str, pos: int) -> bool:
+    if text[pos] != ".":
+        return False
+    before, after = text[max(0, pos - 12) : pos], text[pos + 1 :]
+    if after[:1].isalpha() or after[:1] == ",":
+        return True  # inside "L.P." or "C.F.R.", or "Inc., which"
+    following = after.lstrip()[:1]
+    return bool(
+        (_NUMBER_ABBREVIATION_RE.search(before) and following.isdigit())
+        or _CITATION_ABBREVIATION_RE.search(before)
+        or following.islower()
+    )
+
+
+def _ends_sentence(text: str, pos: int) -> bool:
+    return text[pos] in ".!?" and not _is_decimal_point(text, pos) and not _is_abbreviation_point(text, pos)
 
 
 class DollarMention(NamedTuple):
@@ -74,19 +100,19 @@ def parse_dollar_amount(raw: str) -> float:
             multiplier = mult
             body = body[: -len(word)].strip()
             break
-    return float(body.replace(",", "")) * multiplier
+    return round(float(body.replace(",", "")) * multiplier, 2)
 
 
 def _sentence_containing(text: str, match_start: int, match_end: int) -> str:
     """The sentence spanning [match_start, match_end) in `text` (bounded by real
     sentence-terminating punctuation, never a fixed character count — decimal
-    points inside numbers don't count, see _is_decimal_point)."""
+    points and abbreviations don't count, see _ends_sentence)."""
     seg_start = 0
     i, n = 0, len(text)
     while i < n:
-        if text[i] in ".!?" and not _is_decimal_point(text, i):
+        if _ends_sentence(text, i):
             j = i + 1
-            while j < n and text[j] in ".!?" and not _is_decimal_point(text, j):
+            while j < n and _ends_sentence(text, j):
                 j += 1
             if seg_start <= match_start and match_end <= j:
                 return text[seg_start:j].strip()
@@ -106,6 +132,8 @@ def find_dollar_mention(text: Optional[str]) -> Optional[DollarMention]:
         if _RANGE_LOW_BOUND_RE.match(text[m.end(): m.end() + 12]):
             continue  # the low end of "$5 to $10 million" — prefer the complete figure
         quote = _sentence_containing(text, m.start(), m.end())
+        if _THRESHOLD_RE.search(quote):
+            continue  # "no dollar threshold (i.e., $100,000)" is a limit, not money at issue
         try:
             amount = parse_dollar_amount(m.group(0))
         except ValueError:

@@ -33,7 +33,7 @@
     {
       "index": 1,
       "title": "Allocation of Overhead Costs to CWIP",
-      "summary": "FirstEnergy’s subsidiaries capitalized overhead costs to Account 107, Construction Work in Progress-Electric, using an allocation method that was not based on actual time employees were engaged in construction activities based on timecard reports or on a representative time study. This may have led to FirstEnergy’s subsidiaries capitalizing costs to Account 107 that did not have a definite relationship to construction. As a result, the companies may have overstated construction costs recorded in Account 107 and electric plant in service, as well as accumulated depreciation, depreciation expens",
+      "summary": "FirstEnergy’s subsidiaries capitalized overhead costs to Account 107, Construction Work in Progress-Electric, using an allocation method that was not based on actual time employees were engaged in construction activities based on timecard reports or on a representative time study. This may have led to FirstEnergy’s subsidiaries capitalizing costs to Account 107 that did not have a definite relationship to construction. As a result, the companies may have overstated construction costs recorded in Account 107 and electric plant in service, as well as accumulated depreciation, depreciation […]",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -91,7 +91,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -119,12 +122,15 @@
           "text": "Revise the FirstEnergy FPUs’ CWIP, electric plant in service, accumulated depreciation, ADIT, and other accounts impacted by over-accrual of AFUDC after receiving DAA’s approval of the proposed accounting entries per Recommendation No. 14 and restate and footnote the FERC Form No. 1 reports for current and comparative years as necessary.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Accounting for Amortization of Regulatory Assets",
-      "summary": "FirstEnergy’s subsidiaries deferred certain maintenance expenses, associated with costs incurred to remove vegetation in transmission corridors, and recorded the deferred expenses as regulatory assets in Account 182.3, Other Regulatory Assets, for Commission accounting and reporting purposes. Certain subsidiaries then improperly amortized $3.8 million of the deferred costs as expenses in subsequent periods without obtaining Commission approval to recover these regulatory assets in rates. Moreover, two of the Transmission Companies, ATSI and TrAILCo, included these expenses representing amortiz",
+      "summary": "FirstEnergy’s subsidiaries deferred certain maintenance expenses, associated with costs incurred to remove vegetation in transmission corridors, and recorded the deferred expenses as regulatory assets in Account 182.3, Other Regulatory Assets, for Commission accounting and reporting purposes. Certain subsidiaries then improperly amortized $3.8 million of the deferred costs as expenses in subsequent periods without obtaining Commission approval to recover these regulatory assets in rates. Moreover, two of the Transmission Companies, ATSI and TrAILCo, included these expenses representing […]",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -149,9 +155,20 @@
         },
         {
           "number": 20,
-          "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. Accounting for Lobbying Expenses, Donations, and Unsupported Costs",
+          "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": 3800000.0,
+      "amount_usd_quote": "Certain subsidiaries then improperly amortized $3.8 million of the deferred costs as expenses in subsequent periods without obtaining Commission approval to recover these regulatory assets in rates.",
+      "amount_usd_page": 9
+    },
+    {
+      "index": 4,
+      "title": "Accounting for Lobbying Expenses, Donations, and Costs that Lacked Proper Supporting Documentation",
+      "summary": "FESC improperly accounted for and improperly reported lobbying expenses, donations, and other costs that lacked proper supporting documentation or were misclassified (unsupported costs). Moreover, FESC allocated and charged the improperly accounted for lobbying, donation, and unsupported costs to FirstEnergy and its subsidiaries. This led the FirstEnergy subsidiaries to improperly account for and report the lobbying expenses, donations, and unsupported costs in their respective books and records, and FERC Form No. 1. The errors resulted in the Transmission Companies including the lobbying […]",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 21,
           "text": "Critically review and strengthen internal controls in FirstEnergy and its subsidiaries. Establish and implement procedures governing methods to be used to appropriately identify, account for, track, report, and review all lobbying costs, donations, and any unsupported expenses, including, but not limited to, expenses of external lobbyists, monies paid to external corporate entities to be used for lobbying, and other external lobbying costs and internal lobbying costs, including employee lobbying time and other internal lobbying costs.",
@@ -183,16 +200,9 @@
           "source_page": null
         }
       ],
-      "amount_usd": 3800000.0,
-      "amount_usd_quote": "Certain subsidiaries then improperly amortized $3.8 million of the deferred costs as expenses in subsequent periods without obtaining Commission approval to recover these regulatory assets in rates.",
-      "amount_usd_page": 9
-    },
-    {
-      "index": 4,
-      "title": "Accounting for Lobbying Expenses, Donations, and Costs that Lacked Proper Supporting Documentation",
-      "summary": "FESC improperly accounted for and improperly reported lobbying expenses, donations, and other costs that lacked proper supporting documentation or were misclassified (unsupported costs). Moreover, FESC allocated and charged the improperly accounted for lobbying, donation, and unsupported costs to FirstEnergy and its subsidiaries. This led the FirstEnergy subsidiaries to improperly account for and report the lobbying expenses, donations, and unsupported costs in their respective books and records, and FERC Form No. 1. The errors resulted in the Transmission Companies including the lobbying expe",
-      "is_other_matter": false,
-      "recommendations": []
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
@@ -210,7 +220,10 @@
           "text": "Train relevant staff on the revised AFUDC calculation method, and provide periodic training, as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
@@ -228,7 +241,10 @@
           "text": "Train relevant staff on the revised policies, procedures, and accounting systems and provide periodic training in this area, as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -273,10 +289,13 @@
         },
         {
           "number": 38,
-          "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. E. Implementation of Recommendations Audit staff further recommends that FirstEnergy submit the following:  A plan for implementing the audit recommendations within 30 days after the audit report is issued;  Quarterly reports describing progress in completing each corrective action recommended. Quarterly nonpublic submissions should be made no later than 30 days after the end of each calendar quarter, beginning with the first quarter after the audit report is issued, and continuing until all recommended corrective actions are completed; and  Copies of any written policies and procedures developed in response to the recommendations. These documents should be submitted in the first quarterly filing after development of a written policy or procedures.",
+          "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

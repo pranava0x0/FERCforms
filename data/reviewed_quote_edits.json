@@ -1,0 +1,1110 @@
+[
+ {
+  "id": "2024-08-12_dominion-energy-services-inc-and-dominion-energy_fa22-4",
+  "action": "merge_into_previous",
+  "finding": 13,
+  "reason": "The line '60. This affected…' continues 'on the FERC Form No.'; it is not a 13th finding. FERC states 12 findings.",
+  "old": "This affected the transparency, accuracy, and usefulness of certain sections of these financial disclosures. D. List of",
+  "new": "60. This affected the transparency, accuracy, and usefulness of certain sections of these financial disclosures.",
+  "source_url": "https://www.ferc.gov/sites/default/files/2024-11/2024%20Report%20on%20Enforcement_1121.pdf",
+  "pdf_page": 64
+ },
+ {
+  "id": "2024-08-12_dominion-energy-services-inc-and-dominion-energy_fa22-4",
+  "action": "replace",
+  "finding": 5,
+  "reason": "Footnote 6 was read into the sentence at a page break.",
+  "field": "summary",
+  "old": " 6 See Dominion Energy’s SEC Form 10-K, p. 105 at Note 1 “Nature of Operations,” as filed February 23, 2024.",
+  "new": ""
+ },
+ {
+  "id": "2024-08-21_nextera-energy-transmission-llc_pa23-2",
+  "action": "replace",
+  "finding": 1,
+  "reason": "Footnotes 4 to 6 were read into the sentence at a page break.",
+  "field": "summary",
+  "old": " 4 These sales are limited to customers located: (i) in the balancing area authorities operated by Florida Power Corporation (d/b/a Duke Energy Florida, LLC), JEA, Seminole Electric Cooperative, Tampa Electric Company, and City of Tallahassee; and, (ii) outside of Peninsular Florida. See Florida Power & Light Company, Market-Based Rate Tariff, Volume No. 7, § 8 Limitations and Exemptions Regarding Market-Based Rate Authority (1.0.0). 5 After the consolidation of Gulf Power’s OATT into the FPL OATT, see supra n.3, FPL’s peninsular and panhandle transmission systems both served customers under the FPL OATT, with separate billing determined by the OATT’s Attachment H-1, Peninsular Florida System Network Transmission Service Rate, and the Attachment H-2, NWFL System Formula Rate (for panhandle service). 6 See Open Access and Priority Rights on Interconnection Customer’s Interconnection Facilities, Order No. 807, 150 FERC ¶ 61,211, at P 89 (2015) (discussing interconnection facility owner’s eligibility for the blanket waiver granted by Order No. 807).",
+  "new": ""
+ },
+ {
+  "id": "2024-08-21_nextera-energy-transmission-llc_pa23-2",
+  "action": "other_matter",
+  "finding": 6,
+  "reason": "The report lists this under Other Matter. FERC states five findings and one other matter.",
+  "source_url": "https://www.ferc.gov/sites/default/files/2024-11/2024%20Report%20on%20Enforcement_1121.pdf",
+  "pdf_page": 65
+ },
+ {
+  "id": "2022-11-04_tucson-electric-power-company_fa21-3",
+  "action": "replace",
+  "finding": 3,
+  "reason": "A footnote citation was read into the sentence at a page break.",
+  "field": "summary",
+  "old": " Elec. Power Co., Docket No. ER22-1212-000 (May 4, 2022) (delegated order accepting revised tariff provisions authorizing TEP to participate in CAISO’s Energy Imbalance Market).",
+  "new": "",
+  "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
+  "pdf_page": 68
+ },
+ {
+  "id": "2022-06-01_enterprise-crude-pipeline-llc_fa20-5",
+  "action": "replace",
+  "finding": 1,
+  "reason": "Footnote 2 was appended to the recommendation at a page break.",
+  "field": "recommendation:3",
+  "old": " 2 On July 1, 2019, ECPL transferred its interstate assets to EIC; therefore, all of the recommendations contained in this report apply to EIC. At that time, ECPL was no longer a FERC jurisdictional entity as its business involved only intrastate transportation and FERC non-jurisdictional terminal and storage activities subsequent to the transfer.",
+  "new": ""
+ },
+ {
+  "id": "2020-01-09_oneok-ngl-pipeline-l-l-c_fa18-1",
+  "action": "merge_into_previous",
+  "finding": 5,
+  "reason": "The line '2017. As the interstate rate…' continues finding 4; the report states six findings.",
+  "old": "As the interstate rate was higher than the intrastate rate, ONEOK NGL overcharged for these deliveries and overstated interstate transportation revenues.",
+  "new": "2017. As the interstate rate was higher than the intrastate rate, ONEOK NGL overcharged for these deliveries and overstated interstate transportation revenues.",
+  "source_url": "https://www.ferc.gov/sites/default/files/2020-11/ONEOK-FA18-1-000.pdf",
+  "pdf_page": 6
+ },
+ {
+  "id": "2020-01-09_oneok-ngl-pipeline-l-l-c_fa18-1",
+  "action": "set_recommendations",
+  "finding": 2,
+  "reason": "Recommendation 10 was joined to 9 because its number had no space after it.",
+  "recommendations": [
+   {
+    "number": 6,
+    "text": "Revise accounting policies and procedures to ensure all components of carrier property, such as abandoned and inactive assets, are properly accounted for in accordance with Commission requirements. The procedures should include established communications protocols among the accounting staff that are responsible for asset retirements and implementation of a secondary review of all changes to carrier property.",
+    "source_page": null
+   },
+   {
+    "number": 7,
+    "text": "Reclassify all inactive carrier property recorded in Account 30 that will not be used in ONEOK NGL’s future pipeline operations to Account 34.",
+    "source_page": null
+   },
+   {
+    "number": 8,
+    "text": "Reclassify all abandoned pipeline assets recorded in Account 30 to Account 31.",
+    "source_page": null
+   },
+   {
+    "number": 9,
+    "text": "Perform an analysis to determine the full scale of Page 700 impacts, including impacts to Line 1, Operating and Maintenance Expense; Line 2, Depreciation Expense; Lines 5a-5d, Rate Base; and other Lines on Page 700, and provide this analysis to DAA staff for further review.",
+    "source_page": null
+   },
+   {
+    "number": 10,
+    "text": "Upon receiving DAA staff’s review and response, file an updated FERC Form No. 6 for 2015, 2016, and 2017 that reflects the results of this analysis, including notes that explain the corrections being made.",
+    "source_page": null
+   }
+  ],
+  "source_url": "https://www.ferc.gov/sites/default/files/2020-11/ONEOK-FA18-1-000.pdf",
+  "pdf_page": 7
+ },
+ {
+  "id": "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
+  "action": "other_matter",
+  "finding": 13,
+  "reason": "FERC states 12 findings and two other matters.",
+  "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
+  "pdf_page": 64
+ },
+ {
+  "id": "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
+  "action": "other_matter",
+  "finding": 14,
+  "reason": "FERC states 12 findings and two other matters.",
+  "source_url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
+  "pdf_page": 64
+ },
+ {
+  "id": "2022-09-28_northern-border-pipeline-company_fa21-1",
+  "action": "other_matter",
+  "finding": 5,
+  "reason": "The preceding text introduces this item as the report's one other matter."
+ },
+ {
+  "id": "2022-02-04_connecticut-light-and-power-company_fa19-8",
+  "action": "other_matter",
+  "finding": 6,
+  "reason": "The report lists this under Other Matter."
+ },
+ {
+  "id": "2021-01-14_ugi-utilities-inc_fa20-3",
+  "action": "other_matter",
+  "finding": 10,
+  "reason": "The report lists this under Other Matter."
+ },
+ {
+  "id": "2020-11-12_maritimes-northeast-pipeline-l-l-c_fa19-9",
+  "action": "other_matter",
+  "finding": 8,
+  "reason": "The preceding text introduces this item as the report's one other matter."
+ },
+ {
+  "id": "2020-07-07_pnm-resources-inc_pa18-1",
+  "action": "other_matter",
+  "finding": 12,
+  "reason": "The report lists this under Other Matters."
+ },
+ {
+  "id": "2020-07-07_pnm-resources-inc_pa18-1",
+  "action": "other_matter",
+  "finding": 13,
+  "reason": "The report lists this under Other Matters."
+ },
+ {
+  "id": "2019-09-19_avista-corporation_pa18-2",
+  "action": "other_matter",
+  "finding": 7,
+  "reason": "The report lists this under Other Matter."
+ },
+ {
+  "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
+  "action": "other_matter",
+  "finding": 5,
+  "reason": "The report lists this under Other Matter."
+ },
+ {
+  "id": "2020-07-07_pnm-resources-inc_pa18-1",
+  "action": "set_recommendations",
+  "finding": 11,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 29,
+    "text": "Enhance EQR filing procedures to ensure PNM reports data accurately and completely, and consistently complies with Commission EQR filing guidance.",
+    "source_page": null
+   },
+   {
+    "number": 30,
+    "text": "Provide training on preparing and submitting EQR filings in accordance with Commission EQR filing guidance to personnel responsible for performing and overseeing these functions.",
+    "source_page": null
+   },
+   {
+    "number": 31,
+    "text": "Begin an internal review process to examine all EQR filings made by PNM during the audit period.",
+    "source_page": null
+   },
+   {
+    "number": 32,
+    "text": "Correct all the errors identified during the audit as well as those discovered in its subsequent internal review process and refile the amended EQR data in a timely manner. Other Matter – Use of Transmission Service Numbers",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2020-07-07_pnm-resources-inc_pa18-1",
+  "action": "set_recommendations",
+  "finding": 12,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 33,
+    "text": "Continue to evaluate and take actions to reduce the use of TSNs.",
+    "source_page": null
+   },
+   {
+    "number": 34,
+    "text": "Post its TSN practices on OASIS and a list of TSNs (active and inactive) along with the intended business purpose. Other Matter – After-the-Fact (ATF) Reservation and Scheduling Practice",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2020-07-07_pnm-resources-inc_pa18-1",
+  "action": "set_recommendations",
+  "finding": 13,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 35,
+    "text": "Document its ATF review as a formal business practice and post the business practice document on OASIS in order to enhance transparency of the ATF review, including PNM’s ATF evaluation process, the approval/denial process, and information on the related transmission and ancillary service charges. E.",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
+  "action": "set_recommendations",
+  "finding": 4,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 9,
+    "text": "Continue to conduct risk analyses to identify where inaccurate, incomplete, or untimely submissions of data by market participants to the CAISO may threaten CAISO's ability to ensure reliability and/or proper market functioning.",
+    "source_page": null
+   },
+   {
+    "number": 10,
+    "text": "Use CAISO's internal audit function to evaluate CAISO's effectiveness in addressing these risk areas under the direction of the Audit Committee.",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
+  "action": "set_recommendations",
+  "finding": 5,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 1,
+    "text": "Having the Audit Committee assess the performance and remuneration of the Director of Internal Audit.",
+    "source_page": null
+   },
+   {
+    "number": 2,
+    "text": "Removing compensation metrics that might conflict with IA's objective of detecting noncompliance during the audit process.",
+    "source_page": null
+   },
+   {
+    "number": 3,
+    "text": "Adding staff or supplementing the necessary skills in operational areas to empower IA in performing the full range of audits necessary to provide adequate assurance of CAISO's compliance to its OATT.",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2018-10-19_trunkline-gas-company_pa16-4",
+  "action": "set_recommendations",
+  "finding": 4,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 10,
+    "text": "Revise policies and procedures to ensure it prospectively records short- and long-term cash management and affiliate transactions in the accounts prescribed by the Commission regulations.",
+    "source_page": null
+   },
+   {
+    "number": 11,
+    "text": "Adjust the comparative financial statements and include footnote disclosures to explain changes in the presentation of cash management program and affiliate transactions in its next FERC Form 2. Document Accession #: 20181019-3029 Filed Date: 10/19/2018 Trunkline Gas Company, LLC Allowance for Funds Used During Construction (AFUDC)",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2018-10-19_trunkline-gas-company_pa16-4",
+  "action": "set_recommendations",
+  "finding": 5,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 12,
+    "text": "Strengthen procedures to ensure AFUDC rates do not exceed the maximum permitted by the Commission. Include procedures for the treatment of borrowings associated with the cash management program in the development of its AFUDC rates.",
+    "source_page": null
+   },
+   {
+    "number": 13,
+    "text": "Evaluate the AFUDC rate applied and the percentage amount that exceeded the maximum rate permitted by the Commission for the periods affected. Also, include in your evaluation how debt borrowings associated with the cash management program factored into its AFUDC calculation and the effect on the derivation of its maximum AFUDC rate. Submit the results to DAA for review within 30 days of completion.",
+    "source_page": null
+   },
+   {
+    "number": 14,
+    "text": "Adjust plant in service, accumulated depreciation, and other affected accounts to remove the over accrual of AFUDC for the periods affected.",
+    "source_page": null
+   },
+   {
+    "number": 15,
+    "text": "Disclose in the FERC Form 2 that the maximum AFUDC rate cannot exceed its overall rate of return in its recourse rate, when applicable.",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2019-09-06_ohio-power-company_fa17-2",
+  "action": "set_recommendations",
+  "finding": 4,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 16,
+    "text": "Revise and strengthen documented policies, procedures, and practices to help ensure all schedule instructions are followed and all information is accurately reported in the FERC Form No. 1.",
+    "source_page": null
+   },
+   {
+    "number": 17,
+    "text": "Provide training to staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area. Other Matter – Accounting for Plant in Service",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2019-09-06_ohio-power-company_fa17-2",
+  "action": "add_other_matter",
+  "finding": 5,
+  "reason": "The report heads recommendation 18 'Other Matter – Accounting for Plant in Service'; its description is not captured.",
+  "new": "Accounting for Plant in Service",
+  "recommendations": [
+   {
+    "number": 18,
+    "text": "Revise and strengthen policies and procedures to improve accounting practices for plant in service and ensure that work order expenses associated with projects that have been placed in service are transferred to appropriate plant in service accounts in a timely manner. E.",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2018-01-12_plains-pipeline-l-p_fa16-6",
+  "action": "set_recommendations",
+  "finding": 12,
+  "reason": "The report groups these recommendations under this heading, not the one before it.",
+  "recommendations": [
+   {
+    "number": 28,
+    "text": "Establish policies and procedures to ensure that acquisitions of properties comprising a distinct operating system, or an integral portion thereof, are accounted for in accordance with Commission regulations, including submitting tentative journal entries to the Commission for approval when the purchase price exceeds $250,000. Document Accession #: 20180112-3041 Filed Date: 01/12/2018 Plains Pipeline, L.P. Other Matters Cost Allocation",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2018-01-12_plains-pipeline-l-p_fa16-6",
+  "action": "add_other_matter",
+  "finding": 13,
+  "reason": "The report lists this heading under Other Matters; its description is not captured.",
+  "new": "Cost Allocation",
+  "recommendations": [
+   {
+    "number": 29,
+    "text": "Perform a study for its shared service cost allocation percentages to ensure that costs are reasonably and equitably allocated among the three reporting segments.",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2018-01-12_plains-pipeline-l-p_fa16-6",
+  "action": "add_other_matter",
+  "finding": 14,
+  "reason": "The report lists this heading under Other Matters; its description is not captured.",
+  "new": "Allowance Oil Inventory",
+  "recommendations": [
+   {
+    "number": 30,
+    "text": "Enhance transparency of the availability of allowance oil inventory volumes. E.",
+    "source_page": null
+   }
+  ]
+ },
+ {
+  "id": "2015-06-04_kinder-morgan_fa14-10",
+  "action": "set_recommendations",
+  "finding": 3,
+  "reason": "Page text was read as recommendation 921. Recommendations 5 and 6 are quoted from that same text.",
+  "recommendations": [
+   {
+    "number": 5,
+    "text": "Modify its existing accounting practice to ensure that costs for canceled or abandoned capital projects are expensed to the functional accounts related to the intended function of the abandoned project."
+   },
+   {
+    "number": 6,
+    "text": "Submit to DAA their documented accounting practice implementing the proper accounting for canceled or abandoned capital projects."
+   }
+  ]
+ },
+ {
+  "id": "2015-06-04_kinder-morgan_fa14-10",
+  "action": "set_recommendations",
+  "finding": 4,
+  "reason": "Page text was read as recommendation 920. Recommendations 7 and 8 are quoted from it; 9 is cut off mid-sentence in the held text, so it is left out.",
+  "recommendations": [
+   {
+    "number": 7,
+    "text": "Modify their accounting system and policy so KMI costs allocated to its jurisdictional entities can be accounted for appropriately."
+   },
+   {
+    "number": 8,
+    "text": "Establish and implement procedures to ensure proper coding and accounting of expenses under Commission regulations."
+   }
+  ]
+ },
+ {
+  "id": "2015-07-02_nrg-energy-inc_pa14-1",
+  "action": "set_title",
+  "finding": 2,
+  "reason": "A missing space in the scanned heading.",
+  "old": "Premature Destruction ofRecords",
+  "new": "Premature Destruction of Records"
+ },
+ {
+  "id": "2021-01-28_el-paso-electric-company_pa19-3",
+  "action": "replace",
+  "finding": 4,
+  "reason": "The report's Other Matter section was read into finding 4.",
+  "field": "summary",
+  "old": " Other Matter El Paso’s transmission function created Transmission Service Numbers (TSN) and assigned these TSNs to its merchant function to facilitate scheduling of transmission service, which is less transparent than assigning Transmission Service Requests (TSR) created in OASIS because TSNs are manually created outside of OASIS. D. Summary of",
+  "new": "",
+  "source_url": "https://ferc.gov/sites/default/files/2021-03/PA19-3-000-El-Paso-ElectricCompany.pdf",
+  "pdf_page": 7
+ },
+ {
+  "id": "2016-12-23_plantation-pipe-line-company_fa15-12",
+  "action": "move_recommendations",
+  "finding": 7,
+  "reason": "The next finding's heading was read into recommendation 19, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:19",
+  "old": "Reporting of Interstate Volumes",
+  "numbers": [
+   20
+  ],
+  "to_finding": 8
+ },
+ {
+  "id": "2017-02-01_nv-energy-inc_pa15-2",
+  "action": "move_recommendations",
+  "finding": 4,
+  "reason": "The next finding's heading was read into recommendation 15, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:15",
+  "old": "Accounting for Lobbying Expenses",
+  "numbers": [
+   16,
+   17
+  ],
+  "to_finding": 5
+ },
+ {
+  "id": "2018-10-19_trunkline-gas-company_pa16-4",
+  "action": "move_recommendations",
+  "finding": 7,
+  "reason": "The next finding's heading was read into recommendation 21, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:21",
+  "old": "Accounting for Lost and Unaccounted for Gas",
+  "numbers": [
+   22,
+   23,
+   24
+  ],
+  "to_finding": 8
+ },
+ {
+  "id": "2018-12-14_black-hills-corporation_fa16-3",
+  "action": "move_recommendations",
+  "finding": 4,
+  "reason": "The next finding's heading was read into recommendation 20, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:20",
+  "old": "Accounting for Pensions and Post-Retirement Benefits Costs",
+  "numbers": [
+   21,
+   22,
+   23
+  ],
+  "to_finding": 5
+ },
+ {
+  "id": "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2",
+  "action": "move_recommendations",
+  "finding": 4,
+  "reason": "The next finding's heading was read into recommendation 16, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:16",
+  "old": "Allowance for Funds Used During Construction",
+  "numbers": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "to_finding": 5
+ },
+ {
+  "id": "2020-07-07_pnm-resources-inc_pa18-1",
+  "action": "move_recommendations",
+  "finding": 4,
+  "reason": "The next finding's heading was read into recommendation 13, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:13",
+  "old": "Allowance for Funds Used During Construction",
+  "numbers": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "to_finding": 6
+ },
+ {
+  "id": "2020-07-07_pnm-resources-inc_pa18-1",
+  "action": "move_recommendations",
+  "finding": 4,
+  "reason": "The next finding's heading was read into recommendation 12, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:12",
+  "old": "Asset Retirement Obligations",
+  "numbers": [
+   13
+  ],
+  "to_finding": 5
+ },
+ {
+  "id": "2020-07-15_national-fuel-gas-supply-corporation_fa19-6",
+  "action": "move_recommendations",
+  "finding": 2,
+  "reason": "The next finding's heading was read into recommendation 8, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:8",
+  "old": "Valuation Method Used for System Gas Activities",
+  "numbers": [
+   9,
+   10,
+   11
+  ],
+  "to_finding": 3
+ },
+ {
+  "id": "2020-10-07_chevron-pipe-line-company_fa19-5",
+  "action": "move_recommendations",
+  "finding": 2,
+  "reason": "The next finding's heading was read into recommendation 10, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:10",
+  "old": "Noncarrier Property Revenues, Expenses, and Net Income",
+  "numbers": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "to_finding": 3
+ },
+ {
+  "id": "2021-09-16_versant-power_fa20-9",
+  "action": "move_recommendations",
+  "finding": 1,
+  "reason": "The next finding's heading was read into recommendation 9, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:9",
+  "old": "Allowance for Funds Used During Construction",
+  "numbers": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "to_finding": 2
+ },
+ {
+  "id": "2021-09-16_versant-power_fa20-9",
+  "action": "move_recommendations",
+  "finding": 3,
+  "reason": "The next finding's heading was read into recommendation 22, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:22",
+  "old": "Transmission Revenue Credit",
+  "numbers": [
+   23,
+   24
+  ],
+  "to_finding": 4
+ },
+ {
+  "id": "2021-09-16_versant-power_fa20-9",
+  "action": "move_recommendations",
+  "finding": 5,
+  "reason": "The next finding's heading was read into recommendation 26, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:26",
+  "old": "Form No. 1 Reporting",
+  "numbers": [
+   27,
+   28
+  ],
+  "to_finding": 6
+ },
+ {
+  "id": "2021-11-17_ameren-corporation_fa20-6",
+  "action": "move_recommendations",
+  "finding": 1,
+  "reason": "The next finding's heading was read into recommendation 6, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:6",
+  "old": "Remeasurement of Accumulated Deferred Income Taxes Resulting from the Tax Cuts and Jobs Act",
+  "numbers": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "to_finding": 2
+ },
+ {
+  "id": "2022-02-04_firstenergy-corporation_fa19-1",
+  "action": "move_recommendations",
+  "finding": 3,
+  "reason": "The next finding's heading was read into recommendation 20, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:20",
+  "old": "Accounting for Lobbying Expenses, Donations, and Unsupported Costs",
+  "numbers": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "to_finding": 4
+ },
+ {
+  "id": "2022-09-28_northern-border-pipeline-company_fa21-1",
+  "action": "move_recommendations",
+  "finding": 2,
+  "reason": "The next finding's heading was read into recommendation 8, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:8",
+  "old": "Allowance for Funds Used During Construction",
+  "numbers": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "to_finding": 3
+ },
+ {
+  "id": "2023-06-21_public-service-company-of-colorado_fa22-3",
+  "action": "move_recommendations",
+  "finding": 5,
+  "reason": "The next finding's heading was read into recommendation 30, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:30",
+  "old": "Allowance for Funds Used During Construction",
+  "numbers": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "to_finding": 6
+ },
+ {
+  "id": "2023-07-27_commonwealth-edison-company_fa21-5",
+  "action": "move_recommendations",
+  "finding": 3,
+  "reason": "The next finding's heading was read into recommendation 12, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:12",
+  "old": "Allocation of Overhead Costs to CWIP",
+  "numbers": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "to_finding": 4
+ },
+ {
+  "id": "2024-01-26_northwestern-wisconsin-electric-company_fa23-3",
+  "action": "move_recommendations",
+  "finding": 4,
+  "reason": "The next finding's heading was read into recommendation 19, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:19",
+  "old": "Excess Accumulated Deferred Income Tax",
+  "numbers": [
+   20,
+   21
+  ],
+  "to_finding": 5
+ },
+ {
+  "id": "2024-03-07_net-mexico-pipeline-partners-llc_pa23-1",
+  "action": "move_recommendations",
+  "finding": 3,
+  "reason": "The next finding's heading was read into recommendation 11, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:11",
+  "old": "Fuel Retainage Quantities",
+  "numbers": [
+   12,
+   13,
+   14
+  ],
+  "to_finding": 4
+ },
+ {
+  "id": "2018-09-14_california-independent-system-operator-corporati_pa17-3",
+  "action": "insert_finding",
+  "finding": 1,
+  "reason": "FERC's annual report counts five findings. The heading 'Physical Separation of the DMM' was read into recommendation 3, so its finding and recommendations 4 and 5 were lost.",
+  "new": "Physical Separation of the DMM",
+  "field": "recommendation:3",
+  "old": "Physical Separation of the DMM",
+  "numbers": [
+   4,
+   5
+  ],
+  "source_url": "https://www.ferc.gov/sites/default/files/2020-04/11-15-18-enforcement_0.pdf"
+ },
+ {
+  "id": "2017-09-26_gulf-power-company_fa15-5",
+  "action": "clear_summary",
+  "finding": 1,
+  "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+  "old": "issue similar to the findings and recommendations in the draft audit report"
+ },
+ {
+  "id": "2017-09-26_georgia-power-company_fa15-6",
+  "action": "clear_summary",
+  "finding": 1,
+  "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+  "old": "issue similar to the findings and recommendations in the draft audit report"
+ },
+ {
+  "id": "2017-09-26_alabama-power-company_fa15-7",
+  "action": "clear_summary",
+  "finding": 1,
+  "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+  "old": "issue similar to the findings and recommendations in the draft audit report"
+ },
+ {
+  "id": "2017-09-26_mississippi-power-company_fa15-8",
+  "action": "clear_summary",
+  "finding": 2,
+  "reason": "This text is from the company's response letter bound into the same PDF, not from FERC's finding. FERC's own wording has not been captured.",
+  "old": "issue similar to the findings and recommendations in the draft audit report"
+ },
+ {
+  "id": "2017-09-26_alabama-power-company_fa15-7",
+  "action": "clear_summary",
+  "finding": 9,
+  "reason": "The text is a fragment of a table on another finding, not this finding's summary.",
+  "old": "and Liabilities note disclosure does not match"
+ },
+ {
+  "id": "2017-02-01_nv-energy-inc_pa15-2",
+  "action": "clear_summary",
+  "finding": 2,
+  "reason": "The text is a table-of-contents label, not a summary.",
+  "old": "Summary of Proposed Finding and"
+ },
+ {
+  "id": "2017-02-01_nv-energy-inc_pa15-2",
+  "action": "clear_summary",
+  "finding": 3,
+  "reason": "The text is a table-of-contents label, not a summary.",
+  "old": "Summary of Proposed Finding and"
+ },
+ {
+  "id": "2017-02-01_nv-energy-inc_pa15-2",
+  "action": "clear_summary",
+  "finding": 4,
+  "reason": "The text is a table-of-contents label, not a summary.",
+  "old": "Summary of Proposed Finding and"
+ },
+ {
+  "id": "2017-02-01_nv-energy-inc_pa15-2",
+  "action": "clear_summary",
+  "finding": 5,
+  "reason": "The text is a table-of-contents label, not a summary.",
+  "old": "Summary of Proposed Finding and"
+ },
+ {
+  "id": "2017-02-01_nv-energy-inc_pa15-2",
+  "action": "clear_summary",
+  "finding": 6,
+  "reason": "The text is a table-of-contents label, not a summary.",
+  "old": "Summary of Proposed Finding and"
+ },
+ {
+  "id": "2018-01-12_explorer-pipeline-company_fa16-5",
+  "action": "clear_summary",
+  "finding": 12,
+  "reason": "The text is rows of a schedule table, not this finding's summary.",
+  "old": "Payment for Retirement of Long Term Debt"
+ },
+ {
+  "id": "2018-01-12_explorer-pipeline-company_fa16-5",
+  "action": "clear_summary",
+  "finding": 13,
+  "reason": "The text is rows of a schedule table, not this finding's summary.",
+  "old": "Balance Sheet - Derivative Instrument Li"
+ },
+ {
+  "id": "2019-06-25_transcontinental-gas-pipe-line-company-llc_fa18-2",
+  "action": "replace",
+  "finding": 5,
+  "reason": "A footnote was read into the sentence at a page break.",
+  "field": "summary",
+  "old": " 1 Transcontinental Gas Pipe Line Co., LLC, 145 FERC ¶ 61,205 (2013). 2 Transcontinental Gas Pipe Line Co., LLC, 164 FERC ¶ 61,236 (2018).",
+  "new": ""
+ },
+ {
+  "id": "2025-09-25_medallion-pipeline-company-llc_fa23-9",
+  "action": "replace",
+  "finding": 2,
+  "reason": "A footnote was read into the sentence at a page break.",
+  "field": "summary",
+  "old": " 2 As a result of the ONEOK Acquisition, Medallion’s headquarters are now in Tulsa, Oklahoma. 3 A reticulated pipeline system has a “web-like” design, with multiple paths to any given point, which may allow oil to be rerouted in the event of problems on certain pipeline segments. 4 During the audit period, Medallion reported that it provided transportation service on its pipeline system exclusively by gathering lines.",
+  "new": ""
+ },
+ {
+  "id": "2020-07-30_san-diego-gas-electric-company_fa19-3",
+  "action": "replace",
+  "finding": 1,
+  "reason": "A footnote was read into the sentence at a page break.",
+  "field": "summary",
+  "old": " 3 16 U.S.C. § 824s (2018). 4 Promoting Transmission Investment through Pricing Reform, Order No. 679, 116 FERC ¶ 61,057, order on reh’g, Order No. 679-A, 117 FERC ¶ 61,345 (2006), order on reh’g, 119 FERC ¶ 61,062 (2007). The Commission provided additional guidance regarding the application of its transmission incentive policies in Promoting Transmission Investment through Pricing Reform, 141 FERC ¶ 61,129 (2012). 5 San Diego Gas & Elec. Co., 151 FERC ¶ 61,011 (2015). 3",
+  "new": ""
+ },
+ {
+  "id": "2020-07-30_san-diego-gas-electric-company_fa19-3",
+  "action": "replace",
+  "finding": 5,
+  "reason": "The footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "customers. 4",
+  "new": "customers."
+ },
+ {
+  "id": "2019-11-15_national-grid-usa_fa16-2",
+  "action": "replace",
+  "finding": 4,
+  "reason": "The footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "ion rates. 3",
+  "new": "ion rates."
+ },
+ {
+  "id": "2023-02-10_wec-business-services-llc_fa21-2",
+  "action": "replace",
+  "finding": 5,
+  "reason": "The footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "1 filings. 4",
+  "new": "1 filings."
+ },
+ {
+  "id": "2018-06-11_idaho-power-company_pa17-7",
+  "action": "replace",
+  "finding": 7,
+  "reason": "The footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "the requirement 5 to reevaluate",
+  "new": "the requirement to reevaluate"
+ },
+ {
+  "id": "2025-04-10_midcontinent-independent-system-operator-inc_pa21-2",
+  "action": "replace",
+  "finding": 5,
+  "reason": "The footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "February 16, 2021.2",
+  "new": "February 16, 2021."
+ },
+ {
+  "id": "2021-09-16_versant-power_fa20-9",
+  "action": "replace",
+  "finding": 5,
+  "reason": "The footnote marker was read as part of the text.",
+  "field": "recommendation:25",
+  "old": "AI93-5.3",
+  "new": "AI93-5."
+ },
+ {
+  "id": "2023-09-29_sunoco-pipeline-l-p_pa21-4",
+  "action": "replace",
+  "finding": 2,
+  "reason": "The footnote marker was read as part of the text.",
+  "field": "recommendation:4",
+  "old": "714-A.2",
+  "new": "714-A."
+ },
+ {
+  "id": "2023-02-10_wec-business-services-llc_fa21-2",
+  "action": "replace",
+  "finding": 8,
+  "reason": "The next section's heading was read into the summary.",
+  "field": "summary",
+  "old": " D. List of Recommendations Audit staff’s",
+  "new": ""
+ },
+ {
+  "id": "2018-10-19_trunkline-gas-company_pa16-4",
+  "action": "replace",
+  "finding": 3,
+  "reason": "The next section's heading was read into the summary.",
+  "field": "summary",
+  "old": " Accounting and Reporting",
+  "new": ""
+ },
+ {
+  "id": "2020-11-12_maritimes-northeast-pipeline-l-l-c_fa19-9",
+  "action": "replace",
+  "finding": 5,
+  "reason": "The next section's heading was read into the summary.",
+  "field": "summary",
+  "old": " FERC Tariff and Rates",
+  "new": ""
+ },
+ {
+  "id": "2024-08-21_nextera-energy-transmission-llc_pa23-2",
+  "action": "replace",
+  "finding": 1,
+  "reason": "A footnote was read into the sentence at a page break.",
+  "field": "amount_usd_quote",
+  "old": "NEET incurred $8,801 of acquisition-related costs that it allocated to the GridLiance Transcos, which 4 These sales are limited to customers located: (i) in the balancing area authorities operated by Florida Power Corporation (d/b/a Duke Energy Florida, LLC), JEA, Seminole Electric Cooperative, Tampa Electric Company, and City of Tallahassee; and, (ii) outside of Peninsular Florida.",
+  "new": "NEET incurred $8,801 of acquisition-related costs that it allocated to the GridLiance Transcos, which then recovered these costs through FERC-jurisdictional rates."
+ },
+ {
+  "id": "2018-06-11_idaho-power-company_pa17-7",
+  "action": "set_title",
+  "finding": 10,
+  "reason": "Text recognition misread the scanned heading.",
+  "old": "Use ofDesignated Network Resource to Make Finn Off-System Sales",
+  "new": "Use of Designated Network Resource to Make Firm Off-System Sales"
+ },
+ {
+  "id": "2017-03-15_northwestern-corporation_pa15-1",
+  "action": "set_title",
+  "finding": 2,
+  "reason": "The heading wraps to a second line, which was read as the start of the summary.",
+  "old": "Use of Secondary Network Transmission Service",
+  "new": "Use of Secondary Network Transmission Service by Non-network Customers"
+ },
+ {
+  "id": "2017-03-15_northwestern-corporation_pa15-1",
+  "action": "replace",
+  "finding": 2,
+  "reason": "The second line of the heading was read into the summary.",
+  "field": "summary",
+  "old": "by Non-network Customers In 34 instances",
+  "new": "In 34 instances"
+ },
+ {
+  "id": "2015-06-17_enterprise-product-partners_fa14-1",
+  "action": "set_title",
+  "finding": 1,
+  "reason": "The end of the previous paragraph was read into the heading.",
+  "old": "This accounting error affected certain equity accounts on the balance sheet as reported in the Form No. 6, but affected neither, the income statement or Document Accession #: 20150617-3057 Filed Date: 06/17/2015 Enterprise Products Partners L.P. balance sheet totals in the Form No. 6, nor the calculation of the five-year index adjustment. It did, however, create an issue where balances were moving between two equity accounts in a fashion that required FERC accounting approval. • Accounting for Prepaid Leases",
+  "new": "Accounting for Prepaid Leases"
+ },
+ {
+  "id": "2021-11-17_ameren-corporation_fa20-6",
+  "action": "move_recommendations",
+  "finding": 1,
+  "reason": "The heading of the finding between them was missed, so its recommendations were listed under its neighbor.",
+  "numbers": [
+   12,
+   13
+  ],
+  "to_finding": 3
+ },
+ {
+  "id": "2023-09-18_gulf-south-pipeline-company-llc_pa21-3",
+  "action": "move_recommendations",
+  "finding": 1,
+  "reason": "The heading of the finding between them was missed, so its recommendations were listed under its neighbor.",
+  "numbers": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "to_finding": 2
+ },
+ {
+  "id": "2024-09-27_southern-indiana-gas-and-electric-company_fa23-4",
+  "action": "move_recommendations",
+  "finding": 3,
+  "reason": "The heading of the finding between them was missed, so its recommendations were listed under its neighbor.",
+  "numbers": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "to_finding": 4
+ },
+ {
+  "id": "2021-06-28_southern-california-edison-company_fa20-1",
+  "action": "move_recommendations",
+  "finding": 4,
+  "reason": "SCE has two AFUDC findings with near-identical headings. Recommendations 8 to 16 correct the debt component; 17 and 18 correct the equity component.",
+  "numbers": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "to_finding": 3
+ },
+ {
+  "id": "2024-08-22_black-hills-corporation_pa23-3",
+  "action": "move_recommendations",
+  "finding": 1,
+  "reason": "The next finding's heading was read into recommendation 5, so the recommendations after it were listed under the wrong finding.",
+  "field": "recommendation:5",
+  "old": "Narrative Explanation for ATC Unavailability DAA recommends that Black Hills Power:",
+  "numbers": [
+   6,
+   7,
+   8
+  ],
+  "to_finding": 2
+ },
+ {
+  "id": "2015-06-17_enterprise-product-partners_fa14-1",
+  "action": "replace",
+  "finding": 1,
+  "reason": "The next finding was read into this one's summary.",
+  "field": "summary",
+  "old": " • Cash Management Filing Issue - MAPL did not file a cash management agreement when it established its cash management program. Such documentation should have been filed within 10 days of the effective date of the rule or entry into the program. While no financial concerns resulted from MAPL’s not filing its cash management agreement, the issue highlights the need for policies and procedures to ensure transparency and compliance with all applicable Commission filing requirements.",
+  "new": ""
+ },
+ {
+  "id": "2015-06-17_enterprise-product-partners_fa14-1",
+  "action": "insert_finding",
+  "finding": 1,
+  "reason": "The next finding was read into this one's summary.",
+  "new": "Cash Management Filing Issue",
+  "summary": "MAPL did not file a cash management agreement when it established its cash management program. Such documentation should have been filed within 10 days of the effective date of the rule or entry into the program. While no financial concerns resulted from MAPL’s not filing its cash management agreement, the issue highlights the need for policies and procedures to ensure transparency and compliance with all applicable Commission filing requirements."
+ },
+ {
+  "id": "2016-04-01_duke-energy-corporation_pa14-2",
+  "action": "remove_finding",
+  "finding": 1,
+  "reason": "The heading is a sentence from the report's introduction, not a finding. FERC states 8 findings and 37 recommendations; none has been captured.",
+  "old": "As a result, inappropriate costs were included in wholesale power and transmission formula rate service cost determinations and charged to customers. D. Summary of"
+ },
+ {
+  "id": "2019-04-23_american-electric-power-company-inc_fa17-1",
+  "action": "replace",
+  "finding": 3,
+  "reason": "A footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": " accounts.16 In addition, AEPSC allocated 15F and billed",
+  "new": " accounts. In addition, AEPSC allocated and billed"
+ },
+ {
+  "id": "2017-09-26_mississippi-power-company_fa15-8",
+  "action": "replace",
+  "finding": 9,
+  "reason": "A footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "supply contracts24 to buy",
+  "new": "supply contracts to buy"
+ },
+ {
+  "id": "2017-09-26_mississippi-power-company_fa15-8",
+  "action": "replace",
+  "finding": 5,
+  "reason": "A footnote marker was read as part of the text.",
+  "field": "summary",
+  "old": "Interpretation No. 4711, Accounting",
+  "new": "Interpretation No. 47, Accounting"
+ },
+ {
+  "id": "2025-04-10_midcontinent-independent-system-operator-inc_pa21-2",
+  "action": "replace",
+  "finding": 2,
+  "reason": "A footnote was read into the recommendation at a page break.",
+  "field": "recommendation:4",
+  "old": " 2 Winter Storm Uri was a severe winter and ice storm that had widespread impacts across the United States, Northern Mexico, and parts of Canada from February 13 to 17, 2021.",
+  "new": ""
+ }
+]

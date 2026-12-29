@@ -36,6 +36,7 @@ _AUDIT_PERIOD_RE = re.compile(r"audit covered the period\s+(.+?)\.", re.S)
 def _clean(text: str, docket_full: Optional[str]) -> str:
     """Drop running headers/footers so numbered items aren't split by page breaks."""
     out = []
+    text = _ELIBRARY_STAMP_RE.sub(" ", text)
     for line in text.splitlines():
         s = line.strip()
         if docket_full and "Docket No." in line and docket_full in line:
@@ -54,7 +55,7 @@ def _section(full: str, start: str, ends: list[str]) -> Optional[str]:
         rest = full[m.end() :]
         positions = [rest.find(e) for e in ends if rest.find(e) != -1]
         end = m.end() + min(positions) if positions else len(full)
-        return re.sub(r"\n\s*[A-Z]\.\s*(?:Summary of\s*)?\Z", "", full[m.end() : end])
+        return re.sub(r"\n\s*[A-Z]\.\s*(?:(?:Summary|List) of\s*)?\Z", "", full[m.end() : end])
     return None
 
 
@@ -77,23 +78,39 @@ def _recommendations_section(full: str) -> Optional[str]:
     """
     for m in re.finditer(r"(?<!Implementation of )Recommendations(?: and Corrective Actions Taken)?\s*\n", full):
         lookahead = full[m.end() : m.end() + 100]
-        if not re.search(r"(?:Audit staff|DAA)['’]?s?\s+recommendations\b", lookahead, re.I):
+        if not re.search(r"(?:Audit staff|DAA)(?:['’]?s?\s+recommendations\b|\s+recommends\b)", lookahead, re.I):
             continue
         rest = full[m.end() :]
-        ends = ["Compliance and Implementation", "II. Background", "II.Background"]
+        ends = [
+            "Compliance and Implementation", "Compliance with Implementation",
+            "Implementation of Recommendations", "II. Background", "II.Background",
+        ]
         positions = [rest.find(e) for e in ends if rest.find(e) != -1]
         end = m.end() + min(positions) if positions else len(full)
         return re.sub(r"\n\s*[A-Z]\.\s*\Z", "", full[m.end() : end])
     return None
 
 
+def _numbered_blocks(section: str) -> list[tuple[int, str]]:
+    """(number, body) items whose numbers run 1, 2, 3… from the first one found.
+
+    A line that starts with a year or an account ("2018. As the…", "60. This…") is a
+    wrapped sentence, so its text stays with the item it interrupts.
+    """
+    marks: list[re.Match[str]] = []
+    for m in re.finditer(r"(?m)^\s*(\d+)\.\s+", section):
+        if not marks or int(m.group(1)) == int(marks[-1].group(1)) + 1:
+            marks.append(m)
+    ends = [m.start() for m in marks[1:]] + [len(section)]
+    return [(int(m.group(1)), section[m.end() : end]) for m, end in zip(marks, ends)]
+
+
 def _parse_numbered_findings(section: Optional[str]) -> list[tuple[int, str, Optional[str]]]:
     if not section:
         return []
     items: list[tuple[int, str, Optional[str]]] = []
-    for m in re.finditer(r"(?ms)^\s*(\d+)\.\s+(.+?)(?=^\s*\d+\.\s|\Z)", section):
-        number = int(m.group(1))
-        body = re.sub(r"\s+", " ", m.group(2)).strip()
+    for number, raw in _numbered_blocks(section):
+        body = re.sub(r"\s+", " ", raw).strip()
         parts = re.split(r"\s[–—-]\s", body, maxsplit=1)  # en/em/hyphen dash
         if len(parts) == 2:
             title, summary = parts[0].strip(), parts[1].strip()
@@ -101,6 +118,65 @@ def _parse_numbered_findings(section: Optional[str]) -> list[tuple[int, str, Opt
             title, summary = body, None
         items.append((number, title, summary))
     return items
+
+
+_OTHER_MATTER_HEADING_RE = re.compile(r"^Other Matters?(?:\s*[:–—-].*)?$")
+
+
+_ABBREVIATED_HEADINGS = {
+    "Posting of ATC/TTC on Interconnection Paths":
+        "Posting of Available Transfer Capability (ATC)/Total Transfer Capability (TTC) on Interconnection Paths",
+    "Use of DNRs to Make Firm Off-System Sales":
+        "Use of Designated Network Resource (DNR) to Make Firm Off-System Sales",
+}
+
+
+def _heading_at(lines: list[str], i: int, headings: dict[str, str]) -> tuple[Optional[str], int]:
+    """The finding heading starting at lines[i] and how many lines it spans.
+
+    A long heading wraps onto a second or third line. Matching only the first line
+    lost every recommendation under it, so a wrapped heading must match in full.
+    """
+    folded = {heading.casefold(): heading for heading in headings}
+    line = lines[i].casefold()
+    for key, heading in folded.items():
+        if line.startswith(key):
+            return heading, 1
+    for span in (2, 3):
+        block = " ".join(lines[i : i + span]).casefold()
+        if len(lines) >= i + span and block in folded:
+            return folded[block], span
+    return None, 0
+
+
+_HEADING_STOPWORDS = {"and", "for", "the", "from", "with", "used", "use", "accounting", "reporting"}
+
+
+def _heading_words(text: str) -> set[str]:
+    expanded = re.sub(r"\bCWIP\b", "Construction Work Progress", text)
+    return {w[:6].casefold() for w in re.findall(r"[A-Za-z]{3,}", expanded)} - {w[:6] for w in _HEADING_STOPWORDS}
+
+
+def _reworded_heading(lines: list[str], i: int, last_number: int, titles: list[str]) -> tuple[Optional[str], int]:
+    """A heading FERC worded differently from the finding's title, and its line count.
+
+    "Accounting for Lobbying Expenses" can head the recommendations of "Accounting for
+    Lobbying Costs". It counts only when it is an unpunctuated line directly before the
+    next recommendation number and shares most of its words with one title.
+    """
+    for span in (1, 2, 3):
+        after = " ".join(lines[i + span : i + span + 2])
+        if not re.match(rf"(?:(?:DAA|Audit staff) recommends[^.]*:\s*)?{last_number + 1}\.\s*\S", after):
+            continue
+        block = " ".join(lines[i : i + span])
+        words = _heading_words(block)
+        if not words or not block[0].isupper() or re.search(r"[.;:,]$", block):
+            return None, 0
+        scored = sorted(((len(words & _heading_words(t)) / len(words), t) for t in titles), reverse=True)
+        if scored and scored[0][0] >= 0.5 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+            return scored[0][1], span
+        return None, 0
+    return None, 0
 
 
 def _parse_recommendations(
@@ -129,29 +205,63 @@ def _parse_recommendations(
     # recommendation index; the boundary must not bleed into the prior topic.
     if "Other Accounting Misclassifications" in finding_titles:
         headings.setdefault("Accounting Misclassifications", "Other Accounting Misclassifications")
-    for raw in section.splitlines():
-        line = raw.strip()
-        if not line:
+    # El Paso PA19-3 abbreviates two finding titles in its recommendation index (PDF p. 8).
+    for short, title in _ABBREVIATED_HEADINGS.items():
+        if title in finding_titles:
+            headings.setdefault(short, title)
+    lines = [line for raw in section.splitlines() if (line := raw.strip())]
+    # PyMuPDF puts a list number on its own line ("4." / "Refund the amounts…").
+    joined: list[str] = []
+    for line in lines:
+        if joined and re.fullmatch(r"\d{1,3}\.", joined[-1]):
+            joined[-1] += " " + line
+        else:
+            joined.append(line)
+    lines = joined
+    last_number = 0
+    restart_allowed = False
+    skip = 0
+    for i, line in enumerate(lines):
+        if skip:
+            skip -= 1
             continue
-        if line in ("Other Matter", "Other Matters"):
+        if _OTHER_MATTER_HEADING_RE.match(line):
             if current:
                 recs.append(current)
                 current = None
-            group = None
+            # "Other Matter – Use of Transmission Service Numbers" names its own topic.
+            topic = re.sub(r"^Other Matters?\s*[:–—-]?\s*", "", line)
+            group = headings.get(topic)
+            restart_allowed = True  # a report may number its suggestions from 1 again
             continue
-        is_numbered = re.match(r"^\d+\.\s", line)
-        title_match = next((title for heading, title in headings.items() if line.startswith(heading)), None)
-        if title_match and not is_numbered:
+        # A wrapped sentence can start a line with "923." or "2017.", so a number
+        # opens a recommendation only when it continues the report's own sequence.
+        m = re.match(r"^(\d+)\.\s*(?=\S)(.*)", line)
+        number = int(m.group(1)) if m else None
+        is_numbered = number is not None and (
+            number == last_number + 1 or (not recs and current is None) or (restart_allowed and number == 1)
+        )
+        if not is_numbered:
+            heading, used = _heading_at(lines, i, headings)
+            if heading is not None:
+                if current:
+                    recs.append(current)
+                    current = None
+                group = headings[heading]
+                skip = used - 1
+                continue
+            if current and re.search(r"[.!?][”\"’')]*$", current["text"]):
+                reworded, used = _reworded_heading(lines, i, last_number, finding_titles)
+                if reworded is not None:
+                    recs.append(current)
+                    current, group, skip = None, reworded, used - 1
+                    continue
+        if is_numbered:
             if current:
                 recs.append(current)
-                current = None
-            group = title_match
-            continue
-        m = re.match(r"^(\d+)\.\s+(.*)", line)
-        if m:
-            if current:
-                recs.append(current)
-            current = {"number": int(m.group(1)), "group": group, "text": m.group(2)}
+            current = {"number": number, "group": group, "text": m.group(2)}
+            last_number = number
+            restart_allowed = False
         elif current:
             current["text"] += " " + line
     if current:
@@ -193,6 +303,21 @@ def _toc_titles(full: str, start_re) -> list[str]:
     return [t.strip() for _n, t in _TOC_ITEM_RE.findall(block)]
 
 
+# A body summary is an excerpt. The marker shows a reader where the quotation stops.
+SUMMARY_LIMIT = 600
+CUT_MARKER = " […]"
+# The audited company's response is bound into the same PDF, after the report.
+_COMPANY_VOICE_RE = re.compile(r"\b(?:[Ww]e (?:believe|are|have|respectfully)|[Oo]ur (?:understanding|response|position))\b")
+
+
+def cut_quote(text: str, limit: int = SUMMARY_LIMIT) -> str:
+    """Shorten a quotation at a word boundary and mark the cut."""
+    text = text.strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip() + CUT_MARKER
+
+
 def _body_summary(full: str, title: str, docket_full: Optional[str]) -> Optional[str]:
     """Best-effort verbatim opening paragraph of a finding's body section."""
     pat = re.compile(r"\s+".join(re.escape(w) for w in title.split()))
@@ -202,6 +327,8 @@ def _body_summary(full: str, title: str, docket_full: Optional[str]) -> Optional
             continue  # mid-sentence mention/citation, not a heading -> skip
         if full[m.end(): m.end() + 60].count(".") >= 4:  # dotted TOC leader -> skip
             continue
+        if _COMPANY_VOICE_RE.search(full[m.end(): m.end() + 1200]):  # the company's reply, not FERC's text
+            continue
         best = m  # latest line-start, non-TOC occurrence = the body heading
     if best is None:
         return None
@@ -209,7 +336,7 @@ def _body_summary(full: str, title: str, docket_full: Optional[str]) -> Optional
     chunk = re.split(r"Pertinent Guidance|Recommendation|Background", chunk)[0]
     chunk = re.sub(r"\s+", " ", chunk).strip()
     chunk = re.sub(r"^[\s:.–—-]+", "", chunk)  # strip leading dash/colon
-    return chunk[:600].strip() or None
+    return cut_quote(chunk) or None
 
 
 # --- Zero-finding recovery (ADDITIVE: only runs when the primary path finds none) ---
@@ -390,7 +517,7 @@ def _body_section_specs(full: str) -> list[tuple[str, Optional[str], bool]]:
                 title = re.sub(r"^(?:\(cid:9\)|\t|\s)+", "", nl.group(1)).strip()
                 body = span[nl.end():]
         title = re.sub(r"\s+", " ", title).strip()
-        summary = re.sub(r"\s+", " ", re.split(r"Pertinent Guidance", body)[0]).strip()[:600] or None
+        summary = cut_quote(re.sub(r"\s+", " ", re.split(r"Pertinent Guidance", body)[0])) or None
         if 3 <= len(title) <= 140:
             specs.append((title, summary, False))
             expected += 1
@@ -461,7 +588,8 @@ def _pymupdf_full(entry: ListingEntry) -> Optional[str]:
 
 
 # eLibrary stamps every downloaded page with this footer; remove it before parsing.
-_ELIBRARY_STAMP_RE = re.compile(r"Document Accession #:\s*\S+\s+Filed Date:\s*\d{2}/\d{2}/\d{4}")
+_ELIBRARY_STAMP_RE = re.compile(
+    r"Document Accession #:\s*\S+\s+Filed D\s?ate:\s*\d{2}/\d{2}/\d{4}(?:\s*PDF/A non-compatible)?")
 
 
 def _summary_text(entry: ListingEntry, text: ReportText) -> str:
@@ -556,6 +684,11 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
         ],
         ["Summary of Other Matter", "Recommendations", "II. Background"],
     )
+    # Some reports list other matters inside the findings section, numbering on from
+    # the last finding. They are not noncompliance, so they are parsed separately.
+    es_other_block = None
+    if es_block and (split := re.search(r"(?m)^\s*(?:[A-Z]\.\s*)?Other Matters?:?\s*$", es_block)):
+        es_block, es_other_block = es_block[: split.start()], es_block[split.end() :]
     es_items = _parse_numbered_findings(es_block)
     stated_count = _stated_finding_count(full_raw)
     if es_items and (
@@ -573,7 +706,7 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
     if es_items:
         specs = [(t, s, False) for _n, t, s in es_items]
         om_block = _section(full, "Summary of Other Matter", ["Recommendations", "II. Background"])
-        specs += [(t, s, True) for _n, t, s in _parse_numbered_findings(om_block)]
+        specs += [(t, s, True) for _n, t, s in _parse_numbered_findings(om_block or es_other_block)]
     else:
         dk = meta["docket_full"]
         specs = [(t, _body_summary(full_raw, t, dk), False) for t in _toc_titles(full_raw, _TOC_FR_RE)]
@@ -604,6 +737,10 @@ def structure_report(entry: ListingEntry, text: ReportText) -> AuditReport:
 
     titles = [t for t, _s, _o in specs]
     parsed_recs = _parse_recommendations(_recommendations_section(full), titles)
+    unplaced = [r["number"] for r in parsed_recs if r["group"] not in titles]
+    if unplaced:
+        # Never lose these silently: they are staff recommendations the source states.
+        logger.warning("%s: recommendations %s match no finding heading; review before publishing", entry.id, unplaced)
 
     findings: list[Finding] = []
     for idx, (title, summary, is_other) in enumerate(specs, 1):

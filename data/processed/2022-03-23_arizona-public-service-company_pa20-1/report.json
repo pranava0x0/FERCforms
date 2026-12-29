@@ -45,12 +45,15 @@
           "text": "Provide training to transmission operators on the new policies, processes, and procedures.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Non-Firm Redirect Service Requests",
-      "summary": "APS transmission staff improperly directed existing long-term firm Point-to-Point (PTP) customers to execute a short-term transmission service agreement when requesting non-firm redirect service. This process was implemented because an OASIS configuration error prevented existing long-term firm PTP customers from requesting non-firm redirect service on APS’s OASIS and, instead, required customers to manually request redirect service. Not only was the process involving these short-term agreements inconsistent with APS’s OATT, the process also improperly enabled customers to manually select a higher priority for this redirect service request than they otherwise should have received. D. List of",
+      "summary": "APS transmission staff improperly directed existing long-term firm Point-to-Point (PTP) customers to execute a short-term transmission service agreement when requesting non-firm redirect service. This process was implemented because an OASIS configuration error prevented existing long-term firm PTP customers from requesting non-firm redirect service on APS’s OASIS and, instead, required customers to manually request redirect service. Not only was the process involving these short-term agreements inconsistent with APS’s OATT, the process also improperly enabled customers to manually select a higher priority for this redirect service request than they otherwise should have received.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -65,10 +68,13 @@
         },
         {
           "number": 5,
-          "text": "Provide training to transmission personnel regarding the updated policies and procedures. E.",
+          "text": "Provide training to transmission personnel regarding the updated policies and procedures.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

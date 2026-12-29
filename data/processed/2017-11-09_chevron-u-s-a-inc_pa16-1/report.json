@@ -31,14 +31,20 @@
       "title": "Price Index Reporting",
       "summary": "CUSA excluded 27 reportable transactions from its price index reporting submissions during the audit period. The exclusion was an error due to misidentification of reportable and nonreportable transactions.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Form 552 Reporting",
-      "summary": "CUSA improperly reported four transactions on its 2014 Form 552 filing. Also, CUSA improperly applied a reporting threshold used to exclude individual transactions from Form 552 reporting when the volume of the transaction was smaller than 0.05 TBtu per year (or 137 MMBtu per day). E. Summary of",
+      "summary": "CUSA improperly reported four transactions on its 2014 Form 552 filing. Also, CUSA improperly applied a reporting threshold used to exclude individual transactions from Form 552 reporting when the volume of the transaction was smaller than 0.05 TBtu per year (or 137 MMBtu per day).",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

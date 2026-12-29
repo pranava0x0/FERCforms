@@ -27,7 +27,7 @@
     "2",
     "501-G"
   ],
-  "finding_count": 14,
+  "finding_count": 12,
   "findings": [
     {
       "index": 1,
@@ -47,9 +47,20 @@
         },
         {
           "number": 3,
-          "text": "Make an informational posting on Gulf South’s Electronic Bulletin Board notifying customers of all reservation charge crediting errors, during the audit period to the present. Allowance For Funds Used During Construction",
+          "text": "Make an informational posting on Gulf South’s Electronic Bulletin Board notifying customers of all reservation charge crediting errors, during the audit period to the present.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 2,
+      "title": "Allowance for Funds Used During Construction",
+      "summary": "Gulf South did not include the cost rates and balances associated with short-term debt borrowings from its cash management program in the computation of its maximum allowance for funds used during construction (AFUDC) rate. Instead, Gulf South included only the cost rates and balances for the long- term debt and equity components, which resulted in Gulf South applying AFUDC rates that exceeded the Commission’s maximum allowable rate by approximately 7.43 percent and 9.25 percent in 2019 and 2020, respectively. As a result, Gulf South over accrued the AFUDC on capital projects by approximately $12.4 million in these two years. Although the over-accrual only pertained to these two years, Gulf South confirmed that it has not considered internal short-term debt borrowings in its AFUDC rate calculations since the inception of its cash management program.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 4,
           "text": "Strengthen accounting procedures to ensure Gulf South properly includes all short-term debt in the determination of the maximum AFUDC rate as prescribed in Order Nos. 561 and 561-A and Gas Plant Instruction No. 3(17) (GPI No. 3(17)). This pertains to all outstanding short-term debt secured through an external third-party bank or other financial institution and through internal funding sources, such as borrowings through a cash management arrangement or direct loan from any affiliate or subsidiary company.",
@@ -75,14 +86,7 @@
           "text": "Restate and footnote the comparative year balances reported in the current year FERC Form No. 2, including all schedules affected, to reflect and disclose that these revisions have been made. Consult with DAA in developing an appropriate footnote disclosure to ensure the necessary transparency of the impacts on all years affected.",
           "source_page": null
         }
-      ]
-    },
-    {
-      "index": 2,
-      "title": "Allowance for Funds Used During Construction",
-      "summary": "Gulf South did not include the cost rates and balances associated with short-term debt borrowings from its cash management program in the computation of its maximum allowance for funds used during construction (AFUDC) rate. Instead, Gulf South included only the cost rates and balances for the long- term debt and equity components, which resulted in Gulf South applying AFUDC rates that exceeded the Commission’s maximum allowable rate by approximately 7.43 percent and 9.25 percent in 2019 and 2020, respectively. As a result, Gulf South over accrued the AFUDC on capital projects by approximately $12.4 million in these two years. Although the over-accrual only pertained to these two years, Gulf South confirmed that it has not considered internal short-term debt borrowings in its AFUDC rate calculations since the inception of its cash management program.",
-      "is_other_matter": false,
-      "recommendations": [],
+      ],
       "amount_usd": 12400000.0,
       "amount_usd_quote": "As a result, Gulf South over accrued the AFUDC on capital projects by approximately $12.4 million in these two years.",
       "amount_usd_page": 7
@@ -108,7 +112,10 @@
           "text": "Reclassify all PS&I for the current year from operating expense accounts to Account 183.2 and continue accounting for PS&I in this manner prospectively. Provide a journal entry that supports that the corrected accounting entry has been made to DAA within 30 days from the issuance of this report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -133,12 +140,7 @@
         },
         {
           "number": 15,
-          "text": "Perform further analysis of the management fees that Gulf South considered to be outside services for the audit period (i.e., the remaining expenses of approximately $5 million (2019) and $4.5 million (2020) that Gulf South recorded in Account 923). Specifically, the review should identify any other expenses that should be recorded in a nonoperating expense account, rather than treated as an operating expense in Account",
-          "source_page": null
-        },
-        {
-          "number": 923,
-          "text": "Further, identify any operating expenses that do not relate to outside services and are more appropriately recorded in an account other than Account 923, based on the Commission’s accounting instructions within the USofA. Provide the results of the analysis along with any correcting entries made within 90 days of the issuance of the audit report.",
+          "text": "Perform further analysis of the management fees that Gulf South considered to be outside services for the audit period (i.e., the remaining expenses of approximately $5 million (2019) and $4.5 million (2020) that Gulf South recorded in Account 923). Specifically, the review should identify any other expenses that should be recorded in a nonoperating expense account, rather than treated as an operating expense in Account 923. Further, identify any operating expenses that do not relate to outside services and are more appropriately recorded in an account other than Account 923, based on the Commission’s accounting instructions within the USofA. Provide the results of the analysis along with any correcting entries made within 90 days of the issuance of the audit report.",
           "source_page": null
         },
         {
@@ -153,7 +155,7 @@
         }
       ],
       "amount_usd": 5000000.0,
-      "amount_usd_quote": ", the remaining expenses of approximately $5 million (2019) and $4.5 million (2020) that Gulf South recorded in Account 923).",
+      "amount_usd_quote": "Perform further analysis of the management fees that Gulf South considered to be outside services for the audit period (i.e., the remaining expenses of approximately $5 million (2019) and $4.5 million (2020) that Gulf South recorded in Account 923).",
       "amount_usd_page": 12
     },
     {
@@ -187,7 +189,10 @@
           "text": "Restate and footnote the comparative year balances reported in the current year FERC Form No. 2, including all schedules affected, to reflect and disclose that these revisions have been made.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
@@ -225,7 +230,10 @@
           "text": "Restate and footnote the comparative year balances reported in the current year FERC Form No. 2, including all schedules affected, to reflect and disclose that these revisions have been made.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -258,7 +266,10 @@
           "text": "Restate and footnote the comparative year balances reported in the current year FERC Form No. 2, including all schedules affected, to reflect and disclose that these revisions have been made.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 8,
@@ -291,7 +302,10 @@
           "text": "Restate and footnote the comparative year balances reported in the current year FERC Form No. 2, including all schedules affected, to reflect and disclose that these revisions have been made.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 9,
@@ -314,7 +328,10 @@
           "text": "Make any necessary accounting adjustments to reflect compliance with the Commission’s accounting requirements for recognition of lease expenses on the income statement and ROU assets and liabilities on the balance sheet. Provide a copy of the accounting adjustments made to DAA for review within 90 days from the issuance of this report, or the issuance of any formal approval from the Chief Accountant requested within 90 days from the issuance of this report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 10,
@@ -324,12 +341,7 @@
       "recommendations": [
         {
           "number": 42,
-          "text": "Revise policies and procedures to ensure that Gulf South consistently maintains and applies its written property units listing pursuant to GPI No.",
-          "source_page": null
-        },
-        {
-          "number": 10,
-          "text": "Those revised policies and procedures should identify the replacement of engines at compressor stations as retirement units to align with Gulf South’s retirement unit manual or should amend the manual so that engines are no longer considered a retirement unit.",
+          "text": "Revise policies and procedures to ensure that Gulf South consistently maintains and applies its written property units listing pursuant to GPI No. 10. Those revised policies and procedures should identify the replacement of engines at compressor stations as retirement units to align with Gulf South’s retirement unit manual or should amend the manual so that engines are no longer considered a retirement unit.",
           "source_page": null
         },
         {
@@ -347,7 +359,10 @@
           "text": "If necessary following updating of the retirement unit manual, make adjusting entries to reflect the appropriate accounting treatment for the replacement of engines at compressor stations. Provide a copy of the accounting adjustments made to DAA for review within 90 days from the issuance of this report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 11,
@@ -375,12 +390,15 @@
           "text": "Evaluate the Mineola, Longview, Sterlington, and Opelousas Compressor Stations to determine the appropriate accounting treatment as future use property or nonutility property. This evaluation should also include other compressor stations that are in the process of abandonment or not used in gas operations and in a reserve status pending future needs. Submit the results of this evaluation and any correcting entries associated with each property to reclassify the costs of the compressor station to DAA within 90 days from the issuance of this report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 12,
       "title": "FERC Form No. 2 Reporting",
-      "summary": "Gulf South did not report complete and accurate information on certain supporting schedules of its FERC Form No. 2 reports. These reporting deficiencies reduced the overall accuracy and usefulness of the information in the FERC Form No. 2. D. Other Matters Audit staff identified one other matter, which is summarized below. Section V of this report contains a detailed discussion of this other matter.",
+      "summary": "Gulf South did not report complete and accurate information on certain supporting schedules of its FERC Form No. 2 reports. These reporting deficiencies reduced the overall accuracy and usefulness of the information in the FERC Form No. 2.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -395,24 +413,33 @@
         },
         {
           "number": 52,
-          "text": "Review the reporting deficiencies with relevant staff to ensure they include, on a prospective basis, complete and accurate information in the FERC Form No. 2 reports that are filed by Gulf South with the Commission. F.",
+          "text": "Review the reporting deficiencies with relevant staff to ensure they include, on a prospective basis, complete and accurate information in the FERC Form No. 2 reports that are filed by Gulf South with the Commission.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 13,
       "title": "Commission Accounting Filings",
       "summary": "Gulf South requested and received Commission approval to abandon by sale or acquisition certain properties in three certificated project (CP) proceedings during the audit period. Gulf South filed proposed journal entries for the sale and acquisition of these properties within six months of the date each transaction was consummated, as instructed by the Commission. However, for the transaction involving a merger of two existing affiliated companies, Gulf South combined the account balances of these companies without receiving acknowledgement of approval from the Commission. Besides the merger transaction, Gulf South filed the proposed accounting entries for two other abandonment transactions in the CP docketed proceedings, rather than in an accounting (AC) docketed proceeding.",
-      "is_other_matter": false,
-      "recommendations": []
+      "is_other_matter": true,
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 14,
       "title": "Unauthorized Gas Deliveries",
-      "summary": "Some customers took gas off Gulf South’s pipeline system without making a nomination or providing any other notification to Gulf South. This occurred on multiple occasions with customers that contracted for firm and interruptible transportation service for gas used at their Liquified Natural Gas (LNG) and power generating plants. As provided in Gulf South’s Tariff, these customers could have contracted for NNS and Alternative No Notice Service (NNS-A), as these transportation services do not require a nomination. However, Gulf South indicated that these customers did not contract for NNS or NNS-A. Accordingly, Gulf South should consider modifying its tariff to incorporate procedures that clarify this operational practice, offer additional transportation services, or require customers to contract for existing tariff services. Effectuating one or more of these options will provide the same flexibility to all similarly situated customers to meet their operational needs. E.",
-      "is_other_matter": false,
-      "recommendations": []
+      "summary": "Some customers took gas off Gulf South’s pipeline system without making a nomination or providing any other notification to Gulf South. This occurred on multiple occasions with customers that contracted for firm and interruptible transportation service for gas used at their Liquified Natural Gas (LNG) and power generating plants. As provided in Gulf South’s Tariff, these customers could have contracted for NNS and Alternative No Notice Service (NNS-A), as these transportation services do not require a nomination. However, Gulf South indicated that these customers did not contract for NNS or NNS-A. Accordingly, Gulf South should consider modifying its tariff to incorporate procedures that clarify this operational practice, offer additional transportation services, or require customers to contract for existing tariff services. Effectuating one or more of these options will provide the same flexibility to all similarly situated customers to meet their operational needs.",
+      "is_other_matter": true,
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

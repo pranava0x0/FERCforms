@@ -62,9 +62,20 @@
         },
         {
           "number": 6,
-          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations. Remeasurement of Accumulated Deferred Income Taxes Resulting from the Tax Cuts and Jobs Act",
+          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 2,
+      "title": "Remeasurement of Accumulated Deferred Income Taxes Resulting from the Tax Cuts and Jobs Act of 2017",
+      "summary": "AMS overstated its accumulated deferred income tax (ADIT) balance on its books when it made adjustments in response to the Tax Cuts and Jobs Act of 2017 (TCJA). AMS could not provide documentation to support an expense totaling $1,197,220 that was included as part of the remeasurement of its ADIT. This unsupported cost was allocated to the Ameren public utilities and incorrectly included in an account that is a wholesale transmission formula rate input. This led the Ameren public utilities to overstate their wholesale transmission revenue requirements and overcharge wholesale transmission customers.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 7,
           "text": "Strengthen policies, procedures, and controls to maintain and retain documentation to support ADIT amounts consistent with Commission record retention requirements.",
@@ -87,9 +98,20 @@
         },
         {
           "number": 11,
-          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations. Accounting for Service Company’s Depreciation, Amortization, Taxes, and Interest Expenses",
+          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": 1197220.0,
+      "amount_usd_quote": "AMS could not provide documentation to support an expense totaling $1,197,220 that was included as part of the remeasurement of its ADIT.",
+      "amount_usd_page": 7
+    },
+    {
+      "index": 3,
+      "title": "Accounting for Service Company’s Depreciation, Amortization, Taxes, and Interest Expenses",
+      "summary": "The Ameren public utilities improperly accounted for AMS’s allocated depreciation, amortization, tax, and interest expenses in Account 923, Outside Services Employed, instead of Account 930.2, Miscellaneous General Expenses. As a result, the Ameren public utilities overstated Account 923 and understated Account 930.2. This improper accounting had no impact on the Ameren public utilities’ wholesale transmission revenue requirements.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 12,
           "text": "Revise policies and procedures to ensure that the Ameren public utilities properly account for depreciation, amortization, tax, and interest expenses allocated from AMS in Account 930.2.",
@@ -100,24 +122,10 @@
           "text": "Train relevant staff on the revised policies and procedures for properly accounting for depreciation, amortization, tax, and interest expenses allocated from AMS, and provide periodic training in this area, as needed.",
           "source_page": null
         }
-      ]
-    },
-    {
-      "index": 2,
-      "title": "Remeasurement of Accumulated Deferred Income Taxes Resulting from the Tax Cuts and Jobs Act of 2017",
-      "summary": "AMS overstated its accumulated deferred income tax (ADIT) balance on its books when it made adjustments in response to the Tax Cuts and Jobs Act of 2017 (TCJA). AMS could not provide documentation to support an expense totaling $1,197,220 that was included as part of the remeasurement of its ADIT. This unsupported cost was allocated to the Ameren public utilities and incorrectly included in an account that is a wholesale transmission formula rate input. This led the Ameren public utilities to overstate their wholesale transmission revenue requirements and overcharge wholesale transmission customers.",
-      "is_other_matter": false,
-      "recommendations": [],
-      "amount_usd": 1197220.0,
-      "amount_usd_quote": "AMS could not provide documentation to support an expense totaling $1,197,220 that was included as part of the remeasurement of its ADIT.",
-      "amount_usd_page": 7
-    },
-    {
-      "index": 3,
-      "title": "Accounting for Service Company’s Depreciation, Amortization, Taxes, and Interest Expenses",
-      "summary": "The Ameren public utilities improperly accounted for AMS’s allocated depreciation, amortization, tax, and interest expenses in Account 923, Outside Services Employed, instead of Account 930.2, Miscellaneous General Expenses. As a result, the Ameren public utilities overstated Account 923 and understated Account 930.2. This improper accounting had no impact on the Ameren public utilities’ wholesale transmission revenue requirements.",
-      "is_other_matter": false,
-      "recommendations": []
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -155,7 +163,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
@@ -193,7 +204,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
@@ -246,7 +260,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -289,7 +306,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, if applicable, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 8,
@@ -312,12 +332,15 @@
           "text": "Train relevant staff on the revised policies, procedures, and controls and provide periodic training in this area, as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 9,
       "title": "Reporting of Premature Loss of Records",
-      "summary": "Ameren did not notify the Commission as required when the company discovered certain records were prematurely destroyed or lost. D. List of",
+      "summary": "Ameren did not notify the Commission as required when the company discovered certain records were prematurely destroyed or lost.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -332,10 +355,13 @@
         },
         {
           "number": 47,
-          "text": "Submit a filing to the Commission, within 60 days of issuance of this audit report, for the records that were prematurely destroyed or lost. E. Implementation of Recommendations Audit staff further recommends that Ameren submit the following: • A plan for implementing the recommendations within 30 days after this audit report is issued; • Quarterly reports describing progress in completing each corrective action recommended. Quarterly nonpublic submissions should be made no later than 30 days after the end of each calendar quarter, beginning with the first quarter after this audit report is issued, and continuing each quarter until all recommended corrective actions are completed; and • Copies of written policies and procedures developed in response to the recommendations. These documents should be submitted in the first quarterly filing after the development of a written policy or procedures.",
+          "text": "Submit a filing to the Commission, within 60 days of issuance of this audit report, for the records that were prematurely destroyed or lost.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

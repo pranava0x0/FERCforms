@@ -33,21 +33,30 @@
       "title": "Consolidated Method of Accounting",
       "summary": "Colonial improperly reported its investment in Colonial Pipeline Company of Pennsylvania, CP Dogwood LLC, and Energy Logistics Solutions LLC under the consolidated method of accounting instead of using the equity method of accounting, as required by the Commission. By consolidating, Colonial’s financial statements did not appropriately reflect its investments in subsidiary companies.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Accounting for Interest During Construction",
       "summary": "Colonial incorrectly accounted for interest during construction in Account 166, Other Property, instead of recording the interest in the carrier property Accounts 153-161, which are the accounts used to record the related property costs. While this accounting affected the accuracy of the balances in these specific accounts, it did not affect total carrier property since Account 166 and Accounts 153-161 were used to derive the balance in Account 30, Carrier Property.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Accounting for Nonoperating Expenses",
-      "summary": "Colonial improperly recorded amounts for donations, charitable contributions, fines and penalties, and lobbying activities as operating expenses in Accounts 390, Other Expenses, 580, Pipeline Taxes, and 590, Other Expenses. Colonial should have recorded these activities in Account 660, Miscellaneous Income Charges, as these activities are nonoperating in nature. Recording these activities as operating expenses increased amounts that factored into its annual cost of service schedule on page 700 of the Form 6, which provides stakeholders a gauge of Colonial’s cost of service. However, since Colo",
+      "summary": "Colonial improperly recorded amounts for donations, charitable contributions, fines and penalties, and lobbying activities as operating expenses in Accounts 390, Other Expenses, 580, Pipeline Taxes, and 590, Other Expenses. Colonial should have recorded these activities in Account 660, Miscellaneous Income Charges, as these activities are nonoperating in nature. Recording these activities as operating expenses increased amounts that factored into its annual cost of service schedule on page 700 of the Form 6, which provides stakeholders a gauge of Colonial’s cost of service. However, since […]",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -65,7 +74,10 @@
           "text": "Record expense amounts paid to DOT for user fees in Account 590, Other Expenses, rather than Account 580, Pipeline Taxes, prospectively.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
@@ -85,7 +97,7 @@
         },
         {
           "number": 14,
-          "text": "Restate 2013 page 700 with the corrected amounts in the 2014 Form 6. E.",
+          "text": "Restate 2013 page 700 with the corrected amounts in the 2014 Form 6.",
           "source_page": null
         }
       ],
