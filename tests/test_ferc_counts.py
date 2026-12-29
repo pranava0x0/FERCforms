@@ -63,3 +63,10 @@ def test_remedy_shares_leave_out_findings_without_captured_recommendations() -> 
     top = patterns.remedies[0]
     share = round(100 * top.findings / patterns.findings_with_recommendations)
     assert f"| {top.label} | {top.findings} | {share}% |" in render_markdown(patterns)
+
+
+def test_yearly_report_wording_fills_only_findings_without_their_own() -> None:
+    details = json.loads((config.SITE_DATA_DIR / "findings_ferc_audit.json").read_text(encoding="utf-8"))
+    filled = [f for r in details.values() for f in r["findings"] if f.get("yearly_report")]
+    assert len(filled) == len(ferc_counts.load_stated().finding_descriptions)
+    assert all(not f["summary"] and f["yearly_report"]["source"]["pdf_page"] for f in filled)

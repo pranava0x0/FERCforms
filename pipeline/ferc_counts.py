@@ -66,6 +66,16 @@ class GroupCount(_Strict):
     note: str
 
 
+class FindingDescription(_Strict):
+    """How a yearly report describes one finding, for findings whose own text is not held."""
+
+    fy: int
+    docket: str
+    finding: int = Field(ge=1)
+    printed_page: int = Field(ge=1)
+    quote: str
+
+
 class NewIssuance(_Strict):
     docket: str
     company: str
@@ -82,6 +92,7 @@ class StatedCounts(_Strict):
     audits: list[StatedCount]
     group_counts: list[GroupCount]
     issued_since_last_report: list[NewIssuance]
+    finding_descriptions: list[FindingDescription] = []
 
 
 def load_stated(path: Path = STATED_PATH) -> StatedCounts:
@@ -110,6 +121,9 @@ def stated_by_docket(stated: StatedCounts) -> dict[str, dict[str, Any]]:
             "findings": audit.findings, "other_matters": audit.other_matters or 0,
             "recommendations": audit.recommendations, "shared_by": [],
             "source": _source(stated, audit.fy, audit.printed_page)}
+    for item in stated.finding_descriptions:
+        out[item.docket].setdefault("descriptions", {})[item.finding] = {
+            "quote": item.quote, "source": _source(stated, item.fy, item.printed_page)}
     for group in stated.group_counts:
         for docket in group.dockets:
             out[docket] = {

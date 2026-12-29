@@ -1147,6 +1147,12 @@ function findingNode(f, reportId, report) {
   ]);
   const parts = [head];
   if (f.summary) parts.push(el("p", { class: "finding-summary", text: f.summary }));
+  // The report's own wording is not held; FERC's yearly report describes the finding.
+  if (!f.summary && f.yearly_report) parts.push(el("p", { class: "finding-summary" }, [
+    `“${f.yearly_report.quote}” `,
+    el("a", { class: "capture-note-link", href: f.yearly_report.source.url, target: "_blank", rel: "noopener",
+      text: `${f.yearly_report.source.title}, PDF p. ${f.yearly_report.source.pdf_page} ↗` }),
+  ]));
   const amount = fmtAmount(f.amount_usd);
   if (f.cost_to_customers || amount || (f.themes && f.themes.length)) {
     const tags = [];
