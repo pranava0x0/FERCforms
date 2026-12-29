@@ -56,12 +56,12 @@ const COLLECTIONS = [
    first expand. Mirrors pipeline/build.py CARD_FIELDS (a Python test asserts the
    two lists stay in sync).
 
-   Index entries also carry build.py's DERIVED_INDEX_FIELDS — `rec_count` and
-   `amount_max`, rolled up from the findings at bake time — which is why the sort
-   and the ledger can show recs/$ without fetching a body. Don't add those two
-   here: merge_split() strips exactly the derived fields to reverse the split, and
-   the build-parity test pins that. Anything outside this list AND those two reads
-   undefined until the detail file has loaded. */
+   Index entries also carry build.py's DERIVED_INDEX_FIELDS (`rec_count`,
+   `amount_max`, `recs_stated` and others), set at bake time, which is why the sort
+   and the ledger can show recs/$ without fetching a body. Don't add those here:
+   merge_split() strips exactly the derived fields to reverse the split, and the
+   build-parity test pins that. Anything outside both lists reads undefined until
+   the detail file has loaded. */
 const CARD_FIELDS = [
   "id",
   "collection",
@@ -1347,7 +1347,14 @@ function threadNode(r, detail) {
   const findings = (detail.findings || []).length
     ? el("div", {}, detail.findings.map((f) => findingNode(f, r.id, {...r, ...detail})))
     : el("div", { class: "no-findings" }, [
-        r.structured === false
+        detail.ferc_stated?.findings === 0
+          ? el("p", {}, [
+              el("strong", { text: "FERC made no findings. " }),
+              "The ",
+              el("a", { href: detail.ferc_stated.source.url, target: "_blank", rel: "noopener", text: detail.ferc_stated.source.title }),
+              ` (PDF p. ${detail.ferc_stated.source.pdf_page}) says this audit found no noncompliance.`,
+            ])
+          : r.structured === false
           ? el("p", {}, [
               el("strong", { text: "Listed for reference. " }),
               "This document is captured with its source for the pattern library; in this build it isn’t machine-parsed into individual findings — read the full report via the link below.",
@@ -1396,7 +1403,7 @@ function threadNode(r, detail) {
     reportIssueLink(r),
   ]);
 
-  return el("div", { class: "thread" }, [footer, findings, topicNodes, root, moreOnCompanyRow(r)]);
+  return el("div", { class: "thread" }, [footer, statedCountNote(r, detail), findings, topicNodes, root, moreOnCompanyRow(r)]);
 }
 
 /* Fill a card's thread on first expand. The detail file is usually already warm
@@ -1467,6 +1474,31 @@ function searchMatchLine(r) {
   return null;
 }
 
+const STATED_TIP = "Held here, out of the number FERC states in its yearly Report on Enforcement";
+
+/* FERC prints how many findings and recommendations each audit made. When this
+   library holds fewer, the thread says so before the findings and links the page. */
+function statedCountNote(r, detail) {
+  const s = detail.ferc_stated;
+  if (!s) return null;
+  const held = `${r.finding_count} finding${r.finding_count === 1 ? "" : "s"} and ${r.rec_count} recommendation${r.rec_count === 1 ? "" : "s"}`;
+  const shared = (s.shared_by || []).length;
+  const short = shared ? r.rec_count === 0 : s.findings > r.finding_count || s.recommendations > r.rec_count;
+  if (!short) return null;
+  const total = `${s.findings} finding${s.findings === 1 ? "" : "s"} and ${s.recommendations} recommendation${s.recommendations === 1 ? "" : "s"}`;
+  return el("div", { class: "capture-note" }, [
+    el("p", {}, [
+      el("strong", { text: "Partly captured. " }),
+      shared
+        ? `FERC counts ${total} across ${shared} related audits (${s.shared_by.join(", ")}). This page holds ${held} for this one. `
+        : `FERC counts ${total} in this audit. This page holds ${held}. `,
+      "Read the full report on eLibrary for the rest.",
+    ]),
+    el("a", { class: "capture-note-link", href: s.source.url, target: "_blank", rel: "noopener",
+      text: `${s.source.title}, PDF p. ${s.source.pdf_page} ↗` }),
+  ]);
+}
+
 function cardNode(r) {
   const card = el("details", { class: "card", id: cardDomId(r.id) });
   if (r.cost_to_customers) card.classList.add("has-cost"); // A2 — amber edge tick
@@ -1481,8 +1513,13 @@ function cardNode(r) {
 
   // Status pill: real findings → count; metadata-only legal doc → "read source";
   // otherwise a genuinely finding-free audit.
-  const statusPill = r.finding_count > 0
+  const findingsShort = r.findings_stated > r.finding_count;
+  const statusPill = findingsShort
+    ? el("span", { class: "pill muted", title: STATED_TIP, text: `${r.finding_count} of ${r.findings_stated} findings` })
+    : r.finding_count > 0
     ? el("span", { class: "pill solid", text: `${r.finding_count} finding${r.finding_count === 1 ? "" : "s"}` })
+    : r.findings_stated === 0
+      ? el("span", { class: "pill muted", title: STATED_TIP, text: "FERC made no findings" })
     : r.structured === false
       ? el("span", { class: "pill muted", text: "Listed for reference" })
       : el("span", { class: "pill muted", text: "No findings extracted" });
@@ -1490,7 +1527,10 @@ function cardNode(r) {
   // F2 — a "0 recs" pill reads as "auditors made no recommendations", which is
   // false for essentially every FERC audit; it really means recs weren't parsed.
   // Render the pill only when recommendations were actually extracted.
-  const recPill = r.rec_count > 0
+  // Where FERC states its own count and more were made than are held, say both.
+  const recPill = r.recs_stated > r.rec_count
+    ? el("span", { class: "pill muted", title: STATED_TIP, text: `${r.rec_count} of ${r.recs_stated} recs` })
+    : r.rec_count > 0
     ? el("span", { class: "pill outline", text: `${r.rec_count} rec${r.rec_count === 1 ? "" : "s"}` })
     : null;
 
@@ -1616,7 +1656,10 @@ const LEDGER_COLUMNS = [
     ]),
   },
   // F2 again: no recs parsed is not "0 recommendations" — show a dash, not a zero.
-  { key: "recs", label: "Recs", numeric: true, cell: (r) => el("td", { class: "lg-num", text: r.rec_count > 0 ? String(r.rec_count) : "—" }) },
+  { key: "recs", label: "Recs", numeric: true, cell: (r) => r.recs_stated > r.rec_count
+    // "19+" keeps the column's width; the title gives FERC's full count.
+    ? el("td", { class: "lg-num", title: `${r.rec_count} of ${r.recs_stated}. ${STATED_TIP}`, text: r.rec_count > 0 ? `${r.rec_count}+` : "—" })
+    : el("td", { class: "lg-num", text: r.rec_count > 0 ? String(r.rec_count) : "—" }) },
   {
     // cellClass is load-bearing, not decoration (bot-caught, 2026-08-10):
     // without it the "$" header only gets the "lg-num" class from `numeric`,

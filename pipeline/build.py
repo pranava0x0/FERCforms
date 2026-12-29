@@ -25,7 +25,7 @@ from datetime import date
 from pathlib import Path
 
 from pipeline.publication import add_publication_args, publishable_reports
-from pipeline import config, llmstxt
+from pipeline import config, ferc_counts, llmstxt
 from pipeline.evidence import load_evidence
 from pipeline.models import AuditReport, DocumentEvidence
 from pipeline.patterns import (
@@ -78,7 +78,8 @@ CARD_FIELDS: list[str] = [
 # Rollups the index carries so the stream can show a recommendation pill and a
 # report-level $ pill (and sort by them) without fetching finding bodies. Derived
 # from findings at bake time, so merge_split drops them to reverse the split.
-DERIVED_INDEX_FIELDS: tuple[str, ...] = ("rec_count", "amount_max", "evidence_themes", "finding_theme_counts", "source_url")
+DERIVED_INDEX_FIELDS: tuple[str, ...] = ("rec_count", "amount_max", "evidence_themes", "finding_theme_counts", "source_url",
+                                       "findings_stated", "recs_stated")
 
 
 def _write_json(path: Path, payload) -> None:
@@ -119,6 +120,11 @@ def split_reports(report_dicts: list[dict]) -> tuple[list[dict], dict[str, dict]
         # file list is browser-facing; other collections expose the document URL.
         entry["source_url"] = (r.get("source_page_url") if r.get("jurisdiction") == "FERC"
                                else r.get("pdf_download_url") or r.get("source_page_url"))
+        # FERC's own counts for this audit, so a card can say "0 of 43 recs". One count
+        # shared by several audits is explained in the detail instead.
+        stated = r.get("ferc_stated") or {}
+        entry["findings_stated"] = None if stated.get("shared_by") else stated.get("findings")
+        entry["recs_stated"] = None if stated.get("shared_by") else stated.get("recommendations")
         index.append(entry)
         details.setdefault(r["collection"], {})[r["id"]] = {
             k: v for k, v in r.items() if k not in CARD_FIELDS
@@ -137,7 +143,8 @@ def merge_split(index: list[dict], details: dict[str, dict]) -> list[dict]:
     return out
 
 
-def bake_report_dicts(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] | None = None) -> list[dict]:
+def bake_report_dicts(reports: list[AuditReport], evidence: dict[str, DocumentEvidence] | None = None,
+                      stated: dict[str, dict] | None = None) -> list[dict]:
     """Per-report site dicts: model fields plus derived taxonomy tags.
 
     Every finding is tagged with its `themes` (keyword rules stay single-source in
@@ -161,6 +168,8 @@ def bake_report_dicts(reports: list[AuditReport], evidence: dict[str, DocumentEv
             sidecar = evidence[r.id]
             d["topic_evidence"] = json.loads(sidecar.model_dump_json())
             report_themes.update(e.theme for e in sidecar.excerpts)
+        if r.collection == "ferc_audit" and r.docket in (stated or {}):
+            d["ferc_stated"] = stated[r.docket]
         d["themes"] = sorted(report_themes)
         # The ratepayer-harm flag stays finding-derived only — a descriptor tag
         # (e.g. an affiliate-audit doc_type) must never set the harm badge.
@@ -221,7 +230,8 @@ def main() -> None:
     case_index = bake_caseprep(args.out, reports)
     from pipeline.large_load import bake as bake_large_load
     bake_large_load(args.out, case_index)
-    report_dicts = bake_report_dicts(reports, evidence)
+    stated = ferc_counts.load_stated()
+    report_dicts = bake_report_dicts(reports, evidence, ferc_counts.stated_by_docket(stated))
     from pipeline.transmission import bake as bake_transmission
     bake_transmission(args.out, report_dicts)
     _write_json(args.out / "topic_evidence.json", {k: json.loads(v.model_dump_json()) for k, v in evidence.items()})
@@ -255,6 +265,9 @@ def main() -> None:
 
     listing = json.loads(config.LISTING_PATH.read_text(encoding="utf-8")) if config.LISTING_PATH.exists() else []
     meta = build_meta(reports, listing)
+    meta["ferc_audits_partly_captured"] = len(ferc_counts.gaps(reports, stated))
+    meta["ferc_audits_not_held"] = ferc_counts.not_held(
+        stated, {r.docket for r in reports if r.collection == "ferc_audit" and r.docket})
     _write_json(args.out / "meta.json", meta)
 
     # LLM-friendly entry points (llms.txt + llms-full.txt) at the site root.

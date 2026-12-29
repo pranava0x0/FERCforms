@@ -1085,6 +1085,19 @@ a:hover { color: var(--accent-hover); }
 }
 .no-findings p { margin: 0; }
 .no-findings strong { color: var(--text); }
+/* FERC's own count is higher than what is held here. */
+.capture-note {
+  margin: 14px 0 0;
+  padding: 12px 14px 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--status-finding);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.capture-note p { margin: 0; color: var(--text); }
+.capture-note-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Empty state ---------- */
 .empty-state {
