@@ -34,14 +34,20 @@
       "title": "Posting of Available Transfer Capability (ATC)/Total Transfer Capability (TTC) on Interconnection Paths",
       "summary": "El Paso did not post the ATC and TTC for nine control area to control area interconnection paths on its OASIS as required by the Commission’s OASIS posting requirements. This practice may potentially hinder customers from obtaining transmission service on these paths.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Use of Designated Network Resource (DNR) to Make Firm Off-System Sales",
       "summary": "El Paso incorrectly used a DNR to make firm off-system sales, which was inconsistent with its OATT requirements.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -59,12 +65,15 @@
           "text": "Communicate joint owner billing accounting policies and procedures to El Paso employees and provide training as necessary, to ensure that the proper accounting procedures are followed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
       "title": "Application of Nonapproved Depreciation Rates",
-      "summary": "El Paso applied state- approved depreciation rates to assets included in its wholesale production formula rate from 2016 through 2018, but did not file these updated depreciation rates with the Commission and obtain Commission approval prior to using them in wholesale formula rate determinations. Other Matter El Paso’s transmission function created Transmission Service Numbers (TSN) and assigned these TSNs to its merchant function to facilitate scheduling of transmission service, which is less transparent than assigning Transmission Service Requests (TSR) created in OASIS because TSNs are manually created outside of OASIS. D. Summary of",
+      "summary": "El Paso applied state- approved depreciation rates to assets included in its wholesale production formula rate from 2016 through 2018, but did not file these updated depreciation rates with the Commission and obtain Commission approval prior to using them in wholesale formula rate determinations.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -74,10 +83,13 @@
         },
         {
           "number": 10,
-          "text": "Strengthen processes and procedures to report changes in, and seek Commission approval to use, new or revised deprecation rates, if El Paso intends to use these rates for Commission-approved formula rates. F.",
+          "text": "Strengthen processes and procedures to report changes in, and seek Commission approval to use, new or revised deprecation rates, if El Paso intends to use these rates for Commission-approved formula rates.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

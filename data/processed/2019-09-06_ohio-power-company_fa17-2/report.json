@@ -35,21 +35,30 @@
       "title": "Revenue Credits",
       "summary": "Ohio Power understated its revenue credits that are used to reduce the revenue requirement of its transmission formula rate by improperly excluding certain transmission-related revenues – specifically pole attachment revenue, causing an overstatement of its revenue requirement. This overstatement resulted in excess billings to wholesale transmission customers.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Customer Funded Capital Projects",
       "summary": "Ohio Power did not properly return amounts collected in transmission rates in excess of its total investment on certain customer funded projects.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Sales of Accounts Receivable",
       "summary": "Ohio Power misclassified non-operating expenses related to its servicing of accounts receivables, which were sold on a non-recourse basis, as operating expenses recorded in Account 903, Customer Records and Collection Expenses. Ohio Power should have recorded these non-operating expenses in Account 426.5, Other Deductions, instead.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -64,15 +73,29 @@
         },
         {
           "number": 17,
-          "text": "Provide training to staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area. Other Matter – Accounting for Plant in Service",
-          "source_page": null
-        },
-        {
-          "number": 18,
-          "text": "Revise and strengthen policies and procedures to improve accounting practices for plant in service and ensure that work order expenses associated with projects that have been placed in service are transferred to appropriate plant in service accounts in a timely manner. E.",
+          "text": "Provide training to staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 5,
+      "title": "Accounting for Plant in Service",
+      "summary": null,
+      "is_other_matter": true,
+      "recommendations": [
+        {
+          "number": 18,
+          "text": "Revise and strengthen policies and procedures to improve accounting practices for plant in service and ensure that work order expenses associated with projects that have been placed in service are transferred to appropriate plant in service accounts in a timely manner.",
+          "source_page": null
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

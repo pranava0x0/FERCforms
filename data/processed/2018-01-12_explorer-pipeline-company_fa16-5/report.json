@@ -33,21 +33,30 @@
       "title": "Shipper Historical Capacity for Prorationing",
       "summary": "Explorer did not correctly calculate shippers’ historical capacity used for prorationing when it included capacity from both the original and revised delivery tickets, rather than the capacity from only the revised ticket, to calculate shippers’ historical capacity. This resulted in incorrect allocation percentages that over allocated capacity to some shippers and under allocated capacity to other shippers during the audit period.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Prorationing of Bid Capacity",
       "summary": "Explorer did not assign bid capacity between shippers having equal price offers according to its proration policy for the October 2013 and April 2014 capacity auctions. This resulted in Explorer under awarding capacity to one unaffiliated shipper and over awarding capacity to another in two of the 48 monthly bid capacity auctions during the audit period.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Awarding of Bid Capacity",
       "summary": "Explorer did not properly award bid capacity under its tariff to a shipper with a higher price offer than another shipper in the November 2015 bid capacity auction. As a result, Explorer incorrectly awarded 50,000 barrels of bid capacity between two shippers. Also, Explorer’s tariff did not clearly describe the procedures it used to award bid capacity on each pipeline segment, which reduced the transparency of this process to shippers.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -70,7 +79,10 @@
           "text": "Revise its tariffs to include an index of commodities and the appropriate reference to the shipper manual, to be consistent with the Commission’s regulations in 18 C.F.R. § 341.3.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
@@ -93,7 +105,10 @@
           "text": "Make appropriate adjustments to the comparative financial statements and include footnote disclosure explaining these adjustments to financial statement presentation associated with the equity method of accounting in its next Form 6.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -108,7 +123,7 @@
         },
         {
           "number": 15,
-          "text": "Implement procedures to record the affiliate’s profit markup to Account 660, a nonoperating expense account, prospectively. Document Accession #: 20180112-3040 Filed Date: 01/12/2018 Explorer Pipeline Company",
+          "text": "Implement procedures to record the affiliate’s profit markup to Account 660, a nonoperating expense account, prospectively.",
           "source_page": null
         },
         {
@@ -116,7 +131,10 @@
           "text": "Make appropriate adjustments to the comparative financial statements and include footnote disclosure explaining these adjustments to financial statement presentation in its next Form 6.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 8,
@@ -134,7 +152,10 @@
           "text": "Retain proper documentation for interest rate swaps and other derivative instruments to support their designation as hedge transactions as appropriate.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 9,
@@ -147,7 +168,10 @@
           "text": "Refrain from accruing depreciation on assets that are fully depreciated and periodically monitor the depreciation rates used for carrier property to ensure that carrier property is being depreciated over the respective assets’ useful lives.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 10,
@@ -165,7 +189,10 @@
           "text": "Make appropriate adjustments to the comparative financial statements and include footnote disclosure explaining the change to accumulated depreciation reserve. Submit accounting entries supporting this adjustment to DAA within 30 days of issuance of this report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 11,
@@ -185,7 +212,7 @@
         },
         {
           "number": 24,
-          "text": "Establish regular evaluations of accounting and reporting decisions and adequate checks and balances over employees performing these duties. Document Accession #: 20180112-3040 Filed Date: 01/12/2018 Explorer Pipeline Company",
+          "text": "Establish regular evaluations of accounting and reporting decisions and adequate checks and balances over employees performing these duties.",
           "source_page": null
         },
         {
@@ -193,12 +220,15 @@
           "text": "Consider engaging an outside party for guidance to strengthen its compliance with Commission accounting and reporting requirements. Also consider reaching out to the Regulatory Accounting Branch within DAA for accounting inquiries and Division of Energy Market Oversight for Form 6 reporting guidance.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 12,
       "title": "Statement of Cash Flows",
-      "summary": "Payment for Retirement of Long Term Debt Page 121, Line Explorer could not explain or provide records or documents to support the difference between the retirement of long term debt reported on page 121, Line 73 and page 227, Line 30, Column (g) in its 2014 Form 6. Carrier Property Page 213, Column (g) Explorer could not explain or provide records or documents to support the amount recorded as an adjustment to carrier property for the audit period. Accrued Depreciation – Carrier Property Page 216, Column (d), Lines 21 and 26 Explorer could not provide records or documents to support the amount",
+      "summary": null,
       "is_other_matter": false,
       "recommendations": [
         {
@@ -211,20 +241,26 @@
           "text": "Make appropriate adjustments to the comparative statement of cash flows and include a footnote disclosure explaining changes made to the previous year’s activities in its next Form 6.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 13,
       "title": "Preservation of Records",
-      "summary": "Balance Sheet - Derivative Instrument Liabilities (Hedge) Page 113 Explorer did not maintain records and documents to support the carrying value and subsequent monthly valuations from the initial recording of the interest rate swap in 2002 to the balance reported in Explorer’s 2013 Form 6. Statement of Cash Flows – Untitled Page 120, Line Explorer could not explain or provide records or documents to support the manual adjustment reported on this line for 2013 and 2014. This line consisted of several activities, including a change in other deferred charges, accumulated deferred income tax credi",
+      "summary": null,
       "is_other_matter": false,
       "recommendations": [
         {
           "number": 28,
-          "text": "Update record retention policies, procedures, and controls to ensure all records are retained and stored consistent with the Commission’s preservation of records requirements. E.",
+          "text": "Update record retention policies, procedures, and controls to ensure all records are retained and stored consistent with the Commission’s preservation of records requirements.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

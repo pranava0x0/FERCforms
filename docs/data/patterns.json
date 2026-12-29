@@ -1,8 +1,8 @@
 {
   "report_count": 607,
-  "finding_count": 872,
-  "other_matter_count": 11,
-  "recommendation_count": 2158,
+  "finding_count": 860,
+  "other_matter_count": 25,
+  "recommendation_count": 2151,
   "by_industry": {
     "electric": 414,
     "unknown": 94,
@@ -39,7 +39,7 @@
     {
       "jurisdiction": "FERC",
       "report_count": 141,
-      "finding_count": 689
+      "finding_count": 677
     },
     {
       "jurisdiction": "PA",
@@ -284,8 +284,8 @@
       "keywords": [
         "tariff"
       ],
-      "finding_count": 51,
-      "report_count": 145,
+      "finding_count": 48,
+      "report_count": 143,
       "example_titles": [
         "Renewable Natural Gas Quality Specifications",
         "Tariff Administration and Oversight",
@@ -304,9 +304,9 @@
         "2019": 3,
         "2020": 5,
         "2021": 5,
-        "2022": 7,
+        "2022": 6,
         "2023": 8,
-        "2024": 25,
+        "2024": 24,
         "2025": 39,
         "2026": 18
       },
@@ -602,7 +602,7 @@
       "keywords": [
         "depreciation"
       ],
-      "finding_count": 63,
+      "finding_count": 62,
       "report_count": 74,
       "example_titles": [
         "Computation of Depreciation Rates",
@@ -707,6 +707,64 @@
       ]
     },
     {
+      "theme": "Property & plant records",
+      "description": "Incomplete or inaccurate utility plant and property records.",
+      "keywords": [
+        "property unit",
+        "carrier property",
+        "noncarrier property",
+        "plant in service",
+        "property record"
+      ],
+      "finding_count": 76,
+      "report_count": 54,
+      "example_titles": [
+        "Allowance for Funds Used During Construction",
+        "Prepaid Pension AFUDC",
+        "Noncarrier Property Revenue, Expenses, and Net Income",
+        "Property Unit Listing"
+      ],
+      "evidence_count": 8,
+      "evidence_report_count": 8,
+      "by_year": {
+        "2013": 1,
+        "2015": 1,
+        "2016": 4,
+        "2017": 2,
+        "2018": 4,
+        "2019": 5,
+        "2020": 5,
+        "2021": 6,
+        "2022": 4,
+        "2023": 7,
+        "2024": 4,
+        "2025": 8,
+        "2026": 2
+      },
+      "top_companies": [
+        {
+          "company": "Tucson Electric Power Company",
+          "report_count": 3
+        },
+        {
+          "company": "Georgia Power Company",
+          "report_count": 2
+        },
+        {
+          "company": "Southern Electric Generating Company",
+          "report_count": 1
+        },
+        {
+          "company": "Southwestern Electric Power Company",
+          "report_count": 1
+        },
+        {
+          "company": "Kern River Gas Transmission Company",
+          "report_count": 1
+        }
+      ]
+    },
+    {
       "theme": "Below-the-line costs (lobbying, charitable, etc.)",
       "description": "Non-recoverable costs (lobbying, charity, ads) charged to ratepayers.",
       "keywords": [
@@ -759,64 +817,6 @@
         },
         {
           "company": "Alabama Power Company",
-          "report_count": 1
-        }
-      ]
-    },
-    {
-      "theme": "Property & plant records",
-      "description": "Incomplete or inaccurate utility plant and property records.",
-      "keywords": [
-        "property unit",
-        "carrier property",
-        "noncarrier property",
-        "plant in service",
-        "property record"
-      ],
-      "finding_count": 76,
-      "report_count": 53,
-      "example_titles": [
-        "Allowance for Funds Used During Construction",
-        "Prepaid Pension AFUDC",
-        "Noncarrier Property Revenue, Expenses, and Net Income",
-        "Property Unit Listing"
-      ],
-      "evidence_count": 8,
-      "evidence_report_count": 8,
-      "by_year": {
-        "2013": 1,
-        "2015": 1,
-        "2016": 4,
-        "2017": 2,
-        "2018": 4,
-        "2019": 4,
-        "2020": 5,
-        "2021": 6,
-        "2022": 4,
-        "2023": 7,
-        "2024": 4,
-        "2025": 8,
-        "2026": 2
-      },
-      "top_companies": [
-        {
-          "company": "Tucson Electric Power Company",
-          "report_count": 3
-        },
-        {
-          "company": "Georgia Power Company",
-          "report_count": 2
-        },
-        {
-          "company": "Southern Electric Generating Company",
-          "report_count": 1
-        },
-        {
-          "company": "Southwestern Electric Power Company",
-          "report_count": 1
-        },
-        {
-          "company": "Kern River Gas Transmission Company",
           "report_count": 1
         }
       ]
@@ -1757,5 +1757,5 @@
       "count": 4
     }
   ],
-  "generated_at": "2026-12-21"
+  "generated_at": "2026-12-29"
 }

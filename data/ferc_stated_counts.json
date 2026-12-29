@@ -1,0 +1,1211 @@
+{
+ "note": "Counts FERC's Office of Enforcement printed for each completed audit in its annual reports. They are FERC's figures, kept beside the library's own captures so a gap is visible. null means the report gives no number.",
+ "sources": {
+  "2015": {
+   "title": "2015 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 4,
+   "totals_page": 41,
+   "audits": 22,
+   "findings": null,
+   "recommendations": 360,
+   "refunds_and_recoveries": "over $26.3 million",
+   "refunds": null,
+   "prevented": null,
+   "note": "Per-audit counts below add to 353; the report gives no count for two audits (FA14-6 and PA13-17)."
+  },
+  "2016": {
+   "title": "2016 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 2,
+   "totals_page": 39,
+   "audits": 14,
+   "findings": null,
+   "recommendations": 214,
+   "refunds_and_recoveries": "$5.3 million",
+   "refunds": "over $3.7 million",
+   "prevented": "over $1.6 million"
+  },
+  "2017": {
+   "title": "2017 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2020-05/11-16-17-enforcement.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 2,
+   "totals_page": 38,
+   "audits": 11,
+   "findings": null,
+   "recommendations": 301,
+   "refunds_and_recoveries": "$13.3 million",
+   "refunds": "$8.2 million",
+   "prevented": "$5.1 million"
+  },
+  "2018": {
+   "title": "2018 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2020-04/11-15-18-enforcement_0.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 2,
+   "totals_page": 42,
+   "audits": 14,
+   "findings": null,
+   "recommendations": 209,
+   "refunds_and_recoveries": "$185.1 million",
+   "refunds": "$35.2 million",
+   "prevented": "$149.9 million",
+   "note": "The total matches the per-audit counts plus the recommendations two reports make under Other Matters: three for PA17-3 and two for FA16-6."
+  },
+  "2019": {
+   "title": "2019 Report on Enforcement",
+   "url": "https://cms.ferc.gov/sites/default/files/2020-05/11-21-19-enforcement.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 0,
+   "totals_page": 57,
+   "audits": 11,
+   "findings": 76,
+   "recommendations": 286,
+   "refunds_and_recoveries": "approximately $161.2 million",
+   "refunds": "$11.8 million",
+   "prevented": "approximately $149.4 million"
+  },
+  "2020": {
+   "title": "2020 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2020-11/2020%20Annual%20Report%20on%20Enforcement.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 0,
+   "totals_page": 53,
+   "audits": 10,
+   "findings": 51,
+   "recommendations": 199,
+   "refunds_and_recoveries": "approximately $98.4 million",
+   "refunds": "$13.6 million",
+   "prevented": "approximately $84.8 million"
+  },
+  "2021": {
+   "title": "2021 Report on Enforcement",
+   "url": "https://www.ferc.gov/media/fiscal-year-2021-annual-report-enforcement",
+   "captured_at": "2026-12-29",
+   "page_offset": 0,
+   "totals_page": 58,
+   "audits": 12,
+   "findings": 64,
+   "recommendations": 250,
+   "refunds_and_recoveries": "approximately $18,517,318",
+   "refunds": "$5,437,397",
+   "prevented": "approximately $13,079,921",
+   "note": "FERC's per-audit counts in the same report add to 66 findings and 270 recommendations, not the 64 and 250 it prints as totals."
+  },
+  "2022": {
+   "title": "2022 Report on Enforcement",
+   "url": "https://www.ferc.gov/media/fy2022-oe-annual-report",
+   "captured_at": "2026-12-29",
+   "page_offset": 0,
+   "totals_page": 58,
+   "audits": 12,
+   "findings": 51,
+   "recommendations": 258,
+   "refunds_and_recoveries": "approximately $158,359,820",
+   "refunds": "$18,729,888",
+   "prevented": "approximately $139,629,932"
+  },
+  "2023": {
+   "title": "2023 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2023-11/FY2023%20AR%20FULL%20FINAL%20(11.16.2023).pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 0,
+   "totals_page": 59,
+   "audits": 9,
+   "findings": 68,
+   "recommendations": 332,
+   "refunds_and_recoveries": "$33,334,342",
+   "refunds": "$19,758,618",
+   "prevented": "$13,575,724"
+  },
+  "2024": {
+   "title": "2024 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2024-11/2024%20Report%20on%20Enforcement_1121.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 1,
+   "totals_page": 58,
+   "audits": 10,
+   "findings": 55,
+   "recommendations": 240,
+   "refunds_and_recoveries": "$45,644,036",
+   "refunds": "$10,644,036",
+   "prevented": "$35,000,000"
+  },
+  "2025": {
+   "title": "2025 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2025-11/FY2025%20Report%20on%20Enforcement.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 0,
+   "totals_page": 63,
+   "audits": 10,
+   "findings": 63,
+   "recommendations": 260,
+   "refunds_and_recoveries": "$79,554,938",
+   "refunds": "$9,354,938",
+   "prevented": "$70,200,000",
+   "note": "FERC's total of 260 leaves out the six recommendations the MISO audit (PA21-2) makes under Other Matters; its per-audit counts add to 266 with them."
+  },
+  "2026": {
+   "title": "2026 Report on Enforcement",
+   "url": "https://www.ferc.gov/sites/default/files/2026-11/2026%20Report%20on%20Enforcement.pdf",
+   "captured_at": "2026-12-29",
+   "page_offset": 1,
+   "totals_page": 39,
+   "audits": 7,
+   "findings": 27,
+   "recommendations": 133,
+   "refunds_and_recoveries": "$39,616,867",
+   "refunds": "$16,016,867",
+   "prevented": "$23,600,000"
+  }
+ },
+ "audits": [
+  {
+   "fy": 2015,
+   "docket": "FA14-4",
+   "findings": 5,
+   "recommendations": 14,
+   "printed_page": 38
+  },
+  {
+   "fy": 2015,
+   "docket": "FA14-1",
+   "findings": 10,
+   "recommendations": 25,
+   "printed_page": 39
+  },
+  {
+   "fy": 2015,
+   "docket": "FA12-12",
+   "company": "PPL Corporation",
+   "issued_date": "2014-10-09",
+   "findings": 10,
+   "recommendations": 33,
+   "printed_page": 39,
+   "quote": "As a result of DAA’s findings, PPL refunded $5.7 million to wholesale customers."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-1",
+   "company": "Ameren Illinois Company",
+   "issued_date": "2015-04-04",
+   "findings": 10,
+   "recommendations": 24,
+   "printed_page": 39,
+   "quote": "As a result of DAA’s findings, Ameren Illinois refunded over $2.8 million to wholesale customers and will exclude significant amounts from being improperly included in future wholesale formula rate calculations."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-3",
+   "company": "Duquesne Light Company",
+   "issued_date": "2014-11-13",
+   "findings": 9,
+   "recommendations": 45,
+   "printed_page": 40,
+   "quote": "As a result of DAA’s findings, Duquesne refunded approximately $4.4 million to wholesale formula rate customers and it also removed $9.5 million in costs from the transmission plant in its rate base that would have continued to have been inappropriately included in wholesale formula rate determinations."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-2",
+   "company": "Union Electric Company",
+   "issued_date": "2015-03-27",
+   "findings": 10,
+   "recommendations": 27,
+   "printed_page": 40,
+   "quote": "As a result of DAA’s findings, Union Electric refunded over $970,000 through its wholesale formula rate and excluded significant amounts from being improperly included in future wholesale formula rate calculations."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-4",
+   "company": "Southwestern Public Service Company",
+   "issued_date": "2014-11-17",
+   "findings": 7,
+   "recommendations": 25,
+   "printed_page": 40,
+   "quote": "As a result of DAA’s findings, Southwestern refunded $85,872 (including interest) to its wholesale customers and excluded significant amounts from being improperly included in future wholesale formula rate calculations."
+  },
+  {
+   "fy": 2015,
+   "docket": "PA13-14",
+   "company": "Public Service Company of Colorado",
+   "issued_date": "2015-07-21",
+   "findings": 13,
+   "recommendations": 32,
+   "printed_page": 41,
+   "quote": "As a result of DAA’s findings, PSCo refunded approximately $700,000 (including interest) to its wholesale customers and excluded significant amounts from being improperly included in future wholesale formula rate calculations."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-13",
+   "company": "Baltimore Gas and Electric Company",
+   "issued_date": "2015-06-04",
+   "findings": 4,
+   "recommendations": 11,
+   "printed_page": 41,
+   "quote": "As a result of DAA’s findings, BGE refunded $155,083 (including interest) to its wholesale customers and excluded significant amounts from being improperly included in future wholesale formula rate calculations."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA14-3",
+   "findings": 2,
+   "recommendations": 6,
+   "printed_page": 41
+  },
+  {
+   "fy": 2015,
+   "docket": "FA14-2",
+   "findings": 1,
+   "recommendations": 4,
+   "printed_page": 42
+  },
+  {
+   "fy": 2015,
+   "docket": "FA14-10",
+   "findings": 4,
+   "recommendations": 9,
+   "printed_page": 42
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-5",
+   "company": "Columbia Gas Transmission, LLC",
+   "issued_date": "2014-12-30",
+   "findings": 8,
+   "recommendations": 29,
+   "printed_page": 42,
+   "quote": "As a result of DAA’s findings, Columbia refunded $949,039 to customers through its capital cost recovery mechanism for pipeline safety costs."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-7",
+   "company": "Southern Natural Gas Company",
+   "issued_date": "2015-04-14",
+   "findings": 7,
+   "recommendations": 20,
+   "printed_page": 42,
+   "quote": "Most significantly, SNG improperly had recorded more than $75 million in pipeline integrity management program costs as operating expenses instead of maintenance expenses from 2012-2014."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA13-12",
+   "company": "Ruby Pipeline, LLC",
+   "issued_date": "2014-11-10",
+   "findings": 5,
+   "recommendations": 14,
+   "printed_page": 43,
+   "quote": "As a result of DAA’s finding, Ruby recalculated its AFUDC rate and made journal entries to correct all related accounts."
+  },
+  {
+   "fy": 2015,
+   "docket": "PA13-13",
+   "company": "Public Service Enterprise Group, Inc.",
+   "issued_date": "2014-10-16",
+   "findings": 2,
+   "recommendations": 7,
+   "printed_page": 43,
+   "quote": "The audit report identified two areas of noncompliance and made seven recommendations related to PSEG companies’ EQR filing requirements."
+  },
+  {
+   "fy": 2015,
+   "docket": "PA13-18",
+   "company": "Tenaska Energy, Inc.",
+   "issued_date": "2015-02-11",
+   "findings": 6,
+   "recommendations": 19,
+   "printed_page": 43,
+   "quote": "The findings focused on compliance issues with Tenaska’s FERC Form No. 552s, EQRs, and price index reporting."
+  },
+  {
+   "fy": 2015,
+   "docket": "PA13-17",
+   "company": "American Electric Power, Inc.",
+   "issued_date": "2015-07-30",
+   "findings": null,
+   "recommendations": null,
+   "printed_page": 44,
+   "quote": "DAA found that AEP’s subsidiary, AEP Energy Partners, had overstated its energy sales transactions reported in seven EQR filings made from May 2012 through December 2013 by 46,593,821 megawatt-hours and approximately $1.8 billion."
+  },
+  {
+   "fy": 2015,
+   "docket": "FA14-6",
+   "findings": 1,
+   "recommendations": null,
+   "printed_page": 44
+  },
+  {
+   "fy": 2015,
+   "docket": "FA14-5",
+   "findings": 2,
+   "recommendations": 4,
+   "printed_page": 44
+  },
+  {
+   "fy": 2015,
+   "docket": "PA14-1",
+   "findings": 2,
+   "recommendations": 5,
+   "printed_page": 44
+  },
+  {
+   "fy": 2015,
+   "docket": "FA14-8",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 45
+  },
+  {
+   "fy": 2016,
+   "docket": "PA15-6",
+   "findings": 5,
+   "other_matters": 1,
+   "recommendations": 16,
+   "printed_page": 40
+  },
+  {
+   "fy": 2016,
+   "docket": "PA14-2",
+   "findings": 8,
+   "recommendations": 37,
+   "printed_page": 41
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-15",
+   "findings": 7,
+   "recommendations": 25,
+   "printed_page": 42
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-9",
+   "findings": 6,
+   "recommendations": 19,
+   "printed_page": 42
+  },
+  {
+   "fy": 2016,
+   "docket": "PA13-15",
+   "company": "Exelon Corporation",
+   "issued_date": "2015-12-22",
+   "findings": 5,
+   "other_matters": 1,
+   "recommendations": 12,
+   "printed_page": 42,
+   "quote": "As a result of DAA’s findings, Exelon issued a refund of $89,234, including interest, to its transmission customers, strengthened procedures and controls surrounding its merger condition compliance, and corrected and refiled the necessary nuclear decommissioning trust fund reports."
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-13",
+   "findings": 1,
+   "recommendations": 4,
+   "printed_page": 42
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-14",
+   "findings": 1,
+   "recommendations": 3,
+   "printed_page": 43
+  },
+  {
+   "fy": 2016,
+   "docket": "PA15-4",
+   "findings": 4,
+   "recommendations": 9,
+   "printed_page": 43
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-4",
+   "findings": 12,
+   "recommendations": 30,
+   "printed_page": 43
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-1",
+   "findings": 9,
+   "other_matters": 1,
+   "recommendations": 28,
+   "printed_page": 44
+  },
+  {
+   "fy": 2016,
+   "docket": "PA15-7",
+   "findings": 2,
+   "recommendations": 7,
+   "printed_page": 44
+  },
+  {
+   "fy": 2016,
+   "docket": "PA13-5",
+   "company": "Natural Gas Pipeline Company of America",
+   "issued_date": "2015-10-30",
+   "findings": 8,
+   "recommendations": 24,
+   "printed_page": 44,
+   "quote": "Of note, NGPL did not use the inventory method approved in its tariff for valuing system gas activities. This resulted in an undervaluation of system gas inventory of $44.5 million and operating expenses of $28.8 million."
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-3",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 45
+  },
+  {
+   "fy": 2016,
+   "docket": "FA15-2",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 45
+  },
+  {
+   "fy": 2017,
+   "docket": "PA16-3",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 41
+  },
+  {
+   "fy": 2017,
+   "docket": "FA16-4",
+   "findings": 9,
+   "recommendations": 38,
+   "printed_page": 39
+  },
+  {
+   "fy": 2017,
+   "docket": "PA15-2",
+   "findings": 6,
+   "recommendations": 21,
+   "printed_page": 40
+  },
+  {
+   "fy": 2017,
+   "docket": "FA15-12",
+   "findings": 8,
+   "recommendations": 20,
+   "printed_page": 40
+  },
+  {
+   "fy": 2017,
+   "docket": "PA15-3",
+   "findings": 1,
+   "recommendations": 4,
+   "printed_page": 41
+  },
+  {
+   "fy": 2017,
+   "docket": "PA15-5",
+   "findings": 3,
+   "recommendations": 6,
+   "printed_page": 41
+  },
+  {
+   "fy": 2017,
+   "docket": "PA15-1",
+   "findings": 6,
+   "other_matters": 1,
+   "recommendations": 19,
+   "printed_page": 42
+  },
+  {
+   "fy": 2018,
+   "docket": "FA16-1",
+   "findings": 3,
+   "recommendations": 12,
+   "printed_page": 43
+  },
+  {
+   "fy": 2018,
+   "docket": "FA15-10",
+   "findings": 3,
+   "recommendations": 15,
+   "printed_page": 43
+  },
+  {
+   "fy": 2018,
+   "docket": "FA15-11",
+   "findings": 4,
+   "recommendations": 15,
+   "printed_page": 44
+  },
+  {
+   "fy": 2018,
+   "docket": "FA15-16",
+   "findings": 6,
+   "recommendations": 24,
+   "printed_page": 44
+  },
+  {
+   "fy": 2018,
+   "docket": "PA16-1",
+   "findings": 2,
+   "recommendations": 8,
+   "printed_page": 45
+  },
+  {
+   "fy": 2018,
+   "docket": "PA17-5",
+   "findings": 3,
+   "recommendations": 5,
+   "printed_page": 45
+  },
+  {
+   "fy": 2018,
+   "docket": "PA17-3",
+   "findings": 5,
+   "other_matters": 1,
+   "recommendations": 10,
+   "printed_page": 46
+  },
+  {
+   "fy": 2018,
+   "docket": "PA16-5",
+   "findings": 1,
+   "recommendations": 2,
+   "printed_page": 46
+  },
+  {
+   "fy": 2018,
+   "docket": "PA16-6",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 46
+  },
+  {
+   "fy": 2018,
+   "docket": "FA16-6",
+   "findings": 12,
+   "recommendations": 28,
+   "printed_page": 47
+  },
+  {
+   "fy": 2018,
+   "docket": "FA16-7",
+   "findings": 10,
+   "recommendations": 25,
+   "printed_page": 47
+  },
+  {
+   "fy": 2018,
+   "docket": "FA16-5",
+   "findings": 13,
+   "recommendations": 28,
+   "printed_page": 47
+  },
+  {
+   "fy": 2018,
+   "docket": "PA17-7",
+   "findings": 10,
+   "recommendations": 26,
+   "printed_page": 48
+  },
+  {
+   "fy": 2018,
+   "docket": "PA17-4",
+   "findings": 2,
+   "recommendations": 6,
+   "printed_page": 48
+  },
+  {
+   "fy": 2019,
+   "docket": "FA16-3",
+   "findings": 6,
+   "recommendations": 24,
+   "printed_page": 58
+  },
+  {
+   "fy": 2019,
+   "docket": "FA17-2",
+   "findings": 4,
+   "recommendations": 18,
+   "printed_page": 58
+  },
+  {
+   "fy": 2019,
+   "docket": "FA17-5",
+   "findings": 6,
+   "recommendations": 24,
+   "printed_page": 59
+  },
+  {
+   "fy": 2019,
+   "docket": "FA18-3",
+   "findings": 12,
+   "recommendations": 59,
+   "printed_page": 59
+  },
+  {
+   "fy": 2019,
+   "docket": "PA16-2",
+   "findings": 5,
+   "recommendations": 15,
+   "printed_page": 60
+  },
+  {
+   "fy": 2019,
+   "docket": "PA16-4",
+   "findings": 10,
+   "recommendations": 28,
+   "printed_page": 61
+  },
+  {
+   "fy": 2019,
+   "docket": "FA18-2",
+   "findings": 10,
+   "recommendations": 31,
+   "printed_page": 61
+  },
+  {
+   "fy": 2019,
+   "docket": "FA17-6",
+   "findings": 8,
+   "recommendations": 28,
+   "printed_page": 62
+  },
+  {
+   "fy": 2019,
+   "docket": "PA18-2",
+   "findings": 6,
+   "other_matters": 1,
+   "recommendations": 23,
+   "printed_page": 63
+  },
+  {
+   "fy": 2019,
+   "docket": "FA17-1",
+   "findings": 4,
+   "recommendations": 22,
+   "printed_page": 63
+  },
+  {
+   "fy": 2019,
+   "docket": "FA17-4",
+   "findings": 5,
+   "recommendations": 14,
+   "printed_page": 64
+  },
+  {
+   "fy": 2020,
+   "docket": "FA19-7",
+   "findings": 6,
+   "recommendations": 18,
+   "printed_page": 53
+  },
+  {
+   "fy": 2020,
+   "docket": "FA19-3",
+   "findings": 11,
+   "recommendations": 55,
+   "printed_page": 54
+  },
+  {
+   "fy": 2020,
+   "docket": "FA19-2",
+   "findings": 1,
+   "recommendations": 4,
+   "printed_page": 55
+  },
+  {
+   "fy": 2020,
+   "docket": "FA19-6",
+   "findings": 5,
+   "recommendations": 19,
+   "printed_page": 55
+  },
+  {
+   "fy": 2020,
+   "docket": "FA18-1",
+   "findings": 6,
+   "recommendations": 19,
+   "printed_page": 56
+  },
+  {
+   "fy": 2020,
+   "docket": "PA18-1",
+   "findings": 11,
+   "recommendations": 35,
+   "printed_page": 57
+  },
+  {
+   "fy": 2020,
+   "docket": "FA16-2",
+   "findings": 7,
+   "recommendations": 32,
+   "printed_page": 58
+  },
+  {
+   "fy": 2020,
+   "docket": "PA18-3",
+   "findings": 4,
+   "recommendations": 17,
+   "printed_page": 59
+  },
+  {
+   "fy": 2020,
+   "docket": "PA19-4",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 60
+  },
+  {
+   "fy": 2020,
+   "docket": "PA19-1",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 60
+  },
+  {
+   "fy": 2021,
+   "docket": "FA20-2",
+   "findings": 7,
+   "recommendations": 36,
+   "printed_page": 59
+  },
+  {
+   "fy": 2021,
+   "docket": "FA20-3",
+   "findings": 9,
+   "other_matters": 1,
+   "recommendations": 50,
+   "printed_page": 60
+  },
+  {
+   "fy": 2021,
+   "docket": "FA20-1",
+   "findings": 6,
+   "recommendations": 22,
+   "printed_page": 61
+  },
+  {
+   "fy": 2021,
+   "docket": "FA20-9",
+   "findings": 6,
+   "recommendations": 28,
+   "printed_page": 62
+  },
+  {
+   "fy": 2021,
+   "docket": "FA19-9",
+   "findings": 7,
+   "other_matters": 1,
+   "recommendations": 23,
+   "printed_page": 63
+  },
+  {
+   "fy": 2021,
+   "docket": "FA19-5",
+   "findings": 5,
+   "recommendations": 18,
+   "printed_page": 63
+  },
+  {
+   "fy": 2021,
+   "docket": "FA20-4",
+   "findings": 5,
+   "recommendations": 19,
+   "printed_page": 64
+  },
+  {
+   "fy": 2021,
+   "docket": "FA19-4",
+   "findings": 5,
+   "recommendations": 15,
+   "printed_page": 65
+  },
+  {
+   "fy": 2021,
+   "docket": "FA19-10",
+   "findings": 9,
+   "other_matters": 1,
+   "recommendations": 35,
+   "printed_page": 65
+  },
+  {
+   "fy": 2021,
+   "docket": "PA19-3",
+   "findings": 4,
+   "other_matters": 1,
+   "recommendations": 10,
+   "printed_page": 66
+  },
+  {
+   "fy": 2021,
+   "docket": "PA20-2",
+   "findings": 3,
+   "recommendations": 14,
+   "printed_page": 67
+  },
+  {
+   "fy": 2021,
+   "docket": "PA19-5",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 68
+  },
+  {
+   "fy": 2022,
+   "docket": "FA19-1",
+   "findings": 7,
+   "recommendations": 38,
+   "printed_page": 59
+  },
+  {
+   "fy": 2022,
+   "docket": "FA19-8",
+   "findings": 5,
+   "other_matters": 1,
+   "recommendations": 26,
+   "printed_page": 60
+  },
+  {
+   "fy": 2022,
+   "docket": "FA21-1",
+   "findings": 4,
+   "other_matters": 1,
+   "recommendations": 15,
+   "printed_page": 61
+  },
+  {
+   "fy": 2022,
+   "docket": "FA20-5",
+   "findings": 6,
+   "recommendations": 25,
+   "printed_page": 62
+  },
+  {
+   "fy": 2022,
+   "docket": "FA20-6",
+   "findings": 9,
+   "recommendations": 47,
+   "printed_page": 63
+  },
+  {
+   "fy": 2022,
+   "docket": "PA20-1",
+   "findings": 2,
+   "recommendations": 5,
+   "printed_page": 64
+  },
+  {
+   "fy": 2022,
+   "docket": "FA21-6",
+   "findings": 4,
+   "recommendations": 10,
+   "printed_page": 64
+  },
+  {
+   "fy": 2022,
+   "docket": "FA20-7",
+   "findings": 5,
+   "recommendations": 29,
+   "printed_page": 65
+  },
+  {
+   "fy": 2022,
+   "docket": "FA21-4",
+   "findings": 8,
+   "recommendations": 43,
+   "printed_page": 66
+  },
+  {
+   "fy": 2022,
+   "docket": "PA19-2",
+   "findings": 1,
+   "other_matters": 4,
+   "recommendations": 20,
+   "printed_page": 67
+  },
+  {
+   "fy": 2022,
+   "docket": "PA21-1",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 67
+  },
+  {
+   "fy": 2022,
+   "docket": "PA20-3",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 68
+  },
+  {
+   "fy": 2023,
+   "docket": "FA22-3",
+   "findings": 6,
+   "recommendations": 34,
+   "printed_page": 60
+  },
+  {
+   "fy": 2023,
+   "docket": "FA22-5",
+   "findings": 8,
+   "recommendations": 44,
+   "printed_page": 61
+  },
+  {
+   "fy": 2023,
+   "docket": "FA21-5",
+   "findings": 11,
+   "recommendations": 61,
+   "printed_page": 62
+  },
+  {
+   "fy": 2023,
+   "docket": "PA21-3",
+   "findings": 12,
+   "other_matters": 2,
+   "recommendations": 52,
+   "printed_page": 64
+  },
+  {
+   "fy": 2023,
+   "docket": "PA21-4",
+   "findings": 10,
+   "recommendations": 37,
+   "printed_page": 66
+  },
+  {
+   "fy": 2023,
+   "docket": "FA21-3",
+   "findings": 11,
+   "recommendations": 54,
+   "printed_page": 67
+  },
+  {
+   "fy": 2023,
+   "docket": "FA21-2",
+   "findings": 8,
+   "recommendations": 46,
+   "printed_page": 69
+  },
+  {
+   "fy": 2023,
+   "docket": "PA21-5",
+   "findings": 2,
+   "recommendations": 4,
+   "printed_page": 70
+  },
+  {
+   "fy": 2023,
+   "docket": "PA22-2",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 70
+  },
+  {
+   "fy": 2024,
+   "docket": "FA23-3",
+   "findings": 6,
+   "recommendations": 23,
+   "printed_page": 59
+  },
+  {
+   "fy": 2024,
+   "docket": "FA23-4",
+   "findings": 7,
+   "recommendations": 39,
+   "printed_page": 59
+  },
+  {
+   "fy": 2024,
+   "docket": "PA23-1",
+   "findings": 9,
+   "recommendations": 27,
+   "printed_page": 61
+  },
+  {
+   "fy": 2024,
+   "docket": "FA22-2",
+   "findings": 6,
+   "recommendations": 20,
+   "printed_page": 61
+  },
+  {
+   "fy": 2024,
+   "docket": "FA22-1",
+   "findings": 4,
+   "recommendations": 18,
+   "printed_page": 62
+  },
+  {
+   "fy": 2024,
+   "docket": "FA22-4",
+   "findings": 12,
+   "recommendations": 73,
+   "printed_page": 63
+  },
+  {
+   "fy": 2024,
+   "docket": "PA23-2",
+   "findings": 5,
+   "other_matters": 1,
+   "recommendations": 22,
+   "printed_page": 64
+  },
+  {
+   "fy": 2024,
+   "docket": "PA22-6",
+   "findings": 3,
+   "recommendations": 8,
+   "printed_page": 65
+  },
+  {
+   "fy": 2024,
+   "docket": "PA23-3",
+   "findings": 3,
+   "recommendations": 10,
+   "printed_page": 66
+  },
+  {
+   "fy": 2024,
+   "docket": "PA20-7",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 67
+  },
+  {
+   "fy": 2025,
+   "docket": "FA23-6",
+   "findings": 11,
+   "recommendations": 62,
+   "printed_page": 64
+  },
+  {
+   "fy": 2025,
+   "docket": "FA23-7",
+   "findings": 4,
+   "recommendations": 24,
+   "printed_page": 65
+  },
+  {
+   "fy": 2025,
+   "docket": "FA23-8",
+   "findings": 8,
+   "recommendations": 37,
+   "printed_page": 65
+  },
+  {
+   "fy": 2025,
+   "docket": "PA24-5",
+   "findings": 5,
+   "recommendations": 26,
+   "printed_page": 66
+  },
+  {
+   "fy": 2025,
+   "docket": "PA21-2",
+   "findings": 3,
+   "other_matters": 4,
+   "recommendations": 14,
+   "printed_page": 67
+  },
+  {
+   "fy": 2025,
+   "docket": "PA22-7",
+   "findings": 3,
+   "recommendations": 14,
+   "printed_page": 67
+  },
+  {
+   "fy": 2025,
+   "docket": "PA23-10",
+   "findings": 11,
+   "recommendations": 26,
+   "printed_page": 68
+  },
+  {
+   "fy": 2025,
+   "docket": "FA23-10",
+   "findings": 5,
+   "other_matters": 1,
+   "recommendations": 13,
+   "printed_page": 68
+  },
+  {
+   "fy": 2025,
+   "docket": "FA23-5",
+   "findings": 5,
+   "recommendations": 18,
+   "printed_page": 69
+  },
+  {
+   "fy": 2025,
+   "docket": "FA23-9",
+   "findings": 8,
+   "recommendations": 32,
+   "printed_page": 70
+  },
+  {
+   "fy": 2026,
+   "docket": "FA24-2",
+   "findings": 7,
+   "recommendations": 37,
+   "printed_page": 40
+  },
+  {
+   "fy": 2026,
+   "docket": "FA25-4",
+   "findings": 5,
+   "recommendations": 22,
+   "printed_page": 41
+  },
+  {
+   "fy": 2026,
+   "docket": "FA24-3",
+   "findings": 4,
+   "recommendations": 18,
+   "printed_page": 42
+  },
+  {
+   "fy": 2026,
+   "docket": "FA25-3",
+   "findings": 7,
+   "recommendations": 35,
+   "printed_page": 42
+  },
+  {
+   "fy": 2026,
+   "docket": "PA23-11",
+   "findings": 1,
+   "recommendations": 5,
+   "printed_page": 43
+  },
+  {
+   "fy": 2026,
+   "docket": "PA25-5",
+   "findings": 0,
+   "recommendations": 0,
+   "printed_page": 44
+  },
+  {
+   "fy": 2026,
+   "docket": "PA24-7",
+   "findings": 3,
+   "other_matters": 1,
+   "recommendations": 16,
+   "printed_page": 44
+  }
+ ],
+ "group_counts": [
+  {
+   "fy": 2017,
+   "dockets": [
+    "FA15-5",
+    "FA15-6",
+    "FA15-7",
+    "FA15-8"
+   ],
+   "findings": 47,
+   "recommendations": 193,
+   "printed_page": 39,
+   "note": "FERC states one combined count for the four Southern Company audits."
+  }
+ ]
+}

@@ -24,7 +24,7 @@
   "forms": [
     "6"
   ],
-  "finding_count": 7,
+  "finding_count": 6,
   "findings": [
     {
       "index": 1,
@@ -57,7 +57,10 @@
           "text": "Upon receiving DAA staff’s review and response, file an updated FERC Form No. 6 for 2015, 2016, 2017, and 2018 that reflects the results of this analysis, including notes that explain the corrections being made.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -82,34 +85,41 @@
         },
         {
           "number": 9,
-          "text": "Perform an analysis to determine the full scale of Page 700 impacts, including impacts to Line 1, Operating and Maintenance Expense; Line 2, Depreciation Expense; Lines 5a-5d, Rate Base; and other Lines on Page 700, and provide this analysis to DAA staff for further review. 10.Upon receiving DAA staff’s review and response, file an updated FERC Form No. 6 for 2015, 2016, and 2017 that reflects the results of this analysis, including notes that explain the corrections being made.",
+          "text": "Perform an analysis to determine the full scale of Page 700 impacts, including impacts to Line 1, Operating and Maintenance Expense; Line 2, Depreciation Expense; Lines 5a-5d, Rate Base; and other Lines on Page 700, and provide this analysis to DAA staff for further review.",
+          "source_page": null
+        },
+        {
+          "number": 10,
+          "text": "Upon receiving DAA staff’s review and response, file an updated FERC Form No. 6 for 2015, 2016, and 2017 that reflects the results of this analysis, including notes that explain the corrections being made.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Scheduling of Nominations",
       "summary": "ONEOK NGL improperly transported product on its FERC gathering lines under FERC Tariff No. 9 without nominations, which are required under Item No. 45 - Notice of Tenders.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
       "title": "Incorrect Tariff Rate Charge",
-      "summary": "ONEOK NGL improperly accounted for interstate transportation revenues on its North Line pipeline when ONEOK NGL incorrectly charged an interstate rate, instead of an intrastate rate, from January 2016 to April",
+      "summary": "ONEOK NGL improperly accounted for interstate transportation revenues on its North Line pipeline when ONEOK NGL incorrectly charged an interstate rate, instead of an intrastate rate, from January 2016 to April 2017. As the interstate rate was higher than the intrastate rate, ONEOK NGL overcharged for these deliveries and overstated interstate transportation revenues.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
-      "title": "As the interstate rate was higher than the intrastate rate, ONEOK NGL overcharged for these deliveries and overstated interstate transportation revenues.",
-      "summary": null,
-      "is_other_matter": false,
-      "recommendations": []
-    },
-    {
-      "index": 6,
       "title": "Accounting for Pipeline Leases",
       "summary": "ONEOK NGL improperly recorded revenue for the lease of a pipeline asset owned by its affiliate as rental revenue in Account 250, Rental Revenue. The error resulted in overstatements in Account 250 of $3.1 million, $4.2 million, and $4.3 million in 2015, 2016, and 2017, respectively.",
       "is_other_matter": false,
@@ -119,11 +129,14 @@
       "amount_usd_page": 6
     },
     {
-      "index": 7,
+      "index": 6,
       "title": "Use of Incorrect Depreciation Rates",
-      "summary": "ONEOK NGL improperly applied depreciation rates for carrier property assets that were not approved by and on file with the Commission. As a result, ONEOK NGL overstated depreciation expense and misreported amounts on its Page 700 from 2015-2017. D. Summary of",
+      "summary": "ONEOK NGL improperly applied depreciation rates for carrier property assets that were not approved by and on file with the Commission. As a result, ONEOK NGL overstated depreciation expense and misreported amounts on its Page 700 from 2015-2017.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

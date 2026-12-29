@@ -27,7 +27,7 @@
   "forms": [
     "1"
   ],
-  "finding_count": 7,
+  "finding_count": 6,
   "findings": [
     {
       "index": 1,
@@ -182,7 +182,7 @@
     {
       "index": 6,
       "title": "FERC Form No. 1 Reporting",
-      "summary": "Avista did not comply with the instructions on page 398, Purchase and Sale of Ancillary Services, on its FERC Form No. 1 filings. This deficient reporting affected the reliability of information reported in Avista’s FERC Form No. 1 submissions. The Other Matter",
+      "summary": "Avista did not comply with the instructions on page 398, Purchase and Sale of Ancillary Services, on its FERC Form No. 1 filings. This deficient reporting affected the reliability of information reported in Avista’s FERC Form No. 1 submissions.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -203,8 +203,8 @@
     {
       "index": 7,
       "title": "Use of Transmission Service Numbers",
-      "summary": "Avista used Transmission Service Numbers (TSN), in addition to Transmission Service Requests (TSR) created in OASIS, to facilitate scheduling of transmission service under certain circumstances. TSRs created in OASIS provide more transparency than TSNs, which are created outside of OASIS. During the audit, Avista significantly reduced the number of active TSNs, and Avista should continue to evaluate TSN use and reduce the use of TSNs when possible. D. Summary of",
-      "is_other_matter": false,
+      "summary": "Avista used Transmission Service Numbers (TSN), in addition to Transmission Service Requests (TSR) created in OASIS, to facilitate scheduling of transmission service under certain circumstances. TSRs created in OASIS provide more transparency than TSNs, which are created outside of OASIS. During the audit, Avista significantly reduced the number of active TSNs, and Avista should continue to evaluate TSN use and reduce the use of TSNs when possible.",
+      "is_other_matter": true,
       "recommendations": [
         {
           "number": 22,
@@ -213,7 +213,7 @@
         },
         {
           "number": 23,
-          "text": "Provide training to transmission employees on OATT requirements and implement an ongoing process to ensure that TSNs are used for limited scheduling purposes where a valid adjacent commercial path TSR is not available in OASIS. E.",
+          "text": "Provide training to transmission employees on OATT requirements and implement an ongoing process to ensure that TSNs are used for limited scheduling purposes where a valid adjacent commercial path TSR is not available in OASIS.",
           "source_page": null
         }
       ],

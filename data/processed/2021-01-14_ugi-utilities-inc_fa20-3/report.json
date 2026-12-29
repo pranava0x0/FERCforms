@@ -26,7 +26,7 @@
   "forms": [
     "1"
   ],
-  "finding_count": 10,
+  "finding_count": 9,
   "findings": [
     {
       "index": 1,
@@ -166,7 +166,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -240,7 +243,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
@@ -283,7 +289,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -321,7 +330,10 @@
           "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 8,
@@ -339,12 +351,15 @@
           "text": "File current depreciation studies with the Commission relating to UGIU’s current annual transmission revenue requirement within 60 days of issuance of this audit report.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 9,
       "title": "FERC Form No. 1 Reporting",
-      "summary": "UGIU did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. Other Matter",
+      "summary": "UGIU did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -354,17 +369,23 @@
         },
         {
           "number": 50,
-          "text": "Provide training to staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area, as needed. E.",
+          "text": "Provide training to staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 10,
       "title": "Accounting for AFUDC ADIT",
-      "summary": "UGIU did not record or report in its FERC Form No. 1 deferred income taxes associated with debt and equity AFUDC. UGIU did not record deferred income taxes consistent with the Internal Revenue Service (IRS) uniform capitalization rule for tax purposes regarding AFUDC, which resulted in the same amount of debt and equity AFUDC reported on UGIU’s accounting books and Federal tax returns. Had UGIU filed its federal income tax returns in a manner consistent with the IRS’s uniform capitalization rule, the resulting deferred income taxes associated with AFUDC debt and equity may have affected UGIU’s wholesale transmission formula rate computation. D.",
-      "is_other_matter": false,
-      "recommendations": []
+      "summary": "UGIU did not record or report in its FERC Form No. 1 deferred income taxes associated with debt and equity AFUDC. UGIU did not record deferred income taxes consistent with the Internal Revenue Service (IRS) uniform capitalization rule for tax purposes regarding AFUDC, which resulted in the same amount of debt and equity AFUDC reported on UGIU’s accounting books and Federal tax returns. Had UGIU filed its federal income tax returns in a manner consistent with the IRS’s uniform capitalization rule, the resulting deferred income taxes associated with AFUDC debt and equity may have affected UGIU’s wholesale transmission formula rate computation.",
+      "is_other_matter": true,
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

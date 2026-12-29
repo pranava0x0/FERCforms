@@ -30,12 +30,12 @@
     "3-Q",
     "60"
   ],
-  "finding_count": 6,
+  "finding_count": 5,
   "findings": [
     {
       "index": 1,
       "title": "Acquisition Integration Cost Tracking",
-      "summary": "NEET incurred $8,801 of acquisition-related costs that it allocated to the GridLiance Transcos, which 4 These sales are limited to customers located: (i) in the balancing area authorities operated by Florida Power Corporation (d/b/a Duke Energy Florida, LLC), JEA, Seminole Electric Cooperative, Tampa Electric Company, and City of Tallahassee; and, (ii) outside of Peninsular Florida. See Florida Power & Light Company, Market-Based Rate Tariff, Volume No. 7, § 8 Limitations and Exemptions Regarding Market-Based Rate Authority (1.0.0). 5 After the consolidation of Gulf Power’s OATT into the FPL OATT, see supra n.3, FPL’s peninsular and panhandle transmission systems both served customers under the FPL OATT, with separate billing determined by the OATT’s Attachment H-1, Peninsular Florida System Network Transmission Service Rate, and the Attachment H-2, NWFL System Formula Rate (for panhandle service). 6 See Open Access and Priority Rights on Interconnection Customer’s Interconnection Facilities, Order No. 807, 150 FERC ¶ 61,211, at P 89 (2015) (discussing interconnection facility owner’s eligibility for the blanket waiver granted by Order No. 807). then recovered these costs through FERC-jurisdictional rates. As a result, the GridLiance Transcos inappropriately billed FERC-jurisdictional customers for acquisition-related costs without Commission approval.",
+      "summary": "NEET incurred $8,801 of acquisition-related costs that it allocated to the GridLiance Transcos, which then recovered these costs through FERC-jurisdictional rates. As a result, the GridLiance Transcos inappropriately billed FERC-jurisdictional customers for acquisition-related costs without Commission approval.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -70,7 +70,7 @@
         }
       ],
       "amount_usd": 8801.0,
-      "amount_usd_quote": "NEET incurred $8,801 of acquisition-related costs that it allocated to the GridLiance Transcos, which 4 These sales are limited to customers located: (i) in the balancing area authorities operated by Florida Power Corporation (d/b/a Duke Energy Florida, LLC), JEA, Seminole Electric Cooperative, Tampa Electric Company, and City of Tallahassee; and, (ii) outside of Peninsular Florida.",
+      "amount_usd_quote": "NEET incurred $8,801 of acquisition-related costs that it allocated to the GridLiance Transcos, which then recovered these costs through FERC-jurisdictional rates.",
       "amount_usd_page": 6
     },
     {
@@ -171,12 +171,15 @@
           "text": "Provide training to appropriate accounting employees on the use of Account 922 to record the allocation of administrative and general overheads to construction work in progress and to nonutility accounts.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
       "title": "Reporting of Transactions with Associated (Affiliated) Companies",
-      "summary": "The FERC Form No. 1 filings of Trans Bay Cable and the GridLiance Transcos reported transactions with affiliated companies in a manner that lacked transparency and was inconsistent with Commission reporting requirements. Other Matter:",
+      "summary": "The FERC Form No. 1 filings of Trans Bay Cable and the GridLiance Transcos reported transactions with affiliated companies in a manner that lacked transparency and was inconsistent with Commission reporting requirements.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -186,16 +189,19 @@
         },
         {
           "number": 22,
-          "text": "Provide training to relevant staff on revised procedures for properly reporting the information required on page 429 of the FERC Form No. 1. Also, develop a training program that supports the provision of periodic training in this area, as needed. E.",
+          "text": "Provide training to relevant staff on revised procedures for properly reporting the information required on page 429 of the FERC Form No. 1. Also, develop a training program that supports the provision of periodic training in this area, as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 6,
       "title": "Acquisition-Related Employee Incentive Costs",
-      "summary": "NEET and Trans Bay Cable incurred $257,000 of employee retention expenses related to the Trans Bay Cable acquisition but did not track these costs as acquisition- related. NEET is encouraged to clarify its internal policies regarding merger and acquisition costs to ensure transparent and accurate cost tracking for future merger- and acquisition-related costs. D. List of",
-      "is_other_matter": false,
+      "summary": "NEET and Trans Bay Cable incurred $257,000 of employee retention expenses related to the Trans Bay Cable acquisition but did not track these costs as acquisition- related. NEET is encouraged to clarify its internal policies regarding merger and acquisition costs to ensure transparent and accurate cost tracking for future merger- and acquisition-related costs.",
+      "is_other_matter": true,
       "recommendations": [],
       "amount_usd": 257000.0,
       "amount_usd_quote": "NEET and Trans Bay Cable incurred $257,000 of employee retention expenses related to the Trans Bay Cable acquisition but did not track these costs as acquisition- related.",

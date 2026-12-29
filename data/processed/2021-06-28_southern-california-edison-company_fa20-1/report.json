@@ -72,7 +72,7 @@
       "recommendations": [
         {
           "number": 6,
-          "text": "Revise policies and procedures to properly account for vendor discounts consistent Document Accession #: 20210628-3011 Filed D ate: 06/28/2021 PDF/A non-compatible with Commission accounting requirements.",
+          "text": "Revise policies and procedures to properly account for vendor discounts consistent with Commission accounting requirements.",
           "source_page": null
         },
         {
@@ -89,16 +89,6 @@
       "index": 3,
       "title": "Allowance for Funds Used During Construction (AFUDC)",
       "summary": "SCE’s method for computing and applying its AFUDC rate to construction projects was deficient. Specifically, SCE improperly excluded short-term debt related to energy procurement margin and collateral postings, and improperly excluded $100 million of long-term debt related to nuclear fuel procurement from its AFUDC rate calculation. In addition, SCE improperly accrued $182,586 of AFUDC on a suspended construction project during the audit period. As a result, SCE overaccrued AFUDC included in utility plant accounts and overbilled wholesale transmission customers.",
-      "is_other_matter": false,
-      "recommendations": [],
-      "amount_usd": 100000000.0,
-      "amount_usd_quote": "Specifically, SCE improperly excluded short-term debt related to energy procurement margin and collateral postings, and improperly excluded $100 million of long-term debt related to nuclear fuel procurement from its AFUDC rate calculation.",
-      "amount_usd_page": 6
-    },
-    {
-      "index": 4,
-      "title": "Allowance for Funds Used During Construction",
-      "summary": "Equity Component – The equity component of SCE’s method for computing the AFUDC rate was deficient. Specifically, SCE improperly included Account 216.1, Unappropriated Undistributed Subsidiary Earnings, and Account 219, Accumulated Other Comprehensive Income, in determining the equity component used to compute its AFUDC rate.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -138,14 +128,25 @@
         },
         {
           "number": 15,
-          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis. Document Accession #: 20210628-3011 Filed D ate: 06/28/2021 PDF/A non-compatible",
+          "text": "File a refund report with the Commission after receiving DAA’s assessment of the refund analysis.",
           "source_page": null
         },
         {
           "number": 16,
           "text": "Refund the amounts disclosed in the refund report to wholesale customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": 100000000.0,
+      "amount_usd_quote": "Specifically, SCE improperly excluded short-term debt related to energy procurement margin and collateral postings, and improperly excluded $100 million of long-term debt related to nuclear fuel procurement from its AFUDC rate calculation.",
+      "amount_usd_page": 6
+    },
+    {
+      "index": 4,
+      "title": "Allowance for Funds Used During Construction",
+      "summary": "Equity Component – The equity component of SCE’s method for computing the AFUDC rate was deficient. Specifically, SCE improperly included Account 216.1, Unappropriated Undistributed Subsidiary Earnings, and Account 219, Accumulated Other Comprehensive Income, in determining the equity component used to compute its AFUDC rate.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 17,
           "text": "Revise and implement procedures to calculate the AFUDC rate consistent with Order Nos. 561 and 561-A, Electric Plant Instruction 3(A)(17), and other applicable Commission requirements.",
@@ -164,7 +165,7 @@
     {
       "index": 5,
       "title": "Accounting for Administrative and General Expenses",
-      "summary": "SCE improperly recorded various A&G expenses in a manner contrary to the Commission’s accounting regulations. As a result of the improper accounting, SCE misrepresented A&G expense account balances reported in its FERC Form No. 1 filings. Document Accession #: 20210628-3011 Filed D ate: 06/28/2021 PDF/A non-compatible",
+      "summary": "SCE improperly recorded various A&G expenses in a manner contrary to the Commission’s accounting regulations. As a result of the improper accounting, SCE misrepresented A&G expense account balances reported in its FERC Form No. 1 filings.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -185,7 +186,7 @@
     {
       "index": 6,
       "title": "FERC Form No. 1 Reporting",
-      "summary": "SCE did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. These actions affected the transparency, accuracy, and usefulness of the reports. D.",
+      "summary": "SCE did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. These actions affected the transparency, accuracy, and usefulness of the reports.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -195,7 +196,7 @@
         },
         {
           "number": 22,
-          "text": "Provide training to relevant staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports periodic training in this area, as needed. E.",
+          "text": "Provide training to relevant staff on the revised FERC Form No. 1 policies, procedures, and practices. Also, develop a training program that supports periodic training in this area, as needed.",
           "source_page": null
         }
       ],

@@ -55,7 +55,10 @@
           "text": "Train employees on the review process and quality controls developed under Recommendations 1, 2, and 3, and repeat such training as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -73,12 +76,15 @@
           "text": "Train employees on the policies and on the process relating to posting discount information on Tri-State’s OASIS, and repeat and update the training as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Posting of Curtailment Information",
-      "summary": "Tri-State did not state reasons for all curtailments on OASIS, in accordance with 18 C.F.R. § 37.6(e)(3)(i). D.",
+      "summary": "Tri-State did not state reasons for all curtailments on OASIS, in accordance with 18 C.F.R. § 37.6(e)(3)(i).",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -88,10 +94,13 @@
         },
         {
           "number": 8,
-          "text": "Train employees on the curtailment policies and process improvements developed under Recommendation 7 and repeat and update the training as needed. E.",
+          "text": "Train employees on the curtailment policies and process improvements developed under Recommendation 7 and repeat and update the training as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

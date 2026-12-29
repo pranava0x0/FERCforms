@@ -31,19 +31,25 @@
       "title": "Generation Outage Requests Submitted to PJM’s electronic Dispatcher Application Reporting Tool (eDART) System",
       "summary": "Talen Energy submitted generation outage tickets to PJM’s eDART that were not consistent with the operational status of Talen Energy’s generation resources. Talen Energy’s inconsistent submittals to eDART may have resulted in incorrect assumptions being used during reliability and market studies performed by PJM to operate its day-ahead and real-time energy markets.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Generation Outage Reporting in Generating Availability Data System (GADS)",
       "summary": "Talen Energy did not properly report the operational status of certain generation resources in NERC’s GADS. Specifically, Talen Energy submitted maintenance outage events to GADS that should have been categorized as unplanned outages. Talen Energy’s improper reporting to NERC’s GADS resulted in a more favorable outage rate for subsequent accreditation in PJM’s capacity auctions.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Discrepancies between Reported Generator Outages and Offer Schedules",
-      "summary": "Offer schedules submitted to PJM’s day-ahead and real-time energy markets in certain instances were inconsistent with outages and derates communicated to PJM and submitted to eDART. During the audit period, Talen Energy appeared to offer resources above their expected availability compared to reported generator outages or derates in eDART and appeared to offer resources below the level of their energy must-offer obligations to PJM’s day-ahead market and/or real-time market compared to reported generator outages or derates in eDART. Such mismatches can generate compliance flags for market operators, market monitors, and surveillance analysts. D.",
+      "summary": "Offer schedules submitted to PJM’s day-ahead and real-time energy markets in certain instances were inconsistent with outages and derates communicated to PJM and submitted to eDART. During the audit period, Talen Energy appeared to offer resources above their expected availability compared to reported generator outages or derates in eDART and appeared to offer resources below the level of their energy must-offer obligations to PJM’s day-ahead market and/or real-time market compared to reported generator outages or derates in eDART. Such mismatches can generate compliance flags for market operators, market monitors, and surveillance analysts.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -73,10 +79,13 @@
         },
         {
           "number": 14,
-          "text": "Provide training to relevant staff on policies and procedures implemented in response to Recommendations 11, 12, and 13, and repeat such trainings as needed. E.",
+          "text": "Provide training to relevant staff on policies and procedures implemented in response to Recommendations 11, 12, and 13, and repeat such trainings as needed.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

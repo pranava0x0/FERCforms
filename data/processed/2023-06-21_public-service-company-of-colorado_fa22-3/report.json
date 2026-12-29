@@ -80,7 +80,10 @@
           "text": "Refund amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -113,7 +116,10 @@
           "text": "Refund amounts disclosed in the refund report to transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -151,7 +157,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -184,7 +193,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 5,
@@ -214,9 +226,20 @@
         },
         {
           "number": 30,
-          "text": "Refund amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of Commission regulations. Allowance for Funds Used During Construction",
+          "text": "Refund amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19a of Commission regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": 82195.0,
+      "amount_usd_quote": "PSCo improperly recorded $82,195 in compromise settlement payments relating to claims of alleged employee discrimination in Account 920, Administrative and General Salaries, and in Account 925, Injuries and Damages, instead of in Account 426.5, Other Deductions.",
+      "amount_usd_page": 6
+    },
+    {
+      "index": 6,
+      "title": "Allowance for Funds Used During Construction (AFUDC)",
+      "summary": "PSCo’s method for computing and accounting for its AFUDC rate was deficient. Specifically, PSCo improperly included Account 216.1, Unappropriated Undistributed Subsidiary Earnings, and Account 219, Accumulated Other Comprehensive Income, in determining the equity component of its AFUDC rate. Also, PSCo improperly recorded ADIT amounts related to equity AFUDC gross-up in Account 282, Accumulated Deferred Income Taxes – Other Property, instead of Account 283, Accumulated Deferred Income Taxes – Other.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 31,
           "text": "Revise policies and procedures to calculate and account for AFUDC and equity ADIT consistent with Commission accounting regulations.",
@@ -234,20 +257,13 @@
         },
         {
           "number": 34,
-          "text": "Revise ADIT account balances after receiving DAA’s assessment of the proposed accounting entries per Recommendation No. 33. E.",
+          "text": "Revise ADIT account balances after receiving DAA’s assessment of the proposed accounting entries per Recommendation No. 33.",
           "source_page": null
         }
       ],
-      "amount_usd": 82195.0,
-      "amount_usd_quote": "PSCo improperly recorded $82,195 in compromise settlement payments relating to claims of alleged employee discrimination in Account 920, Administrative and General Salaries, and in Account 925, Injuries and Damages, instead of in Account 426.5, Other Deductions.",
-      "amount_usd_page": 6
-    },
-    {
-      "index": 6,
-      "title": "Allowance for Funds Used During Construction (AFUDC)",
-      "summary": "PSCo’s method for computing and accounting for its AFUDC rate was deficient. Specifically, PSCo improperly included Account 216.1, Unappropriated Undistributed Subsidiary Earnings, and Account 219, Accumulated Other Comprehensive Income, in determining the equity component of its AFUDC rate. Also, PSCo improperly recorded ADIT amounts related to equity AFUDC gross-up in Account 282, Accumulated Deferred Income Taxes – Other Property, instead of Account 283, Accumulated Deferred Income Taxes – Other. D.",
-      "is_other_matter": false,
-      "recommendations": []
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

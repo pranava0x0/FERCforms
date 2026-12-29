@@ -29,21 +29,30 @@
       "title": "Reservation Charge Crediting Tariff Provision",
       "summary": "Trunkline’s tariff did not contain a provision for reservation charge credits to shippers with firm service affected by non-force and force majeure events, as required by Commission policy. As a result, certain shippers with firm service that qualified for full reservation charge credits did not receive any credits following non-force majeure events. Additionally, Trunkline improperly included a reference to maintenance activities in the force majeure definition of its tariff.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
       "title": "Operational Balancing Agreements",
       "summary": "Trunkline’s tariff contained language that was inconsistent with the Commission’s requirement that all interconnecting pipelines enter into Operating Balancing Agreements (OBAs). Audit staff also identified inconsistencies with Trunkline’s administration and management of imbalances in accordance with the terms of its tariff and standard OBA.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
       "title": "Reporting of Gas Equivalents in the Fuel Reimbursement Filing",
-      "summary": "Trunkline misreported gas equivalents in its annual fuel reimbursement filings. While this did not impact the accuracy of the fuel reimbursement rate charged to shippers, it reduced the transparency of the gas equivalents reported in the deferred fuel reimbursement account component schedule of the filing. Accounting and Reporting",
+      "summary": "Trunkline misreported gas equivalents in its annual fuel reimbursement filings. While this did not impact the accuracy of the fuel reimbursement rate charged to shippers, it reduced the transparency of the gas equivalents reported in the deferred fuel reimbursement account component schedule of the filing.",
       "is_other_matter": false,
-      "recommendations": []
+      "recommendations": [],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 4,
@@ -58,9 +67,20 @@
         },
         {
           "number": 11,
-          "text": "Adjust the comparative financial statements and include footnote disclosures to explain changes in the presentation of cash management program and affiliate transactions in its next FERC Form 2. Document Accession #: 20181019-3029 Filed Date: 10/19/2018 Trunkline Gas Company, LLC Allowance for Funds Used During Construction (AFUDC)",
+          "text": "Adjust the comparative financial statements and include footnote disclosures to explain changes in the presentation of cash management program and affiliate transactions in its next FERC Form 2.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 5,
+      "title": "Allowance for Funds Used during Construction (AFUDC)",
+      "summary": "Trunkline applied AFUDC rates that exceeded the maximum rate permitted by the Commission to calculate interest costs on construction. While the Commission requires natural gas companies to develop AFUDC rates based on the Commission’s prescribed formula, it restricts the maximum rate to the overall rate of return in its recourse rates. In using rates that exceeded the maximum, Trunkline over accrued AFUDC by approximately $342,823 from 2013 to 2016. Additionally, Trunkline did not consider the effects of the cash management program in its AFUDC rate calculation, which may have resulted in a rate lower than its overall rate of return of its recourse rate.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 12,
           "text": "Strengthen procedures to ensure AFUDC rates do not exceed the maximum permitted by the Commission. Include procedures for the treatment of borrowings associated with the cash management program in the development of its AFUDC rates.",
@@ -81,14 +101,7 @@
           "text": "Disclose in the FERC Form 2 that the maximum AFUDC rate cannot exceed its overall rate of return in its recourse rate, when applicable.",
           "source_page": null
         }
-      ]
-    },
-    {
-      "index": 5,
-      "title": "Allowance for Funds Used during Construction (AFUDC)",
-      "summary": "Trunkline applied AFUDC rates that exceeded the maximum rate permitted by the Commission to calculate interest costs on construction. While the Commission requires natural gas companies to develop AFUDC rates based on the Commission’s prescribed formula, it restricts the maximum rate to the overall rate of return in its recourse rates. In using rates that exceeded the maximum, Trunkline over accrued AFUDC by approximately $342,823 from 2013 to 2016. Additionally, Trunkline did not consider the effects of the cash management program in its AFUDC rate calculation, which may have resulted in a rate lower than its overall rate of return of its recourse rate. Document Accession #: 20181019-3029 Filed Date: 10/19/2018 Trunkline Gas Company, LLC",
-      "is_other_matter": false,
-      "recommendations": [],
+      ],
       "amount_usd": 342823.0,
       "amount_usd_quote": "In using rates that exceeded the maximum, Trunkline over accrued AFUDC by approximately $342,823 from 2013 to 2016.",
       "amount_usd_page": 7
@@ -114,7 +127,10 @@
           "text": "Include a footnote disclosure that explains changes in the presentation of system gas control and underground storage costs in its next FERC Form 2.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 7,
@@ -129,14 +145,25 @@
         },
         {
           "number": 20,
-          "text": "Reclassify all amounts associated with penalty revenues and refunds in Accounts 142 and 242 with respective entries to Accounts 495 and 254 for the current year. Document Accession #: 20181019-3029 Filed Date: 10/19/2018 Trunkline Gas Company, LLC",
+          "text": "Reclassify all amounts associated with penalty revenues and refunds in Accounts 142 and 242 with respective entries to Accounts 495 and 254 for the current year.",
           "source_page": null
         },
         {
           "number": 21,
-          "text": "Include a footnote disclosure that explains the changes in the presentation of penalty revenues and refunds in its next FERC Form 2. Accounting for Lost and Unaccounted for Gas",
+          "text": "Include a footnote disclosure that explains the changes in the presentation of penalty revenues and refunds in its next FERC Form 2.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 8,
+      "title": "Accounting for Loss and Unaccounted for Gas (LAUF)",
+      "summary": "Trunkline incorrectly accounted for LAUF as compressor fuel rather than in accounts designated for system gas losses. This accounting reduced the transparency of LAUF for financial reporting and fuel reimbursement purposes.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 22,
           "text": "Modify its accounting policies and procedures for LAUF to ensure consistency with Commission accounting instructions.",
@@ -152,14 +179,10 @@
           "text": "Include a footnote disclosure to explain changes in the presentation of LAUF in its next FERC Form 2.",
           "source_page": null
         }
-      ]
-    },
-    {
-      "index": 8,
-      "title": "Accounting for Loss and Unaccounted for Gas (LAUF)",
-      "summary": "Trunkline incorrectly accounted for LAUF as compressor fuel rather than in accounts designated for system gas losses. This accounting reduced the transparency of LAUF for financial reporting and fuel reimbursement purposes.",
-      "is_other_matter": false,
-      "recommendations": []
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 9,
@@ -182,20 +205,26 @@
           "text": "Make a correcting entry to reverse the depreciation expense improperly accrued in the periods subsequent to the sale.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 10,
       "title": "Reporting of Volumes for Gas Storage Projects",
-      "summary": "Trunkline incorrectly reported volumetric data for its gas storage facility in the FERC Form 2. The error affected the accuracy of the amounts recorded in Account 808.1, Gas Withdrawn from Storage-Debit, and Account 808.2, Gas Injected into Storage-Credit. D. Summary of",
+      "summary": "Trunkline incorrectly reported volumetric data for its gas storage facility in the FERC Form 2. The error affected the accuracy of the amounts recorded in Account 808.1, Gas Withdrawn from Storage-Debit, and Account 808.2, Gas Injected into Storage-Credit.",
       "is_other_matter": false,
       "recommendations": [
         {
           "number": 28,
-          "text": "Enhance procedures to ensure it correctly reports gas storage quantities for injections and withdrawals on Page 512 of the FERC Form 2 and the related amounts recorded in Accounts 808.1 and 808.2. E.",
+          "text": "Enhance procedures to ensure it correctly reports gas storage quantities for injections and withdrawals on Page 512 of the FERC Form 2 and the related amounts recorded in Accounts 808.1 and 808.2.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

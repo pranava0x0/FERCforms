@@ -31,7 +31,7 @@
     {
       "index": 1,
       "title": "Allowance for Funds Used During Construction",
-      "summary": "NorthWestern’s method for calculating its AFUDC rate was inconsistent with the Commission’s accounting regulations. Specifically, NorthWestern inappropriately used prior month balances instead of prior year balances in the long-term debt and equity components for the purpose of computing its AFUDC rate and inappropriately included undistributed subsidiary earnings as a part of the equity component for the purpose of computing its AFUDC rate. Additionally, when applying AFUDC, NorthWestern improperly compounded its AFUDC on a monthly basis rather than compounding on a semi-annual basis and inap",
+      "summary": "NorthWestern’s method for calculating its AFUDC rate was inconsistent with the Commission’s accounting regulations. Specifically, NorthWestern inappropriately used prior month balances instead of prior year balances in the long-term debt and equity components for the purpose of computing its AFUDC rate and inappropriately included undistributed subsidiary earnings as a part of the equity component for the purpose of computing its AFUDC rate. Additionally, when applying AFUDC, NorthWestern improperly compounded its AFUDC on a monthly basis rather than compounding on a semi-annual basis and […]",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -69,7 +69,10 @@
           "text": "Refund the amounts disclosed in the refund report to customers, with interest calculated in accordance with section 35.19(a) of Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 2,
@@ -97,7 +100,10 @@
           "text": "Revise miscellaneous deferred debit balances to appropriately account for and report credit agreement-related balances after receiving DAA’s assessment of the proposed accounting entries, and restate and footnote the balances reported in the FERC Form No. 1 in the current and comparative years of the report, as necessary, to reflect and disclose the revisions.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     },
     {
       "index": 3,
@@ -214,10 +220,13 @@
         },
         {
           "number": 29,
-          "text": "Refund the amounts disclosed in the refund report to FERC-jurisdictional transmission customers, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations. E. Implementation of Recommendations Audit staff further recommends that NorthWestern submit the following for audit staff’s review:  A plan for implementing corrective actions that address each recommendation within 30 days after the issuance of this audit report;  Quarterly reports to DAA describing NorthWestern’s progress in completing each corrective action taken for each recommendation. NorthWestern should submit these nonpublic quarterly reports no later than 30 days after the end of each calendar quarter, beginning with the first quarter after the issuance of this audit report, and continuing each calendar quarter until NorthWestern completes all recommended corrective actions; and  Copies of any written policies and procedures developed or updated in response to the audit report’s recommendations; copies of journal entries made to correct accounting errors and deficiencies; and other information supporting the corrective actions made. NorthWestern should submit these documents for audit staff’s review in the first nonpublic quarterly report after it completes them.",
+          "text": "Refund the amounts disclosed in the refund report to FERC-jurisdictional transmission customers, with interest calculated in accordance with section 35.19(a) of the Commission’s regulations.",
           "source_page": null
         }
-      ]
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
     }
   ],
   "structured": true

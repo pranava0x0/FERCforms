@@ -90,9 +90,20 @@
         },
         {
           "number": 10,
-          "text": "Upon receiving DAA staff’s review and response, restate and footnote the balances reported in the FERC Form No. 6 in the current and comparative years of the report, including all schedules affected, to reflect and disclose the revisions made. Noncarrier Property Revenues, Expenses, and Net Income",
+          "text": "Upon receiving DAA staff’s review and response, restate and footnote the balances reported in the FERC Form No. 6 in the current and comparative years of the report, including all schedules affected, to reflect and disclose the revisions made.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": null,
+      "amount_usd_quote": null,
+      "amount_usd_page": null
+    },
+    {
+      "index": 3,
+      "title": "Noncarrier Property Revenues and Expenses",
+      "summary": "CPL improperly accounted for revenues and expenses related to noncarrier property in operating expense and revenue accounts. This resulted in CPL misstating net income from noncarrier property each year of the audit period, with reporting errors ranging from $3.6 million to $5.7 million. These errors impacted the accuracy of the information reported in the FERC Form No. 6.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 11,
           "text": "Establish policies and procedures to ensure that revenues, expenses, and net income associated with noncarrier property are accounted for and reported in accordance with the Commission’s accounting regulations.",
@@ -114,16 +125,6 @@
           "source_page": null
         }
       ],
-      "amount_usd": null,
-      "amount_usd_quote": null,
-      "amount_usd_page": null
-    },
-    {
-      "index": 3,
-      "title": "Noncarrier Property Revenues and Expenses",
-      "summary": "CPL improperly accounted for revenues and expenses related to noncarrier property in operating expense and revenue accounts. This resulted in CPL misstating net income from noncarrier property each year of the audit period, with reporting errors ranging from $3.6 million to $5.7 million. These errors impacted the accuracy of the information reported in the FERC Form No. 6.",
-      "is_other_matter": false,
-      "recommendations": [],
       "amount_usd": 5700000.0,
       "amount_usd_quote": "This resulted in CPL misstating net income from noncarrier property each year of the audit period, with reporting errors ranging from $3.6 million to $5.7 million.",
       "amount_usd_page": 6
@@ -152,7 +153,7 @@
     {
       "index": 5,
       "title": "Reporting of Interstate Operating Revenues",
-      "summary": "CPL omitted reporting some jurisdictional interstate operating revenues on Page 700 of its 2017 FERC Form No. 6. D.",
+      "summary": "CPL omitted reporting some jurisdictional interstate operating revenues on Page 700 of its 2017 FERC Form No. 6.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -162,7 +163,7 @@
         },
         {
           "number": 18,
-          "text": "Strengthen processes to ensure employees perform adequate reviews of interstate operating revenues reported on Page 700 data. E.",
+          "text": "Strengthen processes to ensure employees perform adequate reviews of interstate operating revenues reported on Page 700 data.",
           "source_page": null
         }
       ],

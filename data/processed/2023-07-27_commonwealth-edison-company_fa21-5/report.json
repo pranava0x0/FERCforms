@@ -114,9 +114,20 @@
         },
         {
           "number": 12,
-          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations. Allocation of Overhead Costs to CWIP",
+          "text": "Refund the amounts disclosed in the refund report to wholesale transmission customers, with interest calculated in accordance with section 35.19a of the Commission’s regulations.",
           "source_page": null
-        },
+        }
+      ],
+      "amount_usd": 14000000.0,
+      "amount_usd_quote": "As a result of ComEd’s improper accounting and the inclusion of AROs in transmission formula rate determinations, ComEd overstated its annual transmission revenue requirements by approximately $14 million from 2007 to 2020 and overbilled wholesale transmission customers.",
+      "amount_usd_page": 7
+    },
+    {
+      "index": 4,
+      "title": "Allocation of Overhead Costs to Construction Work in Progress (CWIP)",
+      "summary": "ComEd capitalized overhead costs to Account 107, CWIP – Electric, using an allocation method that was not based on the actual time that employees were engaged in construction activities or on a representative time study. This may have led to ComEd charging costs to Account 107 that did not have a definitive relationship to construction. As a result, ComEd may have overstated construction costs recorded in Account 107, Construction Work in Progress, and electric plant in service, as well as accumulated depreciation and ADIT, and may have understated operating expenses. Moreover, this accounting may have led ComEd to overstate its wholesale annual transmission revenue requirement and overbill wholesale transmission customers.",
+      "is_other_matter": false,
+      "recommendations": [
         {
           "number": 13,
           "text": "Retain an independent third-party entity to conduct a representative labor-time study for allocation of overhead costs incurred in 2023, and to assist with the development of procedures ComEd shall use after 2023 to periodically determine the allocation of overhead labor and labor-related costs capitalized by ComEd into the cost of construction. The consultant should have experience independently performing time studies used in the determination of overhead capitalization rates of U.S.-based utilities subject to the accounting requirements prescribed for public utilities and licensees or for natural gas companies under 18 C.F.R. Part 101 or Part 201, respectively. The time study should involve a representative sample of study participants (employees) that provides for extrapolation of the study results to the full population of ComEd employees. The time study should include processes to apply the study results from the audit period to the issue date of this audit report. In addition, the study should include processes to apply the capitalization rate(s) the study finds for 2023 back to the period January 1, 2017 through December 31, 2022, either with no change to the capitalization rates found in the study or with such modifications to the capitalization rate(s) that the independent consultant finds reasonable and supported by evidence. The independent consultant should use its expertise and all relevant information available to it to make recommendations as to what the capitalization rate(s) should be for prior years for ComEd, set forth the basis for its recommendations, and provide both the recommendations and the basis to ComEd and DAA. If there is no recommendation by the independent consultant for any year or other period between January 1, 2017 and December 31, 2022 for any specific capitalizable cost center, then ComEd should base its capitalization rate and the amount to be capitalized for such year or period on the rates and costs of such specific cost centers for which ComEd can provide to DAA reasonable evidence as to the time employees in such cost centers spent having a definite relation to construction and exclude from consideration those cost centers for which ComEd cannot provide such evidence, per, for example, 18 C.F.R. Part 101, General Instruction No. 2 and § 41.8.",
@@ -163,16 +174,6 @@
           "source_page": null
         }
       ],
-      "amount_usd": 14000000.0,
-      "amount_usd_quote": "As a result of ComEd’s improper accounting and the inclusion of AROs in transmission formula rate determinations, ComEd overstated its annual transmission revenue requirements by approximately $14 million from 2007 to 2020 and overbilled wholesale transmission customers.",
-      "amount_usd_page": 7
-    },
-    {
-      "index": 4,
-      "title": "Allocation of Overhead Costs to Construction Work in Progress (CWIP)",
-      "summary": "ComEd capitalized overhead costs to Account 107, CWIP – Electric, using an allocation method that was not based on the actual time that employees were engaged in construction activities or on a representative time study. This may have led to ComEd charging costs to Account 107 that did not have a definitive relationship to construction. As a result, ComEd may have overstated construction costs recorded in Account 107, Construction Work in Progress, and electric plant in service, as well as accumulated depreciation and ADIT, and may have understated operating expenses. Moreover, this accounting may have led ComEd to overstate its wholesale annual transmission revenue requirement and overbill wholesale transmission customers.",
-      "is_other_matter": false,
-      "recommendations": [],
       "amount_usd": null,
       "amount_usd_quote": null,
       "amount_usd_page": null
@@ -436,7 +437,7 @@
     {
       "index": 11,
       "title": "FERC Form No. 1 Reporting",
-      "summary": "ComEd did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. These actions affected the transparency, accuracy, and usefulness of certain pages of the FERC Form No. 1 reports. D.",
+      "summary": "ComEd did not properly follow the FERC Form No. 1 instructions and, therefore, did not report all required information in its FERC Form No. 1 filings. These actions affected the transparency, accuracy, and usefulness of certain pages of the FERC Form No. 1 reports.",
       "is_other_matter": false,
       "recommendations": [
         {
@@ -446,7 +447,7 @@
         },
         {
           "number": 61,
-          "text": "Provide training to relevant staff on the revised FERC Form No. 1 policies, procedures, and practices. Provide periodic training in these areas as needed. E.",
+          "text": "Provide training to relevant staff on the revised FERC Form No. 1 policies, procedures, and practices. Provide periodic training in these areas as needed.",
           "source_page": null
         }
       ],
