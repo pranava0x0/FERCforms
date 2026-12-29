@@ -44,3 +44,22 @@ def test_audits_not_held_are_named_with_a_source() -> None:
     rows = meta["ferc_audits_not_held"]
     assert rows and not {r["docket"] for r in rows} & set(_records())
     assert all(r["company"] and r["issued_date"] and r["source"]["url"].startswith("https://") for r in rows)
+
+
+def test_static_pages_state_the_built_counts() -> None:
+    from pipeline import static_counts
+
+    for path, text in static_counts.rendered_pages().items():
+        current = path.read_text(encoding="utf-8")
+        assert "<!-- count:" in current
+        assert current == text, f"{path.name} is stale: run python -m pipeline.static_counts"
+
+
+def test_remedy_shares_leave_out_findings_without_captured_recommendations() -> None:
+    from pipeline.failure_patterns import load_patterns, render_markdown
+
+    patterns = load_patterns()
+    assert patterns.findings_with_recommendations < patterns.findings
+    top = patterns.remedies[0]
+    share = round(100 * top.findings / patterns.findings_with_recommendations)
+    assert f"| {top.label} | {top.findings} | {share}% |" in render_markdown(patterns)

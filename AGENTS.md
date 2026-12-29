@@ -50,7 +50,7 @@ Recipes and safe stage order: [data sources](docs/data-sources.md) and the [refr
 | Preview | `python -m http.server -d docs 8000` |
 | Seed inventory | `python -m pipeline.seed_inventory --jurisdiction VA SC` |
 | Ingest a seed | `python -m pipeline.sources --seed data/seeds/FILE.json` |
-| Regenerate site data | `python -m pipeline.build`, `python -m pipeline.patterns`, `python -m pipeline.csv_export` |
+| Regenerate site data | `python -m pipeline.build`, `python -m pipeline.patterns`, `python -m pipeline.csv_export`, `python -m pipeline.static_counts` |
 | Audit failure patterns | `python -m pipeline.failure_patterns` |
 | Private review | `python -m pipeline.preflight review INPUT --jurisdiction VA --as-of YYYY-MM-DD --output /private/new.json` |
 | Private viewer | `python -m pipeline.preflight serve --port 0` |
