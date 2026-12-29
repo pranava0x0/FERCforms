@@ -24849,7 +24849,16 @@
         "themes": [
           "AFUDC / cost of capital"
         ],
-        "cost_to_customers": true
+        "cost_to_customers": true,
+        "yearly_report": {
+          "quote": "when calculating the AFUDC rate, erroneously excluding use-restricted long-term debt (here pollution control bonds) from the long-term debt component; erroneously including balances of Account 219, Accumulated Other Comprehensive Income, in the equity component; and improperly using month-end, rather than prior calendar year-end, balances for the long-term debt and common equity components, resulting in over accrued AFUDC included in CWIP and utility plant accounts, and overbilled transmission customers",
+          "source": {
+            "title": "2022 Report on Enforcement",
+            "url": "https://www.ferc.gov/media/fy2022-oe-annual-report",
+            "pdf_page": 66,
+            "captured_at": "2026-12-29"
+          }
+        }
       },
       {
         "index": 2,
@@ -24876,7 +24885,16 @@
         "amount_usd_quote": null,
         "amount_usd_page": null,
         "themes": [],
-        "cost_to_customers": false
+        "cost_to_customers": false,
+        "yearly_report": {
+          "quote": "improperly recording refunds for tax overpayments in Account 165, Prepayments, instead of in Account 143, Other Accounts Receivable, resulting in overstating transmission rate base used in transmission formula rate calculations and overbilling transmission customers",
+          "source": {
+            "title": "2022 Report on Enforcement",
+            "url": "https://www.ferc.gov/media/fy2022-oe-annual-report",
+            "pdf_page": 66,
+            "captured_at": "2026-12-29"
+          }
+        }
       },
       {
         "index": 4,
@@ -24888,7 +24906,16 @@
         "amount_usd_quote": null,
         "amount_usd_page": null,
         "themes": [],
-        "cost_to_customers": false
+        "cost_to_customers": false,
+        "yearly_report": {
+          "quote": "improperly recording distribution-related expenses as transmission-related expenses by allocating almost 100% of the residual time of a system’s operating group to the transmission function",
+          "source": {
+            "title": "2022 Report on Enforcement",
+            "url": "https://www.ferc.gov/media/fy2022-oe-annual-report",
+            "pdf_page": 66,
+            "captured_at": "2026-12-29"
+          }
+        }
       },
       {
         "index": 5,
@@ -24900,7 +24927,16 @@
         "amount_usd_quote": null,
         "amount_usd_page": null,
         "themes": [],
-        "cost_to_customers": false
+        "cost_to_customers": false,
+        "yearly_report": {
+          "quote": "improperly accounting for customer-related expenses – specifically the cost of labor, materials used, and expenses incurred in work on customer applications, contracts, orders, credit investigations, billing and accounting, collections, and complaints – in general and administrative accounts, i.e., Account 920, Administrative and General Salaries; Account 921, Office Supplies; and Account 923, Outside Services Employed, rather than correctly in Account 903, Customer Records and Collection Expenses, resulting in overstating DP&L’s transmission revenue requirement under its formula rate and overbilling transmission customers",
+          "source": {
+            "title": "2022 Report on Enforcement",
+            "url": "https://www.ferc.gov/media/fy2022-oe-annual-report",
+            "pdf_page": 66,
+            "captured_at": "2026-12-29"
+          }
+        }
       },
       {
         "index": 6,
@@ -24912,7 +24948,16 @@
         "amount_usd_quote": null,
         "amount_usd_page": null,
         "themes": [],
-        "cost_to_customers": false
+        "cost_to_customers": false,
+        "yearly_report": {
+          "quote": "improperly accounting for A&G labor expenses billed to DP&L by its service company affiliate in Account 921, Office Supplies and Expenses, resulting in misreporting account balances in FERC Form No. 1 filings",
+          "source": {
+            "title": "2022 Report on Enforcement",
+            "url": "https://www.ferc.gov/media/fy2022-oe-annual-report",
+            "pdf_page": 66,
+            "captured_at": "2026-12-29"
+          }
+        }
       },
       {
         "index": 7,
@@ -24940,7 +24985,16 @@
         "themes": [
           "Accounting misclassification"
         ],
-        "cost_to_customers": false
+        "cost_to_customers": false,
+        "yearly_report": {
+          "quote": "improperly recording various A&G expenses, resulting in A&G expense account balances being misstated in FERC Form No. 1 filings",
+          "source": {
+            "title": "2022 Report on Enforcement",
+            "url": "https://www.ferc.gov/media/fy2022-oe-annual-report",
+            "pdf_page": 66,
+            "captured_at": "2026-12-29"
+          }
+        }
       }
     ],
     "structured": true,

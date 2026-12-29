@@ -169,7 +169,11 @@ def bake_report_dicts(reports: list[AuditReport], evidence: dict[str, DocumentEv
             d["topic_evidence"] = json.loads(sidecar.model_dump_json())
             report_themes.update(e.theme for e in sidecar.excerpts)
         if r.collection == "ferc_audit" and r.docket in (stated or {}):
-            d["ferc_stated"] = stated[r.docket]
+            d["ferc_stated"] = {k: v for k, v in stated[r.docket].items() if k != "descriptions"}
+            for fd in d["findings"]:
+                # Only where the audit report's own wording is missing.
+                if not fd["summary"] and (text := stated[r.docket].get("descriptions", {}).get(fd["index"])):
+                    fd["yearly_report"] = text
         d["themes"] = sorted(report_themes)
         # The ratepayer-harm flag stays finding-derived only — a descriptor tag
         # (e.g. an affiliate-audit doc_type) must never set the harm badge.
