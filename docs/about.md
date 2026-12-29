@@ -60,24 +60,24 @@ These <!-- count:not_held -->16<!-- /count --> completed audits are not held yet
 
 <!-- count:not_held_list -->
 
-| Audit | Docket | Issued | FERC's counts | Source |
+| Audit | Docket | Issued | FERC's counts | Where counted |
 | --- | --- | --- | --- | --- |
-| Northern Indiana Public Service Company LLC | FA25-5 | 2026-12-22 | not stated in a yearly report yet | [FERC eLibrary](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&optimized=false) |
-| Exelon Corporation | PA13-15 | 2015-12-22 | 5 findings, 12 recommendations | [2016 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=44) |
+| [Northern Indiana Public Service Company LLC](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&optimized=false) | FA25-5 | 2026-12-22 | not stated in a yearly report yet | [FERC eLibrary](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261222-3022&optimized=false) |
+| [Exelon Corporation](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20151222-3019&optimized=false) | PA13-15 | 2015-12-22 | 5 findings, 12 recommendations | [2016 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=44) |
 | Natural Gas Pipeline Company of America | PA13-5 | 2015-10-30 | 8 findings, 24 recommendations | [2016 Report on Enforcement, PDF p. 46](https://www.ferc.gov/sites/default/files/2020-05/11-17-16-enforcement.pdf#page=46) |
-| American Electric Power, Inc. | PA13-17 | 2015-07-30 | not stated | [2015 Report on Enforcement, PDF p. 48](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=48) |
-| Public Service Company of Colorado | PA13-14 | 2015-07-21 | 13 findings, 32 recommendations | [2015 Report on Enforcement, PDF p. 45](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45) |
-| Baltimore Gas and Electric Company | FA13-13 | 2015-06-04 | 4 findings, 11 recommendations | [2015 Report on Enforcement, PDF p. 45](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45) |
+| [American Electric Power, Inc.](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150730-3016&optimized=false) | PA13-17 | 2015-07-30 | not stated | [2015 Report on Enforcement, PDF p. 48](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=48) |
+| [Public Service Company of Colorado](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150721-3028&optimized=false) | PA13-14 | 2015-07-21 | 13 findings, 32 recommendations | [2015 Report on Enforcement, PDF p. 45](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45) |
+| [Baltimore Gas and Electric Company](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150604-3011&optimized=false) | FA13-13 | 2015-06-04 | 4 findings, 11 recommendations | [2015 Report on Enforcement, PDF p. 45](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=45) |
+| [Ameren Illinois Company](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150414-3015&optimized=false) | FA13-1 | 2015-04-14 | 10 findings, 24 recommendations | [2015 Report on Enforcement, PDF p. 43](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43) |
 | Southern Natural Gas Company | FA13-7 | 2015-04-14 | 7 findings, 20 recommendations | [2015 Report on Enforcement, PDF p. 46](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=46) |
-| Ameren Illinois Company | FA13-1 | 2015-04-04 | 10 findings, 24 recommendations | [2015 Report on Enforcement, PDF p. 43](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43) |
 | Union Electric Company | FA13-2 | 2015-03-27 | 10 findings, 27 recommendations | [2015 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44) |
-| Tenaska Energy, Inc. | PA13-18 | 2015-02-11 | 6 findings, 19 recommendations | [2015 Report on Enforcement, PDF p. 47](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47) |
-| Columbia Gas Transmission, LLC | FA13-5 | 2014-12-30 | 8 findings, 29 recommendations | [2015 Report on Enforcement, PDF p. 46](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=46) |
-| Southwestern Public Service Company | FA13-4 | 2014-11-17 | 7 findings, 25 recommendations | [2015 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44) |
-| Duquesne Light Company | FA13-3 | 2014-11-13 | 9 findings, 45 recommendations | [2015 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44) |
-| Ruby Pipeline, LLC | FA13-12 | 2014-11-10 | 5 findings, 14 recommendations | [2015 Report on Enforcement, PDF p. 47](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47) |
-| Public Service Enterprise Group, Inc. | PA13-13 | 2014-10-16 | 2 findings, 7 recommendations | [2015 Report on Enforcement, PDF p. 47](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47) |
-| PPL Corporation | FA12-12 | 2014-10-09 | 10 findings, 33 recommendations | [2015 Report on Enforcement, PDF p. 43](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43) |
+| [Tenaska Energy, Inc.](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20150211-3020&optimized=false) | PA13-18 | 2015-02-11 | 6 findings, 19 recommendations | [2015 Report on Enforcement, PDF p. 47](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47) |
+| [Columbia Gas Transmission, LLC](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20141230-3009&optimized=false) | FA13-5 | 2014-12-30 | 8 findings, 29 recommendations | [2015 Report on Enforcement, PDF p. 46](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=46) |
+| [Southwestern Public Service Company](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20141117-3025&optimized=false) | FA13-4 | 2014-11-17 | 7 findings, 25 recommendations | [2015 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44) |
+| [Duquesne Light Company](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20141113-3046&optimized=false) | FA13-3 | 2014-11-13 | 9 findings, 45 recommendations | [2015 Report on Enforcement, PDF p. 44](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=44) |
+| [Ruby Pipeline, LLC](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20141113-0028&optimized=false) | FA13-12 | 2014-11-10 | 5 findings, 14 recommendations | [2015 Report on Enforcement, PDF p. 47](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47) |
+| [Public Service Enterprise Group, Inc.](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20141016-3065&optimized=false) | PA13-13 | 2014-10-16 | 2 findings, 7 recommendations | [2015 Report on Enforcement, PDF p. 47](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=47) |
+| [PPL Corporation](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20141009-3029&optimized=false) | FA12-12 | 2014-10-09 | 10 findings, 33 recommendations | [2015 Report on Enforcement, PDF p. 43](https://www.ferc.gov/sites/default/files/2020-05/11-19-15-enforcement.pdf#page=43) |
 
 <!-- /count -->
 

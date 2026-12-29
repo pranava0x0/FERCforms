@@ -21,11 +21,12 @@ _MARK = re.compile(r"<!-- count:([a-z_]+) -->.*?<!-- /count -->", re.S)
 
 
 def _missing_markdown(rows: list[dict[str, Any]]) -> str:
-    lines = ["", "", "| Audit | Docket | Issued | FERC's counts | Source |", "| --- | --- | --- | --- | --- |"]
+    lines = ["", "", "| Audit | Docket | Issued | FERC's counts | Where counted |", "| --- | --- | --- | --- | --- |"]
     for r in rows:
         source = r["source"]
         page = f", PDF p. {source['pdf_page']}" if source["pdf_page"] else ""
-        lines.append(f"| {r['company']} | {r['docket']} | {r['issued_date']} | {_counts(r)} | [{source['title']}{page}]({source['url']}) |")
+        name = f"[{r['company']}]({r['elibrary_url']})" if r["elibrary_url"] else r["company"]
+        lines.append(f"| {name} | {r['docket']} | {r['issued_date']} | {_counts(r)} | [{source['title']}{page}]({source['url']}) |")
     return "\n".join(lines) + "\n\n"
 
 
@@ -34,8 +35,11 @@ def _missing_html(rows: list[dict[str, Any]]) -> str:
     for r in rows:
         source = r["source"]
         page = f", PDF p. {source['pdf_page']}" if source["pdf_page"] else ""
+        name = html.escape(r["company"])
+        if r["elibrary_url"]:
+            name = f"<a href=\"{html.escape(r['elibrary_url'])}\" rel=\"noopener\">{name}</a>"
         lines.append(
-            f"      <li><strong>{html.escape(r['company'])}</strong>, {r['docket']}, issued {r['issued_date']}: {_counts(r)}. "
+            f"      <li><strong>{name}</strong>, {r['docket']}, issued {r['issued_date']}: {_counts(r)}. "
             f"<a href=\"{html.escape(source['url'])}\" rel=\"noopener\">{html.escape(source['title'])}{page}</a></li>")
     return "\n".join(lines) + "\n    </ul>\n    "
 
